@@ -860,3 +860,6 @@ credit for the LoTTE questions and the screening definition: `ai-server/data/a2/
         "cornstarch"), which disagree on how often (ASPCA: every 10 days to 2 weeks). "One or two claws" is on
         neither (ASPCA: no more than two). No single page backs all of it.
       - qa9bf28-cat: every cat line is on ASPCA Cat Grooming Tips. Proposed credit: that page.
+    - **q4e6b63 shown before and after** for the user's check (`passage_changes.csv`, still "needs check"): the
+      urgent sentence is the last of "before" and the first of "after"; with it taken out, the two texts are
+      identical, character for character (790 characters and 148 words each). `tests/passage-changes.test.js` passes.
