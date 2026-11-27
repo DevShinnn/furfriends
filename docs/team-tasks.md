@@ -1,6 +1,6 @@
 # Team tasks for the v8 AI work
 
-The v8 plan (`docs/ai-v8-plan.md`) can't go further until five pieces of team work are done. Code can't do any of
+The v8 plan (`docs/ai-v8-plan.md`) can't go further until six pieces of team work are done. Code can't do any of
 them, because each needs a person to read and decide. This page says what each task is, which file to fill in, how to
 do it, and what it unblocks.
 
@@ -10,9 +10,11 @@ do it, and what it unblocks.
 | 2 | Check the passage changes (10 splits, 1 moved sentence) | `docs/animal-tags/animal-tags.csv` (top 10 rows) and `ai-server/data/passages/passage_changes.csv` | All 11 have a decision and a name | The split passages enter the library; the urgent line reaches the live AI |
 | 3 | Confirm the 100 test questions | `ai-server/data/a2/test_screen.csv` | Every mark is confirmed | The new test can be locked and used in A6 |
 | 4 | Get 20–30 Taglish questions written by people **outside** the team | `ai-server/data/a2/taglish_test.csv` | 20–30 rows, then locked | The Taglish row of the go-live bar |
-| 5 | Write the chat lines (step A4) | `docs/chat-lines/chat-lines.csv` | At least 3 checked lines per type | Replacing the placeholder lines; training (phase B) |
+| 5 | Write the chat lines (step A4) | `docs/chat-lines/chat-lines.csv` | At least 3 checked lines per type (11 types) | Replacing the placeholder lines; training (phase B) |
+| 6 | Confirm which sentences are urgent | `docs/urgent-lines/urgent-lines.csv` | All 160 rows have yes/no and a name | Urgent lines that are really urgent, in every reply |
 
-So far: 0 of 397 tagged, 0 of 11 changes checked, 0 of 100 marks confirmed, 0 Taglish questions, 0 chat lines.
+So far: 0 of 397 tagged, 0 of 11 changes checked, 0 of 100 marks confirmed, 0 Taglish questions, 0 chat lines, 0 of 160
+urgent sentences confirmed. Tasks 1–3 block the A2 checkpoint; 4–6 can come later.
 
 ## Before you start
 
@@ -141,7 +143,8 @@ questions to the library or to any training data.
 app has placeholder lines (marked "[placeholder]") until yours replace them.
 
 **File:** `docs/chat-lines/chat-lines.csv` (columns `type`, `text`, `after_loss`, `written_by`, `checked_by`,
-`team_note`). One line per row.
+`team_note`). One line per row. The sheet already has 3 empty rows for each type; fill in `text` and the other
+columns, and add rows if you write more.
 
 **Types.** Write at least 3 lines per type, so replies don't repeat:
 
@@ -157,13 +160,15 @@ app has placeholder lines (marked "[placeholder]") until yours replace them.
 | `noAnswer` | No checked passage answers the question | "I don't have a checked answer for that yet." |
 | `grief` | The owner says their pet has died | "I'm so sorry about {name}." |
 | `griefOther` | Another animal has died: a neighbour's dog, an earlier pet | "I'm so sorry for your loss." **No {name}** |
+| `otherPets` | After a pet's death, when the app leaves out "go to a vet now" lines (they're written for a living pet) and the owner has other pets | "If you'd like to ask anything about {others}, I'm here." **No {name}**; `{others}` is the other pets' names |
 
 **Rules:**
 - **No health facts in any line.** Not "Chocolate is toxic to dogs", not "Vomiting can be serious". Health facts come
   only from the checked library.
 - Write `{name}` where the pet's name goes. The app fills it in, or writes "your pet" when no pet is selected, so
-  the line must read well both ways. `whichPet` and `griefOther` lines never have `{name}`, because there's no pet to
-  name.
+  the line must read well both ways. `whichPet`, `griefOther` and `otherPets` lines never have `{name}`, because
+  there's no pet to name. In `otherPets` lines, write `{others}` where the other pets' names go (the app writes
+  "Mochi", or "Mochi and Choco").
 - `after_loss`: `yes` if the line still fits after the owner has said their pet died, `no` if it asks how the pet is
   or wishes it well ("How's {name} today?", "I hope {name} feels better soon"). After a loss, the app stops using the
   `no` lines in that pet's chat.
@@ -175,7 +180,39 @@ app has placeholder lines (marked "[placeholder]") until yours replace them.
 **Unblocks:** replacing the placeholder lines in the app (A5), and the numbered chat lines the training teacher
 picks from (phase B).
 
-## After the five tasks
+## 6. Confirm which sentences are urgent
+
+**Why:** urgent lines ("go to a vet now") are always kept in a reply, whatever else is cut. Today the app decides
+which sentences are urgent from a list of words ("vet now", "right away", "emergency", "24-hour"...). The words also
+catch facts that aren't instructions: "Many rat poisons stop the blood from clotting, and bleeding may not show right
+away" counts as urgent only because of "right away". A person has to decide.
+
+**File:** `docs/urgent-lines/urgent-lines.csv`. It lists every library sentence the word list marks as urgent: **160
+sentences**, which appear 188 times in 121 of the 407 passages. A sentence that is in several passages ("Go to a vet
+now.") is one row.
+
+**Columns to read:** `sentence`; `keyword` (the word that marked it); `needs` (the header it's always shown with, for
+a list item); `passages` (where it appears); `first_title` (the question of the first of those passages).
+
+**How:** for each row, fill in:
+- `team_urgent`: `yes` if the sentence tells the owner to act now because waiting could harm the pet (go to a vet or
+  clinic now, call the vet right away, watch for signs and go straight away). `no` if it's a fact or general advice
+  that only happens to contain the word.
+- `checked_by`: your name.
+- `team_note`: anything worth saying (optional).
+
+If you know an urgent sentence that isn't on the sheet, add a row with its exact text in `sentence`, `yes` in
+`team_urgent`, and your name.
+
+**Done when** all 160 rows have `yes` or `no` and a name. After you save, the teammate who runs the scripts runs
+`npx vite-node scripts/urgent-lines.mjs` (on the `v8-a5-groundwork` branch), which copies your marks into the app's code.
+Until then, the app keeps using the word list.
+
+**Unblocks:** urgent lines that are really urgent, in every reply of the baseline and v8, and in the training data
+(phase B).
+
+## After the tasks
 
 Claude runs the scripts, reports the counts, and stops at the A2 checkpoint, where the teammate in charge of the AI
-work decides the next step. Rewriting passages (A3) starts after the tags.
+work decides the next step. Rewriting passages (A3) starts after the tags. The Taglish questions, the chat lines and
+the urgent sentences don't block the A2 checkpoint.
