@@ -1,10 +1,10 @@
 {
  "made": "2026-11-28, v8 plan Decisions 20 (user's decision): two tries at the teacher's over-caution, measured on the 40-case development set (ai-server/data/v8draft/teacher_dev40.jsonl). Not used for any label.",
  "A_fewshot": {
-  "how": "The first teacher's prompt, unchanged, plus 3 worked examples as earlier turns of the chat (user: an example prompt, assistant: its numbers), then the case. The examples are training prompts that are not among the 40 cases, not dropped, and not test questions. Their answers were picked by Claude and need the user's check.",
+  "how": "The first teacher's prompt, unchanged, plus 3 worked examples as earlier turns of the chat (user: an example prompt, assistant: its numbers), then the case. The examples are training prompts that are not among the 40 cases, not dropped, and not test questions. Their answers were picked by Claude; the user approved a2-03806 and a2-10089 (2026-11-28); a2-03024 replaced a2-12157 at the user's request and is shown to the user with this notebook.",
   "examples": [
    {"id": "a2-03806", "what": "full answer", "answer": "1,2", "why": "[1] don't give human pain medicine without the vet's advice and [2] paracetamol (Tylenol) can seriously harm dogs answer it fully; the old prompt asks for as few groups as give a full answer"},
-   {"id": "a2-12157", "what": "partial answer", "answer": "1,3", "why": "'How do I stop barking': the passage covers barking when the dog is left alone (separation anxiety), so [1] and [3] help with part of it; [2] (destroying things, soiling) doesn't"},
+   {"id": "a2-03024", "what": "partial answer (two-part question, one part answered)", "answer": "4,5,6", "why": "'What should I do in response to make it better?' is answered by [4] (what to do now: water, bland food if the vet agrees) and [5]-[6] (no human anti-diarrhea medicines); 'How long should it persist before I take her to the vet?' isn't: no group gives a duration. [7]-[8] are about cats and the pet is a dog. Replaced a2-12157 ('How do I stop barking' with separation-anxiety groups) on the user's decision: advice for a situation the owner didn't describe is graded misleading"},
    {"id": "a2-10089", "what": "0: a different problem", "answer": "0", "why": "'How is a partial bowel obstruction treated?': the groups are about bloat, a different problem"}
   ]
  },
