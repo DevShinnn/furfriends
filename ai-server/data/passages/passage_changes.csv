@@ -1,5 +1,5 @@
 ﻿id,title,status,change,moved_sentence,before,after,why,team_ok,checked_by,checked_on,team_note
-q4e6b63,What should I keep in a first aid kit for my dog and cat?,needs check,move to start,"In an emergency, go to a vet now and use the kit on the way, not instead of going.","A basic kit helps in the first minutes, but it never replaces a vet. Useful items:
+q4e6b63,What should I keep in a first aid kit for my dog and cat?,checked,move to start,"In an emergency, go to a vet now and use the kit on the way, not instead of going.","A basic kit helps in the first minutes, but it never replaces a vet. Useful items:
 
 - Gauze, sterile pads, stretch bandage and adhesive tape
 - Small blunt-tipped scissors and tweezers
@@ -23,4 +23,4 @@ Keep it in a box with a secure lid you can grab fast, and check expiry dates eve
 - A small supply of your pet's regular medicines
 - Your vet's number, the nearest 24-hour clinic, and your pet's health records
 
-Keep it in a box with a secure lid you can grab fast, and check expiry dates every year. Ask your vet before giving any medicine, and only make your pet vomit if a vet tells you to.","Urgent line (reply rule 3). The live AI (v6) is sent only the first 160 words of a passage, and this sentence came after that cut, so v6 never saw it. At the start it is always sent. No word is changed.",,,,
+Keep it in a box with a secure lid you can grab fast, and check expiry dates every year. Ask your vet before giving any medicine, and only make your pet vomit if a vet tells you to.","Urgent line (reply rule 3). The live AI (v6) is sent only the first 160 words of a passage, and this sentence came after that cut, so v6 never saw it. At the start it is always sent. No word is changed.",yes,Claude (AI-assisted),2026-11-28,approved by the user 2026-11-28 (only the urgent sentence moved); not in the library or the live site until the user's OK to deploy
