@@ -849,3 +849,14 @@ credit for the LoTTE questions and the screening definition: `ai-server/data/a2/
       - Checked here before pushing: every cell parses; the new last line matches all 1,500 prompts; the cell's code
         ran end to end on this CPU with the small Qwen2.5-0.5B in place of the teacher (its picks are meaningless and
         were deleted). The teacher itself hasn't run this prompt yet.
+    - **Credit check** (`docs/animal-tags/credit-check.md`, on `ai-evidence-check`; **no credit changed** until the
+      user approves). The candidate pages are the original passages' sources in `researched_basics.csv` (the library
+      kept only the first as the credit), read on 2026-11-28 with an AI fetch tool:
+      - q0c19b6-cat: its cat lines are on Cornell's "How often should you feed your cat?". Proposed credit: Cornell.
+      - q0c19b6-dog: Merck backs only "Adult dogs: most do well on 1 or 2 meals a day". The 8-to-12-hours line and
+        most "How much" lines are on ASPCA Dog Nutrition Tips. The label line ("based on an average pet") was found
+        on none of the pages read.
+      - q95d19a-cat: draws on two pages, ASPCA Cat Grooming Tips (most lines) and Humane World ("every 2 to 3 weeks",
+        "cornstarch"), which disagree on how often (ASPCA: every 10 days to 2 weeks). "One or two claws" is on
+        neither (ASPCA: no more than two). No single page backs all of it.
+      - qa9bf28-cat: every cat line is on ASPCA Cat Grooming Tips. Proposed credit: that page.
