@@ -319,3 +319,12 @@ for c in nb["cells"]:
 path = os.path.join(HERE, "v8_draft.ipynb")
 json.dump(nb, open(path, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
 print("Wrote", path, len(CELLS), "cells")
+
+# A notebook with only cell 4b (user's request, 2026-11-28: cell 4 kept being run by mistake). Same cell, same code.
+cell4b = [c for c in nb["cells"] if "".join(c["source"]).startswith("# Cell 4b:")]
+assert len(cell4b) == 1
+note = {"cell_type": "markdown", "metadata": {}, "source": ["**Teacher check (cell 4b only):** on a fresh T4 GPU runtime, run the one cell below and send Claude everything it prints."]}
+nb4b = {**nb, "cells": [note, cell4b[0]]}
+path4b = os.path.join(HERE, "teacher_check_4b.ipynb")
+json.dump(nb4b, open(path4b, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+print("Wrote", path4b, len(nb4b["cells"]), "cells")
