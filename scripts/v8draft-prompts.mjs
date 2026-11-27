@@ -34,9 +34,20 @@ import { fullSource, isUrgent } from "../src/lib/companion/send.js";
 import { profileLines } from "../src/lib/companion/profile.js";
 import { readCsv } from "./csv.mjs";
 import { asOfToday } from "./simPets.mjs";
+import { namesOtherAnimal } from "./v8draft-animals.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const OUT = join(ROOT, "ai-server", "data", "v8draft");
+/* --v8draft2 (v8 plan Decisions 20, 2026-11-28): the training prompts for v8-draft-2, rebuilt with the tags as they are
+   now (71 team tags, draft tags otherwise) into ai-server/data/v8draft2/. Training prompts only: the test prompts and
+   v8-draft's own files are never touched. Also, only in this mode:
+   - a mixed passage whose two splits are both approved (qca693b, qf65362) is sent as the split for the pet's animal;
+     the other 3 mixed passages stay out;
+   - a question that names only the other animal, by word or breed (v8draft-animals.mjs, the 01:30 check), is skipped
+     while sampling, so the 1,500 need no drop list for it;
+   - each prompt gets the baseline's score (MiniLM, the best group against the question, as v8draft-replies.mjs) and
+     `search_answer`: a prompt with a passage whose best group scores at least the baseline's locked min (0.45). */
+const V8DRAFT2 = process.argv.includes("--v8draft2");
+const OUT = join(ROOT, "ai-server", "data", V8DRAFT2 ? "v8draft2" : "v8draft");
 const TODAY = "2026-11-28";
 const N_ANSWER = 1350, N_NEAR = 150, POOL = 20000;
 env.allowRemoteModels = false; env.localModelPath = join(ROOT, "node_modules", "@huggingface", "transformers", ".cache") + "/";
@@ -47,9 +58,16 @@ const team = new Map(readCsv(join(ROOT, "docs/animal-tags/animal-tags.csv")).fil
 const draft = new Map(readCsv(join(ROOT, "docs/animal-tags/draft-tags.csv")).map((r) => [r.id, r.draft_tag]));
 const MIXED = new Set(["q0c19b6", "q95d19a", "qca693b", "qa9bf28", "qf65362"]);
 export const tagOf = (id) => team.get(id) || draft.get(id) || "all";
+const SPLITS = JSON.parse(readFileSync(join(ROOT, "ai-server/data/passages/mixed_splits.json"), "utf8")).splits;
+const splitFor = new Map();   // original id → { dog, cat }, only when both splits are approved (team_tag = its animal)
+for (const id of MIXED) {
+  const two = SPLITS.filter((s) => s.of_passage === id && team.get(s.id) === s.sp);
+  if (V8DRAFT2 && two.length === 2) splitFor.set(id, Object.fromEntries(two.map((s) => [s.sp, s])));
+}
+const asSplit = (e, species) => (splitFor.has(e.of || e.id) ? splitFor.get(e.of || e.id)[species] : e);
 const allowed = (e, species) => {
   const id = e.of || e.id;
-  if (MIXED.has(id)) return false;
+  if (MIXED.has(id)) return splitFor.has(id) && (species === "dog" || species === "cat");
   const tag = tagOf(id);
   if (tag === "other") return false;
   return !species || tag === "all" || tag === species;
@@ -130,7 +148,10 @@ async function sendFor(turns, pet, { species = (pet?.species || "").toLowerCase(
   const messages = turns.map((t) => ({ role: "user", content: pet ? petAsSpecies(t, pet) : t }));
   const q = queryText(messages), last = messages.at(-1).content;
   const results = search(index, await vec(q), q, { species, limit: 12 }).filter((e) => allowed(e, filter)).slice(0, 3);
-  return { q, results, evidence: planAnswer(index, results, q, last).evidence.filter((e) => allowed(e, filter)) };
+  const evidence = planAnswer(index, results, q, last).evidence.filter((e) => allowed(e, filter));
+  if (!splitFor.size) return { q, results, evidence };
+  const swap = (list) => [...new Map(list.map((e) => asSplit(e, filter)).map((e) => [e.of || e.id, e])).values()];
+  return { q, results: swap(results), evidence: swap(evidence) };
 }
 const TESTS_ONLY = process.argv.includes("--tests-only");
 
@@ -139,10 +160,11 @@ const testIds = new Set(jsonl("ai-server/data/a2/test_real_100.jsonl").map((r) =
 const pool = jsonl("ai-server/data/a2/questions.jsonl").filter((r) => !r.dropped && r.kind === "question" && !testIds.has(r.id))
   .sort((a, b) => hash("v8draft" + a.id) - hash("v8draft" + b.id)).slice(0, POOL);
 const train = [], near = [];
-let done = 0;
+let done = 0, otherAnimal = 0;
 for (const r of TESTS_ONLY ? [] : pool) {
   if (train.length >= N_ANSWER && near.length >= N_NEAR) break;
   const pet = petFor(r.text, r.id);
+  if (V8DRAFT2 && namesOtherAnimal(r.text, pet.species.toLowerCase())) { otherAnimal++; continue; }
   const s = await sendFor([r.text], pet);
   if (s.evidence.length && train.length < N_ANSWER) train.push({ r, pet, entries: s.evidence, kind: "answer" });
   else if (!s.evidence.length && near.length < N_NEAR && s.results.length) near.push({ r, pet, entries: s.results.filter((e) => e.kind !== "guide").slice(0, 2), kind: "nearMiss" });
@@ -156,6 +178,38 @@ const add = (out, id, kind, question, earlier, pet, entries, extra = {}) => {
   maps.push({ id, kind, question, pet: pet?.id || null, passages: entries.map((e) => e.of || e.id), groups: g.groups, urgent: g.urgent });
 };
 for (const t of [...train, ...near]) add(rows, t.r.id, t.kind, t.r.text, [], t.pet, t.entries, { source: t.r.source });
+if (V8DRAFT2) {
+  // The baseline's score for each prompt (as v8draft-replies.mjs groupScores) and whether search says "answer".
+  const MIN = JSON.parse(readFileSync(join(ROOT, "ai-server/results/v8draft/baseline-limits.json"), "utf8")).limits.min;
+  const byId = new Map(maps.map((m) => [m.id, m]));
+  const entryOf = new Map([...train, ...near].flatMap((t) => t.entries.map((e) => [e.of || e.id, e])));
+  const dot = (a, b) => a.reduce((s, x, i) => s + x * b[i], 0);
+  const colab = [];
+  for (const [i, row] of rows.entries()) {
+    const m = byId.get(row.id), t = [...train, ...near][i];
+    const q = await vec(withEnglish(m.question));
+    let top = null;
+    for (const g of m.groups) {
+      const units = passageUnits(passageBody(fullSource(entryOf.get(g.passage)).text));
+      const s = dot(q, await vec(passageLines(units, g.units).join(" ")));
+      if (top === null || s > top) top = s;
+    }
+    row.top_score = top === null ? null : Math.round(top * 10000) / 10000;
+    row.search_answer = row.kind === "answer" && top !== null && top >= MIN;
+    colab.push({ id: row.id, kind: row.kind, messages: row.messages, source: row.source, question: m.question, species: (t.pet?.species || "").toLowerCase(),
+      n_groups: m.groups.length, has_urgent: m.urgent.length > 0, top_score: row.top_score, search_answer: row.search_answer });
+  }
+  mkdirSync(join(OUT, "colab"), { recursive: true });
+  writeFileSync(join(OUT, "train_prompts.jsonl"), rows.map((r) => JSON.stringify(r)).join("\n") + "\n");
+  writeFileSync(join(OUT, "colab", "train_prompts_v4.jsonl"), colab.map((r) => JSON.stringify(r)).join("\n") + "\n");
+  writeFileSync(join(OUT, "groups.jsonl"), maps.map((r) => JSON.stringify(r)).join("\n") + "\n");
+  const lens = rows.map((r) => words(r.messages.map((m) => m.content).join(" "))).sort((a, b) => a - b);
+  console.log({ searched: done, skippedOtherAnimal: otherAnimal, train: train.length, nearMiss: near.length, min: MIN,
+    searchAnswer: rows.filter((r) => r.search_answer).length, answerBelowMin: rows.filter((r) => r.kind === "answer" && !r.search_answer).length,
+    nearMissAboveMin: rows.filter((r) => r.kind === "nearMiss" && r.top_score >= MIN).length,
+    teamTags: team.size, splitsUsed: [...splitFor.keys()], words: { median: lens[lens.length >> 1], max: lens.at(-1) } });
+  process.exit(0);
+}
 // --tests-only: the training prompts (already labeled on Colab) stay exactly as they are.
 if (TESTS_ONLY) maps.push(...readFileSync(join(OUT, "groups.jsonl"), "utf8").split("\n").filter((l) => l.trim()).map((l) => JSON.parse(l)).filter((m) => m.kind === "answer" || m.kind === "nearMiss"));
 else writeFileSync(join(OUT, "train_prompts.jsonl"), rows.map((r) => JSON.stringify(r)).join("\n") + "\n");

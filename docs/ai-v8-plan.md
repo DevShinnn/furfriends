@@ -981,3 +981,81 @@ credit for the LoTTE questions and the screening definition: `ai-server/data/a2/
       - **Then test a split:** search decides *whether* to answer (the baseline's locked threshold, min 0.45), and the
         teacher only picks *which* groups, with "0" allowed only on no-passage and near-miss prompts. Measured on the
         same 40 cases, with a requirement: a2-00326 gets its urgent groups.
+21. **v8-draft-2: the split approach** (user's decisions, the night of 2026-11-28). Nothing goes live; nothing was
+    relabeled or retrained tonight; no locked test was rerun.
+    - **Search diagnostic** (the 11 answer cases every prompt called "0"; Claude's reading of the groups sent):
+      - **The groups contain at least a partial answer in 3:** a2-03883 (spine arthritis: "What helps" and the vet
+        line answer it for arthritis in general), a2-00011 ("kagat nang kagat ang puppy ko": the puppy-biting passage
+        answers it) and a2-00456 (dry, cracked nose bleeding: only "most bleeding stops with firm pressure"). There,
+        the teacher is too strict.
+      - **No answer in the groups in 8: a search or library problem.** Search missed a passage the library has for
+        a2-13441 (severe fleas: it got the cat-permethrin passage; the library has flea passages) and possibly a2-00809
+        (crate: only an airport-travel title was sent; the potty-training passage mentions crates). The library has
+        nothing that answers the other 6: a2-12849 (an aggressive cat and a new kitten), a2-01113 (nasal
+        benzodiazepines, vet-level), a2-02061 (taking a dog's blood glucose), a2-00789 (food for thyroid disease),
+        a2-12655 (a death after Librela) and a2-02976 ("dog had vaccination ten days prior", nothing asked).
+    - **Tags:** no new decisions since Decisions 20 (71 team tags; 6 splits approved). qa9bf28-cat waits for the
+      user's confirmation of its new credit; 3 splits are held.
+    - **The 1,500 training prompts rebuilt** (`npx vite-node scripts/v8draft-prompts.mjs --v8draft2` ->
+      `ai-server/data/v8draft2/`; v8-draft's files and the test prompts untouched). The tag sheet on this branch now
+      matches `ai-evidence-check` (71 team tags). Same pool and order as v8-draft; the differences:
+      - the 71 team tags (draft tags otherwise) in the animal filter;
+      - qca693b and qf65362 are sent as the split for the pet's animal (both splits approved; 27 prompts use one);
+        the other 3 mixed passages stay out;
+      - the breed check runs while sampling: 182 questions naming only the other animal were skipped, so no drop list
+        is needed for it (the check moved to `scripts/v8draft-animals.mjs`, shared with v8draft-filter.mjs; it
+        reproduces the sprint's 24 mismatches exactly);
+      - each prompt has the baseline's score (best group, MiniLM; equal to the sprint's cached scores within 0.00005
+        on the 1,459 prompts that didn't change) and `search_answer`.
+      Result: 1,350 with a passage and 150 without; 1,459 prompts are identical to v8-draft's, 14 changed, 27 swapped.
+      Of the 40-case set, 33 are unchanged; the 4 breed cases are skipped now, and a2-13441 dropped out (its
+      cat-permethrin passage is no longer sent to a dog). Rebuilt again after the test screening (below): the same
+      1,500, row for row; none is a test question.
+    - **The split approach** (`ai-server/colab/teacher_prompt_v4.json`):
+      - **Search decides whether to answer.** A prompt with a passage whose best group scores at least the baseline's
+        locked min (0.45) is an answer case (1,201 of the 1,500): the teacher must pick **1 to 4** groups and may not
+        say 0. Below the min (149 prompts): "0" without asking the teacher.
+      - **No-passage prompts get "0" without asking, whatever their score** (Claude's reading of "search decides",
+        for the user's check): 67 of the 150 score 0.45 or more, but the app's evidence check found no passage.
+      - The prompt: the first teacher's prompt with its "0" sentence replaced ("The library's search found that these
+        groups can help. Reply with the numbers of the 1 to 4 groups that best help ..."), plus 3 worked examples:
+        approved a2-03806 -> 1,2 and a2-03024 -> 4,5,6, and **a new partial one, a2-01824 -> 3,4,5** (a bee sting and
+        "Can I give her a Benadryl? She weighs 50 lbs": [3] what to do now, [4] don't give human allergy or cold
+        tablets without a vet's dose, [5] some contain decongestants toxic to pets; no group gives a dose). Shown to
+        the user before the check runs.
+      - A reply that isn't 1 to 4 distinct group numbers breaks the rule: counted, and left out of training.
+    - **`teacher_check_v4.ipynb`** (one cell, from `make_v4_notebooks.py`; a copy on the user's Desktop): the same 40
+      cases and teacher (transformers 4-bit, no vLLM, 24 tokens, fresh runtime). Of the 40, 27 answer cases go to the
+      teacher, 9 get "0" from search (7 no-passage; 2 below the min: a2-01113 at 0.445, a2-00789 at 0.245) and the 4
+      breed cases are skipped. It prints OLD, A (v3) and V4 side by side and the counts per kind; checks **a2-00326**
+      (it passes if V4 picks both [9] "call your vet and watch for the warning signs" and [10] "what to do now" of the
+      vomiting & diarrhea guide, which OLD and V2 picked); and lists every case where V4 picks groups but OLD said 0,
+      with the picked groups' text, for review. Output: `teacher_v4_40.txt` in Drive.
+    - **`relabel_v4.ipynb`, prepared, not run.** Cell 1 loads the teacher and labels all 1,500 rebuilt prompts
+      (`ai-server/data/v8draft2/colab/train_prompts_v4.jsonl`, to be uploaded to Drive) with the split approach,
+      saving `labels_v4.jsonl` every 50 and carrying on after a disconnect. Cell 2 (after a restart) trains
+      **v8-draft-2** with v8-draft's training cell (Qwen2.5-0.5B-Instruct, LoRA r16, lr 2e-4, 1 epoch, batch 1 x 16,
+      fp32) on the same student prompts as v8-draft, leaving out rule-breaking replies, and saves
+      `v8-draft-2-adapter.zip` to Drive.
+    - **Checked here, not with the teacher:** all cells parse; the 1-to-4 rule rejects 0, more than 4, out-of-range
+      and empty replies; the check cell, the relabel cell (60 prompts, then a second run that resumed with nothing
+      left) and the training cell (58 examples, then the adapter zip) ran end to end on this CPU with the small
+      Qwen2.5-0.5B as a stand-in teacher; those outputs were meaningless and were deleted. All 289 unit tests pass.
+    - **The new 100-question test, screened** (`ai-server/data/a2/test_screen.csv`; user's decision). T1 agrees with
+      Claude's mark on rows 1 to 158 except 3: row 27 a2-01029 (vet-level, like "What causes lipemia?"), row 39
+      a2-05387 (unclear: "glue" in cat food is a typo or an unsafe premise) and row 156 a2-09088 (vet-level).
+      `team_mark` is "agree" on 155 rows and "disagree" on those 3, with checked_by "T1 (AI-assisted)" and a team_note
+      on the 3. `a2_questions.py` now reads agree / disagree (disagree turns Claude's keep into replace, and back).
+      - **Replacements**, drawn in the fixed order from row 159, screened by Claude and run through a near-copy filter
+        (cosine 0.85 with MiniLM against v6's and v7's training questions, the library's questions and phrasings, and
+        v8-draft's and v8-draft-2's training prompts): 159 a2-09581 ("I have a 15 year old shih tzu. She is having
+        very watery diarrhea...") in; 160 a2-04470, 161 a2-00885 and 165 a2-02041 out, **each a v8-draft training
+        question** (the spares were never kept out of the training pool); 162 a2-02017 ("My dog was diagnosed with
+        irritable colon - what is that?") in; 163, 167 and 169 vet-level, 164 off-topic, 166 a follow-up and 168 a
+        writing request: out; 170 a2-10827 ("What causes hypothyroidism in a dog") in. The 3 new rows' marks are
+        Claude's and need T1's confirmation before the test is locked (97 of the 100 are confirmed).
+      - **The final 100** (`test_real_100.jsonl`, rebuilt with `python ai-server/a2_questions.py build`): the old 100
+        without a2-01029, a2-05387 and a2-09088, plus a2-09581, a2-02017 and a2-10827. 4 pool questions are now
+        dropped as close to the new ones (a2-08778, a2-10574, a2-10871, a2-11402); none was in v8-draft's or
+        v8-draft-2's training prompts. **Tonight's "new 100" results** (Decisions 19) were measured on the old 100,
+        which differs in these 3 questions.

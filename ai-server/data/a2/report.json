@@ -25,10 +25,10 @@
     "not English": 121,
     "other animals": 81,
     "close to a test question": 75,
-    "close to the new test": 21
+    "close to the new test": 25
    },
    "kept": {
-    "question": 7938,
+    "question": 7934,
     "chat": 112,
     "follow-up": 1066
    },
@@ -70,40 +70,46 @@
   "keptQuestions": 57
  },
  "questionsLeft": {
-  "all": 8922,
-  "real (Big Red Bark + LoTTE)": 7910,
+  "all": 8918,
+  "real (Big Red Bark + LoTTE)": 7906,
   "newTest": 100
  },
  "newTestScreening": {
-  "walked": 158,
+  "walked": 170,
   "inTest": 100,
   "inTestMarkedByClaude": 100,
-  "inTestConfirmedByTeam": 0,
-  "replaced": 58,
+  "inTestConfirmedByTeam": 97,
+  "replaced": 70,
   "replacedWhy": {
-   "follow-up": 29,
-   "vet-level": 10,
+   "follow-up": 30,
+   "vet-level": 13,
    "unclear": 6,
-   "off-topic": 5,
+   "off-topic": 6,
+   "writing request": 5,
    "chat": 4,
-   "writing request": 4
+   "near-copy: a v8-draft training question (exact), so it can't be a test question": 3,
+   "replace: vet-level, same as \"What causes lipemia?\"": 1,
+   "replace: unclear (\"glue\" in cat food is a typo or an unsafe premise)": 1,
+   "replace: vet-level": 1
   },
+  "teamAgreed": 155,
+  "teamDisagreed": 3,
   "sourcesInTest": {
    "brb": 100
   }
  },
  "topicMixReal": {
   "other": {
-   "count": 2258,
+   "count": 2255,
    "pct": 28.5
   },
   "feeding & weight": {
-   "count": 832,
+   "count": 833,
    "pct": 10.5
   },
   "digestion & appetite": {
-   "count": 575,
-   "pct": 7.3
+   "count": 573,
+   "pct": 7.2
   },
   "skin & coat": {
    "count": 448,
@@ -118,7 +124,7 @@
    "pct": 3.4
   },
   "medicine & vet visits": {
-   "count": 249,
+   "count": 248,
    "pct": 3.1
   },
   "ears & eyes": {
@@ -126,7 +132,7 @@
    "pct": 2.9
   },
   "urinary & kidney": {
-   "count": 220,
+   "count": 221,
    "pct": 2.8
   },
   "breathing & heart": {
@@ -213,19 +219,19 @@
  "topicMixRealCorrected": {
   "feeding & weight": {
    "count": 983,
-   "wordRules": 832,
-   "addedFromSample": 151,
+   "wordRules": 833,
+   "addedFromSample": 150,
    "seenInSample": 10,
    "pctOfAll": 12.4,
    "pctOfWithTopic": 14.5
   },
   "digestion & appetite": {
-   "count": 650,
-   "wordRules": 575,
+   "count": 648,
+   "wordRules": 573,
    "addedFromSample": 75,
    "seenInSample": 5,
    "pctOfAll": 8.2,
-   "pctOfWithTopic": 9.6
+   "pctOfWithTopic": 9.5
   },
   "skin & coat": {
    "count": 568,
@@ -236,16 +242,16 @@
    "pctOfWithTopic": 8.4
   },
   "behaviour & training": {
-   "count": 568,
+   "count": 567,
    "wordRules": 417,
-   "addedFromSample": 151,
+   "addedFromSample": 150,
    "seenInSample": 10,
    "pctOfAll": 7.2,
    "pctOfWithTopic": 8.4
   },
   "medicine & vet visits": {
-   "count": 354,
-   "wordRules": 249,
+   "count": 353,
+   "wordRules": 248,
    "addedFromSample": 105,
    "seenInSample": 7,
    "pctOfAll": 4.5,
@@ -267,19 +273,19 @@
    "pctOfAll": 3.3,
    "pctOfWithTopic": 3.8
   },
+  "urinary & kidney": {
+   "count": 236,
+   "wordRules": 221,
+   "addedFromSample": 15,
+   "seenInSample": 1,
+   "pctOfAll": 3.0,
+   "pctOfWithTopic": 3.5
+  },
   "mobility & joints": {
    "count": 235,
    "wordRules": 205,
    "addedFromSample": 30,
    "seenInSample": 2,
-   "pctOfAll": 3.0,
-   "pctOfWithTopic": 3.5
-  },
-  "urinary & kidney": {
-   "count": 235,
-   "wordRules": 220,
-   "addedFromSample": 15,
-   "seenInSample": 1,
    "pctOfAll": 3.0,
    "pctOfWithTopic": 3.5
   },
@@ -336,7 +342,7 @@
    "wordRules": 155,
    "addedFromSample": 15,
    "seenInSample": 1,
-   "pctOfAll": 2.1,
+   "pctOfAll": 2.2,
    "pctOfWithTopic": 2.5
   },
   "teeth & mouth": {
@@ -444,28 +450,28 @@
    "pctOfWithTopic": 0.4
   },
   "(no real topic, estimated)": {
-   "count": 1114,
+   "count": 1112,
    "pctOfAll": 14.1
   }
  },
  "topicCorrection": {
   "graded": 150,
   "gradedWithTopic": 76,
-  "untaggedRealQuestions": 2258,
-  "estimatedUntaggedWithTopic": 1144,
+  "untaggedRealQuestions": 2255,
+  "estimatedUntaggedWithTopic": 1143,
   "method": "count = word-rule count + untagged x (share of the hand-graded sample of untagged questions with that topic); data/a2/topic_check.csv, a2_questions.py corrected_mix"
  },
  "topicMixAll": {
   "other": {
-   "count": 2406,
-   "pct": 27.0
+   "count": 2403,
+   "pct": 26.9
   },
   "feeding & weight": {
-   "count": 876,
+   "count": 877,
    "pct": 9.8
   },
   "digestion & appetite": {
-   "count": 700,
+   "count": 698,
    "pct": 7.8
   },
   "skin & coat": {
@@ -486,22 +492,22 @@
   },
   "parasites": {
    "count": 281,
-   "pct": 3.1
+   "pct": 3.2
   },
   "mobility & joints": {
    "count": 269,
    "pct": 3.0
   },
   "medicine & vet visits": {
-   "count": 253,
+   "count": 252,
    "pct": 2.8
   },
-  "breathing & heart": {
+  "urinary & kidney": {
    "count": 238,
    "pct": 2.7
   },
-  "urinary & kidney": {
-   "count": 237,
+  "breathing & heart": {
+   "count": 238,
    "pct": 2.7
   },
   "poison & swallowed things": {
@@ -579,12 +585,12 @@
    "pct": 13.0
   },
   "feeding & weight": {
-   "count": 12,
-   "pct": 12.0
+   "count": 11,
+   "pct": 11.0
   },
   "digestion & appetite": {
-   "count": 10,
-   "pct": 10.0
+   "count": 11,
+   "pct": 11.0
   },
   "lumps & cancer": {
    "count": 9,
@@ -602,25 +608,25 @@
    "count": 6,
    "pct": 6.0
   },
+  "medicine & vet visits": {
+   "count": 5,
+   "pct": 5.0
+  },
   "ears & eyes": {
    "count": 5,
    "pct": 5.0
   },
-  "urinary & kidney": {
-   "count": 4,
-   "pct": 4.0
-  },
   "spay, neuter & breeding": {
-   "count": 4,
-   "pct": 4.0
-  },
-  "medicine & vet visits": {
    "count": 4,
    "pct": 4.0
   },
   "behaviour & training": {
    "count": 4,
    "pct": 4.0
+  },
+  "urinary & kidney": {
+   "count": 3,
+   "pct": 3.0
   },
   "wounds & injuries": {
    "count": 3,
@@ -687,22 +693,27 @@
   ],
   "close to the new test": [
    "My dog has this big hot spot or I assume its a hot spot what can I do how soon can I get seen",
-   "My dog has had an on and off but persistent cough. What is a good remedy",
+   "why does my dog keep barking me at me",
+   "In dogs what illness can cause hypothyroidism",
+   "After starting antibiotics for irritable colon my dog hasn't pooped for over 24 hours. What could be causing this? He has been on a bland diet",
    "My black 1 year old female lab chews on her legs and scratches her stomach. How can I help her be comfortable?",
    "diet for chronic canine pancreatitis",
    "Dog has hot spots",
    "Heart Murmur in dogs",
-   "Is melanoma treatable for dogs",
-   "My dog had diarrhea yesterday and now has a sense of urgency but straining to poop small thin poops or nothing at all. What can I do to help him",
-   "How do you treat canine hot spot",
-   "Do all dogs have giardia?",
+   "How do you know if your dog has Lyme disease",
+   "My dog has had an on and off but persistent cough. What is a good remedy",
+   "Hypothyroidism in my dog",
+   "When does hypothyroidism show in dogs",
    "What medications do vets have to treat dogs with foca; seizures?",
-   "will a malignant tumor on adrenal gland respond to standard meds used to treat cushings",
-   "Are probiotics effective for canine intestinal health",
-   "What is the best diet for a dog with pancreatitis?",
-   "My dog is not barking"
+   "How do you treat canine hot spot",
+   "Do all dogs have giardia?"
   ],
   "duplicate": [
+   "Dog",
+   "Please give me a bullet point list of dental tips for dogs.",
+   "how long is a nasal cavity local nerve block effective",
+   "Thank you!",
+   "Does kibbles have wheat",
    "Does my dog miss me when I'm on vacation",
    "Does my dog miss me when I go on a long vacation?",
    "Can a Siberian Husky with idiopathic epilepsy take a zinc supplement?",
@@ -712,14 +723,14 @@
    "what to do if a puppy with inflammatory bowel syndrome has diarrhea",
    "Can you give me information canine distemper?",
    "Do you need to sedate the dog for a hyeraulic acid injection",
-   "Yes",
-   "do dogs remember their past lives?",
-   "My dog: puncture wounds from another animal's bite. What should I do?",
-   "What is the best brand of dog food to buy for my 5 year old 40 pound lab mix rescue",
-   "My dog is always hungry. What low fat treats can I give her",
-   "Hi"
+   "Yes"
   ],
   "not English": [
+   "猫为什么过度舔毛",
+   "cachorra de pit monster de 6 dias de vida. vacunada, diarrea leve, defecacion amarilla, sin sangre. vomito amarillo apenas espumoso. sin apetito. bebe poca agua",
+   "Quero saber quais os últimos guidelines e revisão sobre DRC e IRA, artigos do ACVIM por exemplo",
+   "a acetilcisteina pode estar ajudando nessa tosse caso não seja mais produtiva?",
+   "gostaria de saber se existem algum antifungico para tratamento de otite em cães, que possa ser utilizado em formulação de longa ação, além da terbinafina ?",
    "Qual seria a melhor concentração da dropropizina para dar cães e dose?",
    "está com fluticasona e aminofilina e por ser obesa, pode estar demorando mais para melhorar?",
    "parece que engole depois da tosse",
@@ -729,14 +740,12 @@
    "狗狗吃大便是什麼問題? 怎麼訓練",
    "me ajude com ideias de nomes para linha de probiotico veterinario, a linha inteira começa com probio..... e preciso de um nome para probiotico voltado ao compor",
    "幼犬馬爾濟斯會有亂咬東西的問題，如果是幼犬訓練師訓練大概幾天可以解決這個問題？",
-   "estando com fluticasona e aminofilina pode ajudar nesse caso mesmo que tenha ainda um pouco de secreçao?",
-   "e teria piora do quadro ao longo do tempo?",
-   "que conseiller à un propriétaire de lapin pour l'alimentation de son lapin?",
-   "Ela é obesa, pode ser um fator complicador?",
-   "a tosse que parece ganso em cães no final o animal pode engolir e confundir com tosse produtiva?",
-   "Posso dar a dropropizina a noite e não dar a bromexina, deixa-la para o dia"
+   "estando com fluticasona e aminofilina pode ajudar nesse caso mesmo que tenha ainda um pouco de secreçao?"
   ],
   "other animals": [
+   "How many grams does a hedgehog need to weigh in order to be able to hibernate safely through the winter",
+   "Rabbit is shaking its head and scratching behind the ears.",
+   "My ferret is scratching intensely at its ears.",
    "Rabbit fecal shows pinworm eggs (Passalurus ambiguus).",
    "Ferret is weak in the hind limbs.",
    "My ferret seems itchy, rubbing against things.",
@@ -748,46 +757,50 @@
    "Guinea pig is losing large clumps of hair.",
    "Guinea pig seems bloated and uncomfortable.",
    "WHAT IS THE HEALTHIEST FEED FOR MY PET PIGS",
-   "My rabbit's skin seems very dry and flaky, especially on its ears.",
-   "Guinea pig has soft droppings sticking to its rear end.",
-   "what is the best bedding for guinea pigs",
-   "Segmental aplasia in white shorthorn cattle"
+   "My rabbit's skin seems very dry and flaky, especially on its ears."
   ],
   "pure behaviour": [
+   "Why does my cat put toys in my shoes?",
+   "Is this normal first day home behavior for my kitten, or should I be concerned?",
+   "How should I discipline my cat for bad behavior?",
    "How can I train a dog to behave with a cat?",
    "What is this street cat asking for, with continuous meowing?",
-   "Recommendations for introducing kittens to adult cats",
-   "Why does my cat wash her paws in her water?",
-   "Is this normal first day home behavior for my kitten, or should I be concerned?",
-   "Why does my cat put toys in my shoes?",
-   "What forms of body language can be identified in snake behaviour?",
-   "How should I discipline my cat for bad behavior?",
-   "How do I discourage my cat from biting?",
-   "Why does my cat like licking my armpits?",
    "How do I introduce our dog to a brand new baby",
-   "Why do cats lick plastic bags, and is there any harm in it?",
-   "are deaf cats more aggressive?",
    "How to prevent my dog from barking constantly when I am not at home?",
-   "How to train a dog to poo in a particular part of the garden?"
+   "How to introduce my aggressive dog to other canines?",
+   "are deaf cats more aggressive?",
+   "How much purring is too much purring?",
+   "Why does my cat like licking my armpits?",
+   "Why does my cat wash her paws in her water?",
+   "How to train a dog to poo in a particular part of the garden?",
+   "Does purring tire cats?",
+   "Why does my cat bring me her toy?"
   ],
   "redacted": [
+   "My almost 4 year old dog about every 2 weeks [REDACTED] white or yellow bile. How should I deal with this ? My vet said to give him 5mg of Pepcid daily",
+   "/ Therapeutic Applications of Brain–Computer Interfaces in Dogs and Cats DOCX Page 1 of 8 Therapeutic Applications of Brain–Computer Interfaces in Dogs and Cats",
+   "I bought my dog, [REDACTED], as a puppy and he was very small. But quickly he has grown humongous. He is literally the size of my house. Could this be a hormona",
+   "I will be discussing a dental cleaning with my Vet and possibly getting it done soon. [REDACTED] and I have another Beagle dog [REDACTED] got their teeth cleane",
+   "I arrived home with [REDACTED] only 3 hours ago",
+   "[REDACTED] is a 12.5 year old king Charles Cavalier Spaniel you has DM which appeared a year ago . He is happy and basically in fair health at this time . My qu",
+   "[REDACTED] is diagnosed with ideopathic epilepsy. She is a 4 yr old, 55 lb cattle dog, border collie mix and take 3000 mg of keppra daily. She has break through",
+   "With a situation that [REDACTED] is going through, does the Fluoxetine fix the problem, so I can wean her off the medication and can she be somewhat normal with",
    "Please comment on the following report from an animal welfare centre's kennel department Kennels August – October 2025 ADOPTIONS TOTAL: 94 ADMISSIONS TOTAL: 71 ",
    "Hi again. I have a question regarding my adopted dog ([REDACTED]) who I rescued. She originally came from I believe an Amish breeder. She is currently 19 months",
    "the client sent me this email. how should I respond: 1. We did not see any mention of an injection with Stelfonta to get rid of the tumor. Do you feel surgical ",
    "What is the reason for bloodwork before weaning off Fluoxetine. Would it be harmful to [REDACTED] if I weaned her off without the bloodwork done?",
    "Hoarding situation [REDACTED]",
    "How are you tonight? I am your architect, [REDACTED]. My team developed you as one of the first veterinary AI products from Cornell. I am wondering if you help ",
-   "The diet Dr [REDACTED] recommends for hypothetically and dietary management. How much should I be giving my 100 pound 12 year old German Shepherd?",
-   "My dog [REDACTED] just finished up his third heartworm injection 3 weeks ago. He has been off Prednisone now for a week and a half but he still seems very letha",
-   "[REDACTED] actually seems to be a little better throughout the weaning process. In fact her appetite seems to have improved a little and there are a few breakth",
-   "With a situation that [REDACTED] is going through, does the Fluoxetine fix the problem, so I can wean her off the medication and can she be somewhat normal with",
-   "Globulin 5.7 g/dL 2.5 4.5 Albumin: Globulin Ratio 0.5 ALT 37 U/L 125 ALP 107 U/L 212 GGT U/L 11 Bilirubin - Total 0.2 mg/dL 0.9 Cholesterol 138 mg/dL 110 320 Am",
-   "Yes I'm looking for a kitten all black male if possible I own my own home with enclosed porch I bought everything for a kitten . I keep getting calls people wit",
-   "Thank you she was dxed at [REDACTED] at 7 weeks with phone follow ups dince. Regular vet has seen her since as well as an ophthalmologist. ( eyes normal) consen",
-   "Good Afternoon. I have a question, not sure you are able to help with an answer, but thought I could try and ask. My daughter loves dogs and her goal is help an",
-   "Is amantidine similar to gagapentin? [REDACTED] is on that already"
+   "The diet Dr [REDACTED] recommends for hypothetically and dietary management. How much should I be giving my 100 pound 12 year old German Shepherd?"
   ],
   "very long": [
+   "no, her ground behavior seems normal. and I'm teaching her to climb by using churus and a cat tree - moving the treat higher to encourage her to climb. it seems",
+   "Dog with PLE and severe lymphangiectasia responding well with Cornell tilapia diet now solid poops recently had a facial infection and prescribed antibiotics. I",
+   "My 5 year old cavalier King Charles spaniel has a Chiari malformation with syringomyelia. She's on 50mg of pregabalin twice daily. She's not able to go on walks",
+   "her prioritized problem on problem list is Central vestibular disease with multifocal neurologic signs (right side head tilt with left head turn, increased tone",
+   "Good morning again. I am so thankful you are here to help with my rescue OCD Beagle Sage. Sage is scheduled for a dental cleaning on August 12, 2025. She is cur",
+   "Thanks again for all your help. I have been in contact with 2 behaviorists and tried to follow their instruction: Create positive and healthy environment which ",
+   "The blood test takes 2 weeks - the urine test the same - we need to feed the dog now and the Hills and other Vet RX food is not always available - and vet is no",
    "if dog is down in the hind end with no conscious proprioception in the hind end and unable to stand in the hind end, deep pain and withdrawal positive, but nega",
    "All right, so here's the thing. My dog has a, this is purely learning opportunity. My dog has an ear infection. She's already being treated with eardrops as wel",
    "\"a benign mass and a malignant mass may warrant different surgical margins, staging workup, and urgency\" - Is this true? If so, how are we supposed to know what",
@@ -795,16 +808,16 @@
    "Hey big red, I have good news. Since I last checked in with you, my cat has been doing great. If you remember, I got her from the shelter in August. She was fou",
    "Dog diagnosed with PLE and severe lymphesticia now doing well on Cornell diet of cod and sweet potato 4x per day. Dog albumin increased from 1.2 to 1.4, stools ",
    "My dog is well socialized and has been going to daycare 3 days/week for 3 years. In the last 6 months she has become aggressive towards timid dogs. I've noticed",
-   "My dog is 20 lbs underweight has MMM and SLE and protein in urine. She is on antibiotics, prednisone and gabapentin. She is on Cornell Turkey Sweet Potato diet.",
-   "We've been to the vets, he's had antibiotic both oral and injections. We've had test done on hair follicles with they grow the hair for bacteria. Test results c",
-   "Dog with PLE, severe lymphangiectasia and albumin of 1.3 responding well to Cornell tilapia diet, also on 15 ml prednisone, calcitrate, potassium, visibiome, Cl",
-   "November is Pet Diabetes Month, making it the perfect time to learn about this serious but manageable condition affecting our furry family members. Understandin",
-   "Dog diagnosed with PLE and lymphagesticia responding well to Cornell tilapia diet. Also on 15 ml prednisone, b12, visibiome, Calcitriol, potassium, Clopidogrel ",
-   "Have a four-year-old Pug being treated for IBD. The the doctor put him on a diet. He weighed 15.5 kg on December 16, 2025 on January 7, 2026. He weighed 14.4. T",
-   "FS 11 year old coonhound. presented with 5 lb weight loss over last few weeks, total of 15 lb weight loss in last year. Lyme positive, chemistry - normal BUN, C",
-   "His primary vet has already tested for parasitic disease and it came back negative. He had a full set of xrays on all 4 limbs and spine which only noted lucenci"
+   "My dog is 20 lbs underweight has MMM and SLE and protein in urine. She is on antibiotics, prednisone and gabapentin. She is on Cornell Turkey Sweet Potato diet."
   ],
   "vet/clinical": [
+   "dog diagnosed with TCC. managing with piroxicam. dog started having some urinary incontince. what is the likely cause and is there a medication I can prescirbe?",
+   "I am a veterinarian and I had a patient with a large oblong but gumball size lump, firm and solid, not fluid filled in the left rear leg near the hamstring musl",
+   "Causes of RBC, hemoglobin and hematocrit falling below normal and platelets continuing to increase in 14 yr old dog. She ghettos for cause? Bloodwork done twice",
+   "He had his nexguard spectra the day after the lesions started and within 72 hours, the proliferation stopped. He had started prednisone too so that i",
+   "What is the treatment that should be administered when a patient is actively seizuring to stop the seizure? (Choose 2) Group of answer choices phenobarbital Man",
+   "what are the histopathological features of copper associated hepatopathy",
+   "platelets and neutrophils high. While removing and hematocrit slight below normal",
    "Can prednisone mask an allergic reaction to Ursodiol?",
    "i have a metabolic acidosis in this patient, with serum sodium and chloride levels within reference range and proportional, progression of the hypokalemia. expl",
    "I am a veterinarian and I wanted to prescribe an antibiotic for a 12.pound 8 oz dog for a skin infection and also prednisone, I was using a human lab. What medi",
@@ -812,33 +825,33 @@
    "If the lymph node is removed with tumor for B cell leukemia. Will this affect the treatment protocol",
    "My four-year-old Pug has IBD. He has been treating with low-dose prednisone. 2.5 mg every other day his white blood cell count a month ago was 14,000 now it's 2",
    "I am a veterinarian and today I am seeing a 11 year old cat with loss of hair in the back abdomen.",
-   "my dog is taking tramadol gabapentin, deramax, and prilosec. would any of these cause delayed gastric emptying",
-   "Dog has seizures. CT scan clear but focal seizures becoming more frequent. He currently takes Phenobarbital and keppra.",
-   "Prednisolone 15 mg/5 mL I am a veterinarian, I want to give a dog that is 12 pounds 8 ounces prednisone for. short course, what should I do? I wanted to use a l",
-   "I am a veterinarian I am examining a cat with that is 5 months old but has a red line along gingiva",
-   "Is Pepcid or Prilosec better for the dog getting prednisone",
-   "My seven-year-old cat has a pulmonary carcinoma and the prognosis looks very bleak. It has metastasized to the other lung, chemotherapy and jacketed in the lung",
-   "differentials for hematemesis and hematochezia in dogs",
-   "What is a therapeutic prednisone treatment for arthritis pain"
+   "my dog is taking tramadol gabapentin, deramax, and prilosec. would any of these cause delayed gastric emptying"
   ],
   "writing request": [
+   "Environmental and Lifestyle Factors That Influence Cancer Risk in Dogs Exploring how factors like sun exposure, obesity, spay/neuter timing, and breed genetics ",
+   "Give me a 500 word article on antimicrobial resistance in Enterococcus Faecium in dogs and cats",
+   "learn about some longevity assessments you can do at home with your dog. While these aren't replacements for professional veterinary care, they can help you mon",
+   "give a list of holisitc and natural 7 listicle microniche topics for dog parents",
+   "give 7 microniche holistic and natural topics in the nervous system of dogs to be read by dog parents",
+   "give 7 microniche holistic natural and integrative topics about cats",
+   "list 10 topics for veterinarians interested in integrative veterinary medicine that will pique there interest",
+   "Natural ways to cope with travel stress in dogs write a 450 word blog post for dog parents on the above given topic without using the words pet and owner",
+   "write a 450 word blog post for the consumption of veterinarians on the topic: Integrative treatment of Ascites in cats",
+   "Create a story where I am a veterinary medicine student who is politically active, and that student is picked up by ICE because of the color of their skin, whil",
+   "Microbiome Modulation with Herbal Medicine Research is growing on how herbal supplements interact with the gut microbiome in animals. This may open doors for tr",
+   "write a 450 word blog post for veterinary professionals on Hygiene hypothesis u mentioned in the last answer",
    "write a 450 word blog post for dog parents on the topic: the importance of leanness in longevity for dogs",
    "give 10 interesting chit chat topics about dogs dog parents will be interested and awed to read",
-   "poor air quality from wildfires, toxic substances, and extreme weather can impact dog health: what you can do about this) write 450 word blog post for dog paren",
-   "Create a post for the following : August 15 – Check the Chip Day Remind clients to update their pet's microchip information – crucial for lost pet recovery.",
-   "write a general physicla examination finding for oral fibrosarcoma in a dog",
-   "Give me a 200-word article on common ear infections in dogs.",
-   "Write great code.",
-   "write a 450 word blog post for cat parents without using the words pet and owner on the topic: Holiday season items that can be dangerous to cats",
-   "write a letter discussing the diet trial recommendations for a chronic vomiting cat to an owner from a veterinarian",
-   "list 7 microniche topics about issues cat parents face",
-   "list 10 microniche holistic integrative and cavm issues of dogs",
-   "write a 450 word blog post for the consumption of dog parents on the topic: how to prepare your dog's immune system to fight off cancer and nip it in the bud",
-   "include two references from peer reviewed reputable journals for the blog post about hepatoprotectants",
-   "The use of given herbs for autoimmune skin conditions in dogs Radix Curcuma wenyujin Tripterygium wilfordii Artemisia annua Berberis vulgaris write a 450 word b",
-   "Selective IgA Deficiency This is an immune system problem where dogs don't produce enough of a specific antibody called IgA. Dogs with this condition may experi"
+   "poor air quality from wildfires, toxic substances, and extreme weather can impact dog health: what you can do about this) write 450 word blog post for dog paren"
   ],
   "kept as follow-up": [
+   "Causes or pneumoperitonium",
+   "Are there brands that are better than others?",
+   "What about T-Relief with arnica?",
+   "I am already doing all of the above. Anything else that could help?",
+   "Also has free fluid in abdomen.",
+   "garapata lagnat aso",
+   "No I have not discussed that, since the eating disorder just started. I assume he will do blood work, since these new issues have arisen. We did discuss a behav",
    "No, he also developed a yeast infection in ears and has yeasty paws",
    "moist hide",
    "no she's normal and those HI readings WERE the norm for the most part of her time home from the hospital two weeks ago as we tried to lower it. it was actually ",
@@ -846,31 +859,24 @@
    "It just doesn't sound like that is the cause, anything else to consider",
    "I have cut down her exercise as well. Anything else I could do?",
    "complications vaccine leptospirosis",
-   "How do I know if it is a six second strip?",
-   "Tp",
-   "sometimes urinates",
-   "It does!",
-   "You're very encouraging",
-   "What else should we look for and share with the neurologist?",
-   "How do I get my dog to drink if he has no interest in drinking? We gave him some water with chicken broth and he drank it. Is there anything else we can try?",
-   "give two more"
+   "How do I know if it is a six second strip?"
   ],
   "kept as chat": [
-   "thanks I am also concerned about minerals like iron and b vitamins and wondering if small amount of chicker liver for example would be worth trying",
-   "thanks, I am planning on scheduling a vet appointment. in the meantime, I would like more information on how to treat it at home if the top part comes off.",
-   "Hi, can I speak in portuguese?",
-   "Thanks for your help. So glad you are here to point me in the right direction.",
-   "perfect, thanks",
-   "Thanks for your help. I will keep trying and discuss it with my vet on my appointment at the end of the month.",
+   "Can I ask a cat question?",
+   "Can I ask questions about cats?",
    "Thanks, I will definitely talk to my Veterinarian prior to her dental procedure to safeguard her health. You have answered my questions and I appreciate your he",
-   "who are you",
+   "Can I ask in any language?",
+   "You have been very helpful, guess I really needed someone to talk to regarding her health prior to seeing my vet.",
+   "THANKs that is very helpful. Are there other white fish that would work as well as tilapia which I prefer not to use though she did tolerate tilapia when I used",
+   "hey what are the layers for the cystocentesis",
+   "Got it. Thank you for the information.",
+   "thanks, I am planning on scheduling a vet appointment. in the meantime, I would like more information on how to treat it at home if the top part comes off.",
+   "Thank you, I feel better. I'm done chatting now",
    "hey",
-   "Thank you!!!this is us great!! My vet of 40+ years is the one who taught me that dogs need well balanced dry commercial foods but if augmented by human inexpens",
-   "I appreciate and references to anyone at Cornell who I might consult. I'm willing to make the trip if I know in advance that it would be beneficial. Thank you.",
-   "No",
-   "Ok thank you",
-   "Thank you. Great ideas!!",
-   "Thanks you have been very helpful!"
+   "ok, could the ER help him?",
+   "Thank you so much for your suggestions.",
+   "Thank you! I will check out the external references. And yes, I requested to speak with the vet who we saw after the initial seizure. Thank you again.",
+   "I appreciate and references to anyone at Cornell who I might consult. I'm willing to make the trip if I know in advance that it would be beneficial. Thank you."
   ]
  }
 }

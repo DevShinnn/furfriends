@@ -17,8 +17,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { readCsv } from "./csv.mjs";
 import { maps, parseNumbers, replyFor } from "./v8draft-replies.mjs";
-import { BREED_DB } from "../src/lib/breeds.js";
-import { withEnglish } from "../src/lib/knowledge.js";
+import { namesOtherAnimal } from "./v8draft-animals.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const D = join(ROOT, "ai-server", "data", "v8draft");
@@ -30,20 +29,7 @@ const tagOf = (id) => team.get(id) || draft.get(id) || "all";
 const MIXED = new Set(["q0c19b6", "q95d19a", "qca693b", "qa9bf28", "qf65362"]);
 const SPECIES = { "sim8-bantay": "dog", "sim8-maxi": "dog", "sim8-dodong": "dog", "sim8-lolo": "dog", "sim8-ming": "cat", "sim8-kitkat": "cat", "sim8-tom": "cat", "sim8-sopas": "cat" };
 
-/* The animals a question names, by word or by breed (user's decision 2026-11-28, after a2-11361: a golden retriever
-   paired with a cat). Breeds: the app's breed guide (breeds.js, with their other names) and common breed words. */
-const esc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-const words = (list) => new RegExp(`\\b(${list.filter(Boolean).map((t) => esc(String(t).toLowerCase())).join("|")})\\b`, "i");
-const breedsOf = (species) => BREED_DB.filter((b) => b.species === species).flatMap((b) => [b.name, ...(b.aka || [])]);
-const DOG = /\b(dogs?|pupp(y|ies)|doggy|doggo|canine|aso|tuta)\b/i, CAT = /\b(cats?|kittens?|kitty|feline|pusa|kuting)\b/i;
-const DOG_BREED = words([...breedsOf("Dog"), "retriever", "labrador", "labradoodle", "doodle", "goldendoodle", "terrier", "bulldog", "rottweiler", "husky", "shepherd",
-  "spaniel", "schnauzer", "collie", "pitbull", "pit bull", "boxer", "great dane", "mastiff", "shiba", "akita", "doberman", "yorkie", "bichon", "greyhound", "malinois", "chow chow"]);
-const CAT_BREED = words([...breedsOf("Cat"), "tabby", "calico"]);
-export const animalsNamed = (text) => {
-  const t = withEnglish(text || "");
-  return { dog: DOG.test(t) || DOG_BREED.test(text || ""), cat: CAT.test(t) || CAT_BREED.test(text || "") };
-};
-const mismatch = (m) => { const species = SPECIES[m?.pet] || "", n = animalsNamed(m?.question); return !!species && ((species === "cat" && n.dog && !n.cat) || (species === "dog" && n.cat && !n.dog)); };
+const mismatch = (m) => namesOtherAnimal(m?.question, SPECIES[m?.pet] || "");
 
 const why = {}, drop = [], kept = [];
 const usedPassages = new Set();
