@@ -69,3 +69,11 @@ node scripts/animal-tags.mjs
 
 It keeps what you wrote and prints `checkedByTeam` (passages with a tag and a name) and `splitsApproved`. Step A1 is
 done when they are 397 and 10.
+
+## Draft tags (2026-11-28, for the v8-draft training tonight)
+
+`draft-tags.csv` has a draft tag for every passage, made by a script from the passage's own words: `draft_tag`, a
+one-line `reason`, and `unsure` = `yes` where the words don't settle it (107 of 407: they name both animals, disagree
+with today's tag, or have a flag). First-aid guides are drafted `all`. **These are not team tags.** Tonight's training
+uses a confirmed `team_tag` from `animal-tags.csv` where there is one, and the draft tag otherwise; the report says how
+many were unconfirmed. Keep tagging in `animal-tags.csv`; start with the `unsure` rows.
