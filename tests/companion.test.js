@@ -148,7 +148,7 @@ describe("v8 groundwork, not in the app yet: chat handling", () => {
     const said = user("Bantay passed away.", MOCHI);   // in Mochi's chat
     const now = routeMessage([said], { pet: MOCHI, pets: TWO_PETS });
     expect(now).toMatchObject({ kind: "grief", chat: ["grief"], griefFor: { id: BANTAY.id, name: "Bantay" }, urgentOnly: true,
-      grieving: false, show: { profile: true, vetList: true } });   // Mochi's chat keeps Mochi's profile line
+      grieving: false, dropUrgent: true, otherPets: ["Mochi"], show: { profile: false, vetList: true } });   // no Mochi profile line under it (2026-11-28)
     expect(chatLine("grief", { name: now.griefFor.name, turn: 2, grieving: true })).toBe("[placeholder] I'm so sorry about Bantay.");
     // Grief mode belongs to Bantay: his chat drops the lines that ask how he is, the profile line and vet-list offers.
     const before = [said, { role: "assistant", content: "…", petId: MOCHI.id }];
@@ -197,8 +197,11 @@ describe("v8 groundwork, not in the app yet: chat handling", () => {
     }
     // Where it happened isn't panic.
     expect(routeMessage([user("Bantay died at the emergency vet last night.", BANTAY)], { pet: BANTAY, pets: TWO_PETS })).toMatchObject({ kind: "grief", dropUrgent: true });
-    // Another pet selected: the decision names the selected pet's death, so urgent lines stay.
-    expect(routeMessage([user(poison, MOCHI)], { pet: MOCHI, pets: TWO_PETS })).toMatchObject({ kind: "grief", griefFor: { name: "Bantay" }, dropUrgent: false });
+    // Another pet selected: left out too, with Mochi's profile lines, and the same invitation (user's decision 2026-11-28).
+    expect(routeMessage([user(poison, MOCHI)], { pet: MOCHI, pets: TWO_PETS })).toMatchObject({ kind: "grief", griefFor: { name: "Bantay" }, dropUrgent: true,
+      otherPets: ["Mochi"], show: { profile: false } });
+    // Unless the message names Mochi: then it's answered for her, urgent lines kept.
+    expect(routeMessage([user("Bantay died after eating rat poison. Mochi ate some too.", MOCHI)], { pet: MOCHI, pets: TWO_PETS })).toMatchObject({ dropUrgent: false, about: { name: "Mochi" } });
   });
 
   it("[FR10.7] v8 groundwork, not in the app yet: a question naming another of the owner's pets is answered for that pet; naming two asks which pet", () => {

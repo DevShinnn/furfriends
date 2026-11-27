@@ -81,7 +81,7 @@ const pick = (scores, l = LIMITS) => (scores[0]?.score >= l.min ? scores.filter(
 
 /* ---------------------------------------------------------------- run */
 const [mode, file] = process.argv.slice(2);
-if (mode) {
+if (["baseline", "v8draft", "tune"].includes(mode)) {
   mkdirSync(RESULTS, { recursive: true });
   const tests = jsonl(join(D, "test_prompts.jsonl"));
   if (mode === "baseline" || mode === "tune") embed = await pipeline("feature-extraction", EMBED_MODEL, { dtype: "q8" });

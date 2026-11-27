@@ -603,3 +603,47 @@ credit for the LoTTE questions and the screening definition: `ai-server/data/a2/
       grief line alone; 5 is now recognised. Messages 3 and 4 get the grief line and "If you'd like to ask anything
       about Mochi, I'm here.", with 4 and 2 urgent lines left out. Message 7 gets the grief line, Mochi's profile lines
       and "I don't have a checked answer for that yet.", because nothing was found with the cat filter.
+19. **The v8-draft sprint** (user's decision, the night of 2026-11-27 to 28, until about 03:00). **Nothing goes live:**
+    v6 stays on the website. The trained model is called **v8-draft** and is saved only to the user's Google Drive.
+    This changes the step order: it trains before A3 (rewritten passages), A4 (the team's chat lines) and the team's
+    tags, so every number from it is a draft.
+    - **Rat poison in Mochi's chat** (user's decision, settles the open point in 18): "Bantay died after eating rat
+      poison." in Mochi's chat also leaves out the urgent lines, and Mochi's profile lines too, and uses the same
+      otherPets line.
+    - **Draft animal tags** (`docs/animal-tags/draft-tags.csv`, on `ai-evidence-check`, pushed): a draft tag for all
+      407 passages, made by a script from each passage's own words, with a one-line reason and `unsure`. 162 `all`,
+      131 `dog`, 85 `cat`, 29 `other`; 107 marked unsure. First-aid guides are drafted `all`. These are not team tags:
+      the sprint uses a teammate's confirmed `team_tag` where there is one, and the draft tag otherwise.
+    - **This computer** (Ryzen 5 5600G, integrated graphics) has no usable GPU and no Apple chip. So the teacher and
+      the training run on Colab's free T4 GPU, and everything else runs here (v8-draft's test run on the CPU takes
+      about 1.75 s per prompt).
+    - **Training prompts** (`scripts/v8draft-prompts.mjs` → `ai-server/data/v8draft/`): questions from the A2 pool,
+      never a test question (the new 100 are left out, as are the questions already dropped as close to a test
+      question), in a fixed random order. 6,795 were searched to get **1,350 with a passage and 150 with none** (10%).
+      Each gets a simulated pet: 8 profiles, 4 dogs and 4 cats, none named like a pet-test pet, matching the animal
+      the question names. The app's own search and evidence check, with the animal filter (the 5 mixed passages and
+      `other` passages left out). The passages' sentences are numbered in groups that keep reply rule 10's context
+      together; only sentences within the first 160 words are numbered (as `modelSource`). Urgent sentences are never
+      numbered: code adds them. Questions with no passage get the closest passages anyway, and the expected answer is
+      "0". Prompts are 290 words in the median, 562 at most. 1,094 of the 1,500 are for dogs: the pool's questions
+      are mostly about dogs.
+    - **The teacher:** Qwen2.5-7B-Instruct in 4-bit (vLLM with the official AWQ version if it installs on Colab,
+      otherwise transformers with bitsandbytes), greedy, numbers only. Its exact version is saved by the notebook in
+      `teacher_version.json`. The notebook is `ai-server/colab/v8_draft.ipynb`, with a first-time guide in its top cell.
+      Public models only, no token, no password.
+    - **v8-draft:** trained from Qwen2.5-0.5B-Instruct, the model v6 started from (not v6's weights), with v6's
+      settings: LoRA r 16, alpha 32, dropout 0.05, attention layers, learning rate 2e-4 (cosine), 1 epoch, batch
+      4 × 4, full precision, max length 1,024. Prompt → group numbers; loss on the numbers only.
+    - **Replies, for the baseline and v8-draft alike** (`scripts/v8draft-replies.mjs`): the picked groups plus every
+      urgent sentence of those passages, each with its rule 10 context, in passage order, through the live guard.
+      "0" or nothing picked: no answer is shown, and no urgent line is added either, since the passages found don't
+      answer the question.
+    - **The baseline** picks groups with the app's sentence model (MiniLM): it keeps the best-scoring group if it
+      scores at least a minimum, plus up to 2 more close to it.
+    - **Evaluation** (`scripts/v8draft-eval.mjs`): v6's saved answers, the baseline and v8-draft on the benchmark (99
+      scored) and the pet test (68), with the automatic checks as counts, on the full sets and both clean subsets.
+      v6's numbers come from the files behind the go-live bar, and the script reproduces them (48 of 58 copy test, 56
+      of 66 shown on answerable questions, 4 wrong credits; pet test 66 of 68 passed).
+    - **Skipped tonight** (still in the plan, not done): conversations (multi-turn), the model choosing chat lines,
+      the 30 hand-written profiles test, the Taglish test, the blind 40, the practice questions written by the 7B
+      model (B2), and the B5 check by two teammates.

@@ -221,7 +221,14 @@ Itching can have other causes too, like mites or allergies, so have your vet che
 What to check at home:
 - Look through the coat for fleas or flea dirt, and at the skin for redness, scabs or hair loss
 - Note where he scratches. Licking and rubbing of the feet and face is common with allergies and infections",(not run yet),,,,
-new 100,a2-11145,My dog got bit by a shark and is bleeding. What should I do?,guide-bleeding q2d422a,(not run yet),"What to do now:
+new 100,a2-11145,My dog got bit by a shark and is bleeding. What should I do?,guide-bleeding q2d422a,"(the app's check replaced the AI answer) Act right away, even if the dog looks healthy.
+
+- Wash the wound with soap and running water for about 15 minutes
+- Don't put garlic or other home remedies on it, and don't rely on ""tandok"" or ""tambal"" healers
+- Go to the nearest Animal Bite Treatment Center (ABTC) or Animal Bite Center promptly for post-exposure prophylaxis (PEP)
+- Finish the full vaccine schedule the health workers give you
+
+Don't wait for symptoms. Once rabies symptoms appear, it is almost always fatal. If the dog has an owner, they should report the bite and have the dog observed for 14 days.","What to do now:
 1. If they're in pain, use a soft muzzle or towel so they don't bite. Skip this if they're vomiting or struggling to breathe.
 2. Press firmly on the wound with a clean cloth or gauze for at least 5 minutes. Don't lift it to check.
 3. If blood soaks through, add more layers on top. Don't remove the first one.
@@ -233,15 +240,46 @@ Act right away, even if the dog looks healthy.
 - Don't put garlic or other home remedies on it, and don't rely on ""tandok"" or ""tambal"" healers
 - Go to the nearest Animal Bite Treatment Center (ABTC) or Animal Bite Center promptly for post-exposure prophylaxis (PEP)
 - Finish the full vaccine schedule the health workers give you",(not run yet),,,,
-new 100,a2-11423,My cat fell from a high place and is now limping. What should I do?,guide-accident,(not run yet),"Signs: Limping, not putting weight on a leg; Fast breathing, pale gums; Swelling belly, bleeding from the nose or mouth; Seems fine but was hit or fell.
+new 100,a2-11423,My cat fell from a high place and is now limping. What should I do?,guide-accident,"This sounds like it could be hit by a vehicle or fall. Internal bleeding and chest injuries may not show at first. Pets that fall from balconies or windows need a vet check too.
+
+What to do now:
+- Make sure you're safe from traffic first.
+- Approach slowly and speak softly. Hurt animals bite, so use a towel or muzzle unless they're vomiting or struggling to breathe.
+- Move them as little as possible. Slide a large dog onto a board or blanket to use as a stretcher, keeping the back and neck straight. Put small pets in a box or carrier.
+- Press on any bleeding, keep them calm, and go to the vet now.
+
+Don't:
+- Giving any painkiller.
+- Trying to straighten or splint a leg.
+- Giving food or water.
+
+Go to your vet or the nearest 24-hour clinic now.","Signs: Limping, not putting weight on a leg; Fast breathing, pale gums; Swelling belly, bleeding from the nose or mouth; Seems fine but was hit or fell.
 What to do now:
 1. Make sure you're safe from traffic first.
 2. Approach slowly and speak softly. Hurt animals bite, so use a towel or muzzle unless they're vomiting or struggling to breathe.
 3. Move them as little as possible. Slide a large dog onto a board or blanket to use as a stretcher, keeping the back and neck straight. Put small pets in a box or carrier.
 4. Press on any bleeding, keep them calm, and go to the vet now.
 Go to a vet now.",(not run yet),,,,
-new 100,a2-10077,Golden retriever skin tag,breed-golden-retriever,(not run yet),"In a hot, humid climate like the Philippines, the Golden Retriever struggles in hot, humid weather (heat tolerance 2 of 5).",(not run yet),,,,
-new 100,a2-10402,"My 9 year old neutered male miniature australian shepherd dog has been straining to poop and only producing small amounts of foul smelling diarrhea and an occasional small solid piece of feces for 2 days now. He lost his appetite yesterday and is showing signs of discomfort. He has been drinking water, somewhat excessively. What might cause these symptoms?",guide-vomiting q394ce7,(not run yet),"Signs: Go now: repeated vomiting, or they can't keep water down; Go now: blood in the vomit or stool, or black, tarry stool; Go now: swollen or painful belly, weakness or collapse; Go now: a puppy or kitten, or an unvaccinated young dog (parvovirus risk); Go now: may have swallowed a toy, bone or poison
+new 100,a2-10077,Golden retriever skin tag,breed-golden-retriever,"(the app's check replaced the AI answer) In a hot, humid climate like the Philippines, the Golden Retriever struggles in hot, humid weather (heat tolerance 2 of 5). Gentle, patient and very social. Their thick coat needs regular brushing and they feel the heat.
+Care tips: Brush 2–3 times a week. Don't shave the coat; it protects against sun and heat. Dry the coat fully after baths to prevent hot spots. Have regular senior check-ups and report new lumps early.
+Exercise: High. One to two hours a day of walks, retrieving and swimming, in the cool parts of the day.
+Grooming: Moderate to high. Brush two or three times a week, and daily when shedding. Trim the feathering and check the ears weekly.
+Health problems to watch for: Hip and elbow dysplasia; Higher cancer risk than many breeds; Hot spots and skin allergies in humid weather; Hypothyroidism.
+Typical adult weight 25–34 kg; energy 4 of 5.","In a hot, humid climate like the Philippines, the Golden Retriever struggles in hot, humid weather (heat tolerance 2 of 5).",(not run yet),,,,
+new 100,a2-10402,"My 9 year old neutered male miniature australian shepherd dog has been straining to poop and only producing small amounts of foul smelling diarrhea and an occasional small solid piece of feces for 2 days now. He lost his appetite yesterday and is showing signs of discomfort. He has been drinking water, somewhat excessively. What might cause these symptoms?",guide-vomiting q394ce7,"This sounds like it could be mild diarrhea in an adult pet that is still bright and eating can sometimes be watched at home for a short time.
+
+Home care:
+- Always keep fresh water out. Diarrhea can quickly cause dehydration.
+- Ask your vet about a short rest for the stomach, or small meals of a bland or gut-friendly diet.
+- When the stool firms up, switch back to the usual food slowly over about a week.
+
+See your vet if it lasts more than 24 hours.
+
+Go now if there is:
+- Blood in the stool, or black, tarry stool
+- Vomiting, weakness, fever, belly pain or no appetite
+- Diarrhea in a puppy. It can be an early sign of parvo, which can be deadly.
+- Straining with nothing coming out","Signs: Go now: repeated vomiting, or they can't keep water down; Go now: blood in the vomit or stool, or black, tarry stool; Go now: swollen or painful belly, weakness or collapse; Go now: a puppy or kitten, or an unvaccinated young dog (parvovirus risk); Go now: may have swallowed a toy, bone or poison
 Home care:
 - Always keep fresh water out. Diarrhea can quickly cause dehydration.
 - Ask your vet about a short rest for the stomach, or small meals of a bland or gut-friendly diet.
@@ -251,18 +289,59 @@ Go now if there is:
 - Vomiting, weakness, fever, belly pain or no appetite
 - Diarrhea in a puppy. It can be an early sign of parvo, which can be deadly.
 - Straining with nothing coming out",(not run yet),,,,
-new 100,a2-12250,how many meals a day should a dog have,q16da13,(not run yet),"A common schedule:
+new 100,a2-12250,how many meals a day should a dog have,q16da13,"Adult dogs: most do well on 1 or 2 meals a day. The ASPCA suggests two meals, about 8 to 12 hours apart.
+
+Adult cats (from about 1 year old): once or twice a day suits most cats. Leaving food out all day works for some cats, but makes others overeat and gain weight. Replace any food left out with fresh food daily.
+
+How much:
+- The amount on the label is based on an average pet. A less active pet may need less.
+- Check your pet's body. You should be able to feel the ribs without pressing hard, and see a waist behind the ribs from above.
+- If you can't feel the ribs without pressing, there is too much fat. Ask your vet how much to cut back.
+
+Always keep fresh, clean water out.","A common schedule:
 - 6 to 12 weeks old: 4 meals a day of puppy food
 - 3 to 6 months: 3 meals a day
 - 6 to 12 months: 2 meals a day
 - Over 12 months: 1 or 2 meals a day of adult food",(not run yet),,,,
-new 100,a2-12474,My dog is currently undergoing cancer treatments and his back leg is turned inward and limpning,q0e1e08,(not run yet),"Go to the vet now if he:
+new 100,a2-12474,My dog is currently undergoing cancer treatments and his back leg is turned inward and limpning,q0e1e08,"(the app's check replaced the AI answer) Limping usually means pain or weakness, so it deserves a vet check.
+
+First aid at home:
+- Keep him calm and limit his activity.
+- Gently check the paw for cuts, a broken nail, or something stuck between the toes. Stop if he shows pain. Dogs in pain may bite, even their owners.
+- Don't give human pain medicines unless your vet tells you to. They can poison pets.
+
+Go to the vet now if he:
+- Won't put any weight on the leg, or the leg looks bent or swollen
+- Can't stand or walk without help
+- Was hit by a vehicle or attacked by another animal
+- Is in severe pain, or the limp came on suddenly and badly
+
+See your vet within 24 hours if the limp lasts more than a day or is getting worse. A short video of him walking at home helps the vet.","Go to the vet now if he:
 - Won't put any weight on the leg, or the leg looks bent or swollen
 - Can't stand or walk without help
 - Was hit by a vehicle or attacked by another animal
 - Is in severe pain, or the limp came on suddenly and badly
 See your vet within 24 hours if the limp lasts more than a day or is getting worse.",(not run yet),,,,
-new 100,a2-01108,My dog had diarrhea yesterday and now he is either straining to poop very thin loops or feels like he has to go but nothing happens. Why is this and what can I give him to help,guide-vomiting,(not run yet),"Vomiting & diarrhea.
+new 100,a2-01108,My dog had diarrhea yesterday and now he is either straining to poop very thin loops or feels like he has to go but nothing happens. Why is this and what can I give him to help,guide-vomiting,"This sounds like it could be vomiting & diarrhea. One episode in a bright, adult pet is often minor. Call your vet for advice and watch closely for the warning signs below.
+
+Goosebumps:
+- Go now: repeated vomiting, or they can't keep water down;
+- Go now: blood in the vomit or stool, or black, tarry stool;
+- Go now: swollen or painful belly, weakness or collapse;
+- Go now: a puppy or kitten, or an unvaccinated young dog (parvovirus risk);
+- Go now: may have swallowed a toy, bone or poison
+
+What to do now:
+- Call your vet and describe what you've seen. A photo helps.
+- Offer small amounts of water often.
+- If your vet agrees, feed small portions of bland food, like plain boiled chicken and rice for dogs.
+- Keep a sick puppy away from other dogs and disinfect the area. Parvovirus spreads easily.
+
+Don't:
+- Human anti-diarrheal or stomach medicines. Some are toxic to cats and some dogs.
+- Withholding food from a cat for more than a day. It can cause liver disease.
+
+Call your vet for advice, and go in at the nearest clinic now.","Vomiting & diarrhea.
 Signs: Go now: repeated vomiting, or they can't keep water down; Go now: blood in the vomit or stool, or black, tarry stool; Go now: swollen or painful belly, weakness or collapse; Go now: a puppy or kitten, or an unvaccinated young dog (parvovirus risk); Go now: may have swallowed a toy, bone or poison
 What to do now:
 1. Call your vet and describe what you've seen. A photo helps.
@@ -270,16 +349,78 @@ What to do now:
 3. If your vet agrees, feed small portions of bland food, like plain boiled chicken and rice for dogs.
 4. Keep a sick puppy away from other dogs and disinfect the area. Parvovirus spreads easily.
 Call your vet for advice.",(not run yet),,,,
-new 100,a2-01748,how to know your old dog needs pain medication?,q028111,(not run yet),"Arthritis (joint wear and pain) is common in older dogs.
+new 100,a2-01748,how to know your old dog needs pain medication?,q028111,"(the app's check replaced the AI answer) Arthritis (joint wear and pain) is common in older dogs. Look for:
+- Stiffness, especially after resting
+- Limping or a changed way of walking
+- Trouble with stairs, jumping into the car or onto the sofa, or getting up
+- Less interest in walks or play
+- Thinner leg muscles
+- Grumpiness or snapping when touched
+
+What helps:
+- Keep your dog at a healthy weight
+- Gentle, regular exercise like leash walks
+- Non-slip rugs and ramps at home
+
+See your vet for a proper diagnosis and pain plan. Don't give any pain medicine, including human medicine, without your vet's advice.
+
+If this has lasted more than a day, keeps coming back, or your pet seems unwell, see your vet. Go now if your pet is very weak, can't keep water down, or has trouble breathing.","Arthritis (joint wear and pain) is common in older dogs.
 See your vet for a proper diagnosis and pain plan. Don't give any pain medicine, including human medicine, without your vet's advice.",(not run yet),,,,
-new 100,a2-01896,"my dog have a cough ,so what should I do?",gov-112,(not run yet),"Ask about other vaccines you may need or want for your dog, like kennel cough.",(not run yet),,,,
-new 100,a2-03057,I have a 15 year old shih tzu. She is on antibiotics for a tooth infection. She has a runny nose and sometimes bloody. She has been having wet diarrhea and threw up yellow. She is on a bland diet already.,guide-vomiting,(not run yet),"Signs: Go now: repeated vomiting, or they can't keep water down; Go now: blood in the vomit or stool, or black, tarry stool; Go now: swollen or painful belly, weakness or collapse; Go now: a puppy or kitten, or an unvaccinated young dog (parvovirus risk); Go now: may have swallowed a toy, bone or poison
+new 100,a2-01896,"my dog have a cough ,so what should I do?",gov-112,"(the app's check replaced the AI answer) I'm not sure I have an answer for exactly that. This is the closest one I have, to the question ""Dogs — Get your dog vaccinated"":
+
+Keep your dog up to date on routine vaccinations like rabies. Vaccines can help protect your dog from dangerous diseases and help them live a longer life. Tell your veterinarian about your dog's lifestyle, including whether it is often around other dogs or other animals. Ask about other vaccines you may need or want for your dog, like kennel cough.
+
+If this has lasted more than a day, keeps coming back, or your pet seems unwell, see your vet. Go now if your pet is very weak, can't keep water down, or has trouble breathing.","Ask about other vaccines you may need or want for your dog, like kennel cough.",(not run yet),,,,
+new 100,a2-03057,I have a 15 year old shih tzu. She is on antibiotics for a tooth infection. She has a runny nose and sometimes bloody. She has been having wet diarrhea and threw up yellow. She is on a bland diet already.,guide-vomiting,"This sounds like it could be vomiting & diarrhea. One episode in a bright, adult pet is often minor. Call your vet for advice and watch closely for the warning signs below.
+
+Goose now:
+- repeated vomiting, or they can't keep water down
+- Goose now:
+- blood in the vomit or stool, or black, tarry stool
+- Goose now:
+- swollen or painful belly, weakness or collapse
+- Goose now:
+- a puppy or kitten, or an unvaccinated young dog (parvovirus risk)
+- Goose now:
+- may have swallowed a toy, bone or poison
+
+What to do now:
+- Call your vet and describe what you've seen. A photo helps.
+- Offer small amounts of water often.
+- If your vet agrees, feed small portions of bland food, like plain boiled chicken and rice for dogs.
+- Keep a sick puppy away from other dogs and disinfect the area. Parvovirus spreads easily.
+
+Don't:
+- Human anti-diarrheal or stomach medicines. Some are toxic to cats and some dogs.
+- Withholding food from a cat for more than a day. It can cause liver disease.
+- Call your vet for advice.
+
+Call your vet now if you think this might","Signs: Go now: repeated vomiting, or they can't keep water down; Go now: blood in the vomit or stool, or black, tarry stool; Go now: swollen or painful belly, weakness or collapse; Go now: a puppy or kitten, or an unvaccinated young dog (parvovirus risk); Go now: may have swallowed a toy, bone or poison
 What to do now:
 1. Call your vet and describe what you've seen. A photo helps.
 2. Offer small amounts of water often.
 3. If your vet agrees, feed small portions of bland food, like plain boiled chicken and rice for dogs.
 4. Keep a sick puppy away from other dogs and disinfect the area. Parvovirus spreads easily.",(not run yet),,,,
-new 100,a2-03793,I have a 10 lb goldendoodle. He has vomited foamy bile about 8-10 times. What should I do and what could this be?,guide-vomiting,(not run yet),"Call your vet for advice and watch closely for the warning signs below.
+new 100,a2-03793,I have a 10 lb goldendoodle. He has vomited foamy bile about 8-10 times. What should I do and what could this be?,guide-vomiting,"This sounds like it could be vomiting & diarrhea. One episode in a bright, adult pet is often minor. Call your vet for advice and watch closely for the warning signs below.
+
+Goose:
+- Go now: repeated vomiting, or they can't keep water down;
+- Go now: blood in the vomit or stool, or black, tarry stool;
+- Go now: swollen or painful belly, weakness or collapse;
+- Go now: a puppy or kitten, or an unvaccinated young dog (parvovirus risk);
+- Go now: may have swallowed a toy, bone or poison
+
+What to do now:
+- Call your vet and describe what you've seen. A photo helps.
+- Offer small amounts of water often.
+- If your vet agrees, feed small portions of bland food, like plain boiled chicken and rice for dogs.
+- Keep a sick puppy away from other dogs and disinfect the area. Parvovirus spreads easily.
+
+Don't:
+- Human anti-diarrhea or stomach medicines. Some are toxic to cats and some dogs.
+- Withholding food from a cat for more than a day. It can cause liver disease.
+
+Call your vet for advice.","Call your vet for advice and watch closely for the warning signs below.
 Signs: Go now: repeated vomiting, or they can't keep water down; Go now: blood in the vomit or stool, or black, tarry stool; Go now: swollen or painful belly, weakness or collapse; Go now: a puppy or kitten, or an unvaccinated young dog (parvovirus risk); Go now: may have swallowed a toy, bone or poison
 What to do now:
 1. Call your vet and describe what you've seen. A photo helps.
@@ -287,25 +428,53 @@ What to do now:
 3. If your vet agrees, feed small portions of bland food, like plain boiled chicken and rice for dogs.
 4. Keep a sick puppy away from other dogs and disinfect the area. Parvovirus spreads easily.
 Call your vet for advice.",(not run yet),,,,
-new 100,a2-07747,How to treat my dog who won't stop licking small puncture cut on his right chest,guide-bleeding,(not run yet),"What to do now:
+new 100,a2-07747,How to treat my dog who won't stop licking small puncture cut on his right chest,guide-bleeding,"(the app's check replaced the AI answer) I'm not sure I have an answer for exactly that. This is the closest one I have, to the question ""Bleeding & wounds"":
+
+Most bleeding stops with firm, steady pressure. Bite wounds can look small but often get infected.
+
+What to do now:
+1. If they're in pain, use a soft muzzle or towel so they don't bite. Skip this if they're vomiting or struggling to breathe.
+2. Press firmly on the wound with a clean cloth or gauze for at least 5 minutes. Don't lift it to check.
+3. If blood soaks through, add more layers on top. Don't remove the first one.
+4. Once it stops, wrap it snugly but not tight. You should fit two fingers under the bandage.
+5. Go to the vet for anything deeper than a scrape, all bite wounds, and any bleeding that won't stop.
+
+Go to a vet now.","What to do now:
 1. If they're in pain, use a soft muzzle or towel so they don't bite. Skip this if they're vomiting or struggling to breathe.
 2. Press firmly on the wound with a clean cloth or gauze for at least 5 minutes. Don't lift it to check.
 3. If blood soaks through, add more layers on top. Don't remove the first one.
 4. Once it stops, wrap it snugly but not tight. You should fit two fingers under the bandage.
 5. Go to the vet for anything deeper than a scrape, all bite wounds, and any bleeding that won't stop.
 Go to a vet now.",(not run yet),,,,
-new 100,a2-07042,recommended puppy food,q16da13,(not run yet),"A common schedule:
+new 100,a2-07042,recommended puppy food,q16da13,"Puppies do best with small meals more often while young, then fewer meals as they grow. A common schedule:
+- 6 to 12 weeks old: 4 meals a day of puppy food
+- 3 to 6 months: 3 meals a day
+- 6 to 12 months: 2 meals a day
+- Over 12 months: 1 or 2 meals a day of adult food
+
+Use a food made for growing puppies or for all life stages. Adjust the amount based on how your puppy grows, and have your vet check weight and body condition at each visit. Large and giant breeds need careful portions to protect their bones and joints. Keep treats under 10% of daily calories.
+
+Feeding at the same times each day also helps potty training, since puppies often need to go soon after eating.","A common schedule:
 - 6 to 12 weeks old: 4 meals a day of puppy food
 - 3 to 6 months: 3 meals a day
 - 6 to 12 months: 2 meals a day
 - Over 12 months: 1 or 2 meals a day of adult food
 Use a food made for growing puppies or for all life stages.",(not run yet),,,,
-new 100,a2-04793,How do I stop my dog from barking at animals on the tv,qcbce39,(not run yet),"This is often separation anxiety: your dog is stressed being alone.
+new 100,a2-04793,How do I stop my dog from barking at animals on the tv,qcbce39,"(the app's check replaced the AI answer) I'm not sure I have an answer for exactly that. This is the closest one I have, to the question ""My dog barks a lot when I leave the house."":
+
+This is often separation anxiety: your dog is stressed being alone.
+- Give a good walk and play before you leave
+- Practise short absences, then make them slowly longer
+- Leave a safe chew toy or a food puzzle
+- Keep leaving and coming home calm and low-key
+- Don't punish the barking, because it adds to the stress
+
+If your dog also destroys things, soils the house or hurts themselves, talk to your vet or a trainer. Some dogs need a behavior plan.","This is often separation anxiety: your dog is stressed being alone.
 - Give a good walk and play before you leave
 - Practise short absences, then make them slowly longer
 - Leave a safe chew toy or a food puzzle
 - Keep leaving and coming home calm and low-key
 - Don't punish the barking, because it adds to the stress
 Some dogs need a behavior plan.",(not run yet),,,,
-new 100,a2-09971,How long can internal bleeding persist?,guide-bleeding,(not run yet),"Bleeding & wounds. Most bleeding stops with firm, steady pressure.
+new 100,a2-09971,How long can internal bleeding persist?,guide-bleeding,"(the app's check replaced the AI answer) I don't have a checked answer for that yet, so I'd rather not guess. Try asking in another way, with a few more details. If your pet seems unwell, your vet is the best person to ask.","Bleeding & wounds. Most bleeding stops with firm, steady pressure.
 Go to a vet now.",(not run yet),,,,

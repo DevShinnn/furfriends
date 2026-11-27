@@ -28,8 +28,9 @@
      owner's pet that died), stated without doubt or panic: urgent lines are left out, because they're written for a
      living pet (the exception to reply rule 3). If urgent lines were found and left out, and the owner has other pets
      (otherPets), the reply adds one otherPets chat line inviting questions about them (send.js urgentPart).
-   - When another pet is selected ("Bantay died after eating rat poison." in Mochi's chat), urgent lines are kept: the
-     user's decision names the selected pet's death only.
+   - When another pet is selected ("Bantay died after eating rat poison." in Mochi's chat), urgent lines are left out
+     too, and so are the selected pet's profile lines, with the same otherPets line (user's decision 2026-11-28), unless
+     the message names the selected pet ("...Mochi ate some too"): then it's answered for her, urgent lines kept.
    - urgentOnly: a grief message that asks nothing more uses only the urgent lines of what's found (none when
      dropUrgent), and nothing found adds no noAnswer or outOfScope line. A death message always gets a kind reply.
    - A panic word or doubt with the death ("I think he died", "he died, he's not breathing", "Bantay is dead?") is
@@ -202,10 +203,15 @@ export function routeMessage(messages, { pets = [], pet = null } = {}) {
     if (named.length > 1) return route("grief", ["grief", "whichPet"], false, { griefFor });
     // "My dog died after eating chocolate" asks nothing more: "my dog" is the pet that died (an unnamed one: {}).
     const asks = asksMore(text, pets, lost === OWN ? {} : lost);
-    // Left out for the pet the chat is about, when the answer is about it too (not "...Should I worry about Mochi?").
-    const dropUrgent = pet ? isPet(lost, pet) && about?.id === pet.id : !about || about.id === lost.id;
+    // Left out after the death of the pet the chat is about, when the answer is about it too (not "...Should I worry
+    // about Mochi?"). Another pet's death in this chat ("Bantay died after eating rat poison." in Mochi's chat): left
+    // out as well, with the selected pet's profile lines, unless the message names the selected pet ("...Mochi ate some
+    // too") (user's decision 2026-11-28).
+    const otherDeath = pet && !isPet(lost, pet) && lost !== OWN && named.length === 0;
+    const dropUrgent = pet ? (isPet(lost, pet) && about?.id === pet.id) || otherDeath : !about || about.id === lost.id;
     const otherPets = dropUrgent ? pets.filter((p) => p.name && p.id !== lost.id && !dead.has(p.id) && !diedNow.some((d) => d.id === p.id)).map((p) => p.name) : [];
-    return route("grief", ["grief"], true, { griefFor, urgentOnly: !asks, dropUrgent, otherPets });
+    return route("grief", ["grief"], true, { griefFor, urgentOnly: !asks, dropUrgent, otherPets,
+      ...(otherDeath ? { show: { profile: false, vetList: !aboutLost } } : {}) });
   }
   if (saysDied(text, all) && !asksMore(text, pets)) return route("griefOther", ["griefOther"]);
   if (named.length > 1 || (!about && pets.length > 1)) return route("whichPet", ["whichPet"]);
