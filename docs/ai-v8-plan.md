@@ -48,7 +48,7 @@ Work in two phases:
 
 | Part | Comes from | Made by |
 |---|---|---|
-| Pet details ("Mochi is a 4-month-old female cat, not spayed") | Pet profile and health log | App code (template) |
+| Pet details ("Mochi is a 4-month-old female Puspin cat." "She weighs 1.8 kg."; see Decisions 15) | Pet profile and health log | App code (template) |
 | Health facts | Checked library | Search + the model's choice (or the baseline's) |
 | Chat lines (greetings, comfort, clarifying questions) | Approved chat lines written by the team | The model's choice (or code rules in the baseline) |
 | Next step ("Add this to Mochi's vet list?") | Reminders, vet visits, vet list | App code |
@@ -413,3 +413,36 @@ credit for the LoTTE questions and the screening definition: `ai-server/data/a2/
       this adds re-sending last turn's passages first.
     Not built yet (they need the team's work): the animal filter (tags), the baseline sentence picker and its tests
     (final passages), the vet-list next step, and wiring all of it into the chat.
+15. **After reviewing the A5 groundwork** (user's decisions, the same day; branch `v8-a5-groundwork`):
+    - **Spayed/neutered: never said because a record is missing.** "Not spayed" or "not neutered" is never said; the
+      status is said only when the health log has a spay or neuter surgery. The plan's example in "How a reply is
+      built" was changed to lines the template really makes ("Mochi is a 4-month-old female Puspin cat." "She weighs
+      1.8 kg."). Replies never draw conclusions from the profile, so the status only matters as a shown detail. Adding
+      a spayed/neutered field to pet records would be a separate decision, since it changes Supabase.
+    - **Two more chat-line types are approved:** `noAnswer` (reply rule 4's "I don't have a checked answer") and
+      `grief` (for a pet that has died). The team writes at least 3 of each in A4, with no health fact in any line.
+    - **Grief only when the owner says the pet has died** (`saysDied` in `route.js`): "died", "passed away", "was put
+      down", "the vet euthanized him", "namatay". "Dying", "not breathing", "collapsed", "unconscious" and "is he dead?"
+      are panic: a comfort line, and the urgent lines still apply. "Should I put her down?" is a question, not grief.
+      Once the owner has said the pet died, for the rest of the conversation: no chat line that asks how the pet is or
+      wishes it well (each line is marked `afterLoss` in `chatLines.js`, and the team marks its own lines the same way
+      in A4), no profile line and no vet-list offer.
+    - **Follow-ups re-send last turn's passages only for the same pet.** Each answer records its pet (`petId`). If the
+      pet selected now is different, or the answer doesn't say, nothing is re-sent. Once passages are tagged, the
+      animal filter applies to re-sent passages as to search results (`allow` in `passagesToSend`). Tested with an owner
+      who switches from Bantay (dog) to Mochi (cat) after a question answered from a dogs' passage.
+    - **Round trip for the live guard** (`tests/companion.test.js`). Every sentence of all 407 passages (397 + 10
+      splits) passes the guard on its own, as do every chat line and the sample profile lines: 3,030 sentences, no
+      failures. Each passage also passes with its sentences joined by line breaks. Found and fixed on the way:
+      - The splitter broke "Executive Order No. 84" and "Order No. 1, s. 2008" in two (3 passages). It no longer splits
+        after "No.", "s.", "Sec." or "Art." before a number, nor after "e.g.", "i.e.", "vs.", "Dr.". "No." on its own
+        (an answer) is still a sentence.
+      - 21 passages are cut at the word limit when sent (`SOURCE_WORDS`, 160) and end in a partial sentence marked
+        "…". The guard never allows that partial sentence, and the sentences after the cut can't be used at all. Worth
+        knowing for A3: shorter passages lose nothing.
+      - 544 sentences (mostly list items) have no full stop. Joined with spaces, 336 of the 407 passages would fail the
+        guard, because two such sentences read as one. **Replies are joined with line breaks.**
+      - 106 sentences are under 3 words ("Yes.", "No.", list items like "Distemper"). The baseline must not pick a list
+        item without its heading.
+    - **A6 reports every test three ways:** the full set (the go-live bar), clean of v6/v7 training, and clean and not
+      near the library (`cleanIds` and `cleanAndNotNearLibraryIds` in `ai-server/results/near-copies.json`).

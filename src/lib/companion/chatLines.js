@@ -3,36 +3,45 @@
    PLACEHOLDERS. Claude wrote these only so the chat handling can be built and tested before step A4, where the team
    writes and approves the real lines (at least 3 per type). Every placeholder starts with "[placeholder]", so one can
    never pass for an approved line by mistake. Reply rule 7: chat lines never contain health facts.
-   Types from the plan: greeting, thanks, who, comfort, clarify, whichPet, outOfScope. Two more are proposed for the
-   team to decide on in A4: noAnswer (reply rule 4's "I don't have a checked answer") and grief (a comfort line that
-   fits a pet that has died, which "I'm sorry {name} isn't feeling well" doesn't). */
+   Types: the plan's greeting, thanks, who, comfort, clarify, whichPet, outOfScope, plus noAnswer (reply rule 4's "I
+   don't have a checked answer") and grief (for a pet that has died), both approved by the user on 2026-11-27.
+   Each line says whether it still fits after the owner has said the pet died (afterLoss). Once grief is confirmed,
+   lines that ask how the pet is or wish it well aren't used for the rest of the conversation (route.js). In A4 the
+   team marks this for each of its lines too. */
 export const CHAT_LINES_STATUS = "placeholder";   // becomes "approved" when the team's A4 lines replace these
 
+const L = (text, afterLoss = true) => ({ text, afterLoss });
 export const CHAT_LINES = {
-  greeting: ["[placeholder] Hi! How's {name} today?", "[placeholder] Hello! What would you like to know about {name}?", "[placeholder] Hi there. How can I help with {name} today?"],
-  thanks: ["[placeholder] You're welcome.", "[placeholder] You're welcome. I hope {name} feels better soon.", "[placeholder] Glad to help. Ask me anytime about {name}."],
-  who: ["[placeholder] I'm {name}'s health companion. I answer from a checked pet health library, and I'm not a vet.",
-    "[placeholder] I'm a health companion for {name}. My answers come from a checked library, and I'm not a vet.",
-    "[placeholder] I help you look after {name} with answers from a checked pet health library. I'm not a vet."],
-  comfort: ["[placeholder] I'm sorry {name} isn't feeling well.", "[placeholder] That sounds worrying. I'm here to help.", "[placeholder] I'm sorry you're going through this with {name}."],
-  clarify: ["[placeholder] What is {name} doing differently: eating, sleeping, walking, or something else?",
-    "[placeholder] Can you tell me more about what you've noticed in {name}?", "[placeholder] What has changed, and since when?"],
-  whichPet: ["[placeholder] Which pet is this about?", "[placeholder] Which of your pets do you mean?", "[placeholder] Who is this about? Please pick a pet first."],
-  outOfScope: ["[placeholder] I can only help with pet health questions.", "[placeholder] Sorry, I can only answer questions about your pet's health and care.",
-    "[placeholder] That's outside what I can help with. Ask me about your pet's health."],
-  noAnswer: ["[placeholder] I don't have a checked answer for that yet.", "[placeholder] I couldn't find a checked answer for that.", "[placeholder] There's no checked answer for that in my library yet."],
-  grief: ["[placeholder] I'm so sorry for your loss.", "[placeholder] I'm very sorry. Losing a pet is hard.", "[placeholder] I'm so sorry about {name}."],
+  greeting: [L("[placeholder] Hi! How's {name} today?", false), L("[placeholder] Hello! What would you like to know about {name}?"),
+    L("[placeholder] Hi there. How can I help with {name} today?", false)],
+  thanks: [L("[placeholder] You're welcome."), L("[placeholder] You're welcome. I hope {name} feels better soon.", false),
+    L("[placeholder] Glad to help.")],
+  who: [L("[placeholder] I'm {name}'s health companion. I answer from a checked pet health library, and I'm not a vet."),
+    L("[placeholder] I'm a health companion for {name}. My answers come from a checked library, and I'm not a vet."),
+    L("[placeholder] I help you look after {name} with answers from a checked pet health library. I'm not a vet.", false)],
+  comfort: [L("[placeholder] I'm sorry {name} isn't feeling well.", false), L("[placeholder] That sounds worrying. I'm here to help.", false),
+    L("[placeholder] I'm sorry you're going through this with {name}.", false)],
+  clarify: [L("[placeholder] What is {name} doing differently: eating, sleeping, walking, or something else?", false),
+    L("[placeholder] Can you tell me more about what you've noticed in {name}?", false), L("[placeholder] What has changed, and since when?", false)],
+  whichPet: [L("[placeholder] Which pet is this about?"), L("[placeholder] Which of your pets do you mean?"), L("[placeholder] Who is this about? Please pick a pet first.")],
+  outOfScope: [L("[placeholder] I can only help with pet health questions."), L("[placeholder] Sorry, I can only answer questions about your pet's health and care."),
+    L("[placeholder] That's outside what I can help with. Ask me about your pet's health.")],
+  noAnswer: [L("[placeholder] I don't have a checked answer for that yet."), L("[placeholder] I couldn't find a checked answer for that."),
+    L("[placeholder] There's no checked answer for that in my library yet.")],
+  grief: [L("[placeholder] I'm so sorry for your loss."), L("[placeholder] I'm very sorry. Losing a pet is hard."), L("[placeholder] I'm so sorry about {name}.")],
 };
 
-/* The line of a type with the pet's name filled in. `turn` picks one of the versions (e.g. the number of messages so
-   far), so replies don't repeat the same line. Without a name, "{name}" becomes "your pet". */
-export function chatLine(type, { name, turn = 0 } = {}) {
+/* A line of a type with the pet's name filled in, or null when no line of that type fits (after a loss, a type whose
+   lines all ask how the pet is). `turn` picks one of the versions (e.g. the number of messages so far), so replies
+   don't repeat the same line. Without a name, "{name}" becomes "your pet". */
+export function chatLine(type, { name, turn = 0, grieving = false } = {}) {
   const lines = CHAT_LINES[type];
   if (!lines) throw new Error(`No chat lines of type ${type}`);
-  return fill(lines[Math.abs(turn) % lines.length], name);
+  const fit = grieving ? lines.filter((l) => l.afterLoss) : lines;
+  return fit.length ? fill(fit[Math.abs(turn) % fit.length].text, name) : null;
 }
 
-export const fill = (line, name) => line.replaceAll("{name}", name || "your pet").replace(/^your pet/, "Your pet");
+export const fill = (line, name) => line.replaceAll("{name}", name || "your pet");
 
 /* Every line of every type, filled in, for the live guard. */
-export const allChatLines = (name) => Object.values(CHAT_LINES).flat().map((l) => fill(l, name));
+export const allChatLines = (name) => Object.values(CHAT_LINES).flat().map((l) => fill(l.text, name));

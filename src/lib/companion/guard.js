@@ -10,11 +10,13 @@
        chatLines     the approved chat lines with the pet's name filled in (chatLines.js fill)
        profileLines  the profile template lines for this pet (profile.js)
      → { ok, units: [{ text, from: "passage" | "chat" | "profile" | null }], unknown: [text] } */
-import { passageBody, sameUnit, sentencesOf } from "./sentences";
+import { isCutOff, passageBody, sameUnit, sentencesOf } from "./sentences";
 
 export function guardReply(reply, { sources = [], chatLines = [], profileLines = [] } = {}) {
   const allowed = new Map();
-  const add = (texts, from) => texts.forEach((t) => sentencesOf(t).forEach((u) => { if (!allowed.has(sameUnit(u))) allowed.set(sameUnit(u), from); }));
+  // The cut-off end of a passage sent at its word limit ("... " + "…") is never a whole sentence, so it isn't allowed.
+  const add = (texts, from) => texts.forEach((t) => sentencesOf(t).filter((u) => !isCutOff(u))
+    .forEach((u) => { if (!allowed.has(sameUnit(u))) allowed.set(sameUnit(u), from); }));
   add(profileLines, "profile");
   add(chatLines, "chat");
   add(sources.map((s) => passageBody(typeof s === "string" ? s : s.text)), "passage");
