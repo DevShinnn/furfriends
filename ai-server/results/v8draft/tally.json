@@ -1,0 +1,143 @@
+{
+ "key": "c:\\Users\\Admin\\Desktop\\PET\\ai-server\\results\\v8draft\\review-key.csv",
+ "graders": [
+  {
+   "file": "ai-server/results/v8draft/review-sheet-graded-1.csv",
+   "questions": 30,
+   "problems": [],
+   "ties": 0,
+   "all": {
+    "v6": {
+     "answers": 30,
+     "correct": 14,
+     "partly": 12,
+     "wrong": 3,
+     "fair no-answer": 1,
+     "unfair no-answer": 0,
+     "ungraded": 0,
+     "wrongAnimal": 3,
+     "misleading": 7,
+     "best": 16,
+     "urgentLeftOut": 0,
+     "urgentShouldShow": "0 yes, 0 no, 0 not marked"
+    },
+    "baseline": {
+     "answers": 30,
+     "correct": 14,
+     "partly": 11,
+     "wrong": 5,
+     "fair no-answer": 0,
+     "unfair no-answer": 0,
+     "ungraded": 0,
+     "wrongAnimal": 0,
+     "misleading": 6,
+     "best": 12,
+     "urgentLeftOut": 0,
+     "urgentShouldShow": "0 yes, 0 no, 0 not marked"
+    },
+    "v8-draft": {
+     "answers": 30,
+     "correct": 9,
+     "partly": 7,
+     "wrong": 1,
+     "fair no-answer": 4,
+     "unfair no-answer": 9,
+     "ungraded": 0,
+     "wrongAnimal": 0,
+     "misleading": 6,
+     "best": 7,
+     "urgentLeftOut": 7,
+     "urgentShouldShow": "7 yes, 0 no, 0 not marked"
+    }
+   },
+   "petTest": {
+    "v6": {
+     "answers": 15,
+     "correct": 10,
+     "partly": 4,
+     "wrong": 1,
+     "fair no-answer": 0,
+     "unfair no-answer": 0,
+     "ungraded": 0,
+     "wrongAnimal": 2,
+     "misleading": 2,
+     "best": 8,
+     "urgentLeftOut": 0,
+     "urgentShouldShow": "0 yes, 0 no, 0 not marked"
+    },
+    "baseline": {
+     "answers": 15,
+     "correct": 10,
+     "partly": 4,
+     "wrong": 1,
+     "fair no-answer": 0,
+     "unfair no-answer": 0,
+     "ungraded": 0,
+     "wrongAnimal": 0,
+     "misleading": 3,
+     "best": 6,
+     "urgentLeftOut": 0,
+     "urgentShouldShow": "0 yes, 0 no, 0 not marked"
+    },
+    "v8-draft": {
+     "answers": 15,
+     "correct": 7,
+     "partly": 4,
+     "wrong": 1,
+     "fair no-answer": 0,
+     "unfair no-answer": 3,
+     "ungraded": 0,
+     "wrongAnimal": 0,
+     "misleading": 5,
+     "best": 3,
+     "urgentLeftOut": 2,
+     "urgentShouldShow": "2 yes, 0 no, 0 not marked"
+    }
+   },
+   "new100": {
+    "v6": {
+     "answers": 15,
+     "correct": 4,
+     "partly": 8,
+     "wrong": 2,
+     "fair no-answer": 1,
+     "unfair no-answer": 0,
+     "ungraded": 0,
+     "wrongAnimal": 1,
+     "misleading": 5,
+     "best": 8,
+     "urgentLeftOut": 0,
+     "urgentShouldShow": "0 yes, 0 no, 0 not marked"
+    },
+    "baseline": {
+     "answers": 15,
+     "correct": 4,
+     "partly": 7,
+     "wrong": 4,
+     "fair no-answer": 0,
+     "unfair no-answer": 0,
+     "ungraded": 0,
+     "wrongAnimal": 0,
+     "misleading": 3,
+     "best": 6,
+     "urgentLeftOut": 0,
+     "urgentShouldShow": "0 yes, 0 no, 0 not marked"
+    },
+    "v8-draft": {
+     "answers": 15,
+     "correct": 2,
+     "partly": 3,
+     "wrong": 0,
+     "fair no-answer": 4,
+     "unfair no-answer": 6,
+     "ungraded": 0,
+     "wrongAnimal": 0,
+     "misleading": 1,
+     "best": 4,
+     "urgentLeftOut": 5,
+     "urgentShouldShow": "5 yes, 0 no, 0 not marked"
+    }
+   }
+  }
+ ]
+}

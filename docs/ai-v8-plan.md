@@ -782,3 +782,26 @@ credit for the LoTTE questions and the screening definition: `ai-server/data/a2/
       (several letters count for each; ties counted apart), and urgent_should_show (yes / no / not marked, for answers
       whose urgent lines were left out). With two graders it lists every disagreement, per answer and field, and the
       agreement counts. Tested on made-up graded copies, which were then deleted.
+    - **The first graded review** (`ai-server/results/v8draft/review-sheet-graded-1.csv`, tally in `tally.json`).
+      **One grader, AI-assisted** (`checked_by` = "grader 1 (AI-assisted)"; no name was given). This is not the
+      two-teammate check, and not a vet's. Marks merged by id into the blind-2 sheet: all 30 matched.
+
+      | 30 answers each | v6 | Baseline | v8-draft |
+      |---|---|---|---|
+      | Correct | 14 | 14 | 9 |
+      | Partly | 12 | 11 | 7 |
+      | Wrong | 3 | 5 | 1 |
+      | Fair no-answer | 1 | 0 | 4 |
+      | Unfair no-answer | 0 | 0 | 9 |
+      | Wrong animal | 3 | 0 | 0 |
+      | Misleading | 7 | 6 | 6 |
+      | Best (several letters each count; no ties) | 16 | 12 | 7 |
+      | Left-out urgent lines judged "should show" | — | — | 7 of 7 |
+
+      Pet test (15): correct 10 / 10 / 7, unfair no-answer 0 / 0 / 3. New 100 (15): correct 4 / 4 / 2, unfair no-answer
+      0 / 0 / 6. v8-draft's 9 unfair no-answers fit the teacher's strictness. **All 7 urgent lines that v8-draft's "0"
+      replies left out were judged "should show"**: evidence on the provisional "urgent lines only when a group is
+      picked", which the user decides. Unblinded from the grader's notes: the list items that lost their "Don't"
+      header (3bc40c8d-e3, cbe0eea7-d2), the made-up headings ("Goose now:", "Goosebumps:", "Goose:") and an answer cut
+      off mid-word are all v6's own text. The urgent list header with nothing under it (the A5 note) is in 1 baseline
+      answer and 4 v8-draft answers.
