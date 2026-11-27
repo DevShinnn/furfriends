@@ -94,6 +94,12 @@ numbers are in `ai-server/results/v8draft/eval.json`.
 2. **Fix the dangling urgent-header bug:** an urgent list header can be shown without its items ("Go to the vet now
    if he:" with nothing under it).
 3. **Make the teacher less strict and check its labels:** a teammate reads a sample, especially its "0"s.
+   A first try (prompt v2, 28 November) didn't help: on the 40-case development set
+   (`ai-server/data/v8draft/teacher_dev40.jsonl`), "0" on cases with a passage went from 15 to 16 of 29, so the old
+   prompt and labels stay. Next tries, each measured on the same 40: few-shot examples that include a partial
+   answer, and a yes/no question for each group.
+   - **Search fix:** the Tagalog "tenga" (ear) isn't translated for search, so "Kinakamot ng pusa ko ang tenga
+     niya" (a2-00129) never gets the ear-mites passage.
 4. **A3 and A4:** rewrite the passages (including the gap list, such as a dog drinking more water than usual) and write
    the chat lines.
 5. **A two-teammate grading check,** on a freshly shuffled sheet. The review key and the first graded sheet are in

@@ -900,3 +900,18 @@ credit for the LoTTE questions and the screening definition: `ai-server/data/a2/
         teammate checks it, and nothing unchecked enters the library.
       - **`ai-server/colab/teacher_check_4b.ipynb`**: cell 4b alone, with a one-line note on top (user's request:
         cell 4 kept being run by mistake). The generator writes it from the same cell, so the code is identical.
+    - **The teacher check (cell 4b) results** (user's report; the full output is `teacher_v2_40.txt` in Drive, not
+      in the repo): **prompt v2 did not reduce the over-caution.** On the 29 cases with a passage, "0" went from 15 to
+      16. It fixed a2-00057 ("is my cat fat"), broke a2-00124 (a question that exactly matches a library question),
+      and got every near-miss case right. **Decision: keep the first prompt and its labels; no relabeling.**
+      `teacher_prompt_v2.json` stays as a record of what was tried.
+    - **The teacher's fixed development set** (`ai-server/data/v8draft/teacher_dev40.jsonl`; user's decision): these
+      40 cases, for every future prompt try, so each one is measured on the same cases. Each line has the id, which
+      half it came from, its kind (29 with a passage, 7 no-passage, 4 dog breeds asked for a cat), the pet's animal,
+      the number of groups, the question and the first teacher's reply. **No test question is in it:** all 40 are
+      training prompts from the A2 pool, which already left out the test questions and those close to them; checked
+      again: no id is a test id, and no question matches any of the 228 test prompts' questions.
+    - **Next steps added** (user's decision): (1) few-shot examples that include a partial answer, and (2) a prompt
+      that asks yes or no for each group, both measured on the 40-case set against the first teacher's replies.
+      (3) A **search fix**: the Tagalog "tenga" (ear) isn't translated for search, so a2-00129 ("Kinakamot ng pusa
+      ko ang tenga niya") never gets the ear-mites passage.
