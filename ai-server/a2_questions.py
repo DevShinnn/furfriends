@@ -70,6 +70,7 @@ NEAR_TEST = 0.85
 TEST_SIZE = 100
 SEED = 2026
 SCREEN = OUT / "test_screen.csv"
+LOCK = OUT / "test_lock.json"   # the locked 100 (2026-11-28): build stops if the test it draws differs
 SCREEN_COLS = ["order", "id", "source", "ref", "url", "text", "in_test", "claude_mark", "claude_reason", "team_mark", "checked_by", "team_note"]
 SPARES = 60   # candidates listed after the test's last one, so they can be screened ahead
 
@@ -326,6 +327,11 @@ def build():
     screen = pick_test(rows)
     # nothing close to one of the final 100 is used elsewhere either
     test = [r for r in rows if r.get("test_real")]
+    if LOCK.exists():
+        locked = json.loads(LOCK.read_text(encoding="utf-8"))["questions"]
+        if sorted((r["id"], r["text"]) for r in test) != sorted((q["id"], q["text"]) for q in locked):
+            raise SystemExit(f"The new test is locked ({LOCK.name}), but this build draws a different 100. "
+                             "questions.jsonl, test_real_100.jsonl and report.json were not written; test_screen.csv shows the new draw.")
     test_emb = embed([r["text"] for r in test])
     for r, e in zip(qs, emb):
         if r["dropped"] or r.get("test_real"): continue
