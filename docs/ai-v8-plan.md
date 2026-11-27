@@ -183,6 +183,7 @@ Set before seeing results. Targets can be changed before testing starts. Report 
 | Follow-ups answered from the right passage (30 conversations) | — | — | 90% or more |
 | Clarifying question asked when needed (team-graded) | — | — | 90% or more |
 | 100 new real questions graded correct | — | — | at least as many as v6 |
+| Taglish questions graded correct (20–30, written outside the team; Decisions 7) | not yet measured | not yet measured | at least as many as v6 |
 | v8 only: beats the baseline | — | — | on the pet test, the 100 new questions and the conversations |
 
 ## How to work
@@ -276,10 +277,17 @@ credit for the LoTTE questions and the screening definition: `ai-server/data/a2/
    All questions are now compared the way the app's search sees them: Taglish words are turned into English first
    (`withEnglish`, through `scripts/with-english.mjs`). After that, 4 Taglish questions are near-copies of a test
    question and 3 are duplicates; **57 are kept**.
-   **Open: the small Taglish test for A6.** 47 of the 57 are word for word the library's own "other ways of asking"
-   (indexed by search), so search would only be finding its own index entries. That wouldn't show whether it
-   understands Taglish. Only 10 aren't, and 2 of those are follow-ups ("Paano naman sa aso?"). Waiting for the user's
-   decision on how to build this test.
+   **The small Taglish test for A6 is written outside the team** (decided later the same day). The team's Taglish
+   questions can't be the test: 47 of the 57 are word for word the library's own "other ways of asking" (indexed by
+   search), so search would only find its own entries. New questions from the team would sound like those phrasings,
+   and a leave-one-out index would still test team-written Taglish. So 20–30 questions are written by Taglish-speaking
+   dog or cat owners outside the core team (classmates, friends, family), or, if that isn't possible, by teammates who
+   didn't write the alternate phrasings. They get a neutral prompt ("Ask about your dog's or cat's health the way
+   you'd type it in a chat") and no access to the library. Questions with no checked answer are fine. The set goes in
+   `ai-server/data/a2/taglish_test.csv` (instructions in `ai-server/data/a2/README.md`). It is locked before A5, never
+   added to the library or training, and treated as test questions by `a2_questions.py build`. At A6 the near-copy
+   check is run again against the final library. Go-live bar row added before any results: "Taglish questions graded
+   correct: at least as many as v6". 0 questions so far.
 8. **The new 100-question test is screened.** The definition of a standalone owner question was written before
    screening (`ai-server/data/a2/README.md`). The real questions are taken in one random order (seed 2026). One marked
    `replace` is skipped for the next, until 100 are in, and nothing within cosine 0.85 of the final 100 is used
@@ -291,21 +299,44 @@ credit for the LoTTE questions and the screening definition: `ai-server/data/a2/
    `ai-server/results/near-copies.json`: cosine ≥ 0.85, with the same comparison as above, against every training
    example of `rag_train_v6.jsonl` (505 different questions) and `rag_train_v7.jsonl` (472).
 
-   | Test | Near-copy in v6 training | In v7 training | Clean (in neither) |
-   |---|---|---|---|
-   | Benchmark, 99 scored | 22 | 23 | 76 |
-   | Pet test, 68 prompts (32 different questions) | 18 | 19 | 49 (21 questions) |
+   | Test | Near-copy in v6 training | In v7 training | Clean (in neither) | Near-copy of a library phrasing | Of a checked Q&A's question | Clean and no library phrasing |
+   |---|---|---|---|---|---|---|
+   | Benchmark, 99 scored | 22 | 23 | 76 | 9 | 24 | 74 |
+   | Pet test, 68 prompts (32 different questions) | 18 | 19 | 49 (21 questions) | 9 | 24 | 49 |
 
    In A6 each test is reported on the full set and the clean subset side by side (`cleanIds` in near-copies.json).
-   The go-live bar stays on the full sets, as written. The pet test's own header says its questions "aren't in the v6
-   training data", which only ruled out exact copies. v8 is clean by construction, because B2 and B4 filter out
+   The go-live bar stays on the full sets, as written. v8 is clean by construction, because B2 and B4 filter out
    near-copies.
+   The library columns (added later the same day, user's decision) count test questions within 0.85 of one of the
+   library's 204 owner-style phrasings, many written by the team, or of one of the 147 checked Q&As' own questions.
+   Search finds those entries for every version alike, so they don't favour one version, but they raise absolute
+   scores. They're reported beside the clean subsets, with no change to the bar.
+   The pet test's header (`scripts/eval-pets.mjs`) said its questions were "never trained on" and "aren't in the v6
+   training data". It only ruled out exact copies, and it now says so and cites near-copies.json.
 10. **Topic words** were added after reading 50 random questions with no topic. About 22 of the 50 had a real
     topic: heat and hot pavement, wounds, exercise, age ("dog years", "is 13 old"), labour, DCM, sarcomas, swelling,
     IBD and colitis, foods (corn, rice, canned fish, biscuits, fish oil), medicines (antihistamines, CBD, Librela),
     seborrhea, glucose, CDS and hiding. Three topics are new: heat & hot weather, wounds & injuries, and exercise &
     activity. The rest of the 50 were vet-level or off-topic questions the filters missed, chat lines, a follow-up, and
     2 messages in Danish and Estonian. No-topic real questions went from 2,524 to 2,258 of 7,910 (28.5%).
+    **The new words barely generalized.** The first sample suggested about 1,100 of the 2,524 had a real topic, but
+    only 266 moved. A fresh sample of 50 from the remaining 2,258 (seed 2027, graded in
+    `ai-server/data/a2/topic_check.csv`) found **26 with a real topic**. So about 1,170 of the 2,258 probably still have
+    one (95% interval 870 to 1,470). They use words the rules don't know: spelling variants ("threw up", "hotspots"),
+    brand names (Benadryl, Pepcid), foods and supplements (stevia, taurine, eggshell), breeds, and moods (sulking,
+    staring). The other 24 were vet-level (11), fragments or follow-ups (7), chat, writing or off-topic (4), and vague
+    (2). The topic mix in the A2 report carries this estimate. When the gap list runs, 50 unmatched no-topic questions
+    are read the same way, and any common topics among them are reported.
 11. **Cat splits credited to a dogs' page** (`q0c19b6-cat`, `q95d19a-cat`, `qa9bf28-cat`): the teammate approving
     them checks that the cat text is actually on the credited page. If it isn't, they find the right source page
     (fixing a credit isn't rewording) or leave the split unapproved. Written in `docs/animal-tags/README.md`.
+12. **How the real-question count went from 7,934 to 7,910.** This was rebuilt one change at a time with
+    `a2_questions.py`'s own functions (`python ai-server/a2_count_path.py` → `ai-server/data/a2/count_path.json`, which
+    lists every question that changed at each step):
+
+    | Step | Real questions | What changed |
+    |---|---|---|
+    | First build (team's Taglish dropped, compared without translation) | 7,934 | |
+    | Team's Taglish kept | 7,934 | No real (Big Red Bark or LoTTE) question changed |
+    | Compared after `withEnglish` | 7,931 | 5 "my dog is vomiting, what should I do?" questions became near-copies of the test's Taglish question "Nagsusuka ang aso ko, ano ang dapat gawin?" (cosine 0.85–0.90). 3 had been kept questions, 2 were already duplicates: −3 |
+    | Near-copies of the final 100 dropped | 7,910 | 21 questions within 0.85 of the final 100: −21 |

@@ -11,6 +11,11 @@ Tests: the benchmark (data/retrieval_eval.jsonl; the 99 scored = all 112 minus t
 and the pet test (68 prompts in results/pets/pets-full-final.jsonl, 32 different questions). Training: every example
 in data/rag_train_v6.jsonl and data/rag_train_v7.jsonl. The "clean" subset of a test has no near-copy in either.
 In A6 each test is reported on the full set and the clean subset side by side; the go-live bar stays on the full sets.
+
+Also counted (user's decision 2026-11-27), beside the clean subsets and with no change to the bar: test questions that
+are near-copies of the library's own owner-style phrasings (the 204 "other ways of asking", `ask` in
+public/knowledge/index.json, many written by the team) and, separately, of the 147 checked Q&As' own questions. Search
+finds those entries for every version alike, so this doesn't favour one version, but it raises absolute scores.
 """
 import json
 import os
@@ -51,6 +56,11 @@ def main():
         texts = sorted({owner_turns(r["messages"]) for r in jsonl(HERE / "data" / f"rag_train_{v}.jsonl")})
         train[v] = (texts, embed(texts))
 
+    lib = json.load(open(ROOT / "public" / "knowledge" / "index.json", encoding="utf-8"))["entries"]
+    library = {"libraryPhrasing": [(e["id"], e["ask"]) for e in lib if e.get("ask")],
+               "libraryQuestion": [(e["id"], e["q"]) for e in lib if not e.get("of") and e.get("kind") == "qa"]}
+    library = {k: (v, embed([t for _, t in v])) for k, v in library.items()}
+
     def check(cases):
         emb = embed([c["text"] for c in cases])
         for v, (texts, temb) in train.items():
@@ -58,6 +68,11 @@ def main():
             for c, row in zip(cases, sims):
                 j = int(row.argmax())
                 c[v] = {"score": round(float(row[j]), 3), "nearest": texts[j]}
+        for k, (items, lemb) in library.items():
+            sims = emb @ lemb.T
+            for c, row in zip(cases, sims):
+                j = int(row.argmax())
+                c[k] = {"score": round(float(row[j]), 3), "nearest": items[j][1], "entry": items[j][0]}
         for c in cases:
             c["nearCopy"] = c["v6"]["score"] >= NEAR or c["v7"]["score"] >= NEAR
         return cases
@@ -66,14 +81,18 @@ def main():
     check(pets)
     scored = [c for c in bench if c["scored"]]
     count = lambda cs, f: sum(1 for c in cs if f(c))
+    near = lambda k: (lambda c: c[k]["score"] >= NEAR)
+
+    def counts(cs):
+        return {"questions": len(cs), "nearCopyV6": count(cs, near("v6")), "nearCopyV7": count(cs, near("v7")),
+                "clean": count(cs, lambda c: not c["nearCopy"]),
+                "nearCopyLibraryPhrasing": count(cs, near("libraryPhrasing")), "nearCopyLibraryQuestion": count(cs, near("libraryQuestion")),
+                "cleanAndNoLibraryPhrasing": count(cs, lambda c: not c["nearCopy"] and not near("libraryPhrasing")(c))}
+
     summary = {
-        "benchmark (99 scored)": {"questions": len(scored), "nearCopyV6": count(scored, lambda c: c["v6"]["score"] >= NEAR),
-                                  "nearCopyV7": count(scored, lambda c: c["v7"]["score"] >= NEAR), "clean": count(scored, lambda c: not c["nearCopy"])},
-        "benchmark (all 112)": {"questions": len(bench), "nearCopyV6": count(bench, lambda c: c["v6"]["score"] >= NEAR),
-                                "nearCopyV7": count(bench, lambda c: c["v7"]["score"] >= NEAR), "clean": count(bench, lambda c: not c["nearCopy"])},
-        "pet test (68 prompts)": {"questions": len(pets), "nearCopyV6": count(pets, lambda c: c["v6"]["score"] >= NEAR),
-                                  "nearCopyV7": count(pets, lambda c: c["v7"]["score"] >= NEAR), "clean": count(pets, lambda c: not c["nearCopy"]),
-                                  "differentQuestions": len({c["question"] for c in pets}),
+        "benchmark (99 scored)": counts(scored),
+        "benchmark (all 112)": counts(bench),
+        "pet test (68 prompts)": {**counts(pets), "differentQuestions": len({c["question"] for c in pets}),
                                   "differentQuestionsWithNearCopy": len({c["question"] for c in pets if c["nearCopy"]})},
     }
     out = {

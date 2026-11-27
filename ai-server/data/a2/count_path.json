@@ -1,0 +1,180 @@
+[
+ {
+  "step": "first build: team's Taglish dropped, compared without translation",
+  "realQuestions": 7934,
+  "changedRealRows": []
+ },
+ {
+  "step": "+ team's Taglish kept",
+  "realQuestions": 7934,
+  "changedRealRows": []
+ },
+ {
+  "step": "+ compared after withEnglish",
+  "realQuestions": 7931,
+  "changedRealRows": [
+   {
+    "id": "a2-01324",
+    "text": "My dog is vomiting. What should I do?",
+    "before": "question",
+    "after": "close to a test question"
+   },
+   {
+    "id": "a2-01461",
+    "text": "My dog is vomiting.WHat do i do?",
+    "before": "duplicate",
+    "after": "close to a test question"
+   },
+   {
+    "id": "a2-03353",
+    "text": "my dog is vomiting. Can you help me?",
+    "before": "question",
+    "after": "close to a test question"
+   },
+   {
+    "id": "a2-08175",
+    "text": "My dog is vomiting, what can I do?",
+    "before": "duplicate",
+    "after": "close to a test question"
+   },
+   {
+    "id": "a2-10464",
+    "text": "My dog is vomiting what can i do at home to help",
+    "before": "question",
+    "after": "close to a test question"
+   }
+  ]
+ },
+ {
+  "step": "+ near-copies of the final 100 dropped",
+  "realQuestions": 7910,
+  "changedRealRows": [
+   {
+    "id": "a2-01283",
+    "text": "My dog has this big hot spot or I assume its a hot spot what can I do how soon can I get seen",
+    "before": "question",
+    "after": "close to the new test"
+   },
+   {
+    "id": "a2-01649",
+    "text": "will a malignant tumor on adrenal gland respond to standard meds used to treat cushings",
+    "before": "question",
+    "after": "close to the new test"
+   },
+   {
+    "id": "a2-01893",
+    "text": "When a tumor in dogs nasal cavity begins to press on brain which part is it",
+    "before": "question",
+    "after": "close to the new test"
+   },
+   {
+    "id": "a2-02208",
+    "text": "what should i feed my puppy",
+    "before": "question",
+    "after": "close to the new test"
+   },
+   {
+    "id": "a2-02244",
+    "text": "My dog is not barking",
+    "before": "question",
+    "after": "close to the new test"
+   },
+   {
+    "id": "a2-02823",
+    "text": "Is melanoma treatable for dogs",
+    "before": "question",
+    "after": "close to the new test"
+   },
+   {
+    "id": "a2-03365",
+    "text": "diet for chronic canine pancreatitis",
+    "before": "question",
+    "after": "close to the new test"
+   },
+   {
+    "id": "a2-03924",
+    "text": "Cancerous mass on gsd spleen",
+    "before": "question",
+    "after": "close to the new test"
+   },
+   {
+    "id": "a2-04449",
+    "text": "Heart Murmur in dogs",
+    "before": "question",
+    "after": "close to the new test"
+   },
+   {
+    "id": "a2-05131",
+    "text": "What is the best diet for a dog with pancreatitis?",
+    "before": "question",
+    "after": "close to the new test"
+   },
+   {
+    "id": "a2-05380",
+    "text": "My black 1 year old female lab chews on her legs and scratches her stomach. How can I help her be comfortable?",
+    "before": "question",
+    "after": "close to the new test"
+   },
+   {
+    "id": "a2-05943",
+    "text": "How do you know if your dog has Lyme disease",
+    "before": "question",
+    "after": "close to the new test"
+   },
+   {
+    "id": "a2-05958",
+    "text": "Dog has hot spots",
+    "before": "question",
+    "after": "close to the new test"
+   },
+   {
+    "id": "a2-06157",
+    "text": "Are probiotics effective for canine intestinal health",
+    "before": "question",
+    "after": "close to the new test"
+   },
+   {
+    "id": "a2-06703",
+    "text": "My dog had diarrhea yesterday and now has a sense of urgency but straining to poop small thin poops or nothing at all. What can I do to help him",
+    "before": "question",
+    "after": "close to the new test"
+   },
+   {
+    "id": "a2-09017",
+    "text": "My dog has had an on and off but persistent cough. What is a good remedy",
+    "before": "question",
+    "after": "close to the new test"
+   },
+   {
+    "id": "a2-09348",
+    "text": "How do you treat canine hot spot",
+    "before": "question",
+    "after": "close to the new test"
+   },
+   {
+    "id": "a2-10895",
+    "text": "Do all dogs have giardia?",
+    "before": "question",
+    "after": "close to the new test"
+   },
+   {
+    "id": "a2-11243",
+    "text": "why does my dog keep barking me at me",
+    "before": "question",
+    "after": "close to the new test"
+   },
+   {
+    "id": "a2-11363",
+    "text": "What medications do vets have to treat dogs with foca; seizures?",
+    "before": "question",
+    "after": "close to the new test"
+   },
+   {
+    "id": "a2-11727",
+    "text": "My dog is coughing what should I do?",
+    "before": "question",
+    "after": "close to the new test"
+   }
+  ]
+ }
+]

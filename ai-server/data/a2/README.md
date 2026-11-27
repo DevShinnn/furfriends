@@ -64,5 +64,43 @@ request`, `chat`, `other animal`, `not English`, `unclear`.
 5. `report.json` (`newTestScreening`) counts how many were replaced and why. **Screening is finished before any version
    answers the test.**
 
-Note for the thesis: almost all of the test comes from Big Red Bark, because LoTTE has only 72 pet questions left after
-filtering (Big Red Bark has 7,844).
+Note for the thesis: all 100 questions come from Big Red Bark, because LoTTE has only 72 pet questions left after
+filtering.
+
+## The Taglish test (for A6)
+
+This is a small test of whether search understands Taglish (user's decision, 2026-11-27). The team's own Taglish
+questions can't be used: 47 of the 57 kept are word for word in the library already, as its "other ways of asking".
+New questions from the people who wrote those phrasings would sound like them and make search look better than it is.
+
+**Who writes the questions:** Taglish-speaking dog or cat owners **outside the core team** (classmates, friends,
+family). If that isn't possible, teammates who did **not** write the library's alternate phrasings.
+
+**What the writers get:** only this prompt, with no access to the library or the app's answers:
+
+> Ask about your dog's or cat's health the way you'd type it in a chat.
+
+Some questions will have no checked answer. That's fine: it tests the "I don't have a checked answer" reply too.
+
+**How many:** 20 to 30. That's enough to show whether search handles Taglish at all, but not small differences.
+
+**Where they go:** `taglish_test.csv`, one question per row, exactly as written (no spelling fixes):
+
+| Column | What to fill in |
+|---|---|
+| `id` | `tl01`, `tl02`, ... |
+| `question` | The question, word for word |
+| `writer` | A code per writer (`W1`, `W2`, ...), not a name |
+| `writer_group` | `outside team`, or `teammate (did not write phrasings)` |
+| `date` | The day it was written |
+
+**Rules:**
+- **Lock the set before A5:** no questions added or changed after that. Write the date it was locked here.
+- **Never add these questions** to the library (not as "other ways of asking" either) or to any training data.
+  `a2_questions.py build` treats them as test questions, so nothing close to them is used elsewhere.
+- **At A6,** run the near-copy check again against the final library (A3 adds new phrasings), and report any question
+  that has become a near-copy.
+- The team grades the answers. v6 is scored on the same questions, since its search turns Taglish into English the
+  same way.
+
+Locked: *not yet* (0 questions so far).

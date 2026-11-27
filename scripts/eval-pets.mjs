@@ -1,4 +1,5 @@
-/* Pet-profile test: how a model answers about an owner's own pet, on pets and questions it was never trained on.
+/* Pet-profile test: how a model answers about an owner's own pet, on pets it was never trained on and questions that
+   aren't word for word in its training data (near-copies are not ruled out: see "Questions" below).
 
      npm run eval:pets -- --prompts ai-server/results/pets          → pets-full.jsonl and pets-basic.jsonl there
      cd ai-server && python answer_prompts.py --prompts results/pets/pets-full.jsonl --out results/pets/answers-v6.jsonl --model exports/furfriends-rag-v6
@@ -8,7 +9,10 @@
 
    Pets: the "eval" pets in ai-server/data/training_pets.json (1 in 5 of the training account's pets, never trained
    on; made up, SIMULATED). Questions: the single-question cases of the evaluation sets (retrieval_eval, heldout_eval,
-   sprint_eval) that aren't in the v6 training data, fitted to the pet's species and age. Each pet gets one question
+   sprint_eval) that aren't word for word in the v6 training data, fitted to the pet's species and age. Only exact
+   copies were ruled out: near-copies were not (checked 2026-11-27, cosine ≥ 0.85 on the app's search model: 18 of the
+   68 prompts have a near-copy in v6's training questions and 19 in v7's, e.g. "My dog is having a seizure" ~ "my dog
+   is having a seizure right now what do i do"; ai-server/results/near-copies.json). Each pet gets one question
    its records are about (the app adds notes from them) and one that isn't, if the app would ask the model.
    The prompts are the app's own (search, planAnswer, chatMessages): "full" is the whole profile (rag-v6 on),
    "basic" what earlier models get (knowsProfiles in src/lib/prompt.js).

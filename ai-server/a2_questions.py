@@ -266,6 +266,10 @@ def test_questions():
         qs += [m["content"] for m in r["messages"] if m["role"] == "user"]
     for r in (json.loads(l) for l in open(HERE / "results" / "pets" / "pets-full-final.jsonl", encoding="utf-8")):
         qs.append(next(m["content"] for m in reversed(r["messages"]) if m["role"] == "user"))
+    taglish = OUT / "taglish_test.csv"   # the Taglish test, written outside the team (data/a2/README.md)
+    if taglish.exists():
+        with open(taglish, encoding="utf-8-sig", newline="") as f:
+            qs += [r["question"] for r in csv.DictReader(f) if r.get("question", "").strip()]
     return sorted(set(" ".join(q.split()) for q in qs))
 
 
