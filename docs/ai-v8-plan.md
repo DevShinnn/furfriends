@@ -746,3 +746,33 @@ credit for the LoTTE questions and the screening definition: `ai-server/data/a2/
       - *Limit:* the app's evidence check let through answers with words that are in no passage ("Goose now:",
         "Goosebumps:"), so "not backed by a passage" undercounts. It's reported as a limit of that count. The
         baseline's and v8-draft's replies also pass the live guard, which allows only whole library sentences.
+    - **Results** (`ai-server/results/v8draft/eval.json`; every subset is there too). Full sets, as counts:
+
+      | Benchmark (99 scored) | v6 | Baseline | v8-draft |
+      |---|---|---|---|
+      | Answers shown | 58 | 53 | 34 |
+      | Shown on questions it can answer (66) | 56 | 50 | 34 |
+      | Shown on questions it can't answer (33) | 2 | 1 | 0 |
+      | Copy test: 90%+ of a passage | 48 of 58 | 5 of 53 | 8 of 34 |
+      | Not backed by a passage (undercounts, see the limit above) | 0 | 0 | 0 |
+      | Wrong credits | 4 | 16 | 6 |
+      | Wrong animal | 1 | 0 | 0 |
+      | "0" replies that left out urgent lines | n/a | 3 | 11 |
+
+      | Pet test (68) | v6 | Baseline | v8-draft |
+      |---|---|---|---|
+      | Answers shown | 66 | 67 | 46 |
+      | Passed | 66 | 66 | 45 |
+      | Copy test | 54 of 66 | 1 of 67 | 8 of 46 |
+      | Wrong credits | 9 | 30 | 6 |
+      | Wrong animal | 2 | 0 | 0 |
+      | "0" replies that left out urgent lines | n/a | 0 | 13 |
+
+      Clean subsets: the same pattern (benchmark clean 76: shown on answerable 34 / 33 / 20 of 43; clean and not near
+      the library 69: 29 / 26 / 15 of 36; pet test clean 49: passed 47 / 47 / 33; clean and not near the library 40:
+      38 / 38 / 25). No unusable v8-draft replies; every baseline and v8-draft reply passes the live guard. v8-draft
+      says "0" far more often than the others, as the teacher did (36% on prompts with a passage). Against the go-live
+      bar (set before the results): the copy test (under 40%), not backed (0) and wrong animal (0, under draft tags) are
+      met by both; the pet test (66 or more) only by the baseline; answers shown on answerable questions (84.8% or more)
+      and wrong credits (4 or fewer) by neither. These are draft numbers: draft tags, the teacher not graded, and the
+      30-question review not yet done. Nothing goes live; the user decides what's next.

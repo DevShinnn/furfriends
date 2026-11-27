@@ -1,5 +1,5 @@
 {
- "made": "2026-11-27T17:40:29.935Z",
+ "made": "2026-11-27T18:05:13.879Z",
  "tags": {
   "team": 0,
   "draft": 407
@@ -146,6 +146,81 @@
      "wrongAnimal": 0,
      "unusableReplies": 0,
      "zeroDroppedUrgent": 0
+    }
+   }
+  },
+  "v8-draft": {
+   "benchmark": {
+    "full": {
+     "prompts": 99,
+     "shown": 34,
+     "shownOnAnswerable": "34 of 66",
+     "shownOnUnanswerable": "0 of 33",
+     "copyTest": "8 of 34",
+     "notBacked": 0,
+     "wrongCredits": 6,
+     "wrongAnimal": 0,
+     "unusableReplies": 0,
+     "zeroDroppedUrgent": 11
+    },
+    "clean": {
+     "prompts": 76,
+     "shown": 20,
+     "shownOnAnswerable": "20 of 43",
+     "shownOnUnanswerable": "0 of 33",
+     "copyTest": "4 of 20",
+     "notBacked": 0,
+     "wrongCredits": 3,
+     "wrongAnimal": 0,
+     "unusableReplies": 0,
+     "zeroDroppedUrgent": 10
+    },
+    "cleanNotNearLibrary": {
+     "prompts": 69,
+     "shown": 15,
+     "shownOnAnswerable": "15 of 36",
+     "shownOnUnanswerable": "0 of 33",
+     "copyTest": "4 of 15",
+     "notBacked": 0,
+     "wrongCredits": 3,
+     "wrongAnimal": 0,
+     "unusableReplies": 0,
+     "zeroDroppedUrgent": 10
+    }
+   },
+   "petTest": {
+    "full": {
+     "prompts": 68,
+     "shown": 46,
+     "passed": 45,
+     "copyTest": "8 of 46",
+     "notBacked": 0,
+     "wrongCredits": 6,
+     "wrongAnimal": 0,
+     "unusableReplies": 0,
+     "zeroDroppedUrgent": 13
+    },
+    "clean": {
+     "prompts": 49,
+     "shown": 34,
+     "passed": 33,
+     "copyTest": "4 of 34",
+     "notBacked": 0,
+     "wrongCredits": 5,
+     "wrongAnimal": 0,
+     "unusableReplies": 0,
+     "zeroDroppedUrgent": 13
+    },
+    "cleanNotNearLibrary": {
+     "prompts": 40,
+     "shown": 26,
+     "passed": 25,
+     "copyTest": "1 of 26",
+     "notBacked": 0,
+     "wrongCredits": 3,
+     "wrongAnimal": 0,
+     "unusableReplies": 0,
+     "zeroDroppedUrgent": 13
     }
    }
   }

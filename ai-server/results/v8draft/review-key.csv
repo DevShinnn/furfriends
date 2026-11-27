@@ -1,31 +1,31 @@
 ﻿id,A,B,C,passages_sent_baseline_and_v8
-bd80159c-a1,baseline,v8-draft,v6,q0e1e08
-7d02b594-r08,v8-draft,v6,baseline,q16da13
-3bc40c8d-e3,baseline,v6,v8-draft,guide-accident
-cbe0eea7-v2,v8-draft,baseline,v6,qb27a0e q8ca789
-cbe0eea7-d2,baseline,v8-draft,v6,guide-poisoning qbd3158
-d0dc606a-t02,v6,v8-draft,baseline,q0ca850 gov-114
-feda7c26-y1,v6,v8-draft,baseline,guide-vomiting q881818
-feda7c26-y3,baseline,v8-draft,v6,q440e51 q163a45
-5a054b20-y2,baseline,v8-draft,v6,qce12f1
-5a054b20-n1,baseline,v8-draft,v6,q911e89 qc01447
-52c24297-y1,v8-draft,baseline,v6,guide-vomiting q881818
-52c24297-y3,v6,v8-draft,baseline,q440e51 q163a45
-9a1285b3-y1,baseline,v6,v8-draft,guide-vomiting q881818
-9a1285b3-y3,v8-draft,v6,baseline,q440e51 q163a45
-3d09f4e4-H19,baseline,v6,v8-draft,q8ca789 gov-84
-a2-11145,v8-draft,v6,baseline,guide-bleeding q2d422a
-a2-11423,baseline,v8-draft,v6,guide-accident
-a2-10077,v6,v8-draft,baseline,breed-golden-retriever
-a2-10402,baseline,v8-draft,v6,guide-vomiting q394ce7
-a2-12250,v6,baseline,v8-draft,q16da13
-a2-12474,v8-draft,v6,baseline,q0e1e08
-a2-01108,v8-draft,v6,baseline,guide-vomiting
-a2-01748,baseline,v6,v8-draft,q028111
-a2-01896,v6,baseline,v8-draft,gov-112
-a2-03057,baseline,v8-draft,v6,guide-vomiting
-a2-03793,v6,baseline,v8-draft,guide-vomiting
-a2-07747,v6,v8-draft,baseline,guide-bleeding
-a2-07042,baseline,v8-draft,v6,q16da13
-a2-04793,baseline,v8-draft,v6,qcbce39
-a2-09971,v8-draft,v6,baseline,guide-bleeding
+bd80159c-a1,baseline,v6,v8-draft,q0e1e08
+7d02b594-r08,v6,v8-draft,baseline,q16da13
+3bc40c8d-e3,baseline,v8-draft,v6,guide-accident
+cbe0eea7-v2,v8-draft,v6,baseline,qb27a0e q8ca789
+cbe0eea7-d2,baseline,v6,v8-draft,guide-poisoning qbd3158
+d0dc606a-t02,baseline,v6,v8-draft,q0ca850 gov-114
+feda7c26-y1,v6,baseline,v8-draft,guide-vomiting q881818
+feda7c26-y3,v8-draft,v6,baseline,q440e51 q163a45
+5a054b20-y2,v8-draft,v6,baseline,qce12f1
+5a054b20-n1,v6,baseline,v8-draft,q911e89 qc01447
+52c24297-y1,v6,baseline,v8-draft,guide-vomiting q881818
+52c24297-y3,v8-draft,v6,baseline,q440e51 q163a45
+9a1285b3-y1,v6,v8-draft,baseline,guide-vomiting q881818
+9a1285b3-y3,v8-draft,baseline,v6,q440e51 q163a45
+3d09f4e4-H19,v8-draft,baseline,v6,q8ca789 gov-84
+a2-11145,v6,v8-draft,baseline,guide-bleeding q2d422a
+a2-11423,v8-draft,v6,baseline,guide-accident
+a2-10077,v8-draft,v6,baseline,breed-golden-retriever
+a2-10402,v8-draft,v6,baseline,guide-vomiting q394ce7
+a2-12250,v8-draft,baseline,v6,q16da13
+a2-12474,baseline,v8-draft,v6,q0e1e08
+a2-01108,v8-draft,baseline,v6,guide-vomiting
+a2-01748,v6,v8-draft,baseline,q028111
+a2-01896,v8-draft,baseline,v6,gov-112
+a2-03057,v6,baseline,v8-draft,guide-vomiting
+a2-03793,v8-draft,baseline,v6,guide-vomiting
+a2-07747,v6,baseline,v8-draft,guide-bleeding
+a2-07042,v6,baseline,v8-draft,q16da13
+a2-04793,baseline,v6,v8-draft,qcbce39
+a2-09971,v8-draft,baseline,v6,guide-bleeding
