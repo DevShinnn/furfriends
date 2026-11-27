@@ -10,13 +10,17 @@
    The live app (v6) keeps prompt.js sourcesFor as it is: v6 was trained on that format. v8's training data must be
    built with modelSource (ai-server/prompting.py has to match it in phase B).
 
-   Urgent sentences (reply rule 3, "matched by a keyword list"): URGENT below. */
+   Urgent sentences (reply rule 3, "matched by a keyword list"): URGENT below, until the team has confirmed each
+   sentence on docs/urgent-lines/urgent-lines.csv (user's decision 2026-11-27). `node scripts/urgent-lines.mjs` copies
+   the confirmed marks (a yes/no and a name) into urgentMarks.json; a confirmed mark wins over the keywords, both ways.
+   A sentence with no confirmed mark keeps the keyword rule. */
 import { SOURCE_WORDS, sourceOf } from "../prompt";
 import { passageUnits } from "./sentences";
 import { passageLines } from "./reply";
+import URGENT_MARKS from "./urgentMarks.json";
 
 export const URGENT = /\b(vet now|clinic now|hospital now|go now|now if|right away|immediately|straight away|emergency|24-hour|urgent(ly)?|as soon as (possible|you can)|can be fatal|life-threatening|within (an hour|a few hours|hours|24 hours|a day))\b/i;
-export const isUrgent = (text) => URGENT.test(text);
+export const isUrgent = (text, marks = URGENT_MARKS) => (Object.hasOwn(marks, text) ? marks[text] : URGENT.test(text));
 
 const words = (t) => (t.match(/\S+/g) || []).length;
 
@@ -39,4 +43,17 @@ export function modelSource(entry, maxWords = SOURCE_WORDS) {
   const urgent = units.filter((u) => u.i > last && isUrgent(u.text)).map((u) => u.i);
   const text = q + passageLines(units, [...keep, ...urgent], { blocks: true }).join("\n");
   return { ...s, text, cut: { sentencesKept: keep.length, sentences: units.length, urgentAdded: urgent } };
+}
+
+/* The urgent lines of the passages found, for a reply (reply rule 3), with what they need (a list item's header).
+   After the death of the pet the chat is about (route.js dropUrgent) they're left out, because they're written for a
+   living pet (the rule's exception, user's decision 2026-11-27). If any were left out and the owner has other pets,
+   the reply adds one otherPets chat line.
+     urgentPart(texts, { dropUrgent, otherPets }) → { passages: [{ text, picks }], dropped, chat } */
+export function urgentPart(texts, { dropUrgent = false, otherPets = [] } = {}) {
+  const found = texts.map((text) => ({ text, picks: passageUnits(text).filter((u) => isUrgent(u.text)).map((u) => u.i) }))
+    .filter((p) => p.picks.length);
+  if (!dropUrgent) return { passages: found, dropped: 0, chat: [] };
+  const dropped = found.reduce((n, p) => n + p.picks.length, 0);
+  return { passages: [], dropped, chat: dropped && otherPets.length ? ["otherPets"] : [] };
 }

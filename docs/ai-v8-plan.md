@@ -61,6 +61,9 @@ The app sends only passages about the pet's animal (or all pets).
    template.
 2. Use only passages about the pet's animal, or about all pets.
 3. Urgent lines ("call your vet now") always stay. This rule beats every other rule.
+   *Exception (added 2026-11-27, Decisions 18):* when the owner says the pet the chat is about has died, with no
+   panic word and no doubt, its urgent lines are left out, because they're written for a living pet. A panic word or
+   doubt ("I think he died", "he's not breathing", "is he dead?") is treated as panic, and the urgent lines stay.
 4. If no passage covers a health question, say "I don't have a checked answer" and offer to add it to the
    pet's vet list.
 5. Pet details come only from the profile and health log. Say nothing about missing details.
@@ -88,6 +91,7 @@ The team writes these in step A4, with **at least 3 versions per type** so repli
 | No checked answer *(added, Decisions 15)* | "I don't have a checked answer for that yet." |
 | Grief: one of the owner's pets died *(added, Decisions 15)* | "I'm so sorry about {name}." |
 | Grief: another animal died, no `{name}` *(added, Decisions 17)* | "I'm so sorry to hear that." |
+| Other pets, after a death when urgent lines are left out; `{others}` is their names *(added, Decisions 18)* | "If you'd like to ask anything about {others}, I'm here." |
 
 Where the team writes them: `docs/chat-lines/chat-lines.csv`, as explained in `docs/team-tasks.md` (task 5).
 
@@ -100,9 +104,11 @@ Where the team writes them: `docs/chat-lines/chat-lines.csv`, as explained in `d
 | "hi", "thanks", "who are you?" | Approved chat line with the pet's name |
 | A vague worry ("she's acting weird") | Approved clarifying question |
 | Grief or panic | Approved comfort line, plus urgent lines if a passage applies |
-| One of the owner's pets died, the selected one or another by name *(Decisions 15–17)* | Grief line with that pet's name, plus urgent lines if a passage applies. Grief mode in that pet's chat |
+| One of the owner's pets died, the selected one or another by name *(Decisions 15–18)* | Grief line with that pet's name. Grief mode in that pet's chat. For the selected pet, urgent lines are left out (rule 3's exception), and if any were, one line inviting questions about the owner's other pets |
+| A death said with doubt or a panic word ("I think he died", "he's not breathing") *(Decisions 18)* | Treated as panic: comfort line plus urgent lines. No grief mode |
 | Another animal died and nothing is asked *(Decisions 17)* | A kind grief line that names no pet. Never the out-of-scope or "no checked answer" line |
 | Owner has several pets | Uses the pet selected in the chat. If none is selected, asks which pet (after a death message is handled) |
+| The question names another of the owner's pets ("Should I worry about Mochi?", "Mochi has fleas" in Bantay's chat) *(Decisions 18)* | Answers for that pet: its animal filter, profile line and vet list. Two pets named: asks which pet |
 
 Send the model only the last 1–2 turns, a one- or two-line profile summary, and only the log entries that
 matter for the question. Shorter input means faster replies on Vercel's free CPU.
@@ -114,7 +120,9 @@ profile template, show the fallback instead.
 
 - Every sentence is found word for word in a sent passage, the approved chat lines, or the profile template.
 - Every passage used matches the pet's animal, or is for all pets.
-- Urgent lines in a sent passage (matched by a keyword list) are included.
+- Urgent lines in a sent passage (matched by a keyword list) are included. *(Decisions 18:* the team's confirmed marks
+  replace the keywords once `docs/urgent-lines/urgent-lines.csv` is checked; left out after the death of the pet the
+  chat is about.)
 - Every pet detail exists in the profile.
 - Credits point to the right passage.
 - In follow-ups, the passage used was re-sent from the last turn or found by the combined search.
@@ -558,3 +566,40 @@ credit for the LoTTE questions and the screening definition: `ai-server/data/a2/
     - **Team tasks:** `docs/team-tasks.md` lists the five tasks, the file for each, how to do it and what it unblocks.
       There's also an empty `docs/chat-lines/chat-lines.csv` for A4 (10 types, `griefOther` included). Both are on
       `ai-evidence-check`, pushed; `v8-a5-groundwork` is not pushed.
+18. **Urgent lines after a death, death phrases, other pets, the urgent-sentence sheet** (user's decisions, the same
+    day). They came after 7 grief messages were run through the groundwork with Bantay selected. "Bantay died after
+    eating rat poison." and "...hit by a car and died." got "go to a vet now" lines, one saying "even though he seems
+    fine". "We had to put Bantay down today." wasn't recognised and got the out-of-scope line. "Bantay died. Should I
+    worry about Mochi?" was searched as Bantay's chat.
+    - **Urgent lines are left out after the death of the pet the chat is about** (the selected pet; in the chat about
+      pets in general, the owner's pet that died), when it's said with no panic word and no doubt. Rule 3 now has this
+      exception. If urgent lines were found and left out, and the owner has other pets, one `otherPets` chat line
+      invites questions about them. It's a new type: `{others}` is their names, and the lines are placeholders until
+      A4 (`urgentPart` in `send.js`). Only when lines were really left out: "Bantay passed away last night." gets the
+      grief line alone. A panic word or doubt is panic: the comfort line, urgent lines kept, and no grief mode. That
+      covers "I think he died", "might have died", "he's not breathing", "Bantay is dead?", "Did Bantay just die?",
+      "patay na yata". "At the emergency vet" isn't a panic word.
+      **Open:** when another pet is selected, urgent lines are kept, because the decision names the selected pet.
+      "Bantay died after eating rat poison." in Mochi's chat gets the poisoning guide's "go to a vet now" lines, under
+      Mochi's profile line.
+    - **Death phrases:** "put/had <pet> down", "put ... to sleep", "had ... put down", "... was euthanized" and "we
+      euthanized <pet>", where the pet is one of the owner's pets by name, "him/her", or "my/our dog/cat...". Also "he's
+      dead", the short form of "is dead", which was already matched. Not "lost", which can mean missing. Not "put Mochi
+      down on the sofa", "put Mochi down and she limped", "put Bantay to sleep in his crate every night" or "how do I put
+      my puppy to sleep?". In Mochi's chat, "We had to put Bantay down today." is Bantay's death.
+    - **Which pet the answer is for** (`about` in `route.js`): the pet named in the sentence that asks the question (a
+      "?" or a question word; with neither, the whole message), leaving out a pet whose death the message states. That
+      pet's animal filter, profile line and vet list are used. Two pets named → "Which pet is this about?". With no pet
+      selected, a message naming one pet is answered for it without asking. The search text stays the whole message:
+      the question sentence alone would lose "rat poison" in "Bantay died after eating rat poison. Should I worry about
+      Mochi?".
+    - **Urgent-sentence sheet:** `docs/urgent-lines/urgent-lines.csv`, on `ai-evidence-check`, pushed (team task 6).
+      The keyword list marks **160 sentences**, appearing 188 times in 121 of the 407 passages. `npx vite-node
+      scripts/urgent-lines.mjs` keeps the team's marks and copies the confirmed ones (yes or no, with a name) into
+      `src/lib/companion/urgentMarks.json`. `isUrgent` uses a confirmed mark instead of the keywords, both ways; a
+      sentence without one keeps the keywords. 0 confirmed so far. A test keeps the JSON equal to the sheet's confirmed
+      rows.
+    - **The 7 messages again** (Bantay selected, Mochi the other pet, placeholder lines). Messages 1, 2, 5 and 6 get the
+      grief line alone; 5 is now recognised. Messages 3 and 4 get the grief line and "If you'd like to ask anything
+      about Mochi, I'm here.", with 4 and 2 urgent lines left out. Message 7 gets the grief line, Mochi's profile lines
+      and "I don't have a checked answer for that yet.", because nothing was found with the cat filter.

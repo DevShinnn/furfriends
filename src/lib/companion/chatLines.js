@@ -6,7 +6,9 @@
    Types: the plan's greeting, thanks, who, comfort, clarify, whichPet, outOfScope, plus noAnswer (reply rule 4's "I
    don't have a checked answer") and grief (for a pet that has died), both approved by the user on 2026-11-27, and
    griefOther (a death that isn't one of the owner's pets: a neighbour's dog, an earlier pet; user's decision later the
-   same day). griefOther and whichPet lines never have {name}: there is no pet to name.
+   same day), and otherPets (after a pet's death, when its urgent lines are left out: an invitation to ask about the
+   owner's other pets; user's decision later the same day). whichPet, griefOther and otherPets lines never have {name}.
+   otherPets lines may have {others}: the other pets' names ("Mochi", "Mochi and Choco"), filled in by code.
    Each line says whether it still fits after the owner has said the pet died (afterLoss). Once grief is confirmed,
    lines that ask how the pet is or wish it well aren't used for the rest of the conversation (route.js). In A4 the
    team marks this for each of its lines too. */
@@ -33,20 +35,24 @@ export const CHAT_LINES = {
   grief: [L("[placeholder] I'm so sorry for your loss."), L("[placeholder] I'm very sorry. Losing a pet is hard."), L("[placeholder] I'm so sorry about {name}.")],
   griefOther: [L("[placeholder] I'm so sorry to hear that."), L("[placeholder] That's very sad news. I'm sorry."),
     L("[placeholder] I'm sorry. That must be hard to hear.")],
+  otherPets: [L("[placeholder] If you'd like to ask anything about {others}, I'm here."),
+    L("[placeholder] I can also help with {others} whenever you're ready."), L("[placeholder] If you have questions about {others}, just ask.")],
 };
-export const NO_NAME_TYPES = ["whichPet", "griefOther"];
+export const NO_NAME_TYPES = ["whichPet", "griefOther", "otherPets"];
 
 /* A line of a type with the pet's name filled in, or null when no line of that type fits (after a loss, a type whose
    lines all ask how the pet is). `turn` picks one of the versions (e.g. the number of messages so far), so replies
-   don't repeat the same line. Without a name, "{name}" becomes "your pet". */
-export function chatLine(type, { name, turn = 0, grieving = false } = {}) {
+   don't repeat the same line. Without a name, "{name}" becomes "your pet". `others`: the names for {others}. */
+export function chatLine(type, { name, others = [], turn = 0, grieving = false } = {}) {
   const lines = CHAT_LINES[type];
   if (!lines) throw new Error(`No chat lines of type ${type}`);
   const fit = grieving ? lines.filter((l) => l.afterLoss) : lines;
-  return fit.length ? fill(fit[Math.abs(turn) % fit.length].text, name) : null;
+  return fit.length ? fill(fit[Math.abs(turn) % fit.length].text, name, others) : null;
 }
 
-export const fill = (line, name) => line.replaceAll("{name}", name || "your pet");
+// "Mochi", "Mochi and Choco", "Mochi, Choco and Lola".
+const listed = (names) => (names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names.at(-1)}` : names[0] || "your other pets");
+export const fill = (line, name, others = []) => line.replaceAll("{name}", name || "your pet").replaceAll("{others}", listed(others));
 
 /* Every line of every type, filled in, for the live guard. */
-export const allChatLines = (name) => Object.values(CHAT_LINES).flat().map((l) => fill(l.text, name));
+export const allChatLines = (name, others = []) => Object.values(CHAT_LINES).flat().map((l) => fill(l.text, name, others));

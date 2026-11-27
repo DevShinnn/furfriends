@@ -7,7 +7,9 @@ import { asksMore, routeMessage, saysDied, saysPetDied } from "../src/lib/compan
 import { followUpPlan, lastSentIds, passagesToSend } from "../src/lib/companion/followUp";
 import { isCutOff, passageBody, passageUnits, sentencesOf } from "../src/lib/companion/sentences";
 import { buildReply, passageLines, withContext } from "../src/lib/companion/reply";
-import { fullSource, isUrgent, modelSource } from "../src/lib/companion/send";
+import { URGENT, fullSource, isUrgent, modelSource, urgentPart } from "../src/lib/companion/send";
+import URGENT_MARKS from "../src/lib/companion/urgentMarks.json";
+import { readCsv } from "../scripts/csv.mjs";
 import { SYMPTOM } from "../src/lib/knowledge";
 import { sourcesFor } from "../src/lib/prompt";
 import { urgentGuides } from "../src/lib/emergency";
@@ -39,11 +41,14 @@ describe("v8 groundwork, not in the app yet: the profile template", () => {
 describe("v8 groundwork, not in the app yet: chat lines", () => {
   it("[FR10.2] v8 groundwork, not in the app yet: every chat line type has at least 3 versions, all marked as placeholders and free of health facts", () => {
     expect(CHAT_LINES_STATUS).toBe("placeholder");
-    for (const type of ["greeting", "thanks", "who", "comfort", "clarify", "whichPet", "outOfScope", "noAnswer", "grief", "griefOther"]) {
+    for (const type of ["greeting", "thanks", "who", "comfort", "clarify", "whichPet", "outOfScope", "noAnswer", "grief", "griefOther", "otherPets"]) {
       expect(CHAT_LINES[type]?.length, type).toBeGreaterThanOrEqual(3);
     }
-    // Which pet? and another animal's death have no pet to name.
+    // Which pet?, another animal's death and the invitation to ask about the other pets have no pet to name.
     for (const type of NO_NAME_TYPES) for (const { text } of CHAT_LINES[type]) expect(text, type).not.toContain("{name}");
+    for (const [type, lines] of Object.entries(CHAT_LINES)) for (const { text } of lines) if (type !== "otherPets") expect(text, type).not.toContain("{others}");
+    expect(chatLine("otherPets", { others: ["Mochi"] })).toBe("[placeholder] If you'd like to ask anything about Mochi, I'm here.");
+    expect(chatLine("otherPets", { others: ["Mochi", "Choco", "Lola"], turn: 1 })).toBe("[placeholder] I can also help with Mochi, Choco and Lola whenever you're ready.");
     for (const { text } of Object.values(CHAT_LINES).flat()) {
       expect(text.startsWith("[placeholder] "), text).toBe(true);
       expect(SYMPTOM.test(text), `health word in ${text}`).toBe(false);   // reply rule 7
@@ -153,6 +158,60 @@ describe("v8 groundwork, not in the app yet: chat handling", () => {
     expect(routeMessage([user("Bantay passed away.", null)], { pet: null, pets: TWO_PETS })).toMatchObject({ kind: "grief", griefFor: { name: "Bantay" } });
     // A question about the other pet is still answered.
     expect(route("Bantay died after eating chocolate. Mochi ate some too.", { pet: MOCHI, pets: TWO_PETS })).toMatchObject({ kind: "grief", griefFor: { name: "Bantay" }, urgentOnly: false });
+  });
+
+  it("[FR10.4] v8 groundwork, not in the app yet: 'put Bantay down', 'had him put to sleep', 'was euthanized' are deaths; 'lost' and setting a pet down are not", () => {
+    const asBantay2 = { pet: BANTAY, pets: TWO_PETS }, asMochi = { pet: MOCHI, pets: TWO_PETS };
+    for (const [text, opts] of [["We had to put Bantay down today.", asBantay2], ["We had Bantay put down this morning.", asBantay2],
+      ["We had him put to sleep yesterday.", asBantay2], ["The vet put Mochi to sleep yesterday.", asMochi], ["We put our cat to sleep last week.", asMochi],
+      ["Bantay was euthanized this morning.", asBantay2], ["We euthanized Bantay on Monday.", asBantay2], ["He's dead.", asBantay2]]) {
+      expect(saysDied(text, TWO_PETS), text).toBe(true);
+      expect(routeMessage([user(text, opts.pet)], opts), text).toMatchObject({ kind: "grief", griefFor: { name: opts.pet.name }, grieving: true });
+    }
+    // In Mochi's chat, "put Bantay down" is Bantay's death, not Mochi's.
+    expect(routeMessage([user("We had to put Bantay down today.", MOCHI)], asMochi)).toMatchObject({ kind: "grief", griefFor: { name: "Bantay" }, grieving: false });
+    for (const text of ["I lost Bantay at the park.", "I lost Mochi yesterday, she ran out the door.", "I put Mochi down on the sofa and she limped.",
+      "I put Mochi down and she limped.", "How do I put my puppy to sleep?", "I put Bantay to sleep in his crate every night."]) {
+      expect(saysDied(text, TWO_PETS), text).toBe(false);
+    }
+    expect(route("I lost Mochi yesterday, she ran out the door.", asMochi).kind).toBe("health");
+  });
+
+  it("[FR10.4] v8 groundwork, not in the app yet: after the selected pet's death, urgent lines are left out and the other pets are offered; doubt or panic keeps them", () => {
+    const poison = "Bantay died after eating rat poison.";
+    const r = routeMessage([user(poison, BANTAY)], { pet: BANTAY, pets: TWO_PETS });
+    expect(r).toMatchObject({ kind: "grief", griefFor: { name: "Bantay" }, dropUrgent: true, otherPets: ["Mochi"], urgentOnly: true });
+    // The passages the search sends for it (guide-poisoning, q2028dc) have 4 urgent lines, written for a living pet.
+    const texts = ["guide-poisoning", "q2028dc"].map((id) => passageBody(fullSource(passage(id)).text));
+    expect(urgentPart(texts).passages.reduce((n, p) => n + p.picks.length, 0)).toBe(4);
+    expect(urgentPart(texts, r)).toEqual({ passages: [], dropped: 4, chat: ["otherPets"] });
+    // An only pet: nobody to offer. Nothing urgent found: nothing was left out, so no offer either.
+    const only = routeMessage([user(poison, BANTAY)], { pet: BANTAY, pets: [BANTAY] });
+    expect(only).toMatchObject({ dropUrgent: true, otherPets: [] });
+    expect(urgentPart(texts, only)).toEqual({ passages: [], dropped: 4, chat: [] });
+    expect(urgentPart([], r).chat).toEqual([]);
+    // Doubt or panic with the death: panic, urgent lines kept, no grief mode.
+    for (const text of ["I think Bantay died.", "Bantay might have died, he's not moving.", "Bantay died, he's not breathing!", "Bantay is dead?",
+      "Is Bantay dead?", "Did Bantay just die?", "Patay na yata si Bantay."]) {
+      expect(routeMessage([user(text, BANTAY)], { pet: BANTAY, pets: TWO_PETS }), text).toMatchObject({ kind: "comfort", search: true, dropUrgent: false, grieving: false });
+    }
+    // Where it happened isn't panic.
+    expect(routeMessage([user("Bantay died at the emergency vet last night.", BANTAY)], { pet: BANTAY, pets: TWO_PETS })).toMatchObject({ kind: "grief", dropUrgent: true });
+    // Another pet selected: the decision names the selected pet's death, so urgent lines stay.
+    expect(routeMessage([user(poison, MOCHI)], { pet: MOCHI, pets: TWO_PETS })).toMatchObject({ kind: "grief", griefFor: { name: "Bantay" }, dropUrgent: false });
+  });
+
+  it("[FR10.7] v8 groundwork, not in the app yet: a question naming another of the owner's pets is answered for that pet; naming two asks which pet", () => {
+    const asBantay2 = { pet: BANTAY, pets: TWO_PETS };
+    const mochi = { id: MOCHI.id, name: "Mochi", species: "Cat" };
+    expect(routeMessage([user("Bantay died. Should I worry about Mochi?", BANTAY)], asBantay2)).toMatchObject({ kind: "grief", griefFor: { name: "Bantay" },
+      about: mochi, dropUrgent: false, urgentOnly: false, show: { profile: true, vetList: true } });   // cat filter, Mochi's profile line and vet list
+    expect(routeMessage([user("Mochi has fleas", BANTAY)], asBantay2)).toMatchObject({ kind: "health", about: mochi, show: { profile: true, vetList: true } });
+    expect(routeMessage([user("Bantay and Mochi both have fleas", BANTAY)], asBantay2)).toMatchObject({ kind: "whichPet", chat: ["whichPet"], search: false });
+    // No pet selected: a message naming one pet needs no "which pet?".
+    expect(routeMessage([user("Mochi has fleas", null)], { pet: null, pets: TWO_PETS })).toMatchObject({ kind: "health", about: mochi });
+    // Naming only the selected pet changes nothing.
+    expect(routeMessage([user("Does Bantay need a rabies shot?", BANTAY)], asBantay2).about).toMatchObject({ name: "Bantay" });
   });
 
   it("[FR10.4] v8 groundwork, not in the app yet: grief is about one pet: its chat drops the profile line and vet-list offers; another pet's chat works as usual", () => {
@@ -311,5 +370,27 @@ describe("v8 groundwork, not in the app yet: the live guard", () => {
     expect(failures).toEqual([]);
     expect({ sentences, listItems, thisThat }).toEqual({ sentences: 3099, listItems: 857, thisThat: 80 });
     expect(needContext).toBeGreaterThan(900);
+  });
+});
+
+describe("v8 groundwork, not in the app yet: which sentences are urgent", () => {
+  const sheet = readCsv("docs/urgent-lines/urgent-lines.csv").map((r) => Object.fromEntries(Object.entries(r).map(([k, v]) => [k, v.replace(/\r\n?/g, "\n")])));
+
+  it("[FR10.4] v8 groundwork, not in the app yet: every sentence the keywords mark as urgent is on the team's sheet, and the code uses only the marks the team confirmed", () => {
+    const marked = new Set();
+    for (const e of passages) for (const u of passageUnits(passageBody(fullSource(e).text))) if (URGENT.test(u.text)) marked.add(u.text);
+    expect(marked.size).toBe(160);
+    expect(sheet.filter((r) => r.keyword).map((r) => r.sentence).sort()).toEqual([...marked].sort());
+    // urgentMarks.json is the sheet's confirmed rows (a yes/no and a name): run `npx vite-node scripts/urgent-lines.mjs` after the team edits it.
+    const confirmed = sheet.filter((r) => /^(yes|no)$/i.test(r.team_urgent.trim()) && r.checked_by.trim());
+    expect(URGENT_MARKS).toEqual(Object.fromEntries(confirmed.map((r) => [r.sentence, /^yes$/i.test(r.team_urgent.trim())])));
+  });
+
+  it("[FR10.4] v8 groundwork, not in the app yet: a confirmed mark wins over the keywords, both ways; without one the keywords decide", () => {
+    const fact = "Many rat poisons stop the blood from clotting, and bleeding may not show right away.";
+    expect(isUrgent(fact, {})).toBe(true);                        // the keyword "right away"
+    expect(isUrgent(fact, { [fact]: false })).toBe(false);        // the team says it's a fact, not an instruction
+    expect(isUrgent("Keep her warm on the way to the clinic.", { "Keep her warm on the way to the clinic.": true })).toBe(true);
+    expect(isUrgent("Go to a vet now.", { [fact]: false })).toBe(true);
   });
 });
