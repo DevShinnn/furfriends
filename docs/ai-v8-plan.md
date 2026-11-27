@@ -655,8 +655,10 @@ credit for the LoTTE questions and the screening definition: `ai-server/data/a2/
       again; the baseline's test run refuses to start without it, and the tests are run once with the locked limits.
       Before tuning, one test run had used untuned limits (min 0.45, near 0.08, max 3, set before any result). It's
       kept as `answers-baseline-untuned.jsonl` and isn't the baseline's result.
-    - **Found in that first test run, and fixed before the locked run:** with no pet selected (the benchmark and the
-      new 100), the test prompts applied no animal filter, even when the question names the animal. Now the animal
+    - **Found in the untuned run, and fixed before the locked run. A prompt-building bug fix, not a tuned setting**
+      (user's note): the animal-filter rule (only passages for the pet's animal, or for all pets) was decided before
+      any test, and the training prompts already applied it. The bug: with no pet selected (the benchmark and the new
+      100), the test prompts applied no animal filter, even when the question names the animal. Now the animal
       the question names sets the filter, Tagalog included; the search itself still runs as the app runs it. This
       changed 2 of the 280 test prompts: r18 ("My senior dog is drinking a lot more water than usual") lost its only
       passage, qf8b878 (tagged `cat`), and t07 ("Nalalagas ang balahibo ng pusa ko") lost the dogs' hair-loss passage.
@@ -664,8 +666,11 @@ credit for the LoTTE questions and the screening definition: `ai-server/data/a2/
       Tagalog too ("pusa ko" is a cat); before, it missed t07.
     - **The two wrong-animal cases' tags are right under the sheet's rules,** so they weren't moved up the team's list.
       qf8b878 ("How much water should my pet drink...") is from Cornell's Feline Health Center and has two facts only
-      for cats, so it's `cat` (marked unsure). q17e7fd is the Merck dogs' hair-loss page, so it's `dog`. Trade-off for
-      the team: with qf8b878 as `cat`, the library has nothing for a dog that drinks more than usual.
+      for cats, so it's `cat` (marked unsure). q17e7fd is the Merck dogs' hair-loss page, so it's `dog`.
+      **qf8b878 stays `cat`** (user's decision): `all` would send cat-only facts to dog owners. So the library has
+      nothing for a dog that drinks more than usual: **"dog drinking more water than usual" is on the A3 gap list**
+      (`docs/ai-knowledge-gaps.md`, "For A3: gaps the animal filter opens"), with r18 as the example. The A2 gap list
+      carries it too when it runs.
     - **The untuned baseline's 17 wrong credits on the benchmark:** **0** where the credit names a passage the sentence
       didn't come from (credits are built from where each sentence came from; checked for every sentence); **17**
       where the sentence comes from a passage other than the expected one, credited correctly. Of the 17, 14 came from
