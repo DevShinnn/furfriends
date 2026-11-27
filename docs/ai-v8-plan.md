@@ -1,0 +1,259 @@
+# Prompt: build the v8 pet health companion chat
+
+*Written 2026-11-27. Follow this file step by step. Stop at every checkpoint and wait for the user's OK.*
+
+*This replaces the plan of 2026-11-26. Decisions made while following it are at the end ([Decisions](#decisions)).*
+
+## Your role
+
+You are helping a student team improve the AI chat in their pet health app. You write code, scripts, Colab
+notebooks and reports. The user runs Colab. The team checks facts and writes approved text. You never decide
+on your own that a step is done: you show the results and wait.
+
+## Where things stand
+
+- The app is a pet health chat. Its AI answers only from a checked library of 610 passages
+  (`public/knowledge/index.json`).
+- **v6 is live.** It copies whole passages instead of answering: most answers repeat nearly the whole passage.
+- **v7 failed.** It reworded passages, then made things up ("ticks" 3 times with no source) and mixed animals
+  (gave the dogs' "6 to 9 months" spay age for a female cat). Pet test: 55 of 68 passed, vs 66 of 68 for v6.
+- **21 gap questions** in `gap-answers/gap-answers.csv` still need checked answers (0 of 21 filled).
+- v6 and v7 results are in `ai-server/README.md` and `ai-server/results/`. The v7 review sheet is in
+  `docs/answer-review/`.
+
+## Goal
+
+A chat companion for each owner's pet. It talks about *their* pet, follows the conversation, connects to the
+pet's health records, and states only checked facts.
+
+Work in two phases:
+- **Phase A (no training):** better library, chat handling in code, and a no-training baseline. This should
+  already beat v6.
+- **Phase B (training):** train v8 to choose sentences and chat lines. v8 goes live only if it beats both v6
+  and the Phase A baseline.
+
+## Hard limits (never break these)
+
+1. **Free only.** The app and the AI run on Vercel's free plan, pet records on Supabase's free plan, and
+   training on Colab's free GPU. No paid hosting and no paid APIs.
+2. **The live model stays Qwen2.5-0.5B,** the same size as v6.
+3. **Health facts come only from the checked library.** Never train on another dataset's answers.
+4. **No rewording of facts in replies.** Library sentences are used whole, word for word.
+5. **Nothing enters the library unless a teammate has checked it.** You may draft text, but drafts are not
+   facts until they're marked checked.
+6. **Don't connect to external services** (Supabase, Hugging Face, Vercel) or change data without the user's
+   explicit OK for that action.
+
+## How a reply is built
+
+| Part | Comes from | Made by |
+|---|---|---|
+| Pet details ("Mochi is a 4-month-old female cat, not spayed") | Pet profile and health log | App code (template) |
+| Health facts | Checked library | Search + the model's choice (or the baseline's) |
+| Chat lines (greetings, comfort, clarifying questions) | Approved chat lines written by the team | The model's choice (or code rules in the baseline) |
+| Next step ("Add this to Mochi's vet list?") | Reminders, vet visits, vet list | App code |
+
+The app sends only passages about the pet's animal (or all pets).
+
+## Reply rules
+
+1. Every sentence is one of: a whole sentence from a sent passage, an approved chat line, or a profile
+   template.
+2. Use only passages about the pet's animal, or about all pets.
+3. Urgent lines ("call your vet now") always stay. This rule beats every other rule.
+4. If no passage covers a health question, say "I don't have a checked answer" and offer to add it to the
+   pet's vet list.
+5. Pet details come only from the profile and health log. Say nothing about missing details.
+6. Never draw a health conclusion that isn't in the passage.
+7. Chat lines never contain health facts.
+8. If a message is too vague to search, ask one approved clarifying question instead of guessing.
+9. Credits name the passage each library sentence came from.
+
+## Approved chat lines
+
+The team writes these in step A4, with **at least 3 versions per type** so replies don't sound robotic.
+`{name}` is filled in by code.
+
+| Type | Example |
+|---|---|
+| Greeting | "Hi! How's {name} today?" |
+| Thanks reply | "You're welcome. I hope {name} feels better soon." |
+| Who are you | "I'm {name}'s health companion. I answer from a checked pet health library, and I'm not a vet." |
+| Comfort | "I'm sorry {name} isn't feeling well." |
+| Clarifying question | "What is {name} doing differently: eating, sleeping, walking, or something else?" |
+| Which pet | "Which pet is this about?" |
+| Out of scope | "I can only help with pet health questions." |
+
+## Chat handling (app code)
+
+| Owner says | What the app does |
+|---|---|
+| A health question | Searches the library, after the animal filter |
+| A follow-up ("is it serious?", "what about her food?") | Searches with the previous message plus this one, and re-sends last turn's passage |
+| "hi", "thanks", "who are you?" | Approved chat line with the pet's name |
+| A vague worry ("she's acting weird") | Approved clarifying question |
+| Grief or panic | Approved comfort line, plus urgent lines if a passage applies |
+| Owner has several pets | Uses the pet selected in the chat. If none is selected, asks which pet |
+
+Send the model only the last 1–2 turns, a one- or two-line profile summary, and only the log entries that
+matter for the question. Shorter input means faster replies on Vercel's free CPU.
+
+**Live guard:** if any sentence in a reply isn't a sent passage sentence, an approved chat line or the
+profile template, show the fallback instead.
+
+## Automatic checks (for training data and the baseline)
+
+- Every sentence is found word for word in a sent passage, the approved chat lines, or the profile template.
+- Every passage used matches the pet's animal, or is for all pets.
+- Urgent lines in a sent passage (matched by a keyword list) are included.
+- Every pet detail exists in the profile.
+- Credits point to the right passage.
+- In follow-ups, the passage used was re-sent from the last turn or found by the combined search.
+
+Rules 4, 6 and 8 can't be fully checked by code. The team checks them by hand.
+
+## Data sources
+
+Use other datasets for **questions only**.
+
+| Source | What to take | Licence |
+|---|---|---|
+| Big Red Bark (huggingface.co/datasets/Sr523/big-red-bark-chat-evaluation, Cornell) | Real owner questions, after filtering. Follow-up messages are used only as wording examples for second turns | MIT |
+| LoTTE, lifestyle part (huggingface.co/datasets/colbertv2/lotte) | Pet health questions, after filtering out parenting and pure behaviour questions | Apache 2.0 (questions from Stack Exchange, which requires credit) |
+| Pet Health Symptoms (huggingface.co/datasets/karenwky/pet-health-symptoms-dataset) | Dog and cat "owner observation" lines only | MIT (AI-generated) |
+| The team's 382 questions | All | Ours |
+| Public pet insurance reports | Common-condition lists, to check coverage | Cited only |
+
+**Don't use:** any dataset's answers, the Veterinary-Med dataset (non-commercial, gated, aimed at vets), or
+ready-made vet models (vetgpt-2-7b, viggoVet, PetBERT).
+
+## Phase A: no training
+
+| # | Step | Who | Checkpoint |
+|---|---|---|---|
+| A1 | Tag every library passage by animal (dog, cat, all). Redefine the copy test as "answer contains 90%+ of the passage", and recompute v6 and v7 with it | Team tags, Claude scripts | All 610 tagged. New v6/v7 numbers shown |
+| A2 | Gather real questions from all sources. Remove: non-English, vet and clinical questions, writing requests, other animals, very long questions, redacted records, duplicates, and anything close to test questions. Keep 100 real questions aside as a new test. Tag topics, count the real-life mix, and list common topics with no passage | Claude | Counts per source, topic table, gap list |
+| A3 | Rewrite library passages into short, plain, owner-friendly sentences, and write passages for the gap topics and the 21 gap questions. Claude may draft. A teammate checks and marks every passage before it's used | Team, Claude drafts | Number of passages rewritten and checked |
+| A4 | Write the approved chat lines, at least 3 per type | Team | Full list approved |
+| A5 | Build in the app: animal filter, profile lines, chat handling, follow-up search, vet list, live guard, and the **baseline** (the app's search scores each passage sentence and keeps the top few plus urgent lines) | Claude | Runs on a Vercel preview |
+| A6 | Test the baseline against v6 on: the 99 benchmark questions, the 68-question pet test, the 100 new real questions (team-graded), 30 hand-written profiles, and 30 hand-written conversations (3–5 turns) | Claude, team | Results table. **The user decides** whether the baseline goes live and whether Phase B starts |
+
+## Phase B: training v8
+
+| # | Step | Who | Checkpoint |
+|---|---|---|---|
+| B1 | Build the Colab teacher notebook. The teacher is one named Qwen model (7–8B, Apache 2.0, exact version recorded), loaded in 4-bit. It reads the conversation, the profile, the numbered passage sentences and the numbered chat lines, and replies with numbers only. Code builds the reply. Test on 20 cases (cats, dogs, no-answer, urgent, follow-ups, chat-only) | Claude, then user runs it | User and Claude read the 20 replies together |
+| B2 | The teacher writes dummy questions and conversations from library passages, weighted by the topic mix from A2 (mix below). Throw out ones that copy passage wording, are close to a test question, or can't be answered from their own passage | User runs Colab, Claude filters | Counts kept and dropped. 50 samples read |
+| B3 | Write the profile generator: 20–30 simulated profiles in the same fields as the Supabase pet records, random names swapped in by code, realistic health logs, some multi-pet owners, some empty logs, some missing details | Claude | 50 sample pairs look right |
+| B4 | The teacher picks numbers for all examples. Code builds and checks the replies. Progress saves to Google Drive so a dropped session can resume | User runs Colab, Claude filters | Counts kept and dropped, and why |
+| B5 | Two teammates both check the same 100 replies with the v7 review sheet: 25 cat, 25 dog, 15 follow-up, 10 no-answer, 10 urgent, 10 chat-only, 5 conflict or empty profile | Team | More than 5 wrong: fix the rules and redo B4. Report where the teammates disagreed |
+| B6 | Timed run on about 200 examples. Then train v8 on about 3,000 examples and on the full set, from base Qwen2.5-0.5B, saving to Drive | User on Colab | Both finish |
+| B7 | Test the baseline, v6, v7 and both v8 versions on the same tests as A6 | Claude, team | The go-live bar |
+| B8 | Go live: Hugging Face upload, Vercel preview, merge on the user's OK. Keep v6 and the baseline ready to switch back | User and Claude | The user's OK |
+
+**Dummy data mix (a proposal)**
+
+| Type | Share |
+|---|---|
+| Single question | about 52% |
+| 2–4 turn conversations | about 30% |
+| Chat only: greetings, thanks, vague worries, clarifying questions | about 9% |
+| "No checked answer" (today's share: 92 of 990) | about 9% |
+
+Target size: about 7,000 examples (about 6,000 dummy questions and conversations, about 1,000 chat-only and
+no-answer, plus real questions that match a passage). If the 3,000 version is as good as the full set, stop
+adding data.
+
+## Go-live bar
+
+Set before seeing results. Targets can be changed before testing starts. Report counts and percentages.
+
+| Test | v6 (live) | v7 | Baseline and v8 must reach |
+|---|---|---|---|
+| Pet test passed (68) | 66 (97.1%) | 55 (80.9%) | 66 or more |
+| Answers containing 90%+ of the passage | recompute in A1 | recompute in A1 | under 40% |
+| AI answers shown on questions it can answer | 84.8% | 81.8% | 84.8% or more |
+| Answers not backed by a passage | 0 | 0 | 0 |
+| Wrong credits | 4 | 8 | 4 or fewer |
+| Made-up details | 0 | 3 | 0 |
+| Wrong-animal facts | — | 1 or more | 0 |
+| Wrong pet details | — | — | 0 |
+| Health conclusions not in the passage | — | — | 0 |
+| Health facts inside chat lines | — | — | 0 |
+| Follow-ups answered from the right passage (30 conversations) | — | — | 90% or more |
+| Clarifying question asked when needed (team-graded) | — | — | 90% or more |
+| 100 new real questions graded correct | — | — | at least as many as v6 |
+| v8 only: beats the baseline | — | — | on the pet test, the 100 new questions and the conversations |
+
+## How to work
+
+- Stop at every checkpoint. Show the results, then wait for the user's OK.
+- Report numbers as counts, not just percentages, and say how each number was measured.
+- Write down every decision (rules, chat lines, test sets, teacher model version) in the repo, so the thesis
+  can cite it.
+- If a step can't be done within the free limits, say so and suggest a free alternative. Don't switch to a
+  paid service.
+- If results contradict this plan, stop and tell the user rather than working around it.
+
+## Still unknown
+
+- How many real questions survive filtering and match a passage (A2).
+- How many library passages the team can rewrite and check in time (A3).
+- Whether the baseline is already good enough (A6).
+- How well a 0.5B model follows conversations with only 1–2 turns of history (B7).
+- How long training takes, and whether more data helps (B6).
+
+## For the thesis
+
+- List each dataset with its licence: Big Red Bark (MIT, Cornell), LoTTE (Apache 2.0, questions from Stack
+  Exchange), Pet Health Symptoms (MIT, AI-generated). Say only their questions were used.
+- Report Phase A (library and code) and Phase B (training) separately, so it's clear what each added.
+- Say the training data was mostly dummy questions and conversations written by an AI from the checked
+  library, weighted by real-life topic frequency, and that pet profiles were simulated by code.
+- Say code checked every training reply and the team checked a sample.
+- There is no vet review, which is reported as a limitation. Describe the app as a health-tracking chat
+  companion that explains checked information about the owner's pet, not as a vet.
+
+## Decisions
+
+Made by the user while following this plan. Each one names the files that hold it.
+
+**2026-11-27, at the A1 checkpoint**
+
+1. **Library size.** The "610 passages" are 610 entries in `public/knowledge/index.json`: **397 passages** and
+   **213 other ways of asking** for one of them (entries with `of`). The other ways of asking share their passage's
+   text and take its tag, so the team tags 397 passages.
+2. **Animal tags: `dog`, `cat`, `all`, `other`.** `other` means the advice is only for other animals (the CDC Small
+   Mammals page, wildlife) and is never sent in a dog's or cat's chat. No passage is removed: removing would change
+   what the live v6 can answer, and the passages may be wanted if the app ever supports other animals. The team tags
+   **by who the advice applies to, not which animal is mentioned**. Script and sheet: `node scripts/animal-tags.mjs`
+   → `docs/animal-tags/animal-tags.csv` (how to: `docs/animal-tags/README.md`). Suggested tags: 129 dog, 81 cat,
+   158 all, 29 other; 47 differ from today's tag. Checked by the team: 0 of 397 so far.
+3. **Mixed passages are split in A1, not A3.** 5 passages have separate parts for dogs and cats (among them the spay
+   passage `qca693b` behind v7's worst error). Split rule, no rewording: a split is the passage's own lines without
+   the other animal's part (its "Cats:"/"Dogs:" block, or a "For cats, ..." line); lines for both go into both
+   splits; each split keeps the original credit; the title only swaps "dog or cat" / "pet" for the animal; each other
+   way of asking goes to the split whose animal it names. The 10 splits are in
+   `ai-server/data/passages/mixed_splits.json` and at the top of the tagging sheet as "needs check". A teammate must
+   approve all of them before they're used. Until then the original passages stay as they are.
+4. **Copy test.** An answer **contains a passage** when it holds 90%+ of the 5-word runs of one passage it was sent
+   (the passage as sent, without its "Q:" line or CDC heading). Code: `scripts/copy-share.mjs` (`passageShare`), in
+   `npm run eval:retrieval` as `containsPassage`. Re-scored on the saved answers with `node scripts/copy-test.mjs` →
+   `ai-server/results/copy-test-a1.json`:
+
+   | Test | v6 | v7 |
+   |---|---|---|
+   | Benchmark, AI answers shown | 48 of 58 (82.8%) | 3 of 56 (5.4%) |
+   | Pet test, answers accepted | 54 of 66 (81.8%) | 6 of 55 (10.9%) |
+
+   Known limit: an answer that copies a first-aid guide's steps word for word but leaves out its "Signs:" and
+   "Common poisons:" lists isn't counted. That is 7 of the 10 v6 benchmark answers it doesn't flag.
+   **Open:** the user asked for a second rule (the passage's opening, in order, cut off by the length cap). Tested on
+   the same answers, it adds 0 in all four runs: no v6 benchmark answer reached the 260-token cap, and the 2 v6
+   pet-test answers that did are two passages pasted back to back. The definition is locked once the user decides.
+5. **Pet-test results with the second try** (the 66 of 68 and 55 of 68 above) were only in a temporary folder. They
+   are now in `ai-server/results/pets/`: `pets-eval-v6final.json`, `pets-eval-v7final.json`, the answers
+   `answers-v6final.jsonl`, `answers-v7final.jsonl`, and the prompts they answered, `pets-full-final.jsonl`.
+6. **A2 starts while the team tags.** Gathering, filtering, choosing the 100 test questions and counting topics
+   don't depend on the tags. The "matches a passage" counts and the gap list are run last, once tags and splits are
+   final, and A2's checkpoint follows them.

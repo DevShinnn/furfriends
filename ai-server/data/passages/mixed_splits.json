@@ -1,0 +1,215 @@
+{
+ "made": "2026-11-27",
+ "rule": "A mixed passage's own lines without the other animal's part; lines for both go into both; no rewording. Same credit. The title swaps 'dog or cat' / 'pet' for the animal. Other ways of asking go to the split whose animal they name (both if neither).",
+ "status": "needs check: not used until a teammate approves each split on docs/animal-tags/animal-tags.csv (team_tag + checked_by)",
+ "splits": [
+  {
+   "id": "q0c19b6-dog",
+   "of_passage": "q0c19b6",
+   "sp": "dog",
+   "kind": "qa",
+   "cat": "feeding",
+   "q": "How often should I feed my adult dog, and how much?",
+   "a": "Adult dogs: most do well on 1 or 2 meals a day. The ASPCA suggests two meals, about 8 to 12 hours apart.\n\nHow much:\n- The amount on the label is based on an average pet. A less active pet may need less.\n- Check your pet's body. You should be able to feel the ribs without pressing hard, and see a waist behind the ribs from above.\n- If you can't feel the ribs without pressing, there is too much fat. Ask your vet how much to cut back.\n\nAlways keep fresh, clean water out.",
+   "src": "Merck Veterinary Manual (Dog Owners)",
+   "url": "https://www.merckvetmanual.com/dog-owners/routine-care-of-dogs/puppy-care",
+   "phrasings": [
+    {
+     "id": "q0c19b6-1",
+     "ask": "ilang beses pakainin ang aso sa isang araw"
+    },
+    {
+     "id": "q0c19b6-4",
+     "ask": "adult dog feeding schedule"
+    }
+   ]
+  },
+  {
+   "id": "q0c19b6-cat",
+   "of_passage": "q0c19b6",
+   "sp": "cat",
+   "kind": "qa",
+   "cat": "feeding",
+   "q": "How often should I feed my adult cat, and how much?",
+   "a": "Adult cats (from about 1 year old): once or twice a day suits most cats. Leaving food out all day works for some cats, but makes others overeat and gain weight. Replace any food left out with fresh food daily.\n\nHow much:\n- The amount on the label is based on an average pet. A less active pet may need less.\n- Check your pet's body. You should be able to feel the ribs without pressing hard, and see a waist behind the ribs from above.\n- If you can't feel the ribs without pressing, there is too much fat. Ask your vet how much to cut back.\n\nAlways keep fresh, clean water out.",
+   "src": "Merck Veterinary Manual (Dog Owners)",
+   "url": "https://www.merckvetmanual.com/dog-owners/routine-care-of-dogs/puppy-care",
+   "phrasings": [
+    {
+     "id": "q0c19b6-2",
+     "ask": "gaano karami ang dapat kainin ng pusa ko"
+    },
+    {
+     "id": "q0c19b6-3",
+     "ask": "how much should I feed my cat"
+    },
+    {
+     "id": "q0c19b6-5",
+     "ask": "should I leave food out for my cat all day"
+    }
+   ]
+  },
+  {
+   "id": "q95d19a-dog",
+   "of_passage": "q95d19a",
+   "sp": "dog",
+   "kind": "qa",
+   "cat": "grooming",
+   "q": "How do I trim my dog's nails safely?",
+   "a": "Go slowly and keep it positive with treats and praise.\n\nDogs:\n- Trim when the nails touch the ground or click on the floor. For many dogs this is about monthly.\n- Cut small bits at a time. On light nails, stop a little short of the pink quick. On dark nails, trim just the very tip.\n- Don't forget the dewclaws.\n\nIf a nail bleeds, press styptic powder or cornstarch on the tip and make sure it stops. If your pet fights or gets upset, stop. Your vet can help.",
+   "src": "VCA Animal Hospitals",
+   "url": "https://vcahospitals.com/know-your-pet/how-to-trim-a-dogs-nails",
+   "phrasings": [
+    {
+     "id": "q95d19a-1",
+     "ask": "paano gupitin ang kuko ng aso"
+    },
+    {
+     "id": "q95d19a-4",
+     "ask": "trimming dog nails at home"
+    },
+    {
+     "id": "q95d19a-5",
+     "ask": "how often should I cut my dog's nails"
+    }
+   ]
+  },
+  {
+   "id": "q95d19a-cat",
+   "of_passage": "q95d19a",
+   "sp": "cat",
+   "kind": "qa",
+   "cat": "grooming",
+   "q": "How do I trim my cat's nails safely?",
+   "a": "Go slowly and keep it positive with treats and praise.\n\nCats:\n- Gently press the toe pad so the claw comes out.\n- Snip only the sharp white tip. Avoid the pink part, which has nerves and blood vessels.\n- Trim every 2 to 3 weeks. At first, do just one or two claws per session.\n\nIf a nail bleeds, press styptic powder or cornstarch on the tip and make sure it stops. If your pet fights or gets upset, stop. Your vet can help.",
+   "src": "VCA Animal Hospitals",
+   "url": "https://vcahospitals.com/know-your-pet/how-to-trim-a-dogs-nails",
+   "phrasings": [
+    {
+     "id": "q95d19a-2",
+     "ask": "paano mag-trim ng kuko ng pusa"
+    },
+    {
+     "id": "q95d19a-3",
+     "ask": "how to cut my cat's claws"
+    }
+   ]
+  },
+  {
+   "id": "qca693b-dog",
+   "of_passage": "qca693b",
+   "sp": "dog",
+   "kind": "qa",
+   "cat": "general",
+   "q": "When should I spay or neuter my dog?",
+   "a": "The best age depends on your pet, so ask your vet. General guidance:\n\nDogs: The traditional age is about 6 to 9 months, and some groups advise before 5 months. Giant-breed males kept as house pets are often neutered after they stop growing, at about 12 to 15 months.\n\nBenefits include:\n- No heat cycles and no unplanned litters\n- Lower risk of womb infections and breast tumors in females\n- No testicular cancer in males, and less roaming and urine marking\n\nPets can gain weight after surgery, so watch their food portions.",
+   "src": "Humane World for Animals",
+   "url": "https://www.humaneworld.org/en/resources/why-and-when-you-should-spay-or",
+   "phrasings": [
+    {
+     "id": "qca693b-1",
+     "ask": "kailan pwede ipakapon ang aso"
+    },
+    {
+     "id": "qca693b-4",
+     "ask": "best age to spay a female dog"
+    }
+   ]
+  },
+  {
+   "id": "qca693b-cat",
+   "of_passage": "qca693b",
+   "sp": "cat",
+   "kind": "qa",
+   "cat": "general",
+   "q": "When should I spay or neuter my cat?",
+   "a": "The best age depends on your pet, so ask your vet. General guidance:\n\nCats: Many groups advise spaying or neutering before about 5 months old. Some vets do it around 6 months. Healthy kittens can be fixed as young as 8 weeks.\n\nBenefits include:\n- No heat cycles and no unplanned litters\n- Lower risk of womb infections and breast tumors in females\n- No testicular cancer in males, and less roaming and urine marking\n\nPets can gain weight after surgery, so watch their food portions.",
+   "src": "Humane World for Animals",
+   "url": "https://www.humaneworld.org/en/resources/why-and-when-you-should-spay-or",
+   "phrasings": [
+    {
+     "id": "qca693b-2",
+     "ask": "anong edad pwede i-spay ang pusa"
+    },
+    {
+     "id": "qca693b-3",
+     "ask": "when should I neuter my cat"
+    },
+    {
+     "id": "qca693b-5",
+     "ask": "ilang buwan bago pwede ipakapon ang pusa"
+    }
+   ]
+  },
+  {
+   "id": "qa9bf28-dog",
+   "of_passage": "qa9bf28",
+   "sp": "dog",
+   "kind": "qa",
+   "cat": "grooming",
+   "q": "How often should I bathe my dog?",
+   "a": "Dogs: The ASPCA suggests a bath at least once every three months. Dogs that spend a lot of time outdoors or have skin problems may need baths more often.\n\nBath tips:\n- Brush out loose hair and mats first.\n- Use lukewarm water and a shampoo made for pets. Human shampoo can irritate or dry out the skin.\n- Keep water out of the eyes, ears and nose. Wipe the face with a damp cloth.\n- Rinse well and dry fully, including any skin folds.\n\nSee your vet if you notice scabs, bald spots, redness or constant scratching.",
+   "src": "ASPCA",
+   "url": "https://www.aspca.org/pet-care/dog-care/dog-grooming-tips",
+   "phrasings": [
+    {
+     "id": "qa9bf28-1",
+     "ask": "gaano kadalas paliguan ang aso"
+    },
+    {
+     "id": "qa9bf28-4",
+     "ask": "can I use human shampoo on my dog"
+    },
+    {
+     "id": "qa9bf28-5",
+     "ask": "how often should I give my dog a bath"
+    }
+   ]
+  },
+  {
+   "id": "qa9bf28-cat",
+   "of_passage": "qa9bf28",
+   "sp": "cat",
+   "kind": "qa",
+   "cat": "grooming",
+   "q": "How often should I bathe my cat?",
+   "a": "Cats: Most cats keep themselves clean. They only need a bath if they get very dirty or into something sticky or smelly.\n\nBath tips:\n- Brush out loose hair and mats first.\n- Use lukewarm water and a shampoo made for pets. Human shampoo can irritate or dry out the skin.\n- Keep water out of the eyes, ears and nose. Wipe the face with a damp cloth.\n- Rinse well and dry fully, including any skin folds.\n- For cats, trim the claws first and use a rubber mat so they don't slip.\n\nSee your vet if you notice scabs, bald spots, redness or constant scratching.",
+   "src": "ASPCA",
+   "url": "https://www.aspca.org/pet-care/dog-care/dog-grooming-tips",
+   "phrasings": [
+    {
+     "id": "qa9bf28-2",
+     "ask": "ilang beses paliguan ang pusa"
+    },
+    {
+     "id": "qa9bf28-3",
+     "ask": "do cats need baths"
+    }
+   ]
+  },
+  {
+   "id": "qf65362-dog",
+   "of_passage": "qf65362",
+   "sp": "dog",
+   "kind": "qa",
+   "cat": "senior",
+   "q": "Should I change my senior dog's food?",
+   "a": "Maybe. Older dogs and cats have different needs:\n\nSenior dogs:\n- Usually need fewer calories, and gain weight easily\n- May benefit from more fiber and good-quality protein to protect muscle\n\nFor both, aim for a healthy body shape, not too thin and not too heavy. Extra weight strains joints, while weight loss can be a sign of illness such as kidney disease.\n\nChange foods slowly over several days. Ask your vet to check your pet's weight and muscle and suggest a diet that suits its health.",
+   "src": "2023 AAHA Senior Care Guidelines",
+   "url": "https://www.aaha.org/resources/2023-aaha-senior-care-guidelines-for-dogs-and-cats/nutrition/",
+   "phrasings": []
+  },
+  {
+   "id": "qf65362-cat",
+   "of_passage": "qf65362",
+   "sp": "cat",
+   "kind": "qa",
+   "cat": "senior",
+   "q": "Should I change my senior cat's food?",
+   "a": "Maybe. Older dogs and cats have different needs:\n\nSenior cats:\n- Often digest food less well, and may lose weight and muscle\n- May need tasty, easy-to-digest, higher-protein food in smaller, more frequent meals\n\nFor both, aim for a healthy body shape, not too thin and not too heavy. Extra weight strains joints, while weight loss can be a sign of illness such as kidney disease.\n\nChange foods slowly over several days. Ask your vet to check your pet's weight and muscle and suggest a diet that suits its health.",
+   "src": "2023 AAHA Senior Care Guidelines",
+   "url": "https://www.aaha.org/resources/2023-aaha-senior-care-guidelines-for-dogs-and-cats/nutrition/",
+   "phrasings": []
+  }
+ ]
+}

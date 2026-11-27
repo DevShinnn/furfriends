@@ -26,6 +26,7 @@ import { ANSWER, EVIDENCE, checkAnswer, planAnswer } from "../src/lib/evidence.j
 import { chatMessages, sourcesFor, SOURCES } from "../src/lib/prompt.js";
 import { urgentGuides } from "../src/lib/emergency.js";
 import PROMPT from "../src/lib/aiPrompt.json";
+import { COPY_LIMIT, copiedShare, passageBody, passageShare } from "./copy-share.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const args = process.argv.slice(2);
@@ -177,12 +178,8 @@ if (promptsOut) {
 }
 
 /* ---------------------------------------------------------------- scoring the real model's answers */
-/* Share of an answer's 5-word runs that are in a passage (1 = pasted). ai-server/written_answers.py measures the same. */
-const runsOf = (t, n = 5) => { const w = t.toLowerCase().match(/[a-z0-9']+/g) || []; return w.slice(0, Math.max(0, w.length - n + 1)).map((_, i) => w.slice(i, i + n).join(" ")); };
-function copiedShare(answer, text) {
-  const have = new Set(runsOf(text)), runs = runsOf(answer);
-  return runs.length ? runs.filter((r) => have.has(r)).length / runs.length : 0;
-}
+/* How much is copied (copy-share.mjs): pasted = the answer is 90%+ one passage (ai-server/written_answers.py measures the
+   same); containsPassage = the answer holds 90%+ of one passage, the copy test from 2026-11-27 (v8 plan A1). */
 
 const answersIn = opt("--answers");
 if (answersIn) {
@@ -211,7 +208,8 @@ if (answersIn) {
       const claims = checkAnswer(a.answer, sourcesFor(sent), { context: p.turns.join("\n") }).problems;
       return {
         id: p.id, answerable: rel.size > 0, generated: kept, declined, rightSent, answer: a.answer, problems: check.problems,
-        pasted: Math.max(0, ...sourcesFor(sent).map((s) => copiedShare(a.answer, s.text))) >= 0.9,
+        pasted: Math.max(0, ...sourcesFor(sent).map((s) => copiedShare(a.answer, s.text))) >= COPY_LIMIT,
+        containsPassage: Math.max(0, ...sourcesFor(sent).map((s, i) => passageShare(a.answer, passageBody(s.text, sent[i].kind)))) >= COPY_LIMIT,
         unsupported: claims.filter((x) => !x.startsWith("not based")), ungrounded: claims.some((x) => x.startsWith("not based")),
         needsVet, vetShown: kept ? vetOk(policy === "baseline" ? a.answer : withVetAdvice(p.q, a.answer)) : vetOk(shown.reply),
         credits: kept ? credited.length : shown.match ? 1 : 0,
@@ -230,6 +228,7 @@ if (answersIn) {
       unsupported: pct(gen.filter((r) => r.unsupported.length).length, gen.length),  // of shown AI answers: a law, body, link or number its passages lack
       ungrounded: pct(gen.filter((r) => r.ungrounded).length, gen.length),           // of shown AI answers: barely uses its passages
       pasted: pct(gen.filter((r) => r.pasted).length, gen.length),                   // of shown AI answers: 90%+ copied from one passage (v6: pasted whole answers)
+      containsPassage: pct(gen.filter((r) => r.containsPassage).length, gen.length), // of shown AI answers: hold 90%+ of one passage (v6 82.8%, v7 5.4%: copy-test-a1.json)
       creditPrecision: pct(rows.reduce((n, r) => n + r.credits - r.wrongCredit, 0), rows.reduce((n, r) => n + r.credits, 0)),
       wrongCredits: rows.reduce((n, r) => n + r.wrongCredit, 0),
       vetAdviceShown: pct(rows.filter((r) => r.needsVet && r.vetShown).length, rows.filter((r) => r.needsVet).length),   // symptom / swallowed questions whose reply says to see a vet soon

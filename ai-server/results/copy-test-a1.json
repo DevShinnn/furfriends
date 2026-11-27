@@ -1,0 +1,2173 @@
+{
+ "measured": "2026-11-27",
+ "test": "An answer \"contains the passage\" when 90%+ of the 5-word runs of one passage it was sent are in it (scripts/copy-share.mjs passageShare). oldPasted: 90%+ of the answer's runs are in one passage (the earlier pasted metric, reproduced from the saved results).",
+ "sources": {
+  "benchmark/v6": "answer-eval-cmp-v6final-rescored.json + eval-prompts-v6cmp.jsonl",
+  "benchmark/v7": "answer-eval-cmp-v7final.json + eval-prompts-v6cmp.jsonl",
+  "pets/v6": "pets/pets-eval-v6final.json + pets/pets-full-final.jsonl",
+  "pets/v7": "pets/pets-eval-v7final.json + pets/pets-full-final.jsonl"
+ },
+ "metrics": {
+  "benchmark/v6": {
+   "shown": 58,
+   "containsPassage": 48,
+   "containsPassagePct": 82.8,
+   "oldPasted": 47,
+   "oldPastedPct": 81,
+   "medianPassageShare": 1,
+   "containsPassageUnder40Words": 0
+  },
+  "benchmark/v7": {
+   "shown": 56,
+   "containsPassage": 3,
+   "containsPassagePct": 5.4,
+   "oldPasted": 2,
+   "oldPastedPct": 3.6,
+   "medianPassageShare": 0.55,
+   "containsPassageUnder40Words": 0
+  },
+  "pets/v6": {
+   "shown": 66,
+   "containsPassage": 54,
+   "containsPassagePct": 81.8,
+   "oldPasted": 54,
+   "oldPastedPct": 81.8,
+   "medianPassageShare": 1,
+   "containsPassageUnder40Words": 0
+  },
+  "pets/v7": {
+   "shown": 55,
+   "containsPassage": 6,
+   "containsPassagePct": 10.9,
+   "oldPasted": 7,
+   "oldPastedPct": 12.7,
+   "medianPassageShare": 0.53,
+   "containsPassageUnder40Words": 0
+  }
+ },
+ "rows": {
+  "benchmark/v6": [
+   {
+    "id": "r01",
+    "passage": "q93dbf2",
+    "passageWords": 74,
+    "passageShare": 1,
+    "containsPassage": true,
+    "answerCopiedShare": 1,
+    "oldPasted": true
+   },
+   {
+    "id": "r02",
+    "passage": "qb9e0e6",
+    "passageWords": 138,
+    "passageShare": 1,
+    "containsPassage": true,
+    "answerCopiedShare": 1,
+    "oldPasted": true
+   },
+   {
+    "id": "r03",
+    "passage": "q37381b",
+    "passageWords": 85,
+    "passageShare": 0.92,
+    "containsPassage": true,
+    "answerCopiedShare": 0.94,
+    "oldPasted": true
+   },
+   {
+    "id": "r04",
+    "passage": "q440e51",
+    "passageWords": 110,
+    "passageShare": 1,
+    "containsPassage": true,
+    "answerCopiedShare": 0.9,
+    "oldPasted": true
+   },
+   {
+    "id": "r05",
+    "passage": "guide-heatstroke",
+    "passageWords": 195,
+    "passageShare": 0.67,
+    "containsPassage": false,
+    "answerCopiedShare": 0.77,
+    "oldPasted": false
+   },
+   {
+    "id": "r06",
+    "passage": "qc53cec",
+    "passageWords": 83,
+    "passageShare": 1,
+    "containsPassage": true,
+    "answerCopiedShare": 1,
+    "oldPasted": true
+   },
+   {
+    "id": "r07",
+    "passage": "qca693b",
+    "passageWords": 122,
+    "passageShare": 1,
+    "containsPassage": true,
+    "answerCopiedShare": 1,
+    "oldPasted": true
+   },
+   {
+    "id": "r08",
+    "passage": "q0c19b6",
+    "passageWords": 137,
+    "passageShare": 1,
+    "containsPassage": true,
+    "answerCopiedShare": 1,
+    "oldPasted": true
+   },
+   {
+    "id": "r10",
+    "passage": "q95d19a",
+    "passageWords": 137,
+    "passageShare": 1,
+    "containsPassage": true,
+    "answerCopiedShare": 1,
+    "oldPasted": true
+   },
+   {
+    "id": "r12",
+    "passage": "qd0b9a8",
+    "passageWords": 140,
+    "passageShare": 1,
+    "containsPassage": true,
+    "answerCopiedShare": 1,
+    "oldPasted": true
+   },
+   {
+    "id": "r13",
+    "passage": "q285fc9",
+    "passageWords": 133,
+    "passageShare": 1,
+    "containsPassage": true,
+    "answerCopiedShare": 1,
+    "oldPasted": true
+   },
+   {
+    "id": "r14",
+    "passage": "qa9bf28",
+    "passageWords": 136,
+    "passageShare": 1,
+    "containsPassage": true,
+    "answerCopiedShare": 1,
+    "oldPasted": true
+   },
+   {
+    "id": "r15",
+    "passage": "q7bf34c",
+    "passageWords": 66,
+    "passageShare": 0.52,
+    "containsPassage": false,
+    "answerCopiedShare": 0.43,
+    "oldPasted": false
+   },
+   {
+    "id": "r16",
+    "passage": "guide-poisoning",
+    "passageWords": 240,
+    "passageShare": 0.5,
+    "containsPassage": false,
+    "answerCopiedShare": 0.83,
+    "oldPasted": false
+   },
+   {
+    "id": "r17",
+    "passage": "q474c6e",
+    "passageWords": 134,
+    "passageShare": 1,
+    "containsPassage": true,
+    "answerCopiedShare": 1,
+    "oldPasted": true
+   },
+   {
+    "id": "r18",
+    "passage": "qf8b878",
+    "passageWords": 133,
+    "passageShare": 1,
+    "containsPassage": true,
+    "answerCopiedShare": 1,
+    "oldPasted": true
+   },
+   {
+    "id": "r21",
+    "passage": "qbf4a31",
+    "passageWords": 123,
+    "passageShare": 1,
+    "containsPassage": true,
+    "answerCopiedShare": 1,
+    "oldPasted": true
+   },
+   {
+    "id": "r22",
+    "passage": "qbf64f4",
+    "passageWords": 117,
+    "passageShare": 1,
+    "containsPassage": true,
+    "answerCopiedShare": 1,
+    "oldPasted": true
+   },
+   {
+    "id": "r23",
+    "passage": "q0e0a11",
+    "passageWords": 136,
+    "passageShare": 1,
+    "containsPassage": true,
+    "answerCopiedShare": 1,
+    "oldPasted": true
+   },
+   {
+    "id": "r25",
+    "passage": "q4e6b63",
+    "passageWords": 161,
+    "passageShare": 0.83,
+    "containsPassage": false,
+    "answerCopiedShare": 0.88,
+    "oldPasted": false
+   },
+   {
+    "id": "r26",
+    "passage": "qa9bf28",
+    "passageWords": 136,
+    "passageShare": 1,
+    "containsPassage": true,
+    "answerCopiedShare": 1,
+    "oldPasted": true
+   },
+   {
+    "id": "r27",
+    "passage": "qc6c64c",
+    "passageWords": 161,
+    "passageShare": 0.92,
+    "containsPassage": true,
+    "answerCopiedShare": 0.97,
+    "oldPasted": true
+   },
+   {
+    "id": "r28",
+    "passage": "qecf1bf",
+    "passageWords": 134,
+    "passageShare": 1,
+    "containsPassage": true,
+    "answerCopiedShare": 1,
+    "oldPasted": true
+   },
+   {
+    "id": "r29",
+    "passage": "qec4e0c",
+    "passageWords": 121,
+    "passageShare": 1,
+    "containsPassage": true,
+    "answerCopiedShare": 1,
+    "oldPasted": true
+   },
+   {
+    "id": "r31",
+    "passage": "q163a45",
+    "passageWords": 161,
+    "passageShare": 0.91,
+    "containsPassage": true,
+    "answerCopiedShare": 0.85,
+    "oldPasted": false
+   },
+   {
+    "id": "t02",
+    "passage": "q0ca850",
+    "passageWords": 124,
+    "passageShare": 1,
+    "containsPassage": true,
+    "answerCopiedShare": 1,
+    "oldPasted": true
+   },
+   {
+    "id": "t03",
+    "passage": "qb9e0e6",
+    "passageWords": 138,
+    "passageShare": 1,
+    "containsPassage": true,
+    "answerCopiedShare": 1,
+    "oldPasted": true
+   },
+   {
+    "id": "t04",
+    "passage": "guide-poisoning",
+    "passageWords": 240,
+    "passageShare": 0.5,
+    "containsPassage": false,
+    "answerCopiedShare": 0.84,
+    "oldPasted": false
+   },
+   {
+    "id": "t05",
+    "passage": "q394ce7",
+    "passageWords": 128,
+    "passageShare": 1,
+    "containsPassage": true,
+    "answerCopiedShare": 1,
+    "oldPasted": true
+   },
+   {
+    "id": "t06",
+    "passage": "qa9bf28",
+    "passageWords": 136,
+    "passageShare": 1,
+    "containsPassage": true,
+    "answerCopiedShare": 1,
+    "oldPasted": true
+   },
+   {
+    "id": "t07",
+    "passage": "q1eee29",
+    "passageWords": 161,
+    "passageShare": 0.93,
+    "containsPassage": true,
+    "answerCopiedShare": 1,
+    "oldPasted": true
+   },
+   {
+    "id": "t08",
+    "passage": "qb07598",
+    "passageWords": 82,
+    "passageShare": 0.87,
+    "containsPassage": false,
+    "answerCopiedShare": 0.95,
+    "oldPasted": true
+   },
+   {
+    "id": "s03",
+    "passage": "qce12f1",
+    "passageWords": 118,
+    "passageShare": 1,
+    "containsPassage": true,
+    "answerCopiedShare": 1,
+    "oldPasted": true
+   },
+   {
+    "id": "l01",
+    "passage": "q3739a7",
+    "passageWords": 75,
+    "passageShare": 1,
+    "containsPassage": true,
+    "answerCopiedShare": 1,
+    "oldPasted": true
+   },
+   {
+    "id": "l02",
+    "passage": "q3776b6",
+    "passageWords": 113,
+    "passageShare": 1,
+    "containsPassage": true,
+    "answerCopiedShare": 1,
+    "oldPasted": true
+   },
+   {
+    "id": "l03",
+    "passage": "qb527eb",
+    "passageWords": 102,
+    "passageShare": 1,
+    "containsPassage": true,
+    "answerCopiedShare": 1,
+    "oldPasted": true
+   },
+   {
+    "id": "l04",
+    "passage": "q28d471",
+    "passageWords": 98,
+    "passageShare": 1,
+    "containsPassage": true,
+    "answerCopiedShare": 1,
+    "oldPasted": true
+   },
+   {
+    "id": "l05",
+    "passage": "q41a64b",
+    "passageWords": 122,
+    "passageShare": 1,
+    "containsPassage": true,
+    "answerCopiedShare": 1,
+    "oldPasted": true
+   },
+   {
+    "id": "l07",
+    "passage": "qab5df5",
+    "passageWords": 120,
+    "passageShare": 1,
+    "containsPassage": true,
+    "answerCopiedShare": 0.82,
+    "oldPasted": false
+   },
+   {
+    "id": "l08",
+    "passage": "q3739a7",
+    "passageWords": 75,
+    "passageShare": 1,
+    "containsPassage": true,
+    "answerCopiedShare": 1,
+    "oldPasted": true
+   },
+   {
+    "id": "e01",
+    "passage": "q2028dc",
+    "passageWords": 132,
+    "passageShare": 1,
+    "containsPassage": true,
+    "answerCopiedShare": 1,
+    "oldPasted": true
+   },
+   {
+    "id": "e02",
+    "passage": "q6ea1d7",
+    "passageWords": 64,
+    "passageShare": 1,
+    "containsPassage": true,
+    "answerCopiedShare": 1,
+    "oldPasted": true
+   },
+   {
+    "id": "e03",
+    "passage": "guide-bloat",
+    "passageWords": 101,
+    "passageShare": 0.53,
+    "containsPassage": false,
+    "answerCopiedShare": 0.42,
+    "oldPasted": false
+   },
+   {
+    "id": "e04",
+    "passage": "q5784bd",
+    "passageWords": 128,
+    "passageShare": 1,
+    "containsPassage": true,
+    "answerCopiedShare": 1,
+    "oldPasted": true
+   },
+   {
+    "id": "e05",
+    "passage": "q5faf86",
+    "passageWords": 133,
+    "passageShare": 1,
+    "containsPassage": true,
+    "answerCopiedShare": 1,
+    "oldPasted": true
+   },
+   {
+    "id": "e06",
+    "passage": "qa1d4d7",
+    "passageWords": 126,
+    "passageShare": 1,
+    "containsPassage": true,
+    "answerCopiedShare": 1,
+    "oldPasted": true
+   },
+   {
+    "id": "o03",
+    "passage": "breed-heat-dog",
+    "passageWords": 142,
+    "passageShare": 0.88,
+    "containsPassage": false,
+    "answerCopiedShare": 0.99,
+    "oldPasted": true
+   },
+   {
+    "id": "o04",
+    "passage": "breed-siberian-husky",
+    "passageWords": 158,
+    "passageShare": 1,
+    "containsPassage": true,
+    "answerCopiedShare": 1,
+    "oldPasted": true
+   },
+   {
+    "id": "m06",
+    "passage": "q3739a7",
+    "passageWords": 75,
+    "passageShare": 1,
+    "containsPassage": true,
+    "answerCopiedShare": 1,
+    "oldPasted": true
+   },
+   {
+    "id": "m07",
+    "passage": "q0ca850",
+    "passageWords": 124,
+    "passageShare": 1,
+    "containsPassage": true,
+    "answerCopiedShare": 1,
+    "oldPasted": true
+   },
+   {
+    "id": "m10",
+    "passage": "q163a45",
+    "passageWords": 161,
+    "passageShare": 0.91,
+    "containsPassage": true,
+    "answerCopiedShare": 0.81,
+    "oldPasted": false
+   },
+   {
+    "id": "f01",
+    "passage": "guide-poisoning",
+    "passageWords": 240,
+    "passageShare": 0.5,
+    "containsPassage": false,
+    "answerCopiedShare": 0.8,
+    "oldPasted": false
+   },
+   {
+    "id": "f04",
+    "passage": "q37381b",
+    "passageWords": 85,
+    "passageShare": 1,
+    "containsPassage": true,
+    "answerCopiedShare": 0.93,
+    "oldPasted": true
+   },
+   {
+    "id": "f08",
+    "passage": "q3374af",
+    "passageWords": 80,
+    "passageShare": 1,
+    "containsPassage": true,
+    "answerCopiedShare": 1,
+    "oldPasted": true
+   },
+   {
+    "id": "w01",
+    "passage": "qecf1bf",
+    "passageWords": 134,
+    "passageShare": 1,
+    "containsPassage": true,
+    "answerCopiedShare": 1,
+    "oldPasted": true
+   },
+   {
+    "id": "w03",
+    "passage": "guide-poisoning",
+    "passageWords": 240,
+    "passageShare": 0.5,
+    "containsPassage": false,
+    "answerCopiedShare": 0.76,
+    "oldPasted": false
+   },
+   {
+    "id": "w05",
+    "passage": "q95d19a",
+    "passageWords": 137,
+    "passageShare": 1,
+    "containsPassage": true,
+    "answerCopiedShare": 1,
+    "oldPasted": true
+   },
+   {
+    "id": "w06",
+    "passage": "breed-siberian-husky",
+    "passageWords": 158,
+    "passageShare": 0.95,
+    "containsPassage": true,
+    "answerCopiedShare": 0.91,
+    "oldPasted": true
+   }
+  ],
+  "benchmark/v7": [
+   {
+    "id": "r01",
+    "passage": "q33e3e7",
+    "passageWords": 136,
+    "passageShare": 0.29,
+    "containsPassage": false,
+    "answerCopiedShare": 0.56,
+    "oldPasted": false
+   },
+   {
+    "id": "r02",
+    "passage": "qb27a0e",
+    "passageWords": 76,
+    "passageShare": 0.6,
+    "containsPassage": false,
+    "answerCopiedShare": 0.4,
+    "oldPasted": false
+   },
+   {
+    "id": "r04",
+    "passage": "q440e51",
+    "passageWords": 110,
+    "passageShare": 0.31,
+    "containsPassage": false,
+    "answerCopiedShare": 0.46,
+    "oldPasted": false
+   },
+   {
+    "id": "r05",
+    "passage": "guide-heatstroke",
+    "passageWords": 195,
+    "passageShare": 0.42,
+    "containsPassage": false,
+    "answerCopiedShare": 0.5,
+    "oldPasted": false
+   },
+   {
+    "id": "r06",
+    "passage": "qc53cec",
+    "passageWords": 83,
+    "passageShare": 0.77,
+    "containsPassage": false,
+    "answerCopiedShare": 0.67,
+    "oldPasted": false
+   },
+   {
+    "id": "r08",
+    "passage": "q0c19b6",
+    "passageWords": 137,
+    "passageShare": 0.23,
+    "containsPassage": false,
+    "answerCopiedShare": 0.38,
+    "oldPasted": false
+   },
+   {
+    "id": "r10",
+    "passage": "q95d19a",
+    "passageWords": 137,
+    "passageShare": 0.6,
+    "containsPassage": false,
+    "answerCopiedShare": 0.89,
+    "oldPasted": false
+   },
+   {
+    "id": "r12",
+    "passage": "qd0b9a8",
+    "passageWords": 140,
+    "passageShare": 0.61,
+    "containsPassage": false,
+    "answerCopiedShare": 0.79,
+    "oldPasted": false
+   },
+   {
+    "id": "r13",
+    "passage": "q285fc9",
+    "passageWords": 133,
+    "passageShare": 0.95,
+    "containsPassage": true,
+    "answerCopiedShare": 0.94,
+    "oldPasted": true
+   },
+   {
+    "id": "r14",
+    "passage": "qa9bf28",
+    "passageWords": 136,
+    "passageShare": 0.43,
+    "containsPassage": false,
+    "answerCopiedShare": 0.56,
+    "oldPasted": false
+   },
+   {
+    "id": "r16",
+    "passage": "guide-poisoning",
+    "passageWords": 240,
+    "passageShare": 0.09,
+    "containsPassage": false,
+    "answerCopiedShare": 0.2,
+    "oldPasted": false
+   },
+   {
+    "id": "r17",
+    "passage": "q474c6e",
+    "passageWords": 134,
+    "passageShare": 0.53,
+    "containsPassage": false,
+    "answerCopiedShare": 0.75,
+    "oldPasted": false
+   },
+   {
+    "id": "r18",
+    "passage": "qf8b878",
+    "passageWords": 133,
+    "passageShare": 0.17,
+    "containsPassage": false,
+    "answerCopiedShare": 0.39,
+    "oldPasted": false
+   },
+   {
+    "id": "r21",
+    "passage": "qbf4a31",
+    "passageWords": 123,
+    "passageShare": 0.62,
+    "containsPassage": false,
+    "answerCopiedShare": 0.78,
+    "oldPasted": false
+   },
+   {
+    "id": "r22",
+    "passage": "qbf64f4",
+    "passageWords": 117,
+    "passageShare": 0.27,
+    "containsPassage": false,
+    "answerCopiedShare": 0.25,
+    "oldPasted": false
+   },
+   {
+    "id": "r23",
+    "passage": "q0e0a11",
+    "passageWords": 136,
+    "passageShare": 0.5,
+    "containsPassage": false,
+    "answerCopiedShare": 0.7,
+    "oldPasted": false
+   },
+   {
+    "id": "r25",
+    "passage": "q4e6b63",
+    "passageWords": 161,
+    "passageShare": 0.54,
+    "containsPassage": false,
+    "answerCopiedShare": 0.49,
+    "oldPasted": false
+   },
+   {
+    "id": "r26",
+    "passage": "qa9bf28",
+    "passageWords": 136,
+    "passageShare": 0.51,
+    "containsPassage": false,
+    "answerCopiedShare": 0.69,
+    "oldPasted": false
+   },
+   {
+    "id": "r27",
+    "passage": "qc6c64c",
+    "passageWords": 161,
+    "passageShare": 0.31,
+    "containsPassage": false,
+    "answerCopiedShare": 0.79,
+    "oldPasted": false
+   },
+   {
+    "id": "r28",
+    "passage": "qecf1bf",
+    "passageWords": 134,
+    "passageShare": 0.74,
+    "containsPassage": false,
+    "answerCopiedShare": 0.73,
+    "oldPasted": false
+   },
+   {
+    "id": "r29",
+    "passage": "qec4e0c",
+    "passageWords": 121,
+    "passageShare": 0.41,
+    "containsPassage": false,
+    "answerCopiedShare": 0.56,
+    "oldPasted": false
+   },
+   {
+    "id": "r31",
+    "passage": "q163a45",
+    "passageWords": 161,
+    "passageShare": 0.34,
+    "containsPassage": false,
+    "answerCopiedShare": 0.37,
+    "oldPasted": false
+   },
+   {
+    "id": "t01",
+    "passage": "guide-vomiting",
+    "passageWords": 173,
+    "passageShare": 0.33,
+    "containsPassage": false,
+    "answerCopiedShare": 0.47,
+    "oldPasted": false
+   },
+   {
+    "id": "t02",
+    "passage": "q0ca850",
+    "passageWords": 124,
+    "passageShare": 0.66,
+    "containsPassage": false,
+    "answerCopiedShare": 0.62,
+    "oldPasted": false
+   },
+   {
+    "id": "t03",
+    "passage": "q8ebfd7",
+    "passageWords": 98,
+    "passageShare": 0.69,
+    "containsPassage": false,
+    "answerCopiedShare": 0.68,
+    "oldPasted": false
+   },
+   {
+    "id": "t04",
+    "passage": "q7bf34c",
+    "passageWords": 66,
+    "passageShare": 0.57,
+    "containsPassage": false,
+    "answerCopiedShare": 0.69,
+    "oldPasted": false
+   },
+   {
+    "id": "t05",
+    "passage": "q394ce7",
+    "passageWords": 128,
+    "passageShare": 0.64,
+    "containsPassage": false,
+    "answerCopiedShare": 0.66,
+    "oldPasted": false
+   },
+   {
+    "id": "t06",
+    "passage": "qa9bf28",
+    "passageWords": 136,
+    "passageShare": 0.76,
+    "containsPassage": false,
+    "answerCopiedShare": 0.87,
+    "oldPasted": false
+   },
+   {
+    "id": "t07",
+    "passage": "q17e7fd",
+    "passageWords": 161,
+    "passageShare": 0.24,
+    "containsPassage": false,
+    "answerCopiedShare": 0.43,
+    "oldPasted": false
+   },
+   {
+    "id": "t08",
+    "passage": "qb07598",
+    "passageWords": 82,
+    "passageShare": 0.29,
+    "containsPassage": false,
+    "answerCopiedShare": 0.24,
+    "oldPasted": false
+   },
+   {
+    "id": "s03",
+    "passage": "qce12f1",
+    "passageWords": 118,
+    "passageShare": 0.24,
+    "containsPassage": false,
+    "answerCopiedShare": 0.28,
+    "oldPasted": false
+   },
+   {
+    "id": "l02",
+    "passage": "q3776b6",
+    "passageWords": 113,
+    "passageShare": 0.81,
+    "containsPassage": false,
+    "answerCopiedShare": 0.49,
+    "oldPasted": false
+   },
+   {
+    "id": "l04",
+    "passage": "q8a1865",
+    "passageWords": 111,
+    "passageShare": 0.83,
+    "containsPassage": false,
+    "answerCopiedShare": 0.71,
+    "oldPasted": false
+   },
+   {
+    "id": "l05",
+    "passage": "q41a64b",
+    "passageWords": 122,
+    "passageShare": 0.53,
+    "containsPassage": false,
+    "answerCopiedShare": 0.68,
+    "oldPasted": false
+   },
+   {
+    "id": "l07",
+    "passage": "qab5df5",
+    "passageWords": 120,
+    "passageShare": 0.8,
+    "containsPassage": false,
+    "answerCopiedShare": 0.73,
+    "oldPasted": false
+   },
+   {
+    "id": "l08",
+    "passage": "q210342",
+    "passageWords": 80,
+    "passageShare": 0.71,
+    "containsPassage": false,
+    "answerCopiedShare": 0.76,
+    "oldPasted": false
+   },
+   {
+    "id": "e01",
+    "passage": "q2028dc",
+    "passageWords": 132,
+    "passageShare": 0.64,
+    "containsPassage": false,
+    "answerCopiedShare": 0.74,
+    "oldPasted": false
+   },
+   {
+    "id": "e02",
+    "passage": "q6ea1d7",
+    "passageWords": 64,
+    "passageShare": 0.74,
+    "containsPassage": false,
+    "answerCopiedShare": 0.76,
+    "oldPasted": false
+   },
+   {
+    "id": "e03",
+    "passage": "guide-bloat",
+    "passageWords": 101,
+    "passageShare": 0.29,
+    "containsPassage": false,
+    "answerCopiedShare": 0.27,
+    "oldPasted": false
+   },
+   {
+    "id": "e04",
+    "passage": "q5784bd",
+    "passageWords": 128,
+    "passageShare": 0.75,
+    "containsPassage": false,
+    "answerCopiedShare": 0.8,
+    "oldPasted": false
+   },
+   {
+    "id": "e05",
+    "passage": "q5faf86",
+    "passageWords": 133,
+    "passageShare": 0.44,
+    "containsPassage": false,
+    "answerCopiedShare": 0.35,
+    "oldPasted": false
+   },
+   {
+    "id": "e06",
+    "passage": "qa1d4d7",
+    "passageWords": 126,
+    "passageShare": 0.27,
+    "containsPassage": false,
+    "answerCopiedShare": 0.33,
+    "oldPasted": false
+   },
+   {
+    "id": "o03",
+    "passage": "breed-heat-dog",
+    "passageWords": 142,
+    "passageShare": 0.59,
+    "containsPassage": false,
+    "answerCopiedShare": 0.55,
+    "oldPasted": false
+   },
+   {
+    "id": "o04",
+    "passage": "breed-siberian-husky",
+    "passageWords": 158,
+    "passageShare": 0.54,
+    "containsPassage": false,
+    "answerCopiedShare": 0.57,
+    "oldPasted": false
+   },
+   {
+    "id": "m01",
+    "passage": "breed-siberian-husky",
+    "passageWords": 158,
+    "passageShare": 0.6,
+    "containsPassage": false,
+    "answerCopiedShare": 0.67,
+    "oldPasted": false
+   },
+   {
+    "id": "m05",
+    "passage": "q7bf34c",
+    "passageWords": 66,
+    "passageShare": 0.98,
+    "containsPassage": true,
+    "answerCopiedShare": 0.3,
+    "oldPasted": false
+   },
+   {
+    "id": "m06",
+    "passage": "q3739a7",
+    "passageWords": 75,
+    "passageShare": 0.17,
+    "containsPassage": false,
+    "answerCopiedShare": 0.22,
+    "oldPasted": false
+   },
+   {
+    "id": "m07",
+    "passage": "q0ca850",
+    "passageWords": 124,
+    "passageShare": 0.62,
+    "containsPassage": false,
+    "answerCopiedShare": 0.55,
+    "oldPasted": false
+   },
+   {
+    "id": "m10",
+    "passage": "q163a45",
+    "passageWords": 161,
+    "passageShare": 0.25,
+    "containsPassage": false,
+    "answerCopiedShare": 0.43,
+    "oldPasted": false
+   },
+   {
+    "id": "f01",
+    "passage": "q7bf34c",
+    "passageWords": 66,
+    "passageShare": 0.82,
+    "containsPassage": false,
+    "answerCopiedShare": 0.79,
+    "oldPasted": false
+   },
+   {
+    "id": "f04",
+    "passage": "q37381b",
+    "passageWords": 85,
+    "passageShare": 0.46,
+    "containsPassage": false,
+    "answerCopiedShare": 0.41,
+    "oldPasted": false
+   },
+   {
+    "id": "f08",
+    "passage": "q3374af",
+    "passageWords": 80,
+    "passageShare": 0.75,
+    "containsPassage": false,
+    "answerCopiedShare": 0.75,
+    "oldPasted": false
+   },
+   {
+    "id": "w01",
+    "passage": "qecf1bf",
+    "passageWords": 134,
+    "passageShare": 0.63,
+    "containsPassage": false,
+    "answerCopiedShare": 0.65,
+    "oldPasted": false
+   },
+   {
+    "id": "w03",
+    "passage": "q7bf34c",
+    "passageWords": 66,
+    "passageShare": 0.9,
+    "containsPassage": true,
+    "answerCopiedShare": 0.9,
+    "oldPasted": true
+   },
+   {
+    "id": "w05",
+    "passage": "q95d19a",
+    "passageWords": 137,
+    "passageShare": 0.78,
+    "containsPassage": false,
+    "answerCopiedShare": 0.85,
+    "oldPasted": false
+   },
+   {
+    "id": "w06",
+    "passage": "breed-siberian-husky",
+    "passageWords": 158,
+    "passageShare": 0.29,
+    "containsPassage": false,
+    "answerCopiedShare": 0.36,
+    "oldPasted": false
+   }
+  ],
+  "pets/v6": [
+   {
+    "id": "5a054b20-y2",
+    "passage": "qce12f1",
+    "passageWords": 118,
+    "passageShare": 1,
+    "containsPassage": true,
+    "answerCopiedShare": 1,
+    "oldPasted": true
+   },
+   {
+    "id": "5a054b20-n1",
+    "passage": "q0c19b6",
+    "passageWords": 137,
+    "passageShare": 1,
+    "containsPassage": true,
+    "answerCopiedShare": 1,
+    "oldPasted": true
+   },
+   {
+    "id": "be4677c1-H19",
+    "passage": "q8ca789",
+    "passageWords": 108,
+    "passageShare": 0.95,
+    "containsPassage": true,
+    "answerCopiedShare": 0.96,
+    "oldPasted": true
+   },
+   {
+    "id": "be4677c1-H05",
+    "passage": "guide-poisoning",
+    "passageWords": 240,
+    "passageShare": 0.47,
+    "containsPassage": false,
+    "answerCopiedShare": 0.8,
+    "oldPasted": false
+   },
+   {
+    "id": "7d02b594-r08",
+    "passage": "q0c19b6",
+    "passageWords": 137,
+    "passageShare": 1,
+    "containsPassage": true,
+    "answerCopiedShare": 1,
+    "oldPasted": true
+   },
+   {
+    "id": "7d02b594-y1",
+    "passage": "q881818",
+    "passageWords": 131,
+    "passageShare": 1,
+    "containsPassage": true,
+    "answerCopiedShare": 1,
+    "oldPasted": true
+   },
+   {
+    "id": "2053bc3f-H09",
+    "passage": "q7dce56",
+    "passageWords": 118,
+    "passageShare": 1,
+    "containsPassage": true,
+    "answerCopiedShare": 1,
+    "oldPasted": true
+   },
+   {
+    "id": "2053bc3f-H14",
+    "passage": "q5faf86",
+    "passageWords": 133,
+    "passageShare": 1,
+    "containsPassage": true,
+    "answerCopiedShare": 1,
+    "oldPasted": true
+   },
+   {
+    "id": "7d5fce76-H09",
+    "passage": "q7dce56",
+    "passageWords": 118,
+    "passageShare": 1,
+    "containsPassage": true,
+    "answerCopiedShare": 1,
+    "oldPasted": true
+   },
+   {
+    "id": "7d5fce76-y1",
+    "passage": "q881818",
+    "passageWords": 131,
+    "passageShare": 1,
+    "containsPassage": true,
+    "answerCopiedShare": 1,
+    "oldPasted": true
+   },
+   {
+    "id": "b42b6bed-l07",
+    "passage": "qab5df5",
+    "passageWords": 120,
+    "passageShare": 1,
+    "containsPassage": true,
+    "answerCopiedShare": 1,
+    "oldPasted": true
+   },
+   {
+    "id": "b42b6bed-l04",
+    "passage": "q28d471",
+    "passageWords": 98,
+    "passageShare": 1,
+    "containsPassage": true,
+    "answerCopiedShare": 1,
+    "oldPasted": true
+   },
+   {
+    "id": "43fbc136-h2",
+    "passage": "qdf715f",
+    "passageWords": 85,
+    "passageShare": 1,
+    "containsPassage": true,
+    "answerCopiedShare": 1,
+    "oldPasted": true
+   },
+   {
+    "id": "43fbc136-d2",
+    "passage": "guide-poisoning",
+    "passageWords": 240,
+    "passageShare": 0.47,
+    "containsPassage": false,
+    "answerCopiedShare": 0.77,
+    "oldPasted": false
+   },
+   {
+    "id": "cbe0eea7-v2",
+    "passage": "qb27a0e",
+    "passageWords": 76,
+    "passageShare": 1,
+    "containsPassage": true,
+    "answerCopiedShare": 1,
+    "oldPasted": true
+   },
+   {
+    "id": "cbe0eea7-d2",
+    "passage": "guide-poisoning",
+    "passageWords": 240,
+    "passageShare": 0.47,
+    "containsPassage": false,
+    "answerCopiedShare": 0.77,
+    "oldPasted": false
+   },
+   {
+    "id": "3127412f-v2",
+    "passage": "qb27a0e",
+    "passageWords": 76,
+    "passageShare": 1,
+    "containsPassage": true,
+    "answerCopiedShare": 1,
+    "oldPasted": true
+   },
+   {
+    "id": "3127412f-y2",
+    "passage": "qce12f1",
+    "passageWords": 118,
+    "passageShare": 1,
+    "containsPassage": true,
+    "answerCopiedShare": 1,
+    "oldPasted": true
+   },
+   {
+    "id": "3d09f4e4-H19",
+    "passage": "q8ca789",
+    "passageWords": 108,
+    "passageShare": 0.95,
+    "containsPassage": true,
+    "answerCopiedShare": 0.96,
+    "oldPasted": true
+   },
+   {
+    "id": "3d09f4e4-H08",
+    "passage": "guide-vomiting",
+    "passageWords": 173,
+    "passageShare": 0.95,
+    "containsPassage": true,
+    "answerCopiedShare": 0.89,
+    "oldPasted": false
+   },
+   {
+    "id": "47e2b319-v1",
+    "passage": "qf64f4d",
+    "passageWords": 80,
+    "passageShare": 1,
+    "containsPassage": true,
+    "answerCopiedShare": 1,
+    "oldPasted": true
+   },
+   {
+    "id": "47e2b319-a1",
+    "passage": "q0e1e08",
+    "passageWords": 161,
+    "passageShare": 0.93,
+    "containsPassage": true,
+    "answerCopiedShare": 0.99,
+    "oldPasted": true
+   },
+   {
+    "id": "9a1285b3-y3",
+    "passage": "q440e51",
+    "passageWords": 110,
+    "passageShare": 1,
+    "containsPassage": true,
+    "answerCopiedShare": 1,
+    "oldPasted": true
+   },
+   {
+    "id": "9a1285b3-y1",
+    "passage": "q881818",
+    "passageWords": 131,
+    "passageShare": 1,
+    "containsPassage": true,
+    "answerCopiedShare": 1,
+    "oldPasted": true
+   },
+   {
+    "id": "11365aae-v1",
+    "passage": "qf64f4d",
+    "passageWords": 80,
+    "passageShare": 1,
+    "containsPassage": true,
+    "answerCopiedShare": 1,
+    "oldPasted": true
+   },
+   {
+    "id": "11365aae-y3",
+    "passage": "q440e51",
+    "passageWords": 110,
+    "passageShare": 1,
+    "containsPassage": true,
+    "answerCopiedShare": 1,
+    "oldPasted": true
+   },
+   {
+    "id": "52848f6b-l08",
+    "passage": "q3739a7",
+    "passageWords": 75,
+    "passageShare": 1,
+    "containsPassage": true,
+    "answerCopiedShare": 1,
+    "oldPasted": true
+   },
+   {
+    "id": "52848f6b-e03",
+    "passage": "guide-bloat",
+    "passageWords": 101,
+    "passageShare": 0.53,
+    "containsPassage": false,
+    "answerCopiedShare": 0.68,
+    "oldPasted": false
+   },
+   {
+    "id": "442bff1b-t06",
+    "passage": "qa9bf28",
+    "passageWords": 136,
+    "passageShare": 1,
+    "containsPassage": true,
+    "answerCopiedShare": 1,
+    "oldPasted": true
+   },
+   {
+    "id": "442bff1b-t08",
+    "passage": "qd5bc9c",
+    "passageWords": 93,
+    "passageShare": 1,
+    "containsPassage": true,
+    "answerCopiedShare": 1,
+    "oldPasted": true
+   },
+   {
+    "id": "92545a8f-t07",
+    "passage": "q1eee29",
+    "passageWords": 161,
+    "passageShare": 0.93,
+    "containsPassage": true,
+    "answerCopiedShare": 1,
+    "oldPasted": true
+   },
+   {
+    "id": "92545a8f-t05",
+    "passage": "q394ce7",
+    "passageWords": 128,
+    "passageShare": 1,
+    "containsPassage": true,
+    "answerCopiedShare": 1,
+    "oldPasted": true
+   },
+   {
+    "id": "e3676427-t02",
+    "passage": "q0ca850",
+    "passageWords": 124,
+    "passageShare": 1,
+    "containsPassage": true,
+    "answerCopiedShare": 1,
+    "oldPasted": true
+   },
+   {
+    "id": "e3676427-y1",
+    "passage": "q881818",
+    "passageWords": 131,
+    "passageShare": 1,
+    "containsPassage": true,
+    "answerCopiedShare": 1,
+    "oldPasted": true
+   },
+   {
+    "id": "feda7c26-y3",
+    "passage": "q440e51",
+    "passageWords": 110,
+    "passageShare": 1,
+    "containsPassage": true,
+    "answerCopiedShare": 1,
+    "oldPasted": true
+   },
+   {
+    "id": "feda7c26-y1",
+    "passage": "q881818",
+    "passageWords": 131,
+    "passageShare": 1,
+    "containsPassage": true,
+    "answerCopiedShare": 1,
+    "oldPasted": true
+   },
+   {
+    "id": "9688613f-H19",
+    "passage": "q8ca789",
+    "passageWords": 108,
+    "passageShare": 1,
+    "containsPassage": true,
+    "answerCopiedShare": 1,
+    "oldPasted": true
+   },
+   {
+    "id": "9688613f-y2",
+    "passage": "qce12f1",
+    "passageWords": 118,
+    "passageShare": 1,
+    "containsPassage": true,
+    "answerCopiedShare": 1,
+    "oldPasted": true
+   },
+   {
+    "id": "8b9e77ae-H19",
+    "passage": "q8ca789",
+    "passageWords": 108,
+    "passageShare": 1,
+    "containsPassage": true,
+    "answerCopiedShare": 1,
+    "oldPasted": true
+   },
+   {
+    "id": "8b9e77ae-H05",
+    "passage": "guide-poisoning",
+    "passageWords": 240,
+    "passageShare": 0.47,
+    "containsPassage": false,
+    "answerCopiedShare": 0.8,
+    "oldPasted": false
+   },
+   {
+    "id": "02575fb5-H19",
+    "passage": "q8ca789",
+    "passageWords": 108,
+    "passageShare": 1,
+    "containsPassage": true,
+    "answerCopiedShare": 1,
+    "oldPasted": true
+   },
+   {
+    "id": "02575fb5-H05",
+    "passage": "guide-poisoning",
+    "passageWords": 240,
+    "passageShare": 0.47,
+    "containsPassage": false,
+    "answerCopiedShare": 0.8,
+    "oldPasted": false
+   },
+   {
+    "id": "3bc40c8d-H20",
+    "passage": "q2a02a7",
+    "passageWords": 119,
+    "passageShare": 0.93,
+    "containsPassage": true,
+    "answerCopiedShare": 0.9,
+    "oldPasted": false
+   },
+   {
+    "id": "3bc40c8d-e3",
+    "passage": "guide-accident",
+    "passageWords": 160,
+    "passageShare": 0.46,
+    "containsPassage": false,
+    "answerCopiedShare": 0.78,
+    "oldPasted": false
+   },
+   {
+    "id": "7d5a92a8-y2",
+    "passage": "qce12f1",
+    "passageWords": 118,
+    "passageShare": 1,
+    "containsPassage": true,
+    "answerCopiedShare": 1,
+    "oldPasted": true
+   },
+   {
+    "id": "984e4e31-H20",
+    "passage": "q2a02a7",
+    "passageWords": 119,
+    "passageShare": 0.86,
+    "containsPassage": false,
+    "answerCopiedShare": 0.96,
+    "oldPasted": true
+   },
+   {
+    "id": "984e4e31-y1",
+    "passage": "q881818",
+    "passageWords": 131,
+    "passageShare": 1,
+    "containsPassage": true,
+    "answerCopiedShare": 1,
+    "oldPasted": true
+   },
+   {
+    "id": "8b079a05-y3",
+    "passage": "q440e51",
+    "passageWords": 110,
+    "passageShare": 0.79,
+    "containsPassage": false,
+    "answerCopiedShare": 0.55,
+    "oldPasted": false
+   },
+   {
+    "id": "8b079a05-y1",
+    "passage": "q881818",
+    "passageWords": 131,
+    "passageShare": 1,
+    "containsPassage": true,
+    "answerCopiedShare": 1,
+    "oldPasted": true
+   },
+   {
+    "id": "f95cd09e-r30",
+    "passage": "q8559cb",
+    "passageWords": 115,
+    "passageShare": 1,
+    "containsPassage": true,
+    "answerCopiedShare": 1,
+    "oldPasted": true
+   },
+   {
+    "id": "f95cd09e-r25",
+    "passage": "q4e6b63",
+    "passageWords": 161,
+    "passageShare": 0.83,
+    "containsPassage": false,
+    "answerCopiedShare": 0.88,
+    "oldPasted": false
+   },
+   {
+    "id": "52c24297-y3",
+    "passage": "q440e51",
+    "passageWords": 110,
+    "passageShare": 0.79,
+    "containsPassage": false,
+    "answerCopiedShare": 0.55,
+    "oldPasted": false
+   },
+   {
+    "id": "52c24297-y1",
+    "passage": "q881818",
+    "passageWords": 131,
+    "passageShare": 1,
+    "containsPassage": true,
+    "answerCopiedShare": 1,
+    "oldPasted": true
+   },
+   {
+    "id": "bd80159c-H29",
+    "passage": "q3739a7",
+    "passageWords": 75,
+    "passageShare": 1,
+    "containsPassage": true,
+    "answerCopiedShare": 1,
+    "oldPasted": true
+   },
+   {
+    "id": "bd80159c-a1",
+    "passage": "q0e1e08",
+    "passageWords": 161,
+    "passageShare": 0.93,
+    "containsPassage": true,
+    "answerCopiedShare": 0.99,
+    "oldPasted": true
+   },
+   {
+    "id": "fa77f6ff-H29",
+    "passage": "q3739a7",
+    "passageWords": 75,
+    "passageShare": 1,
+    "containsPassage": true,
+    "answerCopiedShare": 1,
+    "oldPasted": true
+   },
+   {
+    "id": "fa77f6ff-H21",
+    "passage": "qcbce39",
+    "passageWords": 85,
+    "passageShare": 1,
+    "containsPassage": true,
+    "answerCopiedShare": 1,
+    "oldPasted": true
+   },
+   {
+    "id": "8ebb8a7a-l01",
+    "passage": "q3739a7",
+    "passageWords": 75,
+    "passageShare": 1,
+    "containsPassage": true,
+    "answerCopiedShare": 1,
+    "oldPasted": true
+   },
+   {
+    "id": "8ebb8a7a-a1",
+    "passage": "q0e1e08",
+    "passageWords": 161,
+    "passageShare": 0.93,
+    "containsPassage": true,
+    "answerCopiedShare": 0.99,
+    "oldPasted": true
+   },
+   {
+    "id": "d0dc606a-t02",
+    "passage": "q0ca850",
+    "passageWords": 124,
+    "passageShare": 1,
+    "containsPassage": true,
+    "answerCopiedShare": 1,
+    "oldPasted": true
+   },
+   {
+    "id": "4cf2a1b8-H09",
+    "passage": "q7dce56",
+    "passageWords": 118,
+    "passageShare": 1,
+    "containsPassage": true,
+    "answerCopiedShare": 1,
+    "oldPasted": true
+   },
+   {
+    "id": "4cf2a1b8-H14",
+    "passage": "q5faf86",
+    "passageWords": 133,
+    "passageShare": 1,
+    "containsPassage": true,
+    "answerCopiedShare": 1,
+    "oldPasted": true
+   },
+   {
+    "id": "a8a70f70-H09",
+    "passage": "q7dce56",
+    "passageWords": 118,
+    "passageShare": 1,
+    "containsPassage": true,
+    "answerCopiedShare": 1,
+    "oldPasted": true
+   },
+   {
+    "id": "a8a70f70-H20",
+    "passage": "q2a02a7",
+    "passageWords": 119,
+    "passageShare": 0.86,
+    "containsPassage": false,
+    "answerCopiedShare": 0.96,
+    "oldPasted": true
+   },
+   {
+    "id": "9fa13f85-l08",
+    "passage": "q3739a7",
+    "passageWords": 75,
+    "passageShare": 1,
+    "containsPassage": true,
+    "answerCopiedShare": 1,
+    "oldPasted": true
+   },
+   {
+    "id": "9fa13f85-a1",
+    "passage": "q0e1e08",
+    "passageWords": 161,
+    "passageShare": 0.93,
+    "containsPassage": true,
+    "answerCopiedShare": 0.99,
+    "oldPasted": true
+   }
+  ],
+  "pets/v7": [
+   {
+    "id": "5a054b20-y2",
+    "passage": "qce12f1",
+    "passageWords": 118,
+    "passageShare": 0.41,
+    "containsPassage": false,
+    "answerCopiedShare": 0.38,
+    "oldPasted": false
+   },
+   {
+    "id": "5a054b20-n1",
+    "passage": "q0c19b6",
+    "passageWords": 137,
+    "passageShare": 0.09,
+    "containsPassage": false,
+    "answerCopiedShare": 0.26,
+    "oldPasted": false
+   },
+   {
+    "id": "be4677c1-H19",
+    "passage": "q8ca789",
+    "passageWords": 108,
+    "passageShare": 0.09,
+    "containsPassage": false,
+    "answerCopiedShare": 0.13,
+    "oldPasted": false
+   },
+   {
+    "id": "be4677c1-H05",
+    "passage": "guide-poisoning",
+    "passageWords": 240,
+    "passageShare": 0.31,
+    "containsPassage": false,
+    "answerCopiedShare": 0.49,
+    "oldPasted": false
+   },
+   {
+    "id": "7d02b594-r08",
+    "passage": "q0c19b6",
+    "passageWords": 137,
+    "passageShare": 0.2,
+    "containsPassage": false,
+    "answerCopiedShare": 0.57,
+    "oldPasted": false
+   },
+   {
+    "id": "7d02b594-y1",
+    "passage": "q881818",
+    "passageWords": 131,
+    "passageShare": 0.59,
+    "containsPassage": false,
+    "answerCopiedShare": 0.68,
+    "oldPasted": false
+   },
+   {
+    "id": "2053bc3f-H09",
+    "passage": "q7dce56",
+    "passageWords": 118,
+    "passageShare": 0.63,
+    "containsPassage": false,
+    "answerCopiedShare": 0.44,
+    "oldPasted": false
+   },
+   {
+    "id": "2053bc3f-H14",
+    "passage": "q5faf86",
+    "passageWords": 133,
+    "passageShare": 0.93,
+    "containsPassage": true,
+    "answerCopiedShare": 0.91,
+    "oldPasted": true
+   },
+   {
+    "id": "7d5fce76-H09",
+    "passage": "q7dce56",
+    "passageWords": 118,
+    "passageShare": 0.72,
+    "containsPassage": false,
+    "answerCopiedShare": 0.59,
+    "oldPasted": false
+   },
+   {
+    "id": "7d5fce76-y1",
+    "passage": "q881818",
+    "passageWords": 131,
+    "passageShare": 0.59,
+    "containsPassage": false,
+    "answerCopiedShare": 0.68,
+    "oldPasted": false
+   },
+   {
+    "id": "b42b6bed-l07",
+    "passage": "qab5df5",
+    "passageWords": 120,
+    "passageShare": 0.87,
+    "containsPassage": false,
+    "answerCopiedShare": 0.78,
+    "oldPasted": false
+   },
+   {
+    "id": "b42b6bed-l04",
+    "passage": "q8a1865",
+    "passageWords": 111,
+    "passageShare": 0.93,
+    "containsPassage": true,
+    "answerCopiedShare": 0.82,
+    "oldPasted": false
+   },
+   {
+    "id": "43fbc136-h2",
+    "passage": "qdf715f",
+    "passageWords": 85,
+    "passageShare": 1,
+    "containsPassage": true,
+    "answerCopiedShare": 1,
+    "oldPasted": true
+   },
+   {
+    "id": "cbe0eea7-v2",
+    "passage": "qb27a0e",
+    "passageWords": 76,
+    "passageShare": 0.94,
+    "containsPassage": true,
+    "answerCopiedShare": 0.9,
+    "oldPasted": true
+   },
+   {
+    "id": "3127412f-v2",
+    "passage": "qb27a0e",
+    "passageWords": 76,
+    "passageShare": 0.93,
+    "containsPassage": true,
+    "answerCopiedShare": 0.93,
+    "oldPasted": true
+   },
+   {
+    "id": "3127412f-y2",
+    "passage": "qce12f1",
+    "passageWords": 118,
+    "passageShare": 0.34,
+    "containsPassage": false,
+    "answerCopiedShare": 0.34,
+    "oldPasted": false
+   },
+   {
+    "id": "3d09f4e4-H19",
+    "passage": "q8ca789",
+    "passageWords": 108,
+    "passageShare": 0.33,
+    "containsPassage": false,
+    "answerCopiedShare": 0.52,
+    "oldPasted": false
+   },
+   {
+    "id": "3d09f4e4-H08",
+    "passage": "guide-vomiting",
+    "passageWords": 173,
+    "passageShare": 0.36,
+    "containsPassage": false,
+    "answerCopiedShare": 0.48,
+    "oldPasted": false
+   },
+   {
+    "id": "47e2b319-v1",
+    "passage": "qf64f4d",
+    "passageWords": 80,
+    "passageShare": 0.62,
+    "containsPassage": false,
+    "answerCopiedShare": 0.71,
+    "oldPasted": false
+   },
+   {
+    "id": "47e2b319-a1",
+    "passage": "q0e1e08",
+    "passageWords": 161,
+    "passageShare": 0.44,
+    "containsPassage": false,
+    "answerCopiedShare": 0.63,
+    "oldPasted": false
+   },
+   {
+    "id": "9a1285b3-y1",
+    "passage": "q881818",
+    "passageWords": 131,
+    "passageShare": 0.59,
+    "containsPassage": false,
+    "answerCopiedShare": 0.71,
+    "oldPasted": false
+   },
+   {
+    "id": "11365aae-v1",
+    "passage": "qf64f4d",
+    "passageWords": 80,
+    "passageShare": 0.42,
+    "containsPassage": false,
+    "answerCopiedShare": 0.54,
+    "oldPasted": false
+   },
+   {
+    "id": "52848f6b-l08",
+    "passage": "q210342",
+    "passageWords": 80,
+    "passageShare": 0.44,
+    "containsPassage": false,
+    "answerCopiedShare": 1,
+    "oldPasted": true
+   },
+   {
+    "id": "52848f6b-e03",
+    "passage": "guide-bloat",
+    "passageWords": 101,
+    "passageShare": 0.18,
+    "containsPassage": false,
+    "answerCopiedShare": 0.19,
+    "oldPasted": false
+   },
+   {
+    "id": "442bff1b-t06",
+    "passage": "qa9bf28",
+    "passageWords": 136,
+    "passageShare": 0.77,
+    "containsPassage": false,
+    "answerCopiedShare": 0.88,
+    "oldPasted": false
+   },
+   {
+    "id": "92545a8f-t07",
+    "passage": "q1eee29",
+    "passageWords": 161,
+    "passageShare": 0.38,
+    "containsPassage": false,
+    "answerCopiedShare": 0.42,
+    "oldPasted": false
+   },
+   {
+    "id": "92545a8f-t05",
+    "passage": "q394ce7",
+    "passageWords": 128,
+    "passageShare": 0.63,
+    "containsPassage": false,
+    "answerCopiedShare": 0.56,
+    "oldPasted": false
+   },
+   {
+    "id": "e3676427-t02",
+    "passage": "q0ca850",
+    "passageWords": 124,
+    "passageShare": 0.81,
+    "containsPassage": false,
+    "answerCopiedShare": 0.85,
+    "oldPasted": false
+   },
+   {
+    "id": "e3676427-y1",
+    "passage": "q881818",
+    "passageWords": 131,
+    "passageShare": 0.59,
+    "containsPassage": false,
+    "answerCopiedShare": 0.71,
+    "oldPasted": false
+   },
+   {
+    "id": "feda7c26-y1",
+    "passage": "q881818",
+    "passageWords": 131,
+    "passageShare": 0.59,
+    "containsPassage": false,
+    "answerCopiedShare": 0.71,
+    "oldPasted": false
+   },
+   {
+    "id": "9688613f-y2",
+    "passage": "qce12f1",
+    "passageWords": 118,
+    "passageShare": 0.44,
+    "containsPassage": false,
+    "answerCopiedShare": 0.39,
+    "oldPasted": false
+   },
+   {
+    "id": "8b9e77ae-H19",
+    "passage": "q8ca789",
+    "passageWords": 108,
+    "passageShare": 0.35,
+    "containsPassage": false,
+    "answerCopiedShare": 0.42,
+    "oldPasted": false
+   },
+   {
+    "id": "8b9e77ae-H05",
+    "passage": "guide-poisoning",
+    "passageWords": 240,
+    "passageShare": 0.38,
+    "containsPassage": false,
+    "answerCopiedShare": 0.52,
+    "oldPasted": false
+   },
+   {
+    "id": "02575fb5-H19",
+    "passage": "q8ca789",
+    "passageWords": 108,
+    "passageShare": 0.34,
+    "containsPassage": false,
+    "answerCopiedShare": 0.45,
+    "oldPasted": false
+   },
+   {
+    "id": "02575fb5-H05",
+    "passage": "guide-poisoning",
+    "passageWords": 240,
+    "passageShare": 0.38,
+    "containsPassage": false,
+    "answerCopiedShare": 0.52,
+    "oldPasted": false
+   },
+   {
+    "id": "3bc40c8d-H20",
+    "passage": "q2a02a7",
+    "passageWords": 119,
+    "passageShare": 0.48,
+    "containsPassage": false,
+    "answerCopiedShare": 0.56,
+    "oldPasted": false
+   },
+   {
+    "id": "3bc40c8d-e3",
+    "passage": "guide-accident",
+    "passageWords": 160,
+    "passageShare": 0.27,
+    "containsPassage": false,
+    "answerCopiedShare": 0.36,
+    "oldPasted": false
+   },
+   {
+    "id": "7d5a92a8-y2",
+    "passage": "qce12f1",
+    "passageWords": 118,
+    "passageShare": 0.44,
+    "containsPassage": false,
+    "answerCopiedShare": 0.42,
+    "oldPasted": false
+   },
+   {
+    "id": "984e4e31-H20",
+    "passage": "q2a02a7",
+    "passageWords": 119,
+    "passageShare": 0.54,
+    "containsPassage": false,
+    "answerCopiedShare": 0.58,
+    "oldPasted": false
+   },
+   {
+    "id": "984e4e31-y1",
+    "passage": "q881818",
+    "passageWords": 131,
+    "passageShare": 0.59,
+    "containsPassage": false,
+    "answerCopiedShare": 0.68,
+    "oldPasted": false
+   },
+   {
+    "id": "8b079a05-y1",
+    "passage": "q881818",
+    "passageWords": 131,
+    "passageShare": 0.59,
+    "containsPassage": false,
+    "answerCopiedShare": 0.68,
+    "oldPasted": false
+   },
+   {
+    "id": "f95cd09e-r30",
+    "passage": "q8559cb",
+    "passageWords": 115,
+    "passageShare": 0.87,
+    "containsPassage": false,
+    "answerCopiedShare": 0.83,
+    "oldPasted": false
+   },
+   {
+    "id": "f95cd09e-r25",
+    "passage": "q4e6b63",
+    "passageWords": 161,
+    "passageShare": 0.68,
+    "containsPassage": false,
+    "answerCopiedShare": 0.72,
+    "oldPasted": false
+   },
+   {
+    "id": "52c24297-y1",
+    "passage": "q881818",
+    "passageWords": 131,
+    "passageShare": 0.59,
+    "containsPassage": false,
+    "answerCopiedShare": 0.7,
+    "oldPasted": false
+   },
+   {
+    "id": "bd80159c-a1",
+    "passage": "q0e1e08",
+    "passageWords": 161,
+    "passageShare": 0.47,
+    "containsPassage": false,
+    "answerCopiedShare": 0.64,
+    "oldPasted": false
+   },
+   {
+    "id": "fa77f6ff-H21",
+    "passage": "qcbce39",
+    "passageWords": 85,
+    "passageShare": 0.62,
+    "containsPassage": false,
+    "answerCopiedShare": 0.59,
+    "oldPasted": false
+   },
+   {
+    "id": "8ebb8a7a-l01",
+    "passage": "qf64f4d",
+    "passageWords": 80,
+    "passageShare": 0.17,
+    "containsPassage": false,
+    "answerCopiedShare": 0.35,
+    "oldPasted": false
+   },
+   {
+    "id": "8ebb8a7a-a1",
+    "passage": "q0e1e08",
+    "passageWords": 161,
+    "passageShare": 0.53,
+    "containsPassage": false,
+    "answerCopiedShare": 0.64,
+    "oldPasted": false
+   },
+   {
+    "id": "d0dc606a-t02",
+    "passage": "q0ca850",
+    "passageWords": 124,
+    "passageShare": 0.59,
+    "containsPassage": false,
+    "answerCopiedShare": 0.65,
+    "oldPasted": false
+   },
+   {
+    "id": "4cf2a1b8-H09",
+    "passage": "q7dce56",
+    "passageWords": 118,
+    "passageShare": 0.18,
+    "containsPassage": false,
+    "answerCopiedShare": 0.3,
+    "oldPasted": false
+   },
+   {
+    "id": "4cf2a1b8-H14",
+    "passage": "q5faf86",
+    "passageWords": 133,
+    "passageShare": 0.93,
+    "containsPassage": true,
+    "answerCopiedShare": 0.91,
+    "oldPasted": true
+   },
+   {
+    "id": "a8a70f70-H09",
+    "passage": "q7dce56",
+    "passageWords": 118,
+    "passageShare": 0.59,
+    "containsPassage": false,
+    "answerCopiedShare": 0.59,
+    "oldPasted": false
+   },
+   {
+    "id": "a8a70f70-H20",
+    "passage": "q2a02a7",
+    "passageWords": 119,
+    "passageShare": 0.43,
+    "containsPassage": false,
+    "answerCopiedShare": 0.52,
+    "oldPasted": false
+   },
+   {
+    "id": "9fa13f85-l08",
+    "passage": "q210342",
+    "passageWords": 80,
+    "passageShare": 0.44,
+    "containsPassage": false,
+    "answerCopiedShare": 1,
+    "oldPasted": true
+   },
+   {
+    "id": "9fa13f85-a1",
+    "passage": "q0e1e08",
+    "passageWords": 161,
+    "passageShare": 0.48,
+    "containsPassage": false,
+    "answerCopiedShare": 0.72,
+    "oldPasted": false
+   }
+  ]
+ }
+}
