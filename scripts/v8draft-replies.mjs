@@ -70,7 +70,10 @@ export function replyFor(map, numbers) {
 let embed;
 const vec = async (t) => Array.from((await embed(t, EMBED_OPTIONS)).data);
 const dot = (a, b) => a.reduce((s, x, i) => s + x * b[i], 0);
+const SCORES = join(RESULTS, "group-scores-train.json");   // the training prompts' group scores: they don't depend on the labels
+const cached = existsSync(SCORES) ? JSON.parse(readFileSync(SCORES, "utf8")) : {};
 async function groupScores(map) {
+  if (cached[map.id]) return cached[map.id];
   const q = await vec(withEnglish(map.question));
   const out = [];
   for (const g of map.groups) {
@@ -98,10 +101,18 @@ const f1 = (got, want) => (!got.length && !want.length ? 1 : !got.length || !wan
 
 /* ---------------------------------------------------------------- run */
 const [mode, file] = process.argv.slice(2);
-if (["baseline", "v8draft", "tune"].includes(mode)) {
+if (["baseline", "v8draft", "tune", "scores"].includes(mode)) {
   mkdirSync(RESULTS, { recursive: true });
   const tests = jsonl(join(D, "test_prompts.jsonl"));
-  if (mode === "baseline" || mode === "tune") embed = await pipeline("feature-extraction", EMBED_MODEL, { dtype: "q8" });
+  if (mode === "baseline" || mode === "tune" || mode === "scores") embed = await pipeline("feature-extraction", EMBED_MODEL, { dtype: "q8" });
+  if (mode === "scores") {
+    // Scores every training prompt's groups once, before the labels arrive (same model, same text as `tune` would).
+    const out = {};
+    for (const m of maps.values()) if (m.kind === "answer" || m.kind === "nearMiss") out[m.id] = await groupScores(m);
+    writeFileSync(SCORES, JSON.stringify(out));
+    console.log(`scored ${Object.keys(out).length} training prompts`);
+    process.exit(0);
+  }
   if (mode === "tune") {
     if (existsSync(LOCK)) throw new Error(`Locked: the limits were tuned once already (${LOCK}). They are not tuned again.`);
     const drop = new Set(existsSync(join(D, "drop_ids.txt")) ? readFileSync(join(D, "drop_ids.txt"), "utf8").split(/\s+/).filter(Boolean) : []);

@@ -67,7 +67,18 @@ const unconfirmed = [...usedPassages].filter((id) => !team.has(id));
 const allTrain = [...maps.values()].filter((m) => m.kind === "answer" || m.kind === "nearMiss");
 const mismatchAll = allTrain.filter(mismatch);
 writeFileSync(join(D, "drop_ids.txt"), drop.join("\n") + (drop.length ? "\n" : ""));
+// The teacher, on all its labels (before any drop): unusable replies, "0" on prompts with a passage, "0" on no-passage prompts.
+const parsed = labels.map((l) => ({ m: maps.get(l.id), n: maps.get(l.id) ? parseNumbers(l.reply, maps.get(l.id).groups.length) : null })).filter((x) => x.m);
+const ans = parsed.filter((x) => x.m.kind === "answer" && x.n !== null), nm = parsed.filter((x) => x.m.kind === "nearMiss" && x.n !== null);
+const pct = (a, b) => `${a} of ${b} (${b ? Math.round((1000 * a) / b) / 10 : 0}%)`;
+const teacher = {
+  unusableReplies: parsed.filter((x) => x.n === null).length,
+  zeroOnPromptsWithAPassage: pct(ans.filter((x) => !x.n.length).length, ans.length),
+  zeroOnNoPassagePrompts: pct(nm.filter((x) => !x.n.length).length, nm.length),
+  groupsPickedWhenNotZero: (() => { const xs = ans.filter((x) => x.n.length).map((x) => x.n.length).sort((a, b) => a - b); return { median: xs[xs.length >> 1], max: xs.at(-1) }; })(),
+};
 const report = {
+  teacher,
   labels: labels.length, kept: kept.length, dropped: labels.length - kept.length, why,
   keptByKind: { withPassage: kept.filter((k) => k.kind === "answer").length, noPassage: kept.filter((k) => k.kind === "nearMiss").length },
   keptAnswerZero: kept.filter((k) => k.kind === "answer" && !k.numbers.length).length,
