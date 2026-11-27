@@ -776,3 +776,9 @@ credit for the LoTTE questions and the screening definition: `ai-server/data/a2/
       met by both; the pet test (66 or more) only by the baseline; answers shown on answerable questions (84.8% or more)
       and wrong credits (4 or fewer) by neither. These are draft numbers: draft tags, the teacher not graded, and the
       30-question review not yet done. Nothing goes live; the user decides what's next.
+    - **Tally of the graded review** (`scripts/v8draft-tally.mjs`, ready before any graded sheet came back): reads one
+      or two graded copies of the review sheet, unblinds them with `review-key.csv`, and counts per version, overall
+      and per set: correct, partly, wrong, fair no-answer, unfair no-answer, ungraded, wrong animal, misleading, best
+      (several letters count for each; ties counted apart), and urgent_should_show (yes / no / not marked, for answers
+      whose urgent lines were left out). With two graders it lists every disagreement, per answer and field, and the
+      agreement counts. Tested on made-up graded copies, which were then deleted.
