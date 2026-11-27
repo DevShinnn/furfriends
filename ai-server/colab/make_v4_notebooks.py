@@ -74,9 +74,11 @@ def teach(rows, size=4):
     return out
 
 def v4_numbers(reply, n_groups):
-    # 1 to 4 distinct group numbers, no 0; anything else breaks the rule (None)
+    # 1 to 4 distinct group numbers. A reply with no group number ("None", words only, or "0") is the teacher refusing:
+    # it counts as 0 (user's decision 2026-11-28). Anything else (more than 4, a number that isn't a group) breaks the rule (None).
     nums = [int(x) for x in re.findall(r'\d+', reply)]
-    if not nums or any(x < 1 or x > n_groups for x in nums) or len(set(nums)) > 4: return None
+    if not nums or nums == [0]: return [0]
+    if any(x < 1 or x > n_groups for x in nums) or len(set(nums)) > 4: return None
     return sorted(set(nums))
 """ % {"model": teacher["model"], "revision": teacher["revision"], "system": P4["system"], "ask_old": P4["ask_old"], "ask_new": P4["ask_new"],
        "examples": lit(examples)}
@@ -107,7 +109,7 @@ zero = lambda r: r.strip() == '0'
 lines, review, count = [], [], {}
 for c in CASES:
     r = rows[c['id']]
-    k = count.setdefault(c['kind'], {'cases': 0, 'OLD 0': 0, 'A 0': 0, 'V4 0 (search)': 0, 'V4 picked': 0, 'V4 broke the rule': 0, 'V4 skipped (breed)': 0})
+    k = count.setdefault(c['kind'], {'cases': 0, 'OLD 0': 0, 'A 0': 0, 'V4 0 (search)': 0, 'V4 picked': 0, 'V4 refused (0)': 0, 'V4 broke the rule': 0, 'V4 skipped (breed)': 0})
     k['cases'] += 1; k['OLD 0'] += zero(c['old']); k['A 0'] += zero(c['a'])
     if c['decision'] == 'skip':
         v4 = 'skipped (breed check)'; k['V4 skipped (breed)'] += 1
@@ -115,10 +117,11 @@ for c in CASES:
         v4 = '0 (search: ' + ('no passage' if c['kind'] == 'nearMiss' else f"best group {c['top']} < 0.45") + ')'; k['V4 0 (search)'] += 1
     else:
         nums = v4_numbers(reply[c['id']], r['n_groups'])
-        v4 = f"{reply[c['id']]!r} -> {nums if nums else 'BROKE THE RULE'}"
-        if nums: k['V4 picked'] += 1
-        else: k['V4 broke the rule'] += 1
-        if nums and zero(c['old']): review.append((c, nums))
+        v4 = f"{reply[c['id']]!r} -> " + ('BROKE THE RULE' if nums is None else '0 (teacher refused)' if nums == [0] else str(nums))
+        if nums is None: k['V4 broke the rule'] += 1
+        elif nums == [0]: k['V4 refused (0)'] += 1
+        else: k['V4 picked'] += 1
+        if nums and nums != [0] and zero(c['old']): review.append((c, nums))
     lines.append(f"{c['id']} | {c['kind']} | best group {c['top']} | OLD {c['old']!r} | A {c['a']!r} | V4 {v4} | {r['question'][:80]}")
 out = ['\n'.join(lines), '', 'Per kind: ' + json.dumps(count)]
 n326 = v4_numbers(reply.get('a2-00326', ''), rows['a2-00326']['n_groups']) or []
@@ -150,8 +153,9 @@ folder `furfriends-v8draft`. Runtime → Change runtime type → **T4 GPU**.
 
 **The split approach:** for a prompt with a passage whose best group scores at least 0.45 (the baseline's locked min,
 worked out on Claude's computer and stored in the prompt file as `search_answer`), the teacher picks 1 to 4 groups and
-may not say 0. Every other prompt is labeled 0 without asking the teacher. A teacher reply that isn't 1 to 4 group
-numbers is counted and left out of training.
+may not say 0. Every other prompt is labeled 0 without asking the teacher. A teacher reply with no group number ("None",
+words only, or 0) is a refusal and is labeled 0. Any other reply that isn't 1 to 4 group numbers is counted and left
+out of training.
 
 **Send back to Claude:** the last lines each cell prints; then download `labels_v4.jsonl` into
 `ai-server/data/v8draft2/` and `v8-draft-2-adapter.zip` into `ai-server/adapters/`.
@@ -173,7 +177,7 @@ for i in range(0, len(todo), 50):
         for r in batch:
             if r['search_answer']:
                 nums = v4_numbers(got[r['id']], r['n_groups'])
-                rec = {'id': r['id'], 'by': 'teacher', 'reply': got[r['id']], 'numbers': nums}
+                rec = {'id': r['id'], 'by': 'teacher (refused: 0)' if nums == [0] else 'teacher', 'reply': got[r['id']], 'numbers': nums}
             else:
                 rec = {'id': r['id'], 'by': 'search: no passage' if r['kind'] == 'nearMiss' else 'search: best group under 0.45', 'reply': '0', 'numbers': [0]}
             f.write(json.dumps(rec) + '\n')
@@ -181,8 +185,8 @@ for i in range(0, len(todo), 50):
 labels = [json.loads(l) for l in open(OUT, encoding='utf-8')]
 by = {}
 for l in labels: by[l['by']] = by.get(l['by'], 0) + 1
-print(f"Done: {len(labels)} labels in Drive (labels_v4.jsonl); by: {by}; teacher replies that broke the 1-4 rule: "
-      f"{sum(l['by'] == 'teacher' and l['numbers'] is None for l in labels)}")
+print(f"Done: {len(labels)} labels in Drive (labels_v4.jsonl); by: {by}; teacher replies that broke the 1-4 rule "
+      f"(left out of training): {sum(l['numbers'] is None for l in labels)}")
 print('Now: Runtime -> Restart session, then run cell 2.')
 """
 

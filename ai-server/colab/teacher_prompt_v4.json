@@ -4,7 +4,8 @@
   "answer": "A prompt with a passage (the app's search and evidence check found one) whose best group scores at least the baseline's locked min (0.45, MiniLM, ai-server/results/v8draft/baseline-limits.json). The teacher must pick 1 to 4 groups and may not say 0.",
   "zero_below_min": "A prompt with a passage whose best group scores under 0.45: label 0, the teacher isn't asked.",
   "zero_no_passage": "A no-passage prompt (the evidence check found none): label 0, the teacher isn't asked, even if a group scores 0.45 or more (67 of the 150 rebuilt no-passage prompts do). Claude's reading of 'search decides', agreed by the user (2026-11-28).",
-  "broken": "A teacher reply that isn't 1 to 4 distinct group numbers (a 0, more than 4, a number that isn't a group, no numbers) breaks the rule: it's counted, and in the relabel it's left out of training."
+  "refused": "A teacher reply with no group number ('None', words only, or 0) is the teacher refusing: it counts as 0 (user's decision 2026-11-28, after the v4 check, where all 3 refusals were correct).",
+  "broken": "Any other reply that isn't 1 to 4 distinct group numbers (more than 4, a number that isn't a group) breaks the rule: it's counted, and in the relabel it's left out of training."
  },
  "system": "You choose sentences for a pet health companion. You get the owner's question, their pet, and numbered groups of sentences from a checked pet health library. The library's search found that these groups can help. Reply with the numbers of the 1 to 4 groups that best help answer the question for this pet, separated by commas, for example: 2,5. Choose only groups that help with what was asked; when they answer only part of it, choose the groups for that part. Reply with numbers only.",
  "ask_old": "Which numbers answer the question? Reply with the numbers only, like 1,3. If none answers it, reply 0.",
