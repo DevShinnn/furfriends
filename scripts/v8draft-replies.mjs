@@ -9,7 +9,9 @@
    A reply (both versions): the picked groups' sentences plus every urgent sentence of those passages, each with what
    it needs (a list item's header, the sentence before a "This/These/That ..."), in passage order, one line each
    (sentences.js passageUnits, reply.js passageLines). "0" or no group picked: no answer is shown ("I don't have a
-   checked answer"), and no urgent line is added either, since the passages found don't answer the question. Every
+   checked answer"), and no urgent line is added either, since the passages found don't answer the question.
+   PROVISIONAL (user's note 2026-11-28): "urgent lines only when a group is picked" changes reply rule 3; the user
+   decides after grading. Every
    reply goes through the live guard (guard.js) against the passages sent.
 
    The baseline picks groups without a trained model (v8 plan, A5: "the app's search scores each passage sentence and
@@ -81,7 +83,10 @@ async function groupScores(map) {
    (user's decision 2026-11-28). Fixed before any label existed:
      grid       min 0.30-0.65 (steps of 0.05) x near 0, 0.03, 0.05, 0.08, 0.12 x max 1, 2, 3 (120 settings)
      examples   the labeled training prompts kept for training: usable numbers; a no-passage prompt only if the
-                teacher said 0; not in drop_ids.txt (the 01:20 check)
+                teacher said 0; not in drop_ids.txt (the 01:30 check). Prompts with a passage where the teacher said
+                "0" are left out of the tuning (user's decision 2026-11-28, from the teacher's first 20 training
+                replies, before any tuning or test run: it looks too strict there). Its "0" on no-passage prompts is
+                kept. The training labels are not changed.
      score      the mean, over those prompts, of the F1 between the baseline's groups and the teacher's (1 when both
                 pick nothing, 0 when only one does)
      ties       the higher min, then the lower max, then the lower near (fewer sentences)
@@ -102,7 +107,7 @@ if (["baseline", "v8draft", "tune"].includes(mode)) {
     const drop = new Set(existsSync(join(D, "drop_ids.txt")) ? readFileSync(join(D, "drop_ids.txt"), "utf8").split(/\s+/).filter(Boolean) : []);
     const kept = jsonl(file).map((l) => ({ ...l, map: maps.get(l.id) })).filter((l) => l.map && (l.map.kind === "answer" || l.map.kind === "nearMiss") && !drop.has(l.id))
       .map((l) => ({ ...l, want: parseNumbers(l.reply, l.map.groups.length) }))
-      .filter((l) => l.want !== null && (l.map.kind === "answer" || !l.want.length));
+      .filter((l) => l.want !== null && (l.map.kind === "answer" ? l.want.length > 0 : !l.want.length));
     const scored = [];
     for (const l of kept) scored.push({ want: l.want, scores: await groupScores(l.map) });
     let best;
@@ -113,7 +118,7 @@ if (["baseline", "v8draft", "tune"].includes(mode)) {
       if (better) best = { min, near, max, score };
     }
     const lock = { made: new Date().toISOString(), limits: { min: best.min, near: best.near, max: best.max }, meanF1OnTraining: Math.round(best.score * 1000) / 1000,
-      examples: scored.length, labels: file, grid: GRID, rule: "mean F1 against the teacher's groups on the kept training prompts; ties: higher min, lower max, lower near" };
+      examples: scored.length, labels: file, grid: GRID, rule: "mean F1 against the teacher's groups on the kept training prompts, leaving out prompts with a passage where the teacher said 0; ties: higher min, lower max, lower near" };
     writeFileSync(LOCK, JSON.stringify(lock, null, 1));
     console.log("Locked:", lock);
   } else {

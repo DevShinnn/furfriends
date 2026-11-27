@@ -637,7 +637,9 @@ credit for the LoTTE questions and the screening definition: `ai-server/data/a2/
     - **Replies, for the baseline and v8-draft alike** (`scripts/v8draft-replies.mjs`): the picked groups plus every
       urgent sentence of those passages, each with its rule 10 context, in passage order, through the live guard.
       "0" or nothing picked: no answer is shown, and no urgent line is added either, since the passages found don't
-      answer the question.
+      answer the question. **Provisional** (user's note): "urgent lines only when a group is picked" changes rule 3
+      (urgent lines always stay), and the user decides after grading. The results count, for each version, the "0"
+      replies that left out urgent lines, and the review sheet shows those lines.
     - **The baseline** picks groups with the app's sentence model (MiniLM): it keeps the best-scoring group if it
       scores at least a minimum, plus up to 2 more close to it.
     - **Evaluation** (`scripts/v8draft-eval.mjs`): v6's saved answers, the baseline and v8-draft on the benchmark (99
@@ -651,7 +653,11 @@ credit for the LoTTE questions and the screening definition: `ai-server/data/a2/
       fixed before any teacher label existed. Grid: min 0.30–0.65 in steps of 0.05, × near 0, 0.03, 0.05, 0.08, 0.12,
       × max 1, 2, 3 (120 settings). Examples: the labeled training prompts kept for training. Score: the mean F1
       between the baseline's groups and the teacher's (1 when both pick nothing). Ties: the higher min, then the lower
-      max, then the lower near. `tune` writes `ai-server/results/v8draft/baseline-limits.json` and refuses to run
+      max, then the lower near. **Left out of the tuning: prompts with a passage where the teacher said "0"**
+      (user's decision). The teacher's first 20 training replies suggest it's too strict there; its "0" on no-passage
+      prompts is kept, and the training labels are not changed. This was decided from training examples, before any
+      tuning and before the baseline's locked test run. (The one untuned test run, above, has no teacher labels, so
+      it couldn't inform this.) `tune` writes `ai-server/results/v8draft/baseline-limits.json` and refuses to run
       again; the baseline's test run refuses to start without it, and the tests are run once with the locked limits.
       Before tuning, one test run had used untuned limits (min 0.45, near 0.08, max 3, set before any result). It's
       kept as `answers-baseline-untuned.jsonl` and isn't the baseline's result.

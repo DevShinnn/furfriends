@@ -79,6 +79,8 @@ function v6Rows() {
   return rows;
 }
 
+const groupMaps = new Map(jsonl("ai-server/data/v8draft/groups.jsonl").map((m) => [m.id, m]));
+
 /* ---------------------------------------------------------------- baseline / v8-draft, from their replies */
 function builtRows(file) {
   return jsonl(file).filter((a) => a.kind !== "new100").map((a) => {
@@ -92,7 +94,10 @@ function builtRows(file) {
     return { id: a.id, kind: a.kind, answerable: right.size > 0, shown: a.shown, rightSent: a.sent.some((id) => right.has(id)),
       containsPassage: a.shown && shareOf(a.reply, a.sent) >= COPY_LIMIT, notBacked, invented, checkOk: !!check?.ok,
       wrongCredits: a.shown ? a.credited.filter((id) => !right.has(id)).length : 0, wrongAnimal: wa,
-      passed: a.shown && !!check?.ok && !invented && !wa, unusable: !a.usable, answer: a.reply };
+      passed: a.shown && !!check?.ok && !invented && !wa, unusable: !a.usable, answer: a.reply,
+      // No answer ("0", or an unusable reply) although the passages sent had urgent lines: they were left out
+      // (the provisional "urgent lines only when a group is picked").
+      zeroDroppedUrgent: !a.shown && !!groupMaps.get(a.id)?.urgent.length };
   });
 }
 
@@ -110,7 +115,8 @@ function counts(rows, kind) {
       ...(kind === "benchmark" ? { shownOnAnswerable: `${A.filter((r) => r.shown && r.rightSent).length} of ${A.length}`, shownOnUnanswerable: `${rs.filter((r) => !r.answerable && r.shown).length} of ${rs.length - A.length}` } : { passed: rs.filter((r) => r.passed).length }),
       copyTest: `${shown.filter((r) => r.containsPassage).length} of ${shown.length}`, notBacked: shown.filter((r) => r.notBacked).length,
       wrongCredits: rs.reduce((n, r) => n + r.wrongCredits, 0), wrongAnimal: shown.filter((r) => r.wrongAnimal).length,
-      ...(rs.some((r) => "unusable" in r) ? { unusableReplies: rs.filter((r) => r.unusable).length } : {}) };
+      ...(rs.some((r) => "unusable" in r) ? { unusableReplies: rs.filter((r) => r.unusable).length, zeroDroppedUrgent: rs.filter((r) => r.zeroDroppedUrgent).length }
+        : { zeroDroppedUrgent: "n/a" }) };
   }
   return out;
 }
