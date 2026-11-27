@@ -6,7 +6,9 @@ import { sourcesFor } from "../src/lib/prompt";
 /* Changes to checked passages that only move a sentence (ai-server/data/passages/passage_changes.csv, v8 plan
    Decisions). Nothing is reworded, and a change is in the library only after a teammate checks it (hard limit 5). */
 const library = JSON.parse(readFileSync("public/knowledge/index.json", "utf8")).entries;
-const changes = readCsv("ai-server/data/passages/passage_changes.csv");
+// Line breaks inside a cell come back as \r\n after a Windows checkout or an Excel save; the library uses \n.
+const changes = readCsv("ai-server/data/passages/passage_changes.csv")
+  .map((c) => Object.fromEntries(Object.entries(c).map(([k, v]) => [k, v.replace(/\r\n?/g, "\n")])));
 const checked = (c) => /^yes$/i.test(c.team_ok.trim()) && c.checked_by.trim() !== "";
 
 describe("v8: moving a sentence within a checked passage", () => {
