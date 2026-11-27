@@ -149,7 +149,7 @@ def numbers(reply, n_groups):
 first = [r for r in ROWS if r.get('first20')]
 lines = []
 for r, rep in zip(first, teach(first)):
-    lines.append(f"{r['id']} | {r['species'] or 'no pet'} | {r['kind']}{' | urgent added by code' if r['has_urgent'] else ''} | "
+    lines.append(f"{r['id']} | {r['species'] or 'no pet'} | {r['kind']}{' | passages have urgent lines (code adds them only if a group is picked)' if r['has_urgent'] else ''} | "
                  f"groups {r['n_groups']} | reply {rep!r} -> {numbers(rep, r['n_groups'])} | {r['question'][:100]}")
 text = '\n'.join(lines)
 open(f'{DIR}/teacher_first20.txt', 'w').write(text)

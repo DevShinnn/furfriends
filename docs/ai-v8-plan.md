@@ -677,3 +677,21 @@ credit for the LoTTE questions and the screening definition: `ai-server/data/a2/
       groups the baseline picked and 3 from urgent lines code added. In 13 the expected passage was also used (a
       second passage on top); in 4 it wasn't, and in 2 of those (r08, t06) the expected passage is one of the 5 mixed
       passages left out tonight. Pet test: 0 and 25.
+    - **The teacher's first 20 replies** (cell 4, read by the user). In 7 of the 16 with a passage it said "0". Two of
+      those are right: a2-11361 (a dog question paired with a cat, below) and a2-01113 (a vet-level drug question).
+      Three look too strict. In a2-00057 "is my cat fat", groups [2] (the home check), [3] (signs of overweight) and
+      [4] (ideal score) answer it. In a2-03883 "what can be done for arthritis of the spine in dogs", [3] "What helps",
+      [4] and [5] answer it for arthritis in general, not the spine. In a2-00129 "Kinakamot ng pusa ko ang tenga niya"
+      (my cat keeps scratching her ear), the passage is about itchy skin and names mites but not ears: a partial
+      answer. The library's ear-mites passage wasn't sent, possibly because "tenga" isn't translated for search. The
+      teacher isn't changed tonight (user's decision); its full "0" rate goes in the report.
+    - **Questions that name a breed of the other animal** (user's decision, after a2-11361: "I have a golden
+      retriever..." paired with a cat): the pet is matched only from animal words, so breeds were missed. The 01:30
+      check drops any example whose question names an animal or a breed (the app's breed guide with its other names,
+      Aspin and Puspin included, plus common breed words such as retriever, doodle, terrier) that isn't the pet's.
+      It catches 24 of the 1,500 training prompts, all dog breeds paired with a cat.
+    - **"0" replies and urgent lines:** when a version says "0", code adds no urgent line, even if the passages sent
+      have some (Decisions 19, "Replies"). Cell 4's printout said "urgent added by code" for any prompt whose passages
+      have urgent lines, which read as if they were added to a "0" reply; the label now says "code adds them only if a
+      group is picked". For grading, the review sheet marks every "0" reply whose passages had urgent lines, with the
+      lines that were left out, so they can be judged (columns `baseline_0_with_urgent`, `v8_draft_0_with_urgent`).

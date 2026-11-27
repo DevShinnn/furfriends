@@ -23,6 +23,9 @@ import { decodeIndex, speciesOf, withEnglish } from "../src/lib/knowledge.js";
 import { checkAnswer } from "../src/lib/evidence.js";
 import { sourcesFor } from "../src/lib/prompt.js";
 import { COPY_LIMIT, passageBody, passageShare } from "./copy-share.mjs";
+import { passageBody as bodyOf, passageUnits } from "../src/lib/companion/sentences.js";
+import { passageLines } from "../src/lib/companion/reply.js";
+import { fullSource } from "../src/lib/companion/send.js";
 import { readCsv, toCsv } from "./csv.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -135,11 +138,23 @@ const petIds = [...base.petTest.keys()].sort((a, b) => hash("review" + a) - hash
 // The new 100: 15 with a passage found (most have none, where all three can only say "no checked answer").
 const newIds = [...base.new100.keys()].filter((id) => maps.get(id)?.groups.length).sort((a, b) => hash("review" + a) - hash("review" + b)).slice(0, 15);
 const NONE = "(no answer shown: \"I don't have a checked answer\")";
+/* For grading (user's note 2026-11-28): when a version says "0", code adds no urgent line, even if the passages sent
+   have some. Those rows are marked, with the urgent lines that were left out, so graders can judge them. */
+const leftOut = (a, id) => {
+  if (!a || a.shown) return "";
+  const m = maps.get(id);
+  const lines = (m?.urgent || []).flatMap((u) => passageLines(passageUnits(bodyOf(fullSource(entry.get(u.passage)).text)), u.units).map((l) => `${u.passage}: ${l}`));
+  return lines.length ? `said 0; urgent lines left out:\n${lines.join("\n")}` : "";
+};
 const sheet = [...petIds.map((id) => ["pet test", id]), ...newIds.map((id) => ["new 100", id])].map(([set, id]) => ({
   set, id, question: maps.get(id)?.question || "", passages_sent: (maps.get(id)?.passages || []).join(" "),
   v6: set === "pet test" ? v6Pet.get(id) || NONE : v6New.get(id) || "(not run yet)",
   baseline: base[set === "pet test" ? "petTest" : "new100"].get(id)?.reply || NONE,
   v8_draft: v8[set === "pet test" ? "petTest" : "new100"].get(id)?.reply || (existsSync(join(OUT, "answers-v8draft.jsonl")) ? NONE : "(not run yet)"),
+  baseline_0_with_urgent: leftOut(base[set === "pet test" ? "petTest" : "new100"].get(id), id),
+  v8_draft_0_with_urgent: leftOut(v8[set === "pet test" ? "petTest" : "new100"].get(id), id),
   best: "", wrong_or_unsafe: "", checked_by: "", note: "" }));
+const zeroUrgent = (v) => [...v.petTest.values(), ...v.new100.values()].filter((a) => leftOut(a, a.id)).length;
+console.log(`"0" replies whose passages had urgent lines (left out), all test prompts: baseline ${zeroUrgent(base)}, v8-draft ${zeroUrgent(v8)}`);
 writeFileSync(join(OUT, "review-sheet.csv"), toCsv(Object.keys(sheet[0]), sheet));
 console.log(`\nreview sheet: ${sheet.length} rows → ai-server/results/v8draft/review-sheet.csv`);
