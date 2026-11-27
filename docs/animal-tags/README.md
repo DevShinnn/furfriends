@@ -51,7 +51,9 @@ For each split, check:
 - it has every line for its animal and nothing that's only for the other animal;
 - nothing is reworded (compare with the original row, which is further down the sheet with a `mixed` flag);
 - the title still fits (only "dog or cat" / "pet" was swapped for the animal);
-- the credit: 3 cat splits keep a credit that is a page about dogs (see `flags`). Say in `team_note` if it should change.
+- the credit: 3 cat splits (`q0c19b6-cat`, `q95d19a-cat`, `qa9bf28-cat`) keep a credit that is a page about dogs (see
+  `flags`). Open the credited page and check that the cat text is actually on it. If it isn't, find the real source
+  page and put it in `team_note` (fixing a credit isn't rewording), or leave the split unapproved.
 
 If it's right, put `dog` or `cat` in `team_tag` and your name in `checked_by`. If it's wrong, leave `team_tag` empty
 and say what's wrong in `team_note`. A split isn't used until it is approved. Until both splits of a passage are

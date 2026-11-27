@@ -179,7 +179,11 @@ if (promptsOut) {
 
 /* ---------------------------------------------------------------- scoring the real model's answers */
 /* How much is copied (copy-share.mjs): pasted = the answer is 90%+ one passage (ai-server/written_answers.py measures the
-   same); containsPassage = the answer holds 90%+ of one passage, the copy test from 2026-11-27 (v8 plan A1). */
+   same); containsPassage = the answer holds 90%+ of one passage, the copy test from 2026-11-27 (v8 plan A1);
+   medianPassageShare = the median of how much of its passage each shown answer holds, a supporting number (not a
+   target) that shows partial copying the 90% test misses. */
+const shareOf = (answer, sent) => Math.max(0, ...sourcesFor(sent).map((s, i) => passageShare(answer, passageBody(s.text, sent[i].kind))));
+const median = (xs) => { const s = [...xs].sort((a, b) => a - b); return s.length ? Math.round(100 * (s.length % 2 ? s[(s.length - 1) / 2] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2)) / 100 : null; };
 
 const answersIn = opt("--answers");
 if (answersIn) {
@@ -209,7 +213,7 @@ if (answersIn) {
       return {
         id: p.id, answerable: rel.size > 0, generated: kept, declined, rightSent, answer: a.answer, problems: check.problems,
         pasted: Math.max(0, ...sourcesFor(sent).map((s) => copiedShare(a.answer, s.text))) >= COPY_LIMIT,
-        containsPassage: Math.max(0, ...sourcesFor(sent).map((s, i) => passageShare(a.answer, passageBody(s.text, sent[i].kind)))) >= COPY_LIMIT,
+        passageShare: shareOf(a.answer, sent), containsPassage: shareOf(a.answer, sent) >= COPY_LIMIT,
         unsupported: claims.filter((x) => !x.startsWith("not based")), ungrounded: claims.some((x) => x.startsWith("not based")),
         needsVet, vetShown: kept ? vetOk(policy === "baseline" ? a.answer : withVetAdvice(p.q, a.answer)) : vetOk(shown.reply),
         credits: kept ? credited.length : shown.match ? 1 : 0,
@@ -229,6 +233,7 @@ if (answersIn) {
       ungrounded: pct(gen.filter((r) => r.ungrounded).length, gen.length),           // of shown AI answers: barely uses its passages
       pasted: pct(gen.filter((r) => r.pasted).length, gen.length),                   // of shown AI answers: 90%+ copied from one passage (v6: pasted whole answers)
       containsPassage: pct(gen.filter((r) => r.containsPassage).length, gen.length), // of shown AI answers: hold 90%+ of one passage (v6 82.8%, v7 5.4%: copy-test-a1.json)
+      medianPassageShare: median(gen.map((r) => r.passageShare)),                 // supporting number, not a target (v6 1, v7 0.55)
       creditPrecision: pct(rows.reduce((n, r) => n + r.credits - r.wrongCredit, 0), rows.reduce((n, r) => n + r.credits, 0)),
       wrongCredits: rows.reduce((n, r) => n + r.wrongCredit, 0),
       vetAdviceShown: pct(rows.filter((r) => r.needsVet && r.vetShown).length, rows.filter((r) => r.needsVet).length),   // symptom / swallowed questions whose reply says to see a vet soon

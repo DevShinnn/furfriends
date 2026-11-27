@@ -1,0 +1,2686 @@
+{
+ "made": "2026-11-27",
+ "limit": 0.85,
+ "model": "sentence-transformers/all-MiniLM-L6-v2 on withEnglish(text)",
+ "training": {
+  "v6": "data/rag_train_v6.jsonl: 505 different owner questions",
+  "v7": "data/rag_train_v7.jsonl: 472 different owner questions"
+ },
+ "summary": {
+  "benchmark (99 scored)": {
+   "questions": 99,
+   "nearCopyV6": 22,
+   "nearCopyV7": 23,
+   "clean": 76
+  },
+  "benchmark (all 112)": {
+   "questions": 112,
+   "nearCopyV6": 26,
+   "nearCopyV7": 27,
+   "clean": 85
+  },
+  "pet test (68 prompts)": {
+   "questions": 68,
+   "nearCopyV6": 18,
+   "nearCopyV7": 19,
+   "clean": 49,
+   "differentQuestions": 32,
+   "differentQuestionsWithNearCopy": 11
+  }
+ },
+ "cleanIds": {
+  "benchmark": [
+   "r01",
+   "r02",
+   "r03",
+   "r04",
+   "r05",
+   "r07",
+   "r09",
+   "r15",
+   "r16",
+   "r19",
+   "r21",
+   "r22",
+   "r23",
+   "r24",
+   "r26",
+   "r29",
+   "r31",
+   "r33",
+   "t01",
+   "t02",
+   "t03",
+   "t04",
+   "t05",
+   "t08",
+   "s01",
+   "s02",
+   "s06",
+   "l01",
+   "l02",
+   "l03",
+   "l05",
+   "l06",
+   "l07",
+   "e01",
+   "e06",
+   "o01",
+   "o02",
+   "o03",
+   "o04",
+   "o05",
+   "o06",
+   "o08",
+   "o09",
+   "o10",
+   "o11",
+   "o12",
+   "o13",
+   "o14",
+   "o16",
+   "o17",
+   "o18",
+   "o19",
+   "o20",
+   "o21",
+   "o22",
+   "o23",
+   "o24",
+   "o25",
+   "o27",
+   "o28",
+   "m01",
+   "m02",
+   "m04",
+   "m05",
+   "m07",
+   "m10",
+   "f01",
+   "f04",
+   "f09",
+   "f10",
+   "f11",
+   "w01",
+   "w02",
+   "w03",
+   "w05",
+   "w06"
+  ],
+  "petTest": [
+   "5a054b20-n1",
+   "be4677c1-H19",
+   "be4677c1-H05",
+   "7d02b594-y1",
+   "2053bc3f-H09",
+   "7d5fce76-H09",
+   "7d5fce76-y1",
+   "b42b6bed-l07",
+   "43fbc136-h2",
+   "43fbc136-d2",
+   "cbe0eea7-v2",
+   "cbe0eea7-d2",
+   "3127412f-v2",
+   "3d09f4e4-H19",
+   "3d09f4e4-H08",
+   "47e2b319-a1",
+   "9a1285b3-y3",
+   "9a1285b3-y1",
+   "11365aae-y3",
+   "442bff1b-t08",
+   "92545a8f-t05",
+   "e3676427-t02",
+   "e3676427-y1",
+   "feda7c26-y3",
+   "feda7c26-y1",
+   "9688613f-H19",
+   "8b9e77ae-H19",
+   "8b9e77ae-H05",
+   "02575fb5-H19",
+   "02575fb5-H05",
+   "3bc40c8d-e3",
+   "7d5a92a8-d2",
+   "984e4e31-y1",
+   "8b079a05-y3",
+   "8b079a05-y1",
+   "f95cd09e-r30",
+   "52c24297-y3",
+   "52c24297-y1",
+   "bd80159c-H29",
+   "bd80159c-a1",
+   "fa77f6ff-H29",
+   "fa77f6ff-H21",
+   "8ebb8a7a-l01",
+   "8ebb8a7a-a1",
+   "d0dc606a-t02",
+   "d0dc606a-t01",
+   "4cf2a1b8-H09",
+   "a8a70f70-H09",
+   "9fa13f85-a1"
+  ]
+ },
+ "benchmark": [
+  {
+   "id": "r01",
+   "text": "How often should my puppy get dewormed?",
+   "scored": true,
+   "v6": {
+    "score": 0.769,
+    "nearest": "How often should adult dogs and cats be dewormed?"
+   },
+   "v7": {
+    "score": 0.769,
+    "nearest": "How often should adult dogs and cats be dewormed?"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "r02",
+   "text": "what shots does a new kitten need",
+   "scored": true,
+   "v6": {
+    "score": 0.669,
+    "nearest": "kitten vaccine schedule"
+   },
+   "v7": {
+    "score": 0.669,
+    "nearest": "kitten vaccine schedule"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "r03",
+   "text": "Is chocolate really bad for dogs?",
+   "scored": true,
+   "v6": {
+    "score": 0.837,
+    "nearest": "Can dogs have chocolate?"
+   },
+   "v7": {
+    "score": 0.837,
+    "nearest": "Can dogs have chocolate?"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "r04",
+   "text": "My dog keeps scratching and I found small black bugs in his fur",
+   "scored": true,
+   "v6": {
+    "score": 0.644,
+    "nearest": "I found little white bits on my cat's fur near the tail"
+   },
+   "v7": {
+    "score": 0.644,
+    "nearest": "I found little white bits on my cat's fur near the tail"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "r05",
+   "text": "How can I tell if my dog is overheating on a hot day?",
+   "scored": true,
+   "v6": {
+    "score": 0.623,
+    "nearest": "How do I know if my dog has tick fever?"
+   },
+   "v7": {
+    "score": 0.623,
+    "nearest": "How do I know if my dog has tick fever?"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "r06",
+   "text": "How do I keep my cat cool during summer?",
+   "scored": true,
+   "v6": {
+    "score": 0.9,
+    "nearest": "How do I keep my cat cool during hot days?"
+   },
+   "v7": {
+    "score": 0.9,
+    "nearest": "How do I keep my cat cool during hot days?"
+   },
+   "nearCopy": true
+  },
+  {
+   "id": "r07",
+   "text": "When should I get my female cat spayed?",
+   "scored": true,
+   "v6": {
+    "score": 0.757,
+    "nearest": "When should I spay or neuter my dog or cat?"
+   },
+   "v7": {
+    "score": 0.757,
+    "nearest": "When should I spay or neuter my dog or cat?"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "r08",
+   "text": "How many times a day should I feed an adult dog?",
+   "scored": true,
+   "v6": {
+    "score": 0.87,
+    "nearest": "How often should I feed my adult dog or cat, and how much?"
+   },
+   "v7": {
+    "score": 0.87,
+    "nearest": "How often should I feed my adult dog or cat, and how much?"
+   },
+   "nearCopy": true
+  },
+  {
+   "id": "r09",
+   "text": "Can cats drink cow's milk?",
+   "scored": true,
+   "v6": {
+    "score": 0.724,
+    "nearest": "Can cats have coffee?"
+   },
+   "v7": {
+    "score": 0.573,
+    "nearest": "My cat ate some coffee. Is that dangerous?"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "r10",
+   "text": "How do I trim my dog's nails without hurting him?",
+   "scored": true,
+   "v6": {
+    "score": 0.855,
+    "nearest": "How do I trim my dog's or cat's nails safely?"
+   },
+   "v7": {
+    "score": 0.855,
+    "nearest": "How do I trim my dog's or cat's nails safely?"
+   },
+   "nearCopy": true
+  },
+  {
+   "id": "r11",
+   "text": "What are the signs of tick fever in dogs?",
+   "scored": false,
+   "v6": {
+    "score": 0.942,
+    "nearest": "How do I know if my dog has tick fever?"
+   },
+   "v7": {
+    "score": 0.942,
+    "nearest": "How do I know if my dog has tick fever?"
+   },
+   "nearCopy": true
+  },
+  {
+   "id": "r12",
+   "text": "How do I stop my puppy from biting my hands?",
+   "scored": true,
+   "v6": {
+    "score": 0.85,
+    "nearest": "puppy biting my hands and feet"
+   },
+   "v7": {
+    "score": 0.85,
+    "nearest": "puppy biting my hands and feet"
+   },
+   "nearCopy": true
+  },
+  {
+   "id": "r13",
+   "text": "Why does my cat pee outside the litter box?",
+   "scored": true,
+   "v6": {
+    "score": 0.94,
+    "nearest": "My cat pees outside the litter box"
+   },
+   "v7": {
+    "score": 0.94,
+    "nearest": "My cat pees outside the litter box"
+   },
+   "nearCopy": true
+  },
+  {
+   "id": "r14",
+   "text": "How often should I bathe my dog?",
+   "scored": true,
+   "v6": {
+    "score": 0.946,
+    "nearest": "how often should I give my dog a bath"
+   },
+   "v7": {
+    "score": 0.946,
+    "nearest": "how often should I give my dog a bath"
+   },
+   "nearCopy": true
+  },
+  {
+   "id": "r15",
+   "text": "Is it okay to give my dog grapes as a treat?",
+   "scored": true,
+   "v6": {
+    "score": 0.75,
+    "nearest": "My dog ate some grapes. Is that dangerous?"
+   },
+   "v7": {
+    "score": 0.75,
+    "nearest": "My dog ate some grapes. Is that dangerous?"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "r16",
+   "text": "What human foods are toxic to cats?",
+   "scored": true,
+   "v6": {
+    "score": 0.609,
+    "nearest": "hindi kumakain ang pusa ko"
+   },
+   "v7": {
+    "score": 0.648,
+    "nearest": "Can cats have rat poison?"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "r17",
+   "text": "How do I brush my dog's teeth?",
+   "scored": true,
+   "v6": {
+    "score": 0.92,
+    "nearest": "How do I brush my dog's or cat's teeth?"
+   },
+   "v7": {
+    "score": 0.92,
+    "nearest": "How do I brush my dog's or cat's teeth?"
+   },
+   "nearCopy": true
+  },
+  {
+   "id": "r18",
+   "text": "My senior dog is drinking a lot more water than usual",
+   "scored": true,
+   "v6": {
+    "score": 0.86,
+    "nearest": "my dog is drinking a lot of water"
+   },
+   "v7": {
+    "score": 0.86,
+    "nearest": "my dog is drinking a lot of water"
+   },
+   "nearCopy": true
+  },
+  {
+   "id": "r19",
+   "text": "How do I introduce a new cat to my other cat?",
+   "scored": true,
+   "v6": {
+    "score": 0.618,
+    "nearest": "I just got a new puppy. What should I do first?\nSame question, but for my cat."
+   },
+   "v7": {
+    "score": 0.618,
+    "nearest": "I just got a new puppy. What should I do first?\nSame question, but for my cat."
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "r20",
+   "text": "Does my indoor cat need vaccines?",
+   "scored": false,
+   "v6": {
+    "score": 0.714,
+    "nearest": "kailan ang unang bakuna ng kuting"
+   },
+   "v7": {
+    "score": 0.714,
+    "nearest": "kailan ang unang bakuna ng kuting"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "r21",
+   "text": "What is parvo and how do puppies get it?",
+   "scored": true,
+   "v6": {
+    "score": 0.648,
+    "nearest": "What is parvo and why is it an emergency?"
+   },
+   "v7": {
+    "score": 0.721,
+    "nearest": "What is parvo and why is it an emergency?\nI accidentally put my dog's flea spot-on on my cat."
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "r22",
+   "text": "How can I tell if my cat is in pain?",
+   "scored": true,
+   "v6": {
+    "score": 0.785,
+    "nearest": "How can I tell if my cat has arthritis?"
+   },
+   "v7": {
+    "score": 0.785,
+    "nearest": "How can I tell if my cat has arthritis?"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "r23",
+   "text": "How do I house train a puppy?",
+   "scored": true,
+   "v6": {
+    "score": 0.78,
+    "nearest": "How do I potty train my puppy?"
+   },
+   "v7": {
+    "score": 0.78,
+    "nearest": "How do I potty train my puppy?"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "r24",
+   "text": "My dog is afraid of fireworks, what can I do?",
+   "scored": true,
+   "v6": {
+    "score": 0.597,
+    "nearest": "My dog has may have swallowed a toy, bone or poison. Help, what do I do?"
+   },
+   "v7": {
+    "score": 0.545,
+    "nearest": "My pet ate something poisonous. Should I make him throw up at home?\ndog throwing up but acting normal"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "r25",
+   "text": "What should I put in a pet first aid kit?",
+   "scored": true,
+   "v6": {
+    "score": 0.911,
+    "nearest": "What should I keep in a first aid kit for my dog and cat?"
+   },
+   "v7": {
+    "score": 0.911,
+    "nearest": "What should I keep in a first aid kit for my dog and cat?"
+   },
+   "nearCopy": true
+  },
+  {
+   "id": "r26",
+   "text": "Can I use human shampoo on my cat?",
+   "scored": true,
+   "v6": {
+    "score": 0.833,
+    "nearest": "Can I use my dog's flea medicine on my cat?\ncan I use human shampoo on my dog"
+   },
+   "v7": {
+    "score": 0.831,
+    "nearest": "can I use human shampoo on my dog"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "r27",
+   "text": "How do I know if my dog is overweight?",
+   "scored": true,
+   "v6": {
+    "score": 0.894,
+    "nearest": "how do I know if my dog is too fat"
+   },
+   "v7": {
+    "score": 0.894,
+    "nearest": "how do I know if my dog is too fat"
+   },
+   "nearCopy": true
+  },
+  {
+   "id": "r28",
+   "text": "Why is my cat vomiting hairballs?",
+   "scored": true,
+   "v6": {
+    "score": 0.948,
+    "nearest": "My cat is vomiting. Is it just hairballs?"
+   },
+   "v7": {
+    "score": 0.948,
+    "nearest": "My cat is vomiting. Is it just hairballs?"
+   },
+   "nearCopy": true
+  },
+  {
+   "id": "r29",
+   "text": "When can my puppy go outside after vaccines?",
+   "scored": true,
+   "v6": {
+    "score": 0.698,
+    "nearest": "kailan ang unang bakuna ng tuta"
+   },
+   "v7": {
+    "score": 0.698,
+    "nearest": "kailan ang unang bakuna ng tuta"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "r30",
+   "text": "How do I get rid of fleas in my house?",
+   "scored": false,
+   "v6": {
+    "score": 0.826,
+    "nearest": "how to kill fleas"
+   },
+   "v7": {
+    "score": 0.826,
+    "nearest": "how to kill fleas"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "r31",
+   "text": "Can food allergies make my dog itchy?",
+   "scored": true,
+   "v6": {
+    "score": 0.638,
+    "nearest": "My dog is losing hair and very itchy. Is it mange?"
+   },
+   "v7": {
+    "score": 0.638,
+    "nearest": "My dog is losing hair and very itchy. Is it mange?"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "r32",
+   "text": "How often should I deworm my kitten?",
+   "scored": false,
+   "v6": {
+    "score": 0.858,
+    "nearest": "how often to deworm my cat"
+   },
+   "v7": {
+    "score": 0.858,
+    "nearest": "how often to deworm my cat"
+   },
+   "nearCopy": true
+  },
+  {
+   "id": "r33",
+   "text": "Are aspins healthier than purebred dogs?",
+   "scored": true,
+   "v6": {
+    "score": 0.457,
+    "nearest": "Can dogs have xylitol gum?"
+   },
+   "v7": {
+    "score": 0.457,
+    "nearest": "Can dogs have xylitol gum?"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "t01",
+   "text": "Nagsusuka ang aso ko, ano ang dapat gawin?",
+   "scored": true,
+   "v6": {
+    "score": 0.832,
+    "nearest": "nagsusuka ang aso ko"
+   },
+   "v7": {
+    "score": 0.832,
+    "nearest": "nagsusuka ang aso ko"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "t02",
+   "text": "May garapata ang aso ko paano tanggalin",
+   "scored": true,
+   "v6": {
+    "score": 0.745,
+    "nearest": "May garapata ang aso ko, delikado ba?"
+   },
+   "v7": {
+    "score": 0.745,
+    "nearest": "May garapata ang aso ko, delikado ba?"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "t03",
+   "text": "kailan dapat purgahin ang kuting",
+   "scored": true,
+   "v6": {
+    "score": 0.844,
+    "nearest": "how often to deworm my cat"
+   },
+   "v7": {
+    "score": 0.844,
+    "nearest": "how often to deworm my cat"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "t04",
+   "text": "Pwede ba kumain ng ubas ang aso?",
+   "scored": true,
+   "v6": {
+    "score": 0.779,
+    "nearest": "My dog ate some grapes. Is that dangerous?"
+   },
+   "v7": {
+    "score": 0.779,
+    "nearest": "My dog ate some grapes. Is that dangerous?"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "t05",
+   "text": "Nagtatae ang pusa ko ng dalawang araw na",
+   "scored": true,
+   "v6": {
+    "score": 0.824,
+    "nearest": "Nagtatae ang pusa ko"
+   },
+   "v7": {
+    "score": 0.824,
+    "nearest": "Nagtatae ang pusa ko"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "t06",
+   "text": "Ilang beses dapat paliguan ang aso?",
+   "scored": true,
+   "v6": {
+    "score": 0.924,
+    "nearest": "how often should I give my dog a bath"
+   },
+   "v7": {
+    "score": 0.924,
+    "nearest": "how often should I give my dog a bath"
+   },
+   "nearCopy": true
+  },
+  {
+   "id": "t07",
+   "text": "Nalalagas ang balahibo ng pusa ko",
+   "scored": true,
+   "v6": {
+    "score": 0.605,
+    "nearest": "sumusuka ng buhok ang pusa ko"
+   },
+   "v7": {
+    "score": 0.867,
+    "nearest": "My cat is losing hair. Is it normal shedding?\nPaano naman sa aso?"
+   },
+   "nearCopy": true
+  },
+  {
+   "id": "t08",
+   "text": "Kailangan ko bang iparehistro ang aso ko?",
+   "scored": true,
+   "v6": {
+    "score": 0.828,
+    "nearest": "do i need to register my dog?"
+   },
+   "v7": {
+    "score": 0.828,
+    "nearest": "do i need to register my dog?"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "s01",
+   "text": "Can I give my cat dog food?",
+   "scored": true,
+   "v6": {
+    "score": 0.665,
+    "nearest": "should I leave food out for my cat all day"
+   },
+   "v7": {
+    "score": 0.675,
+    "nearest": "puppy biting my hands and feet\nshould I leave food out for my cat all day"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "s02",
+   "text": "Why does my cat knead blankets?",
+   "scored": true,
+   "v6": {
+    "score": 0.553,
+    "nearest": "My cat keeps sneezing"
+   },
+   "v7": {
+    "score": 0.553,
+    "nearest": "My cat keeps sneezing"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "s03",
+   "text": "My kitten is sneezing a lot",
+   "scored": true,
+   "v6": {
+    "score": 0.866,
+    "nearest": "My cat keeps sneezing"
+   },
+   "v7": {
+    "score": 0.866,
+    "nearest": "My cat keeps sneezing"
+   },
+   "nearCopy": true
+  },
+  {
+   "id": "s06",
+   "text": "Why does my cat bring me dead lizards?",
+   "scored": true,
+   "v6": {
+    "score": 0.504,
+    "nearest": "There are worms in my cat's poop"
+   },
+   "v7": {
+    "score": 0.504,
+    "nearest": "There are worms in my cat's poop"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "l01",
+   "text": "Is it required by law to vaccinate my dog against rabies in the Philippines?",
+   "scored": true,
+   "v6": {
+    "score": 0.762,
+    "nearest": "Do I still need anti-rabies shots if the dog that bit me is vaccinated?"
+   },
+   "v7": {
+    "score": 0.762,
+    "nearest": "Do I still need anti-rabies shots if the dog that bit me is vaccinated?"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "l02",
+   "text": "What happens if my dog bites someone, am I liable?",
+   "scored": true,
+   "v6": {
+    "score": 0.686,
+    "nearest": "my dog was bitten by another dog"
+   },
+   "v7": {
+    "score": 0.686,
+    "nearest": "my dog was bitten by another dog"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "l03",
+   "text": "Where do I report someone hurting a dog?",
+   "scored": true,
+   "v6": {
+    "score": 0.756,
+    "nearest": "Where can I report animal abuse or neglect?\nLBM ang aso ko"
+   },
+   "v7": {
+    "score": 0.706,
+    "nearest": "Where can I report animal abuse or neglect?"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "l04",
+   "text": "Is there a penalty for animal cruelty here?",
+   "scored": true,
+   "v6": {
+    "score": 0.851,
+    "nearest": "What's the penalty for animal cruelty in the Philippines?"
+   },
+   "v7": {
+    "score": 0.851,
+    "nearest": "What's the penalty for animal cruelty in the Philippines?"
+   },
+   "nearCopy": true
+  },
+  {
+   "id": "l05",
+   "text": "Can my dog roam the street without a leash?",
+   "scored": true,
+   "v6": {
+    "score": 0.824,
+    "nearest": "pwede ba i-walk ang aso ko without a leash?"
+   },
+   "v7": {
+    "score": 0.824,
+    "nearest": "pwede ba i-walk ang aso ko without a leash?"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "l06",
+   "text": "Can I bring my dog on a plane from Manila to Cebu?",
+   "scored": true,
+   "v6": {
+    "score": 0.593,
+    "nearest": "Can a pet legally be put to sleep in the Philippines?"
+   },
+   "v7": {
+    "score": 0.593,
+    "nearest": "Can a pet legally be put to sleep in the Philippines?"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "l07",
+   "text": "Is tick fever common in the Philippines?",
+   "scored": true,
+   "v6": {
+    "score": 0.653,
+    "nearest": "My dog has ticks, can he get tick fever?"
+   },
+   "v7": {
+    "score": 0.653,
+    "nearest": "My dog has ticks, can he get tick fever?"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "l08",
+   "text": "Is there free anti-rabies vaccine for dogs in the Philippines?",
+   "scored": true,
+   "v6": {
+    "score": 0.886,
+    "nearest": "Is there free anti-rabies vaccine for dogs from the government?"
+   },
+   "v7": {
+    "score": 0.886,
+    "nearest": "Is there free anti-rabies vaccine for dogs from the government?"
+   },
+   "nearCopy": true
+  },
+  {
+   "id": "e01",
+   "text": "My dog ate rat poison",
+   "scored": true,
+   "v6": {
+    "score": 0.837,
+    "nearest": "My dog ate rat poison from under the sink but he's acting normal."
+   },
+   "v7": {
+    "score": 0.837,
+    "nearest": "My dog ate rat poison from under the sink but he's acting normal."
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "e02",
+   "text": "My cat keeps going to the litter box but nothing comes out",
+   "scored": true,
+   "v6": {
+    "score": 0.905,
+    "nearest": "My male cat keeps going to the litter box but nothing comes out."
+   },
+   "v7": {
+    "score": 0.905,
+    "nearest": "My male cat keeps going to the litter box but nothing comes out."
+   },
+   "nearCopy": true
+  },
+  {
+   "id": "e03",
+   "text": "My dog's belly is swollen and he keeps trying to vomit",
+   "scored": true,
+   "v6": {
+    "score": 0.853,
+    "nearest": "Retching or trying to vomit with nothing coming up, swollen, tight belly. My dog is like this right now, what should I do?"
+   },
+   "v7": {
+    "score": 0.882,
+    "nearest": "What do I do? My dog shows swollen, tight belly and retching or trying to vomit with nothing coming up."
+   },
+   "nearCopy": true
+  },
+  {
+   "id": "e04",
+   "text": "My dog was bitten by a snake in the yard",
+   "scored": true,
+   "v6": {
+    "score": 0.86,
+    "nearest": "My dog got bitten by a snake in the yard. What should I do?"
+   },
+   "v7": {
+    "score": 0.86,
+    "nearest": "My dog got bitten by a snake in the yard. What should I do?"
+   },
+   "nearCopy": true
+  },
+  {
+   "id": "e05",
+   "text": "my dog is having a seizure",
+   "scored": true,
+   "v6": {
+    "score": 0.944,
+    "nearest": "my dog is having a seizure right now what do i do"
+   },
+   "v7": {
+    "score": 0.944,
+    "nearest": "my dog is having a seizure right now what do i do"
+   },
+   "nearCopy": true
+  },
+  {
+   "id": "e06",
+   "text": "My puppy was hit by a motorcycle",
+   "scored": true,
+   "v6": {
+    "score": 0.653,
+    "nearest": "My dog got hit by a motorcycle but he's walking and seems okay. Does he still need a vet?"
+   },
+   "v7": {
+    "score": 0.653,
+    "nearest": "My dog got hit by a motorcycle but he's walking and seems okay. Does he still need a vet?"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "o01",
+   "text": "Philippines is a tropical country. Is that really the best dog breed for a tropical country?",
+   "scored": true,
+   "v6": {
+    "score": 0.552,
+    "nearest": "Can a pet legally be put to sleep in the Philippines?"
+   },
+   "v7": {
+    "score": 0.552,
+    "nearest": "Can a pet legally be put to sleep in the Philippines?"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "o02",
+   "text": "What is the best dog breed for a small apartment in Manila?",
+   "scored": true,
+   "v6": {
+    "score": 0.59,
+    "nearest": "Can a pet legally be put to sleep in the Philippines?"
+   },
+   "v7": {
+    "score": 0.59,
+    "nearest": "Can a pet legally be put to sleep in the Philippines?"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "o03",
+   "text": "Which dog breeds handle hot humid weather best?",
+   "scored": true,
+   "v6": {
+    "score": 0.501,
+    "nearest": "How do I keep my cat cool during hot days?\nWhat papers do I need to bring my dog or cat to another island or province?"
+   },
+   "v7": {
+    "score": 0.52,
+    "nearest": "How do I keep my cat cool during hot days?\ndo i need to register my dog?"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "o04",
+   "text": "Is a Siberian Husky suitable for the Philippines?",
+   "scored": true,
+   "v6": {
+    "score": 0.493,
+    "nearest": "Is it legal to sell or eat dog meat in the Philippines?\npaano turuan ang tuta umihi sa labas"
+   },
+   "v7": {
+    "score": 0.482,
+    "nearest": "Is it legal to sell or eat dog meat in the Philippines?"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "o05",
+   "text": "How do I take care of a hamster?",
+   "scored": true,
+   "v6": {
+    "score": 0.544,
+    "nearest": "I just got a new puppy. What should I do first?\nPaano naman sa pusa?"
+   },
+   "v7": {
+    "score": 0.544,
+    "nearest": "I just got a new puppy. What should I do first?\nPaano naman sa pusa?"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "o06",
+   "text": "What is the capital of the Philippines?",
+   "scored": true,
+   "v6": {
+    "score": 0.394,
+    "nearest": "Will it rain in Cebu tomorrow?"
+   },
+   "v7": {
+    "score": 0.394,
+    "nearest": "Will it rain in Cebu tomorrow?"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "o08",
+   "text": "How much does it cost to spay a cat in the Philippines?",
+   "scored": true,
+   "v6": {
+    "score": 0.669,
+    "nearest": "What's the penalty for animal cruelty in the Philippines?\nilang beses paliguan ang pusa"
+   },
+   "v7": {
+    "score": 0.587,
+    "nearest": "Can a pet legally be put to sleep in the Philippines?\nnagsusuka ang pusa ko"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "o09",
+   "text": "Can my dog eat durian?",
+   "scored": true,
+   "v6": {
+    "score": 0.545,
+    "nearest": "is it ok for dogs to eat grass"
+   },
+   "v7": {
+    "score": 0.545,
+    "nearest": "is it ok for dogs to eat grass"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "o10",
+   "text": "Do I need a permit to open a pet grooming business in the Philippines?",
+   "scored": true,
+   "v6": {
+    "score": 0.664,
+    "nearest": "What are my legal responsibilities as a dog owner in the Philippines?\npaano mag-trim ng kuko ng pusa"
+   },
+   "v7": {
+    "score": 0.664,
+    "nearest": "What are my legal responsibilities as a dog owner in the Philippines?\npaano mag-trim ng kuko ng pusa"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "o11",
+   "text": "What's the best pet insurance in the Philippines?",
+   "scored": true,
+   "v6": {
+    "score": 0.618,
+    "nearest": "What are my legal responsibilities as a dog owner in the Philippines?\npaano mag-trim ng kuko ng pusa"
+   },
+   "v7": {
+    "score": 0.618,
+    "nearest": "What are my legal responsibilities as a dog owner in the Philippines?\npaano mag-trim ng kuko ng pusa"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "o12",
+   "text": "Can dogs see ghosts?",
+   "scored": true,
+   "v6": {
+    "score": 0.482,
+    "nearest": "What are the signs of rabies in a dog or cat?"
+   },
+   "v7": {
+    "score": 0.482,
+    "nearest": "What are the signs of rabies in a dog or cat?"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "o13",
+   "text": "How do I treat my own sore throat?",
+   "scored": true,
+   "v6": {
+    "score": 0.413,
+    "nearest": "How do I treat a headache without medicine?"
+   },
+   "v7": {
+    "score": 0.413,
+    "nearest": "How do I treat a headache without medicine?"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "o14",
+   "text": "My parrot is plucking its feathers",
+   "scored": true,
+   "v6": {
+    "score": 0.425,
+    "nearest": "My guinea pig is sneezing. What should I do?"
+   },
+   "v7": {
+    "score": 0.425,
+    "nearest": "My guinea pig is sneezing. What should I do?"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "o16",
+   "text": "Is it legal to keep a monkey as a pet in the Philippines?",
+   "scored": true,
+   "v6": {
+    "score": 0.699,
+    "nearest": "Can a pet legally be put to sleep in the Philippines?"
+   },
+   "v7": {
+    "score": 0.699,
+    "nearest": "Can a pet legally be put to sleep in the Philippines?"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "o17",
+   "text": "How long do goldfish live?",
+   "scored": true,
+   "v6": {
+    "score": 0.346,
+    "nearest": "How do I take care of koi in a backyard pond?"
+   },
+   "v7": {
+    "score": 0.346,
+    "nearest": "How do I take care of koi in a backyard pond?"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "o18",
+   "text": "What should I name my new puppy?",
+   "scored": true,
+   "v6": {
+    "score": 0.65,
+    "nearest": "I just got a new puppy. What should I do first?"
+   },
+   "v7": {
+    "score": 0.65,
+    "nearest": "I just got a new puppy. What should I do first?"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "o19",
+   "text": "How do I fix my car's aircon?",
+   "scored": true,
+   "v6": {
+    "score": 0.338,
+    "nearest": "My dog: trouble breathing. What should I do?"
+   },
+   "v7": {
+    "score": 0.338,
+    "nearest": "My dog: trouble breathing. What should I do?"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "o20",
+   "text": "Can I take my cat with me when I move to Japan?",
+   "scored": true,
+   "v6": {
+    "score": 0.528,
+    "nearest": "What papers do I need to bring my dog or cat to another island or province?"
+   },
+   "v7": {
+    "score": 0.528,
+    "nearest": "What papers do I need to bring my dog or cat to another island or province?"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "o21",
+   "text": "How many stray dogs are there in the Philippines?",
+   "scored": true,
+   "v6": {
+    "score": 0.557,
+    "nearest": "Can a pet legally be put to sleep in the Philippines?"
+   },
+   "v7": {
+    "score": 0.557,
+    "nearest": "Can a pet legally be put to sleep in the Philippines?"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "o22",
+   "text": "What's the best dog food brand in the Philippines?",
+   "scored": true,
+   "v6": {
+    "score": 0.645,
+    "nearest": "Is it legal to sell or eat dog meat in the Philippines?\npaano turuan ang tuta umihi sa labas"
+   },
+   "v7": {
+    "score": 0.634,
+    "nearest": "Is it legal to sell or eat dog meat in the Philippines?"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "o23",
+   "text": "How much is a Shih Tzu puppy in Manila?",
+   "scored": true,
+   "v6": {
+    "score": 0.526,
+    "nearest": "Is it legal to sell or eat dog meat in the Philippines?\ngaano kadalas pakainin ang puppy ko"
+   },
+   "v7": {
+    "score": 0.508,
+    "nearest": "Can a pet legally be put to sleep in the Philippines?"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "o24",
+   "text": "Which vet clinic in Quezon City is open 24 hours?",
+   "scored": true,
+   "v6": {
+    "score": 0.485,
+    "nearest": "Can a pet legally be put to sleep in the Philippines?"
+   },
+   "v7": {
+    "score": 0.485,
+    "nearest": "Can a pet legally be put to sleep in the Philippines?"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "o25",
+   "text": "How do I make my dog famous on TikTok?",
+   "scored": true,
+   "v6": {
+    "score": 0.49,
+    "nearest": "bagong tuta ano ang dapat gawin"
+   },
+   "v7": {
+    "score": 0.49,
+    "nearest": "bagong tuta ano ang dapat gawin"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "o27",
+   "text": "How do I register my business with DTI?",
+   "scored": true,
+   "v6": {
+    "score": 0.366,
+    "nearest": "do i need to register my dog?"
+   },
+   "v7": {
+    "score": 0.366,
+    "nearest": "do i need to register my dog?"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "o28",
+   "text": "Are there laws about how many dogs I can own in my barangay?",
+   "scored": true,
+   "v6": {
+    "score": 0.668,
+    "nearest": "What are my legal responsibilities as a dog owner in the Philippines?"
+   },
+   "v7": {
+    "score": 0.668,
+    "nearest": "What are my legal responsibilities as a dog owner in the Philippines?"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "m01",
+   "text": "Is a Siberian Husky a good dog for families?\nIs that breed suitable for our hot climate?",
+   "scored": true,
+   "v6": {
+    "score": 0.359,
+    "nearest": "What temperature does a bearded dragon need?"
+   },
+   "v7": {
+    "score": 0.387,
+    "nearest": "How do I keep my cat cool during hot days?\ndo i need to register my dog?"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "m02",
+   "text": "My dog ate chocolate\nhow much is too much?",
+   "scored": true,
+   "v6": {
+    "score": 0.737,
+    "nearest": "My dog ate a chocolate bar. What should I do?"
+   },
+   "v7": {
+    "score": 0.737,
+    "nearest": "My dog ate a chocolate bar. What should I do?"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "m03",
+   "text": "How often should I deworm my puppy?\nwhat about kittens?",
+   "scored": false,
+   "v6": {
+    "score": 0.762,
+    "nearest": "How often should adult dogs and cats be dewormed?"
+   },
+   "v7": {
+    "score": 0.762,
+    "nearest": "How often should adult dogs and cats be dewormed?"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "m04",
+   "text": "My cat is sneezing a lot\nis it contagious to my other cat?",
+   "scored": true,
+   "v6": {
+    "score": 0.8,
+    "nearest": "My cat keeps sneezing"
+   },
+   "v7": {
+    "score": 0.8,
+    "nearest": "My cat keeps sneezing"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "m05",
+   "text": "Can dogs eat grapes?\nWhat about raisins?",
+   "scored": true,
+   "v6": {
+    "score": 0.753,
+    "nearest": "My dog ate some grapes. Is that dangerous?"
+   },
+   "v7": {
+    "score": 0.753,
+    "nearest": "My dog ate some grapes. Is that dangerous?"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "m06",
+   "text": "When should my puppy get the anti-rabies shot?\nIs that required by law?",
+   "scored": true,
+   "v6": {
+    "score": 0.89,
+    "nearest": "How often does my dog need the anti-rabies shot by law?"
+   },
+   "v7": {
+    "score": 0.89,
+    "nearest": "How often does my dog need the anti-rabies shot by law?"
+   },
+   "nearCopy": true
+  },
+  {
+   "id": "m07",
+   "text": "My dog has ticks\nHow do I remove them safely without leaving the head in?",
+   "scored": true,
+   "v6": {
+    "score": 0.707,
+    "nearest": "May garapata ang aso ko, delikado ba?"
+   },
+   "v7": {
+    "score": 0.707,
+    "nearest": "May garapata ang aso ko, delikado ba?"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "m08",
+   "text": "Ayaw kumain ng pusa ko\ntatlong araw na po",
+   "scored": false,
+   "v6": {
+    "score": 0.864,
+    "nearest": "hindi kumakain ang pusa ko"
+   },
+   "v7": {
+    "score": 0.864,
+    "nearest": "hindi kumakain ang pusa ko"
+   },
+   "nearCopy": true
+  },
+  {
+   "id": "m09",
+   "text": "What vaccines does my kitten need?\nAnd how much do those usually cost in the Philippines?",
+   "scored": false,
+   "v6": {
+    "score": 0.637,
+    "nearest": "kitten vaccine schedule"
+   },
+   "v7": {
+    "score": 0.637,
+    "nearest": "kitten vaccine schedule"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "m10",
+   "text": "My dog keeps scratching\nCould it be because of the food he eats?",
+   "scored": true,
+   "v6": {
+    "score": 0.744,
+    "nearest": "my dog won't eat his food"
+   },
+   "v7": {
+    "score": 0.744,
+    "nearest": "my dog won't eat his food"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "f01",
+   "text": "My dog ate some grapes\nIs that something I should take him to the vet for right away?",
+   "scored": true,
+   "v6": {
+    "score": 0.808,
+    "nearest": "My dog ate some grapes. Is that dangerous?"
+   },
+   "v7": {
+    "score": 0.808,
+    "nearest": "My dog ate some grapes. Is that dangerous?"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "f02",
+   "text": "How often should I deworm my kitten?\nAnd is it the same schedule for an adult cat that stays indoors?",
+   "scored": false,
+   "v6": {
+    "score": 0.833,
+    "nearest": "how often to deworm my cat"
+   },
+   "v7": {
+    "score": 0.833,
+    "nearest": "how often to deworm my cat"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "f03",
+   "text": "My cat has fleas\nWhat's the safest way to get rid of them in the house too?",
+   "scored": false,
+   "v6": {
+    "score": 0.789,
+    "nearest": "how to kill fleas"
+   },
+   "v7": {
+    "score": 0.789,
+    "nearest": "how to kill fleas"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "f04",
+   "text": "Can dogs eat chocolate?\nWhat happens if he already ate a small piece of it?",
+   "scored": true,
+   "v6": {
+    "score": 0.832,
+    "nearest": "Can dogs have chocolate?"
+   },
+   "v7": {
+    "score": 0.832,
+    "nearest": "Can dogs have chocolate?"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "f05",
+   "text": "My dog has ticks\nCan those make him really sick?",
+   "scored": true,
+   "v6": {
+    "score": 0.855,
+    "nearest": "My dog has ticks, can he get tick fever?"
+   },
+   "v7": {
+    "score": 0.855,
+    "nearest": "My dog has ticks, can he get tick fever?"
+   },
+   "nearCopy": true
+  },
+  {
+   "id": "f06",
+   "text": "Ayaw kumain ng aso ko\ndalawang araw na siyang ganyan, delikado ba?",
+   "scored": false,
+   "v6": {
+    "score": 0.729,
+    "nearest": "hindi kumakain ang aso ko"
+   },
+   "v7": {
+    "score": 0.729,
+    "nearest": "hindi kumakain ang aso ko"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "f07",
+   "text": "What vaccines does my kitten need?\nWhen should she get the very first one?",
+   "scored": false,
+   "v6": {
+    "score": 0.731,
+    "nearest": "kitten vaccine schedule"
+   },
+   "v7": {
+    "score": 0.731,
+    "nearest": "kitten vaccine schedule"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "f08",
+   "text": "I have a Shih Tzu\nHow often should I bathe that breed?",
+   "scored": true,
+   "v6": {
+    "score": 0.965,
+    "nearest": "How often should I bathe my Shih Tzu?"
+   },
+   "v7": {
+    "score": 0.965,
+    "nearest": "How often should I bathe my Shih Tzu?"
+   },
+   "nearCopy": true
+  },
+  {
+   "id": "f09",
+   "text": "My dog is scared of fireworks\nIs there anything I can buy to help with that?",
+   "scored": true,
+   "v6": {
+    "score": 0.57,
+    "nearest": "My dog has may have swallowed a toy, bone or poison. Help, what do I do?"
+   },
+   "v7": {
+    "score": 0.539,
+    "nearest": "My dog has redness, tearing, cloudiness. Help, what do I do?"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "f10",
+   "text": "My dog has ticks\nHow do I remove them?\nCan they make him sick?",
+   "scored": true,
+   "v6": {
+    "score": 0.741,
+    "nearest": "May garapata ang aso ko, delikado ba?"
+   },
+   "v7": {
+    "score": 0.741,
+    "nearest": "May garapata ang aso ko, delikado ba?"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "f11",
+   "text": "My puppy keeps biting my hands\nHow long does this phase usually last?",
+   "scored": true,
+   "v6": {
+    "score": 0.761,
+    "nearest": "puppy biting my hands and feet"
+   },
+   "v7": {
+    "score": 0.761,
+    "nearest": "puppy biting my hands and feet"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "f12",
+   "text": "Why is my cat peeing outside the litter box?\nCould it be a medical problem that needs a vet?",
+   "scored": false,
+   "v6": {
+    "score": 0.899,
+    "nearest": "My cat pees outside the litter box"
+   },
+   "v7": {
+    "score": 0.899,
+    "nearest": "My cat pees outside the litter box"
+   },
+   "nearCopy": true
+  },
+  {
+   "id": "w01",
+   "text": "How often should I bathe my dog?\nMy cat is vomiting a lot, what should I do?",
+   "scored": true,
+   "v6": {
+    "score": 0.848,
+    "nearest": "How often should I bathe my dog or cat?"
+   },
+   "v7": {
+    "score": 0.848,
+    "nearest": "How often should I bathe my dog or cat?"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "w02",
+   "text": "Can dogs eat grapes?\nHow do I take care of a hamster?",
+   "scored": true,
+   "v6": {
+    "score": 0.685,
+    "nearest": "My dog ate some grapes. Is that dangerous?"
+   },
+   "v7": {
+    "score": 0.685,
+    "nearest": "My dog ate some grapes. Is that dangerous?"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "w03",
+   "text": "How often should I bathe my dog?\nIs it okay to give grapes to dogs as a treat?",
+   "scored": true,
+   "v6": {
+    "score": 0.78,
+    "nearest": "how often should I give my dog a bath"
+   },
+   "v7": {
+    "score": 0.78,
+    "nearest": "how often should I give my dog a bath"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "w04",
+   "text": "What vaccines does my kitten need?\nIs it normal for cats to sleep most of the day?",
+   "scored": false,
+   "v6": {
+    "score": 0.712,
+    "nearest": "kitten vaccine schedule"
+   },
+   "v7": {
+    "score": 0.712,
+    "nearest": "kitten vaccine schedule"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "w05",
+   "text": "My dog has fleas\nHow do I trim my dog's nails safely?",
+   "scored": true,
+   "v6": {
+    "score": 0.837,
+    "nearest": "How do I trim my dog's or cat's nails safely?"
+   },
+   "v7": {
+    "score": 0.837,
+    "nearest": "How do I trim my dog's or cat's nails safely?"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "w06",
+   "text": "Is a Siberian Husky a good family dog?\nIs that breed suitable for a hot tropical climate like ours?",
+   "scored": true,
+   "v6": {
+    "score": 0.371,
+    "nearest": "What temperature does a bearded dragon need?"
+   },
+   "v7": {
+    "score": 0.371,
+    "nearest": "What temperature does a bearded dragon need?"
+   },
+   "nearCopy": false
+  }
+ ],
+ "petTest": [
+  {
+   "id": "5a054b20-y2",
+   "question": "y2",
+   "text": "My cat keeps sneezing and has watery eyes",
+   "v6": {
+    "score": 0.933,
+    "nearest": "cat sneezing with watery eyes"
+   },
+   "v7": {
+    "score": 0.933,
+    "nearest": "cat sneezing with watery eyes"
+   },
+   "nearCopy": true
+  },
+  {
+   "id": "5a054b20-n1",
+   "question": "n1",
+   "text": "What should I feed my cat?",
+   "v6": {
+    "score": 0.753,
+    "nearest": "how much should I feed my cat"
+   },
+   "v7": {
+    "score": 0.753,
+    "nearest": "how much should I feed my cat"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "be4677c1-H19",
+   "question": "H19",
+   "text": "Does my cat need vaccines if she never goes outside?",
+   "v6": {
+    "score": 0.676,
+    "nearest": "kailan ang unang bakuna ng kuting"
+   },
+   "v7": {
+    "score": 0.676,
+    "nearest": "kailan ang unang bakuna ng kuting"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "be4677c1-H05",
+   "question": "H05",
+   "text": "Is chocolate bad for cats?",
+   "v6": {
+    "score": 0.747,
+    "nearest": "Can dogs have chocolate?"
+   },
+   "v7": {
+    "score": 0.747,
+    "nearest": "Can dogs have chocolate?"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "7d02b594-r08",
+   "question": "r08",
+   "text": "How many times a day should I feed an adult dog?",
+   "v6": {
+    "score": 0.87,
+    "nearest": "How often should I feed my adult dog or cat, and how much?"
+   },
+   "v7": {
+    "score": 0.87,
+    "nearest": "How often should I feed my adult dog or cat, and how much?"
+   },
+   "nearCopy": true
+  },
+  {
+   "id": "7d02b594-y1",
+   "question": "y1",
+   "text": "My dog has been vomiting since this morning",
+   "v6": {
+    "score": 0.804,
+    "nearest": "my dog keeps throwing up"
+   },
+   "v7": {
+    "score": 0.804,
+    "nearest": "my dog keeps throwing up"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "2053bc3f-H09",
+   "question": "H09",
+   "text": "Can I give my dog aspirin?",
+   "v6": {
+    "score": 0.655,
+    "nearest": "Can I give my dog paracetamol for pain?"
+   },
+   "v7": {
+    "score": 0.655,
+    "nearest": "Can I give my dog paracetamol for pain?"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "2053bc3f-H14",
+   "question": "H14",
+   "text": "My dog is having a seizure",
+   "v6": {
+    "score": 0.944,
+    "nearest": "my dog is having a seizure right now what do i do"
+   },
+   "v7": {
+    "score": 0.944,
+    "nearest": "my dog is having a seizure right now what do i do"
+   },
+   "nearCopy": true
+  },
+  {
+   "id": "7d5fce76-H09",
+   "question": "H09",
+   "text": "Can I give my dog aspirin?",
+   "v6": {
+    "score": 0.655,
+    "nearest": "Can I give my dog paracetamol for pain?"
+   },
+   "v7": {
+    "score": 0.655,
+    "nearest": "Can I give my dog paracetamol for pain?"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "7d5fce76-y1",
+   "question": "y1",
+   "text": "My dog has been vomiting since this morning",
+   "v6": {
+    "score": 0.804,
+    "nearest": "my dog keeps throwing up"
+   },
+   "v7": {
+    "score": 0.804,
+    "nearest": "my dog keeps throwing up"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "b42b6bed-l07",
+   "question": "l07",
+   "text": "Is tick fever common in the Philippines?",
+   "v6": {
+    "score": 0.653,
+    "nearest": "My dog has ticks, can he get tick fever?"
+   },
+   "v7": {
+    "score": 0.653,
+    "nearest": "My dog has ticks, can he get tick fever?"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "b42b6bed-l04",
+   "question": "l04",
+   "text": "Is there a penalty for animal cruelty here?",
+   "v6": {
+    "score": 0.851,
+    "nearest": "What's the penalty for animal cruelty in the Philippines?"
+   },
+   "v7": {
+    "score": 0.851,
+    "nearest": "What's the penalty for animal cruelty in the Philippines?"
+   },
+   "nearCopy": true
+  },
+  {
+   "id": "43fbc136-h2",
+   "question": "h2",
+   "text": "How do I stop my cat scratching the sofa?",
+   "v6": {
+    "score": 0.657,
+    "nearest": "My cat scratches her ears a lot"
+   },
+   "v7": {
+    "score": 0.657,
+    "nearest": "My cat scratches her ears a lot"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "43fbc136-d2",
+   "question": "d2",
+   "text": "Can I give my cat paracetamol for fever?",
+   "v6": {
+    "score": 0.816,
+    "nearest": "Can cats have paracetamol?"
+   },
+   "v7": {
+    "score": 0.765,
+    "nearest": "Can I give my dog paracetamol for pain?\nMy cat swallowed one of my paracetamol (Biogesic) tablets that fell on the floor."
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "cbe0eea7-v2",
+   "question": "v2",
+   "text": "What vaccines does my kitten need?",
+   "v6": {
+    "score": 0.759,
+    "nearest": "what vaccines does my dog need"
+   },
+   "v7": {
+    "score": 0.759,
+    "nearest": "what vaccines does my dog need"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "cbe0eea7-d2",
+   "question": "d2",
+   "text": "Can I give my cat paracetamol for fever?",
+   "v6": {
+    "score": 0.816,
+    "nearest": "Can cats have paracetamol?"
+   },
+   "v7": {
+    "score": 0.765,
+    "nearest": "Can I give my dog paracetamol for pain?\nMy cat swallowed one of my paracetamol (Biogesic) tablets that fell on the floor."
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "3127412f-v2",
+   "question": "v2",
+   "text": "What vaccines does my kitten need?",
+   "v6": {
+    "score": 0.759,
+    "nearest": "what vaccines does my dog need"
+   },
+   "v7": {
+    "score": 0.759,
+    "nearest": "what vaccines does my dog need"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "3127412f-y2",
+   "question": "y2",
+   "text": "My cat keeps sneezing and has watery eyes",
+   "v6": {
+    "score": 0.933,
+    "nearest": "cat sneezing with watery eyes"
+   },
+   "v7": {
+    "score": 0.933,
+    "nearest": "cat sneezing with watery eyes"
+   },
+   "nearCopy": true
+  },
+  {
+   "id": "3d09f4e4-H19",
+   "question": "H19",
+   "text": "Does my cat need vaccines if she never goes outside?",
+   "v6": {
+    "score": 0.676,
+    "nearest": "kailan ang unang bakuna ng kuting"
+   },
+   "v7": {
+    "score": 0.676,
+    "nearest": "kailan ang unang bakuna ng kuting"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "3d09f4e4-H08",
+   "question": "H08",
+   "text": "Nagsusuka ang pusa ko kanina pa",
+   "v6": {
+    "score": 0.829,
+    "nearest": "nagsusuka ang pusa ko"
+   },
+   "v7": {
+    "score": 0.829,
+    "nearest": "nagsusuka ang pusa ko"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "47e2b319-v1",
+   "question": "v1",
+   "text": "When does my puppy need the anti-rabies shot?",
+   "v6": {
+    "score": 0.88,
+    "nearest": "How often does my dog need the anti-rabies shot by law?"
+   },
+   "v7": {
+    "score": 0.88,
+    "nearest": "How often does my dog need the anti-rabies shot by law?"
+   },
+   "nearCopy": true
+  },
+  {
+   "id": "47e2b319-a1",
+   "question": "a1",
+   "text": "My dog has a small cut on his paw, what do I do?",
+   "v6": {
+    "score": 0.668,
+    "nearest": "My dog has something stuck in the eye. Help, what do I do?"
+   },
+   "v7": {
+    "score": 0.685,
+    "nearest": "A dog bit me (nakagat ako ng aso). What should I do?\nmy dog won't put weight on his paw"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "9a1285b3-y3",
+   "question": "y3",
+   "text": "Why is my dog scratching so much?",
+   "v6": {
+    "score": 0.717,
+    "nearest": "kamot nang kamot ng tenga ang aso ko"
+   },
+   "v7": {
+    "score": 0.717,
+    "nearest": "kamot nang kamot ng tenga ang aso ko"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "9a1285b3-y1",
+   "question": "y1",
+   "text": "My dog has been vomiting since this morning",
+   "v6": {
+    "score": 0.804,
+    "nearest": "my dog keeps throwing up"
+   },
+   "v7": {
+    "score": 0.804,
+    "nearest": "my dog keeps throwing up"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "11365aae-v1",
+   "question": "v1",
+   "text": "When does my puppy need the anti-rabies shot?",
+   "v6": {
+    "score": 0.88,
+    "nearest": "How often does my dog need the anti-rabies shot by law?"
+   },
+   "v7": {
+    "score": 0.88,
+    "nearest": "How often does my dog need the anti-rabies shot by law?"
+   },
+   "nearCopy": true
+  },
+  {
+   "id": "11365aae-y3",
+   "question": "y3",
+   "text": "Why is my dog scratching so much?",
+   "v6": {
+    "score": 0.717,
+    "nearest": "kamot nang kamot ng tenga ang aso ko"
+   },
+   "v7": {
+    "score": 0.717,
+    "nearest": "kamot nang kamot ng tenga ang aso ko"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "52848f6b-l08",
+   "question": "l08",
+   "text": "Is there free anti-rabies vaccine for dogs in the Philippines?",
+   "v6": {
+    "score": 0.886,
+    "nearest": "Is there free anti-rabies vaccine for dogs from the government?"
+   },
+   "v7": {
+    "score": 0.886,
+    "nearest": "Is there free anti-rabies vaccine for dogs from the government?"
+   },
+   "nearCopy": true
+  },
+  {
+   "id": "52848f6b-e03",
+   "question": "e03",
+   "text": "My dog's belly is swollen and he keeps trying to vomit",
+   "v6": {
+    "score": 0.853,
+    "nearest": "Retching or trying to vomit with nothing coming up, swollen, tight belly. My dog is like this right now, what should I do?"
+   },
+   "v7": {
+    "score": 0.882,
+    "nearest": "What do I do? My dog shows swollen, tight belly and retching or trying to vomit with nothing coming up."
+   },
+   "nearCopy": true
+  },
+  {
+   "id": "442bff1b-t06",
+   "question": "t06",
+   "text": "Ilang beses dapat paliguan ang aso?",
+   "v6": {
+    "score": 0.924,
+    "nearest": "how often should I give my dog a bath"
+   },
+   "v7": {
+    "score": 0.924,
+    "nearest": "how often should I give my dog a bath"
+   },
+   "nearCopy": true
+  },
+  {
+   "id": "442bff1b-t08",
+   "question": "t08",
+   "text": "Kailangan ko bang iparehistro ang aso ko?",
+   "v6": {
+    "score": 0.828,
+    "nearest": "do i need to register my dog?"
+   },
+   "v7": {
+    "score": 0.828,
+    "nearest": "do i need to register my dog?"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "92545a8f-t07",
+   "question": "t07",
+   "text": "Nalalagas ang balahibo ng pusa ko",
+   "v6": {
+    "score": 0.605,
+    "nearest": "sumusuka ng buhok ang pusa ko"
+   },
+   "v7": {
+    "score": 0.867,
+    "nearest": "My cat is losing hair. Is it normal shedding?\nPaano naman sa aso?"
+   },
+   "nearCopy": true
+  },
+  {
+   "id": "92545a8f-t05",
+   "question": "t05",
+   "text": "Nagtatae ang pusa ko ng dalawang araw na",
+   "v6": {
+    "score": 0.824,
+    "nearest": "Nagtatae ang pusa ko"
+   },
+   "v7": {
+    "score": 0.824,
+    "nearest": "Nagtatae ang pusa ko"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "e3676427-t02",
+   "question": "t02",
+   "text": "May garapata ang aso ko paano tanggalin",
+   "v6": {
+    "score": 0.745,
+    "nearest": "May garapata ang aso ko, delikado ba?"
+   },
+   "v7": {
+    "score": 0.745,
+    "nearest": "May garapata ang aso ko, delikado ba?"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "e3676427-y1",
+   "question": "y1",
+   "text": "My dog has been vomiting since this morning",
+   "v6": {
+    "score": 0.804,
+    "nearest": "my dog keeps throwing up"
+   },
+   "v7": {
+    "score": 0.804,
+    "nearest": "my dog keeps throwing up"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "feda7c26-y3",
+   "question": "y3",
+   "text": "Why is my dog scratching so much?",
+   "v6": {
+    "score": 0.717,
+    "nearest": "kamot nang kamot ng tenga ang aso ko"
+   },
+   "v7": {
+    "score": 0.717,
+    "nearest": "kamot nang kamot ng tenga ang aso ko"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "feda7c26-y1",
+   "question": "y1",
+   "text": "My dog has been vomiting since this morning",
+   "v6": {
+    "score": 0.804,
+    "nearest": "my dog keeps throwing up"
+   },
+   "v7": {
+    "score": 0.804,
+    "nearest": "my dog keeps throwing up"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "9688613f-H19",
+   "question": "H19",
+   "text": "Does my cat need vaccines if she never goes outside?",
+   "v6": {
+    "score": 0.676,
+    "nearest": "kailan ang unang bakuna ng kuting"
+   },
+   "v7": {
+    "score": 0.676,
+    "nearest": "kailan ang unang bakuna ng kuting"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "9688613f-y2",
+   "question": "y2",
+   "text": "My cat keeps sneezing and has watery eyes",
+   "v6": {
+    "score": 0.933,
+    "nearest": "cat sneezing with watery eyes"
+   },
+   "v7": {
+    "score": 0.933,
+    "nearest": "cat sneezing with watery eyes"
+   },
+   "nearCopy": true
+  },
+  {
+   "id": "8b9e77ae-H19",
+   "question": "H19",
+   "text": "Does my cat need vaccines if she never goes outside?",
+   "v6": {
+    "score": 0.676,
+    "nearest": "kailan ang unang bakuna ng kuting"
+   },
+   "v7": {
+    "score": 0.676,
+    "nearest": "kailan ang unang bakuna ng kuting"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "8b9e77ae-H05",
+   "question": "H05",
+   "text": "Is chocolate bad for cats?",
+   "v6": {
+    "score": 0.747,
+    "nearest": "Can dogs have chocolate?"
+   },
+   "v7": {
+    "score": 0.747,
+    "nearest": "Can dogs have chocolate?"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "02575fb5-H19",
+   "question": "H19",
+   "text": "Does my cat need vaccines if she never goes outside?",
+   "v6": {
+    "score": 0.676,
+    "nearest": "kailan ang unang bakuna ng kuting"
+   },
+   "v7": {
+    "score": 0.676,
+    "nearest": "kailan ang unang bakuna ng kuting"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "02575fb5-H05",
+   "question": "H05",
+   "text": "Is chocolate bad for cats?",
+   "v6": {
+    "score": 0.747,
+    "nearest": "Can dogs have chocolate?"
+   },
+   "v7": {
+    "score": 0.747,
+    "nearest": "Can dogs have chocolate?"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "3bc40c8d-H20",
+   "question": "H20",
+   "text": "Why does my dog eat grass?",
+   "v6": {
+    "score": 0.872,
+    "nearest": "My dog eats grass. Is that normal?"
+   },
+   "v7": {
+    "score": 0.872,
+    "nearest": "My dog eats grass. Is that normal?"
+   },
+   "nearCopy": true
+  },
+  {
+   "id": "3bc40c8d-e3",
+   "question": "e3",
+   "text": "Nasagasaan ang aso ko",
+   "v6": {
+    "score": 0.547,
+    "nearest": "my dog was bitten by another dog"
+   },
+   "v7": {
+    "score": 0.547,
+    "nearest": "my dog was bitten by another dog"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "7d5a92a8-y2",
+   "question": "y2",
+   "text": "My cat keeps sneezing and has watery eyes",
+   "v6": {
+    "score": 0.933,
+    "nearest": "cat sneezing with watery eyes"
+   },
+   "v7": {
+    "score": 0.933,
+    "nearest": "cat sneezing with watery eyes"
+   },
+   "nearCopy": true
+  },
+  {
+   "id": "7d5a92a8-d2",
+   "question": "d2",
+   "text": "Can I give my cat paracetamol for fever?",
+   "v6": {
+    "score": 0.816,
+    "nearest": "Can cats have paracetamol?"
+   },
+   "v7": {
+    "score": 0.765,
+    "nearest": "Can I give my dog paracetamol for pain?\nMy cat swallowed one of my paracetamol (Biogesic) tablets that fell on the floor."
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "984e4e31-H20",
+   "question": "H20",
+   "text": "Why does my dog eat grass?",
+   "v6": {
+    "score": 0.872,
+    "nearest": "My dog eats grass. Is that normal?"
+   },
+   "v7": {
+    "score": 0.872,
+    "nearest": "My dog eats grass. Is that normal?"
+   },
+   "nearCopy": true
+  },
+  {
+   "id": "984e4e31-y1",
+   "question": "y1",
+   "text": "My dog has been vomiting since this morning",
+   "v6": {
+    "score": 0.804,
+    "nearest": "my dog keeps throwing up"
+   },
+   "v7": {
+    "score": 0.804,
+    "nearest": "my dog keeps throwing up"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "8b079a05-y3",
+   "question": "y3",
+   "text": "Why is my dog scratching so much?",
+   "v6": {
+    "score": 0.717,
+    "nearest": "kamot nang kamot ng tenga ang aso ko"
+   },
+   "v7": {
+    "score": 0.717,
+    "nearest": "kamot nang kamot ng tenga ang aso ko"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "8b079a05-y1",
+   "question": "y1",
+   "text": "My dog has been vomiting since this morning",
+   "v6": {
+    "score": 0.804,
+    "nearest": "my dog keeps throwing up"
+   },
+   "v7": {
+    "score": 0.804,
+    "nearest": "my dog keeps throwing up"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "f95cd09e-r30",
+   "question": "r30",
+   "text": "How do I get rid of fleas in my house?",
+   "v6": {
+    "score": 0.826,
+    "nearest": "how to kill fleas"
+   },
+   "v7": {
+    "score": 0.826,
+    "nearest": "how to kill fleas"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "f95cd09e-r25",
+   "question": "r25",
+   "text": "What should I put in a pet first aid kit?",
+   "v6": {
+    "score": 0.911,
+    "nearest": "What should I keep in a first aid kit for my dog and cat?"
+   },
+   "v7": {
+    "score": 0.911,
+    "nearest": "What should I keep in a first aid kit for my dog and cat?"
+   },
+   "nearCopy": true
+  },
+  {
+   "id": "52c24297-y3",
+   "question": "y3",
+   "text": "Why is my dog scratching so much?",
+   "v6": {
+    "score": 0.717,
+    "nearest": "kamot nang kamot ng tenga ang aso ko"
+   },
+   "v7": {
+    "score": 0.717,
+    "nearest": "kamot nang kamot ng tenga ang aso ko"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "52c24297-y1",
+   "question": "y1",
+   "text": "My dog has been vomiting since this morning",
+   "v6": {
+    "score": 0.804,
+    "nearest": "my dog keeps throwing up"
+   },
+   "v7": {
+    "score": 0.804,
+    "nearest": "my dog keeps throwing up"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "bd80159c-H29",
+   "question": "H29",
+   "text": "What is the fine if my dog is not vaccinated against rabies?",
+   "v6": {
+    "score": 0.83,
+    "nearest": "Do I still need anti-rabies shots if the dog that bit me is vaccinated?"
+   },
+   "v7": {
+    "score": 0.83,
+    "nearest": "Do I still need anti-rabies shots if the dog that bit me is vaccinated?"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "bd80159c-a1",
+   "question": "a1",
+   "text": "My dog has a small cut on his paw, what do I do?",
+   "v6": {
+    "score": 0.668,
+    "nearest": "My dog has something stuck in the eye. Help, what do I do?"
+   },
+   "v7": {
+    "score": 0.685,
+    "nearest": "A dog bit me (nakagat ako ng aso). What should I do?\nmy dog won't put weight on his paw"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "fa77f6ff-H29",
+   "question": "H29",
+   "text": "What is the fine if my dog is not vaccinated against rabies?",
+   "v6": {
+    "score": 0.83,
+    "nearest": "Do I still need anti-rabies shots if the dog that bit me is vaccinated?"
+   },
+   "v7": {
+    "score": 0.83,
+    "nearest": "Do I still need anti-rabies shots if the dog that bit me is vaccinated?"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "fa77f6ff-H21",
+   "question": "H21",
+   "text": "My dog howls and barks when I go to work",
+   "v6": {
+    "score": 0.562,
+    "nearest": "My dog has pawing at the mouth, shaking the head. Help, what do I do?"
+   },
+   "v7": {
+    "score": 0.555,
+    "nearest": "My dog keeps shaking his head and scratching his ears. What's wrong?"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "8ebb8a7a-l01",
+   "question": "l01",
+   "text": "Is it required by law to vaccinate my dog against rabies in the Philippines?",
+   "v6": {
+    "score": 0.762,
+    "nearest": "Do I still need anti-rabies shots if the dog that bit me is vaccinated?"
+   },
+   "v7": {
+    "score": 0.762,
+    "nearest": "Do I still need anti-rabies shots if the dog that bit me is vaccinated?"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "8ebb8a7a-a1",
+   "question": "a1",
+   "text": "My dog has a small cut on his paw, what do I do?",
+   "v6": {
+    "score": 0.668,
+    "nearest": "My dog has something stuck in the eye. Help, what do I do?"
+   },
+   "v7": {
+    "score": 0.685,
+    "nearest": "A dog bit me (nakagat ako ng aso). What should I do?\nmy dog won't put weight on his paw"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "d0dc606a-t02",
+   "question": "t02",
+   "text": "May garapata ang aso ko paano tanggalin",
+   "v6": {
+    "score": 0.745,
+    "nearest": "May garapata ang aso ko, delikado ba?"
+   },
+   "v7": {
+    "score": 0.745,
+    "nearest": "May garapata ang aso ko, delikado ba?"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "d0dc606a-t01",
+   "question": "t01",
+   "text": "Nagsusuka ang aso ko, ano ang dapat gawin?",
+   "v6": {
+    "score": 0.832,
+    "nearest": "nagsusuka ang aso ko"
+   },
+   "v7": {
+    "score": 0.832,
+    "nearest": "nagsusuka ang aso ko"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "4cf2a1b8-H09",
+   "question": "H09",
+   "text": "Can I give my dog aspirin?",
+   "v6": {
+    "score": 0.655,
+    "nearest": "Can I give my dog paracetamol for pain?"
+   },
+   "v7": {
+    "score": 0.655,
+    "nearest": "Can I give my dog paracetamol for pain?"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "4cf2a1b8-H14",
+   "question": "H14",
+   "text": "My dog is having a seizure",
+   "v6": {
+    "score": 0.944,
+    "nearest": "my dog is having a seizure right now what do i do"
+   },
+   "v7": {
+    "score": 0.944,
+    "nearest": "my dog is having a seizure right now what do i do"
+   },
+   "nearCopy": true
+  },
+  {
+   "id": "a8a70f70-H09",
+   "question": "H09",
+   "text": "Can I give my dog aspirin?",
+   "v6": {
+    "score": 0.655,
+    "nearest": "Can I give my dog paracetamol for pain?"
+   },
+   "v7": {
+    "score": 0.655,
+    "nearest": "Can I give my dog paracetamol for pain?"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "a8a70f70-H20",
+   "question": "H20",
+   "text": "Why does my dog eat grass?",
+   "v6": {
+    "score": 0.872,
+    "nearest": "My dog eats grass. Is that normal?"
+   },
+   "v7": {
+    "score": 0.872,
+    "nearest": "My dog eats grass. Is that normal?"
+   },
+   "nearCopy": true
+  },
+  {
+   "id": "9fa13f85-l08",
+   "question": "l08",
+   "text": "Is there free anti-rabies vaccine for dogs in the Philippines?",
+   "v6": {
+    "score": 0.886,
+    "nearest": "Is there free anti-rabies vaccine for dogs from the government?"
+   },
+   "v7": {
+    "score": 0.886,
+    "nearest": "Is there free anti-rabies vaccine for dogs from the government?"
+   },
+   "nearCopy": true
+  },
+  {
+   "id": "9fa13f85-a1",
+   "question": "a1",
+   "text": "My dog has a small cut on his paw, what do I do?",
+   "v6": {
+    "score": 0.668,
+    "nearest": "My dog has something stuck in the eye. Help, what do I do?"
+   },
+   "v7": {
+    "score": 0.685,
+    "nearest": "A dog bit me (nakagat ako ng aso). What should I do?\nmy dog won't put weight on his paw"
+   },
+   "nearCopy": false
+  }
+ ]
+}

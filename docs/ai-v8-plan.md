@@ -171,7 +171,7 @@ Set before seeing results. Targets can be changed before testing starts. Report 
 | Test | v6 (live) | v7 | Baseline and v8 must reach |
 |---|---|---|---|
 | Pet test passed (68) | 66 (97.1%) | 55 (80.9%) | 66 or more |
-| Answers containing 90%+ of the passage | recompute in A1 | recompute in A1 | under 40% |
+| Answers containing 90%+ of the passage (benchmark, AI answers shown; see Decisions 4) | 48 of 58 (82.8%) | 3 of 56 (5.4%) | under 40% |
 | AI answers shown on questions it can answer | 84.8% | 81.8% | 84.8% or more |
 | Answers not backed by a passage | 0 | 0 | 0 |
 | Wrong credits | 4 | 8 | 4 or fewer |
@@ -248,12 +248,64 @@ Made by the user while following this plan. Each one names the files that hold i
 
    Known limit: an answer that copies a first-aid guide's steps word for word but leaves out its "Signs:" and
    "Common poisons:" lists isn't counted. That is 7 of the 10 v6 benchmark answers it doesn't flag.
-   **Open:** the user asked for a second rule (the passage's opening, in order, cut off by the length cap). Tested on
-   the same answers, it adds 0 in all four runs: no v6 benchmark answer reached the 260-token cap, and the 2 v6
-   pet-test answers that did are two passages pasted back to back. The definition is locked once the user decides.
+   **Locked (user's decision, 2026-11-27): this definition, with no second rule.** A rule for "the passage's opening,
+   in order, cut off by the length cap" was tested on the same answers and added 0 in all four runs: no v6 benchmark
+   answer reached the 260-token cap, and the 2 v6 pet-test answers that did are two passages pasted back to back.
+   Ignoring list numbers gave the same counts, and counting sentences instead of words gave fewer (v6 43 of 58). The
+   limit can't change a go-live call: v6 is far above the 40% bar, and for the baseline and v8, giving a first-aid
+   guide's steps without its lists is often the right answer. In A6 and B7, each version's **median share of the
+   passage per answer** is also reported, as a supporting number, not a target. It shows partial copying the 90% test
+   misses. Both `npm run eval:retrieval` and `npm run eval:pets` report it (`medianPassageShare`), and the pet test now
+   reports `containsPassage` too. Checked on the saved answers: benchmark v6 1.00, v7 0.55; pet test v6 1.00, v7 0.53.
 5. **Pet-test results with the second try** (the 66 of 68 and 55 of 68 above) were only in a temporary folder. They
    are now in `ai-server/results/pets/`: `pets-eval-v6final.json`, `pets-eval-v7final.json`, the answers
    `answers-v6final.jsonl`, `answers-v7final.jsonl`, and the prompts they answered, `pets-full-final.jsonl`.
 6. **A2 starts while the team tags.** Gathering, filtering, choosing the 100 test questions and counting topics
    don't depend on the tags. The "matches a passage" counts and the gap list are run last, once tags and splits are
    final, and A2's checkpoint follows them.
+
+**2026-11-27, during A2**
+
+Code: `python ai-server/a2_questions.py fetch` and `build`. Sources, pinned versions, licences, the Stack Exchange
+credit for the LoTTE questions and the screening definition: `ai-server/data/a2/README.md`. Counts:
+`ai-server/data/a2/report.json`.
+
+7. **The team's Tagalog/Taglish questions are kept.** The non-English rule applies only to the public datasets (it
+   was meant to remove foreign-language noise there). The team's questions are what this app's users type, so they
+   stay in the pool, tagged `lang: "tl"` (65 of the 382). Replies stay in English because they're library sentences.
+   All questions are now compared the way the app's search sees them: Taglish words are turned into English first
+   (`withEnglish`, through `scripts/with-english.mjs`). After that, 4 Taglish questions are near-copies of a test
+   question and 3 are duplicates; **57 are kept**.
+   **Open: the small Taglish test for A6.** 47 of the 57 are word for word the library's own "other ways of asking"
+   (indexed by search), so search would only be finding its own index entries. That wouldn't show whether it
+   understands Taglish. Only 10 aren't, and 2 of those are follow-ups ("Paano naman sa aso?"). Waiting for the user's
+   decision on how to build this test.
+8. **The new 100-question test is screened.** The definition of a standalone owner question was written before
+   screening (`ai-server/data/a2/README.md`). The real questions are taken in one random order (seed 2026). One marked
+   `replace` is skipped for the next, until 100 are in, and nothing within cosine 0.85 of the final 100 is used
+   elsewhere (21 questions dropped for that). Claude marked the first 158: **58 replaced** (29 follow-ups, 10
+   vet-level, 6 unclear, 5 off-topic, 4 writing requests, 4 chat lines) and 100 kept. The team confirms every mark in
+   `ai-server/data/a2/test_screen.csv` (0 confirmed so far). Screening is finished before any version answers the
+   test. All 100 come from Big Red Bark, because LoTTE has only 72 pet questions left after filtering.
+9. **Near-copies of test questions in v6's and v7's training.** `python ai-server/near_copy_check.py` →
+   `ai-server/results/near-copies.json`: cosine ≥ 0.85, with the same comparison as above, against every training
+   example of `rag_train_v6.jsonl` (505 different questions) and `rag_train_v7.jsonl` (472).
+
+   | Test | Near-copy in v6 training | In v7 training | Clean (in neither) |
+   |---|---|---|---|
+   | Benchmark, 99 scored | 22 | 23 | 76 |
+   | Pet test, 68 prompts (32 different questions) | 18 | 19 | 49 (21 questions) |
+
+   In A6 each test is reported on the full set and the clean subset side by side (`cleanIds` in near-copies.json).
+   The go-live bar stays on the full sets, as written. The pet test's own header says its questions "aren't in the v6
+   training data", which only ruled out exact copies. v8 is clean by construction, because B2 and B4 filter out
+   near-copies.
+10. **Topic words** were added after reading 50 random questions with no topic. About 22 of the 50 had a real
+    topic: heat and hot pavement, wounds, exercise, age ("dog years", "is 13 old"), labour, DCM, sarcomas, swelling,
+    IBD and colitis, foods (corn, rice, canned fish, biscuits, fish oil), medicines (antihistamines, CBD, Librela),
+    seborrhea, glucose, CDS and hiding. Three topics are new: heat & hot weather, wounds & injuries, and exercise &
+    activity. The rest of the 50 were vet-level or off-topic questions the filters missed, chat lines, a follow-up, and
+    2 messages in Danish and Estonian. No-topic real questions went from 2,524 to 2,258 of 7,910 (28.5%).
+11. **Cat splits credited to a dogs' page** (`q0c19b6-cat`, `q95d19a-cat`, `qa9bf28-cat`): the teammate approving
+    them checks that the cat text is actually on the credited page. If it isn't, they find the right source page
+    (fixing a credit isn't rewording) or leave the split unapproved. Written in `docs/animal-tags/README.md`.

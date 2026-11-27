@@ -18,3 +18,6 @@ __pycache__/
 
 # Colab training bundle (python ai-server/colab/make_bundle.py): rebuilt from the data, not kept
 ai-server/colab/*.zip
+
+# v8 A2: downloaded datasets (python ai-server/a2_questions.py fetch), not kept
+ai-server/data/a2/raw/

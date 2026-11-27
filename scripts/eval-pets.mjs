@@ -32,6 +32,7 @@ import { noteQuery, petNotes, stripPetNotes } from "../src/lib/petNotes.js";
 import { matchPronouns } from "../src/lib/petAnswers.js";
 import PROMPT from "../src/lib/aiPrompt.json";
 import { asOfToday } from "./simPets.mjs";
+import { COPY_LIMIT, passageBody, passageShare } from "./copy-share.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const args = process.argv.slice(2);
@@ -107,6 +108,8 @@ if (scoreFile) {
   const prompts = new Map(own(join(dirname(resolve(scoreFile)), full ? "pets-full.jsonl" : "pets-basic.jsonl")).map((p) => [p.id, p]));
   const answers = own(resolve(scoreFile));
   const stored = JSON.parse(read("ai-server/data/training_pets.json")).pets;
+  const library = JSON.parse(read("public/knowledge/index.json")).entries;
+  const kindOf = new Map(library.map((e) => [e.id, e.kind || library.find((m) => m.id === e.of)?.kind]));
   const HEALTH = ["diabet", "insulin", "kidney", "arthrit", "allerg", "pregnan", "heart", "seizure", "epilep", "thyroid", "cancer", "tumou?r",
     "overweight", "obes", "underweight", "spay", "neuter", "surgery", "infection", "parvo", "distemper", "senior", "elderly", "diarrh", "vomit", "limp", "itch", "flea", "tick", "worm"];
   const rows = answers.map((a) => {
@@ -126,10 +129,15 @@ if (scoreFile) {
     const wrongSex = (text) => (pet.gender === "Female" ? /\b(he|him|his)\b/i.test(text) : pet.gender === "Male" ? /\b(she|her|hers)\b/i.test(text) : false);
     const pronoun = wrongSex(reply);
     const shown = matchPronouns(reply, pet, { asked: question });
+    // v8 plan A1: how much of its passage the answer holds (copy-share.mjs); the copy test is 90%+ of one passage.
+    const share = Math.max(0, ...p.sources.map((s, i) => passageShare(reply, passageBody(s.text, kindOf.get(p.sent[i])))));
     return { id: a.id, pet: pet.name, species: pet.species, gender: pet.gender, related: p.related, topics: p.topics, declined, accepted: !!review?.ok,
       problems: review?.problems || [], modelNotes: a.answer !== reply, usesName: reply.includes(pet.name), invented, wrongSpecies: species,
-      pronoun, pronounShown: wrongSex(shown), words: reply.split(/\s+/).length, question, reply, ...(shown !== reply && { shown }) };
+      pronoun, pronounShown: wrongSex(shown), passageShare: Math.round(share * 100) / 100, containsPassage: share >= COPY_LIMIT,
+      words: reply.split(/\s+/).length, question, reply, ...(shown !== reply && { shown }) };
   });
+  const shownAi = rows.filter((r) => r.accepted && !r.declined);   // the AI answers an owner would see
+  const sorted = shownAi.map((r) => r.passageShare).sort((a, b) => a - b);
   const pct = (f, of = rows) => `${Math.round((1000 * of.filter(f).length) / (of.length || 1)) / 10}% (${of.filter(f).length}/${of.length})`;
   const report = {
     model: label, context: full ? "full profile" : "basic pet details", prompts: rows.length,
@@ -139,6 +147,8 @@ if (scoreFile) {
     wroteOwnPetNotes: pct((r) => r.modelNotes), usesPetName: pct((r) => r.usesName),
     relatedAccepted: pct((r) => r.accepted, rows.filter((r) => r.related)), unrelatedAccepted: pct((r) => r.accepted, rows.filter((r) => !r.related)),
     meanWords: Math.round(rows.reduce((n, r) => n + r.words, 0) / (rows.length || 1)),
+    containsPassage: pct((r) => r.containsPassage, shownAi),   // of accepted answers: hold 90%+ of one passage (v6final 54/66, v7final 6/55)
+    medianPassageShare: sorted.length ? Math.round(100 * (sorted.length % 2 ? sorted[(sorted.length - 1) / 2] : (sorted[sorted.length / 2 - 1] + sorted[sorted.length / 2]) / 2)) / 100 : null,   // supporting number, not a target
   };
   console.log(JSON.stringify(report, null, 1));
   const flagged = rows.filter((r) => r.invented.length || r.wrongSpecies || r.pronoun);
