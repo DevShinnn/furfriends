@@ -934,3 +934,20 @@ credit for the LoTTE questions and the screening definition: `ai-server/data/a2/
         as missing groups. In the other 35, the last number can't be longer, but more numbers may still have been lost.
       In all, 54 of the 1,457 training examples (3.7%) may be cut short. A retrain's labels need more than 12 tokens
       (cell 4b used 24).
+    - **Teacher check v3** (user's decision; `ai-server/colab/teacher_check_v3.ipynb`, one cell, written by
+      `make_teacher_check_v3.py` from `teacher_prompt_v3.json`): two more tries at the over-caution, on the same
+      40-case development set, with the same teacher (Qwen2.5-7B-Instruct, revision a09a354...) in transformers 4-bit,
+      no vLLM, greedy, at most 24 new tokens, on a fresh runtime. Its output goes to `teacher_v3_40.txt` in Drive, with
+      OLD (the first teacher), V2, A and B side by side, and how often each says "0" per kind.
+      - **A, few-shot:** the first prompt unchanged, plus 3 worked examples as earlier chat turns. They are training
+        prompts, not among the 40, not dropped, and not test questions. **Their answers are Claude's picks, for the
+        user to check:** a2-03806 "Can I give my dog Tylenol for pain relief?" → 1,2 (full answer); a2-12157 "How do I
+        stop barking" → 1,3 (partial: the passage covers barking when left alone); a2-10089 "How is a partial bowel
+        obstruction treated?" → 0 (the groups are about bloat).
+      - **B, per group:** one yes/no question for each numbered group ("Does this group help answer any part of the
+        question? Answer yes or no."), with the pet, the question and that group with its passage title. The picked
+        groups are the "yes" ones, or "0" if none. Answers that are neither yes nor no are counted.
+      - Checked here before handing over: the cell parses; its group reader finds the right number of groups in all
+        1,500 prompts; the cell ran end to end on this CPU with the small Qwen2.5-0.5B in place of the teacher (its
+        A and B picks are meaningless and were deleted; its OLD and V2 counts match: 15 and 16 "0"s of 29).
+        No labels changed, no retraining.

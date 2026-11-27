@@ -1,0 +1,16 @@
+{
+ "made": "2026-11-28, v8 plan Decisions 20 (user's decision): two tries at the teacher's over-caution, measured on the 40-case development set (ai-server/data/v8draft/teacher_dev40.jsonl). Not used for any label.",
+ "A_fewshot": {
+  "how": "The first teacher's prompt, unchanged, plus 3 worked examples as earlier turns of the chat (user: an example prompt, assistant: its numbers), then the case. The examples are training prompts that are not among the 40 cases, not dropped, and not test questions. Their answers were picked by Claude and need the user's check.",
+  "examples": [
+   {"id": "a2-03806", "what": "full answer", "answer": "1,2", "why": "[1] don't give human pain medicine without the vet's advice and [2] paracetamol (Tylenol) can seriously harm dogs answer it fully; the old prompt asks for as few groups as give a full answer"},
+   {"id": "a2-12157", "what": "partial answer", "answer": "1,3", "why": "'How do I stop barking': the passage covers barking when the dog is left alone (separation anxiety), so [1] and [3] help with part of it; [2] (destroying things, soiling) doesn't"},
+   {"id": "a2-10089", "what": "0: a different problem", "answer": "0", "why": "'How is a partial bowel obstruction treated?': the groups are about bloat, a different problem"}
+  ]
+ },
+ "B_per_group": {
+  "how": "One question per numbered group, with the pet, the owner's question and that group (and its passage title). The picked groups are the ones answered yes; '0' if none.",
+  "system": "You check sentences for a pet health companion. You get the owner's question, their pet, and one group of sentences from a checked pet health library. Answer yes if the group helps answer the question or any part of it for this pet. Answer no if it doesn't, for example if it is about a different problem, or if it or the question is about a different animal than this pet. Answer yes or no only.",
+  "ask": "Does this group help answer any part of the question? Answer yes or no."
+ }
+}
