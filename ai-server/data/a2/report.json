@@ -78,7 +78,7 @@
   "walked": 170,
   "inTest": 100,
   "inTestMarkedByClaude": 100,
-  "inTestConfirmedByTeam": 97,
+  "inTestConfirmedByTeam": 100,
   "replaced": 70,
   "replacedWhy": {
    "follow-up": 30,
@@ -92,7 +92,7 @@
    "replace: unclear (\"glue\" in cat food is a typo or an unsafe premise)": 1,
    "replace: vet-level": 1
   },
-  "teamAgreed": 155,
+  "teamAgreed": 158,
   "teamDisagreed": 3,
   "sourcesInTest": {
    "brb": 100

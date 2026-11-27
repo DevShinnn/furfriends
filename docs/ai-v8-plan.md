@@ -1059,3 +1059,17 @@ credit for the LoTTE questions and the screening definition: `ai-server/data/a2/
         dropped as close to the new ones (a2-08778, a2-10574, a2-10871, a2-11402); none was in v8-draft's or
         v8-draft-2's training prompts. **Tonight's "new 100" results** (Decisions 19) were measured on the old 100,
         which differs in these 3 questions.
+    - **User's decisions after reading the above:**
+      - The new partial example a2-01824 -> 3,4,5 is **approved**, so all three v4 examples are approved.
+      - The 67 no-passage prompts that score 0.45 or more **stay "0"** (agreed).
+      - The 3 new test rows (a2-09581, a2-02017, a2-10827): agree, checked_by "T1 (AI-assisted)". All 100 marks are
+        confirmed and **the 100-question test is locked (2026-11-28)**: `ai-server/data/a2/test_lock.json` lists the
+        100 (ids and text), and `a2_questions.py build` stops if it ever draws a different 100 (tried: with one text
+        changed in the lock it stops and writes neither the pool nor the test). The rebuild after locking changed
+        neither. Written in `ai-server/data/a2/README.md` and `docs/team-tasks.md`.
+      - **A3 gap list** (`docs/ai-knowledge-gaps.md`, a new section "owner questions with no passage"): the 6 cases
+        where the library has nothing: a2-12849, a2-01113, a2-02061, a2-00789, a2-12655, a2-02976.
+      - **Search fixes** (next steps in `docs/v8-draft-sprint-summary.md`): besides "tenga", a2-13441 ("Dog has severe
+        flea infestation...") got the passage about a dog's flea spot-on put on a cat instead of the library's flea
+        passages. With the team tags that passage is no longer sent to a dog; whether search now finds the flea
+        passages hasn't been measured.

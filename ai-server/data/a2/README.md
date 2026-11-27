@@ -67,6 +67,11 @@ request`, `chat`, `other animal`, `not English`, `unclear`.
 5. `report.json` (`newTestScreening`) counts how many were replaced and why. **Screening is finished before any version
    answers the test.**
 
+**Locked on 2026-11-28** by T1 (AI-assisted): all 100 marks confirmed. `test_lock.json` lists the 100, and `build`
+stops if it ever draws a different 100. No question is added, removed or changed after this. Screening was by
+question text only; three questions were replaced on 2026-11-28 after v6, the baseline and v8-draft had answered the
+earlier 100 (v8 plan, Decisions 21), and the other 97 are unchanged.
+
 Note for the thesis: all 100 questions come from Big Red Bark, because LoTTE has only 72 pet questions left after
 filtering.
 

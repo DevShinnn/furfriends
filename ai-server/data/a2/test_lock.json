@@ -1,0 +1,409 @@
+{
+ "locked": "2026-11-28",
+ "by": "T1 (AI-assisted)",
+ "rule": "No question is added, removed or changed after this. a2_questions.py build stops if it draws a different 100.",
+ "note": "Screened by question text only. Three questions were replaced on 2026-11-28 after v6, the baseline and v8-draft had answered the earlier 100 (v8 plan, Decisions 21); the other 97 are unchanged.",
+ "sha256_test_real_100": "28462025a35219662d73503be511ecdf2034f9338750dc3844e420b5eae34366",
+ "questions": [
+  {
+   "id": "a2-00395",
+   "text": "the one year old cat is very fat. she weighs 11 lbs and should probably be 8 lbs. will playing with the kitten help her lose weight?"
+  },
+  {
+   "id": "a2-00535",
+   "text": "My 2 years old mini golden doodle just ate some of the stuffing from my bed comforter. what should I do?"
+  },
+  {
+   "id": "a2-00748",
+   "text": "9 year old GSD has limp and lower back twitches when touched"
+  },
+  {
+   "id": "a2-00787",
+   "text": "our 12 yr old dog who has a nasal tumor has started sleeping with her front legs straight out in front of her. Does this indicate pain or discomfort"
+  },
+  {
+   "id": "a2-00844",
+   "text": "My female lab chews on her legs. How can I help her be more comfortable"
+  },
+  {
+   "id": "a2-01108",
+   "text": "My dog had diarrhea yesterday and now he is either straining to poop very thin loops or feels like he has to go but nothing happens. Why is this and what can I give him to help"
+  },
+  {
+   "id": "a2-01151",
+   "text": "does deteriorating organs in dogs and cats due to age have a natural solution"
+  },
+  {
+   "id": "a2-01418",
+   "text": "how do you deal with resource guarding with an 18 month old golden retriever"
+  },
+  {
+   "id": "a2-01637",
+   "text": "My dog appears to be urinating in her sleep."
+  },
+  {
+   "id": "a2-01676",
+   "text": "What would you recommend for colitis?"
+  },
+  {
+   "id": "a2-01748",
+   "text": "how to know your old dog needs pain medication?"
+  },
+  {
+   "id": "a2-01749",
+   "text": "My dogs side bottom lip is swollen what should I do"
+  },
+  {
+   "id": "a2-01896",
+   "text": "my dog have a cough ,so what should I do?"
+  },
+  {
+   "id": "a2-01938",
+   "text": "What is good to calm an apprehensive dog?"
+  },
+  {
+   "id": "a2-02017",
+   "text": "My dog was diagnosed with irritable colon - what is that? Vet gave him antibiotics"
+  },
+  {
+   "id": "a2-02157",
+   "text": "Corgi limping and holding back leg up"
+  },
+  {
+   "id": "a2-02229",
+   "text": "My cat had a URI as a kitten. He is now 4 years old and one of his eyes is runny. Like water."
+  },
+  {
+   "id": "a2-02312",
+   "text": "differences between rebound recuperation formula for dogs and royal canin gastrointestinal low fat liquid diet for dogs"
+  },
+  {
+   "id": "a2-02675",
+   "text": "My dog a cavapoo 8 years old couldn't stand up for a few minutes he may have eaten rhododendrons he snapped out of it after three minutes"
+  },
+  {
+   "id": "a2-02975",
+   "text": "What foods may I safely feed a senior dog with chronic pancreatitis? They must be low in fat."
+  },
+  {
+   "id": "a2-03043",
+   "text": "Signs of a Mass in the neck canine"
+  },
+  {
+   "id": "a2-03057",
+   "text": "I have a 15 year old shih tzu. She is on antibiotics for a tooth infection. She has a runny nose and sometimes bloody. She has been having wet diarrhea and threw up yellow. She is on a bland diet already."
+  },
+  {
+   "id": "a2-03129",
+   "text": "what are the signs that a puppy (not the dam) is in danger before whelping"
+  },
+  {
+   "id": "a2-03247",
+   "text": "Are almonds healthy for dogs?"
+  },
+  {
+   "id": "a2-03251",
+   "text": "My dog has not been interested in drinking water throughout the day. She only seems interested in water during periods of intense exercise. Her behavior is otherwise normal. How can I encourage my dog to drink more water?"
+  },
+  {
+   "id": "a2-03292",
+   "text": "Any recommendations for foods to consider to help with calories. Dog is extremely sensitive to fat. So no fat."
+  },
+  {
+   "id": "a2-03322",
+   "text": "How to rehome a dog"
+  },
+  {
+   "id": "a2-03325",
+   "text": "What is Cosequin?"
+  },
+  {
+   "id": "a2-03352",
+   "text": "what is treatment for canine melanoma"
+  },
+  {
+   "id": "a2-03560",
+   "text": "why do dogs twist and shake"
+  },
+  {
+   "id": "a2-03793",
+   "text": "I have a 10 lb goldendoodle. He has vomited foamy bile about 8-10 times. What should I do and what could this be?"
+  },
+  {
+   "id": "a2-03893",
+   "text": "what's recovery like for 2 year old lab after elbow arthroscopic surgery"
+  },
+  {
+   "id": "a2-04372",
+   "text": "My dog is only pooping in the house and even on the driveway at 1 year old, what do I do"
+  },
+  {
+   "id": "a2-04793",
+   "text": "How do I stop my dog from barking at animals on the tv"
+  },
+  {
+   "id": "a2-04866",
+   "text": "What does recovery from IBD look like with budesonide and prescription diet"
+  },
+  {
+   "id": "a2-05028",
+   "text": "is a subcutaneous osteosarcoma bone cancer"
+  },
+  {
+   "id": "a2-05098",
+   "text": "puppy socialization during 12–16 weeks of age"
+  },
+  {
+   "id": "a2-05112",
+   "text": "is it truly cushings disease if the tumor on adrenal gland is cancerous"
+  },
+  {
+   "id": "a2-05126",
+   "text": "https://www.petsmart.com/dog/food/dry-food/hills-science-diet-7-senior-dry-dog-food---chicken-barley-and-brown-rice-650.html would this be good?"
+  },
+  {
+   "id": "a2-05132",
+   "text": "Treating flatulence in dogs"
+  },
+  {
+   "id": "a2-05144",
+   "text": "My dog has been doing sudden shakes like when they are transitioning from one activity to another except there is no transitioning event going on"
+  },
+  {
+   "id": "a2-05353",
+   "text": "Can you tell me why my dog sits and raises his rear paws when it is thundering"
+  },
+  {
+   "id": "a2-05465",
+   "text": "Can collegen good for hair grow in dog"
+  },
+  {
+   "id": "a2-05537",
+   "text": "tumor in nasal cavity dog"
+  },
+  {
+   "id": "a2-05645",
+   "text": "What vitamins is my dog lacking?"
+  },
+  {
+   "id": "a2-05911",
+   "text": "Are all dogs chronically colonized with Giardia?"
+  },
+  {
+   "id": "a2-05953",
+   "text": "Are subacous cysts painful to dogs"
+  },
+  {
+   "id": "a2-06215",
+   "text": "some of my Australian labradoodles hair is curly and some on her back is curlier than the rest of her body. She mostly has fleece hair. After the first cut, will her hair change?"
+  },
+  {
+   "id": "a2-06460",
+   "text": "my dog is barking"
+  },
+  {
+   "id": "a2-06568",
+   "text": "I'm worried about my dogs condition. His vet said to put him on Prilosec for possible acid reflux. It seems to help but I don't want him on it for too long. How to proceed?"
+  },
+  {
+   "id": "a2-06747",
+   "text": "scratching or rubbing his face on everything"
+  },
+  {
+   "id": "a2-06788",
+   "text": "Use of probiotics in dogs"
+  },
+  {
+   "id": "a2-06917",
+   "text": "can barking incessantly be some type of focal seizure?"
+  },
+  {
+   "id": "a2-06996",
+   "text": "Why won't my dog go on walks with me without freezing for several minutes partway through?"
+  },
+  {
+   "id": "a2-07032",
+   "text": "Is it OK to give my dog two Zyrtec a day during spring season?"
+  },
+  {
+   "id": "a2-07042",
+   "text": "recommended puppy food"
+  },
+  {
+   "id": "a2-07161",
+   "text": "My miniature poodle is almost ten years old. In the last few months, the exterior of her nose has been somewhat dry. Is this a problem? If so, what can I do to alleviate the problem?"
+  },
+  {
+   "id": "a2-07234",
+   "text": "Why is dog obsessed with licking my ears and face?"
+  },
+  {
+   "id": "a2-07409",
+   "text": "How can I get my dog to speak when she's ready to come in the house?"
+  },
+  {
+   "id": "a2-07429",
+   "text": "What conditions are characterized by rapid eye movement in a cat?"
+  },
+  {
+   "id": "a2-07681",
+   "text": "I need to switch dog food for my dog who is a 10 year old goldendoodle. How should I best introduce a new food for him? He is eating only dry dog food"
+  },
+  {
+   "id": "a2-07744",
+   "text": "Does a four-year-old Pug with chronic arthritis have a shortened lifespan. He's on a special diet and takes budesonide. What exactly is chronic arthritis and is it fatal?"
+  },
+  {
+   "id": "a2-07747",
+   "text": "How to treat my dog who won't stop licking small puncture cut on his right chest"
+  },
+  {
+   "id": "a2-07856",
+   "text": "I want to use a canine massage therapist for my dog's care and my vet is discouraging. What should I do?"
+  },
+  {
+   "id": "a2-07936",
+   "text": "My dog has a bump under her left eye that is visible through her gums. She's not in pain she is eating and playing. It draining more than usual but it is not colored or anything . Is she okay?"
+  },
+  {
+   "id": "a2-07955",
+   "text": "Does degenerative myopothy cause loss of ability to hold urine"
+  },
+  {
+   "id": "a2-08035",
+   "text": "my corgi gets snarls and bares his teeth when someone leaves his presence. What can I do?"
+  },
+  {
+   "id": "a2-08369",
+   "text": "how to control malteze ear infection"
+  },
+  {
+   "id": "a2-08622",
+   "text": "What is the life expectancy for a dog diagnosed with DCM"
+  },
+  {
+   "id": "a2-08671",
+   "text": "What medications treat focal seizures in dogs?"
+  },
+  {
+   "id": "a2-09259",
+   "text": "Will trachea injuries heal in time or need care"
+  },
+  {
+   "id": "a2-09290",
+   "text": "How can I get my dog to sleep in her bed not mine?"
+  },
+  {
+   "id": "a2-09339",
+   "text": "What is good diet for 18 pound diabetic dog with past pancreatitis"
+  },
+  {
+   "id": "a2-09431",
+   "text": "Canine heart murmurs"
+  },
+  {
+   "id": "a2-09581",
+   "text": "I have a 15 year old shih tzu. She is having very watery diarrhea. What can I do to help her?"
+  },
+  {
+   "id": "a2-09688",
+   "text": "High ALP, shallow breathing, runny nose in canine"
+  },
+  {
+   "id": "a2-09722",
+   "text": "What can I do if my dog has a hot spot"
+  },
+  {
+   "id": "a2-09796",
+   "text": "Mass on gsd spleen"
+  },
+  {
+   "id": "a2-09825",
+   "text": "Female Dog dribbling urine"
+  },
+  {
+   "id": "a2-09957",
+   "text": "Can neutered males lock or tie a female dog in estrous"
+  },
+  {
+   "id": "a2-09971",
+   "text": "How long can internal bleeding persist?"
+  },
+  {
+   "id": "a2-10077",
+   "text": "Golden retriever skin tag"
+  },
+  {
+   "id": "a2-10402",
+   "text": "My 9 year old neutered male miniature australian shepherd dog has been straining to poop and only producing small amounts of foul smelling diarrhea and an occasional small solid piece of feces for 2 days now. He lost his appetite yesterday and is showing signs of discomfort. He has been drinking water, somewhat excessively. What might cause these symptoms?"
+  },
+  {
+   "id": "a2-10756",
+   "text": "When is the best time to spay a miniature dachshund?"
+  },
+  {
+   "id": "a2-10827",
+   "text": "What causes hypothyroidism in a dog"
+  },
+  {
+   "id": "a2-10870",
+   "text": "What to do about kennel nose"
+  },
+  {
+   "id": "a2-11145",
+   "text": "My dog got bit by a shark and is bleeding. What should I do?"
+  },
+  {
+   "id": "a2-11157",
+   "text": "What are some of the best treatments for IMPA and / or arthritis in dogs"
+  },
+  {
+   "id": "a2-11423",
+   "text": "My cat fell from a high place and is now limping. What should I do?"
+  },
+  {
+   "id": "a2-11503",
+   "text": "What is the ideal weight for my 10 year old dachshund?"
+  },
+  {
+   "id": "a2-11557",
+   "text": "My miniature dachshund is six years old and highly reactive. He gets scared and barks aggressively at other people and dogs (hair on back stands up). How can I help him become more sociable and calm?"
+  },
+  {
+   "id": "a2-11815",
+   "text": "can a dog have lyme with no clinical signs"
+  },
+  {
+   "id": "a2-11842",
+   "text": "i think my dog has phantom pregnancy"
+  },
+  {
+   "id": "a2-11968",
+   "text": "how first dog heat different than later ones"
+  },
+  {
+   "id": "a2-12057",
+   "text": "How can kampo, japanese traditional medicine, help dogs effectively in what conditions?"
+  },
+  {
+   "id": "a2-12250",
+   "text": "how many meals a day should a dog have"
+  },
+  {
+   "id": "a2-12474",
+   "text": "My dog is currently undergoing cancer treatments and his back leg is turned inward and limpning"
+  },
+  {
+   "id": "a2-12544",
+   "text": "My dog tries to escape when she is at another house or when a friend is watching her in my home. Why might that be?"
+  },
+  {
+   "id": "a2-12646",
+   "text": "Dog constipation"
+  },
+  {
+   "id": "a2-12668",
+   "text": "What is known about the causes of hemangiosarcoma?"
+  }
+ ]
+}

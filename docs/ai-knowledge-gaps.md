@@ -55,6 +55,22 @@ animal's passage `all`, because that would send its facts to the wrong animal.
 |---|---|---|---|
 | Dog drinking more water than usual | r18 "My senior dog is drinking a lot more water than usual" | The only passage on it, qf8b878 ("How much water should my pet drink, and how do I spot dehydration?"), is from Cornell's Feline Health Center and has facts only for cats, so it stays tagged `cat` (user's decision, 2026-11-28) | Merck Veterinary Manual (dog owners): increased thirst and urination |
 
+## For A3: owner questions with no passage (search diagnostic, 2026-11-28)
+
+Found by the v8-draft teacher checks (v8 plan, Decisions 21): real owner questions from the training prompts where
+the passages sent don't answer the question and the library has no passage that does. The right reply today is "I
+don't have a checked answer". A passage for each is written in A3 from a checked source, or the topic is moved to
+"Better left unanswered".
+
+| Topic | Example | Note |
+|---|---|---|
+| Bringing home a kitten when the resident cat is aggressive | a2-12849 "Is it ok to adopt a kitten if you have a murderous cat?" | The library's adoption passages are about disease risk, not introducing cats |
+| Benzodiazepines given through the nose for an emergency seizure | a2-01113 "Can benzodiazepines be given nasally for emergency seizure treatment" | Vet-level drug question: probably only "ask your vet about a seizure plan" fits an owner app |
+| Checking a dog's blood glucose at home | a2-02061 "How do you take blood glucose in a dog" | No passage on diabetes monitoring |
+| Feeding a dog with thyroid disease | a2-00789 "...best nutrition options for my middle aged dog that was recently diagnosed with thyroid disease..." | No passage on thyroid disease or diets for it; brand recommendations stay out ("Better left unanswered") |
+| Side effects of pain injections (Librela) | a2-12655 "My dog died four days after her second Librela injection..." | No passage on Librela or its side effects; the message is also a death, which grief handling answers first |
+| What's normal after a vaccination | a2-02976 "dog had vaccination ten days prior" | Nothing is asked; the library has no passage on vaccine reactions |
+
 ## Checked answers that only partly answer a question
 Found on 2026-11-20 while writing v7's training answers (`ai-server/written_answers.py`). These questions are in the
 library as "other ways owners ask" a checked answer, but that answer doesn't fully cover them, so the AI can only

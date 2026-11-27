@@ -104,8 +104,12 @@ numbers are in `ai-server/results/v8draft/eval.json`.
    diagnostic (do the groups sent for the 11 cases every prompt called "0" contain an answer at all?), then a split
    where search decides whether to answer and the teacher only picks which groups, measured on the 40, with
    a2-00326's urgent groups required.
-   - **Search fix:** the Tagalog "tenga" (ear) isn't translated for search, so "Kinakamot ng pusa ko ang tenga
-     niya" (a2-00129) never gets the ear-mites passage.
+   - **Search fixes:**
+     - the Tagalog "tenga" (ear) isn't translated for search, so "Kinakamot ng pusa ko ang tenga niya" (a2-00129)
+       never gets the ear-mites passage;
+     - "Dog has severe flea infestation, requiring immediate intervention" (a2-13441) got the passage about a dog's
+       flea spot-on put on a cat, not the library's flea passages. With the team tags that passage (tagged `cat`) is no
+       longer sent to a dog, but whether search now finds the flea passages hasn't been measured.
 4. **A3 and A4:** rewrite the passages (including the gap list, such as a dog drinking more water than usual) and write
    the chat lines.
 5. **A two-teammate grading check,** on a freshly shuffled sheet. The review key and the first graded sheet are in
