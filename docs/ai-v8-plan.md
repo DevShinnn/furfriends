@@ -898,3 +898,5 @@ credit for the LoTTE questions and the screening definition: `ai-server/data/a2/
         and lines that conflict with a source in the live library (above), and most passages keep only the first of
         several research sources as the credit. A line no source backs is fixed in A3, under the usual rules: a
         teammate checks it, and nothing unchecked enters the library.
+      - **`ai-server/colab/teacher_check_4b.ipynb`**: cell 4b alone, with a one-line note on top (user's request:
+        cell 4 kept being run by mistake). The generator writes it from the same cell, so the code is identical.
