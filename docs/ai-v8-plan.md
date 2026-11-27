@@ -874,3 +874,10 @@ credit for the LoTTE questions and the screening definition: `ai-server/data/a2/
       round trip over every passage). All 289 unit tests pass. **Not rerun:** the baseline and v8-draft tests. Their
       saved answers still have the bug (1 baseline and 4 v8-draft answers in the graded sheet); the scripts would
       give the fixed replies on their next run.
+    - **Chat lines drafted** (`docs/chat-lines/chat-lines.csv`, on `ai-evidence-check`; user's decision): 4 per type,
+      44 in all, `written_by` "Claude draft", `checked_by` empty. Not approved: the app keeps its placeholders until a
+      teammate checks them (A4). `after_loss` marked: 35 yes, 9 no (lines that ask how the pet is or wish it well,
+      all 4 `clarify` lines, and lines like "I help you look after {name}"). No {name} in whichPet, griefOther and
+      otherPets; {others} only in otherPets. Checked: no line matches the app's health-word test (`SYMPTOM`), with
+      {name} filled in as a name and as "your pet". Two comfort lines ("Here's what I found") carry a note: only when
+      an answer or urgent lines follow.
