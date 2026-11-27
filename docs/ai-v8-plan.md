@@ -831,3 +831,21 @@ credit for the LoTTE questions and the screening definition: `ai-server/data/a2/
         guide-accident, guide-urinary and guide-vomiting.
       - team_note "index list, not an answer; clean up in A3" on gov-2, gov-7, gov-10, gov-11, gov-12, gov-69.
       - `node scripts/animal-tags.mjs`: checkedByTeam 65 (it counts the 397 passages, not the splits), splitsApproved 6.
+    - **A less strict teacher prompt** (`ai-server/colab/teacher_prompt_v2.json`; user's decision): "0" now means no
+      group helps with **any part** of the question; for a partial answer, the teacher picks the groups that help. It
+      still says "0" when the groups are about a different problem, or when they or the question are about a different
+      animal than the pet. The last line of the user turn changes to match ("Which numbers help answer the question,
+      or any part of it? ... If none helps with any part of it, reply 0."); the passages and groups are unchanged.
+      **Not used for any label yet.** It's tried first in the notebook's new **cell 4b** (after cell 4), on 40
+      training prompts, with the first teacher's replies beside the new ones:
+      - cell 4's 20 (16 with a passage, among them a2-00057, a2-00129 and a2-03883; the 4 near-miss cases);
+      - 20 more, drawn with a fixed seed (`teacher-v2-40`): 9 with a passage that the first teacher labeled "0", 5
+        where it picked groups, 3 more no-passage prompts, and 3 questions naming a dog breed asked for a cat (from
+        `drop_ids.txt`), where "0" stays right. With a2-11361 that makes 4 breed cases.
+      - Cell 4b works on a fresh runtime by itself: no vLLM; the same teacher (Qwen2.5-7B-Instruct, revision
+        a09a354...) with transformers in 4-bit nf4, greedy. At most **24** new tokens, not 12: the first run's
+        a2-10081 reply ('5,10,11,12,1') looks cut off. The old replies are written into the cell from `labels.jsonl`;
+        it prints both and counts the "0"s per kind, and saves `teacher_v2_40.txt` in Drive.
+      - Checked here before pushing: every cell parses; the new last line matches all 1,500 prompts; the cell's code
+        ran end to end on this CPU with the small Qwen2.5-0.5B in place of the teacher (its picks are meaningless and
+        were deleted). The teacher itself hasn't run this prompt yet.
