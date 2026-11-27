@@ -960,3 +960,24 @@ credit for the LoTTE questions and the screening definition: `ai-server/data/a2/
         medicines; some are toxic) answer the first part; no group says how long to wait, so the second part isn't
         answered; [7]-[8] are about cats, and the pet is a dog. Examples 1 and 3 were approved by the user.
       - **Example 2 approved** by the user as 4,5,6. All three few-shot examples are now approved.
+    - **Teacher check v3 results** (`ai-server/results/v8draft/teacher_v3_40.txt`; each case's A reply and B picks are
+      in `teacher_dev40.jsonl` as `prompt_v3A_reply` and `prompt_v3B_picks`). "0" per kind (answer 29 / no-passage 7
+      / breed 4): OLD 15 / 6 / 4, V2 16 / 7 / 4, **A 13 / 6 / 3**, **B 20 / 7 / 4**. No unusable replies or unclear
+      yes/no answers.
+      - **A (few-shot)** cut the answer cases' "0"s from 15 to 13. Against OLD it answered a2-00057, a2-04167 and
+        a2-00129 (from the itchy-skin passage: the ear-mites one isn't sent, see the "tenga" search fix) and lost one;
+        against V2 it also got back a2-00124 and a2-06662. **But it missed the urgent a2-00326** ("Thick drool, bright
+        red or very pale gums, vomiting or diarrhea. My dog is like this right now"): OLD and V2 picked 7,9,10, A says
+        0. It also picked groups for a2-05440 (a Chihuahua question in a cat's chat) and a2-10209 ("What is your
+        name?"). The existing checks drop those two (the breed check; no-passage prompts with a group picked); they
+        would not catch the urgent miss.
+      - **B (per group)** is stricter: 20 of 29 answer cases "0", and it lost 6 that OLD answered. It picked 3
+        groups for the one-word question "Dog" (a2-01450). Not usable.
+      - **Decision (user's): neither is a clear win, so no relabeling yet.** The first teacher's labels stay.
+      - **Next session, first a diagnostic:** for the answer cases that every prompt called "0" (11 of 29: a2-12849,
+        a2-02976, a2-01113, a2-03883, a2-00456, a2-00011, a2-13441, a2-02061, a2-00809, a2-12655, a2-00789), check
+        whether the groups sent include a passage that actually answers the question. If not, it's a search problem,
+        not the teacher.
+      - **Then test a split:** search decides *whether* to answer (the baseline's locked threshold, min 0.45), and the
+        teacher only picks *which* groups, with "0" allowed only on no-passage and near-miss prompts. Measured on the
+        same 40 cases, with a requirement: a2-00326 gets its urgent groups.

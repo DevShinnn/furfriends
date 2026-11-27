@@ -99,7 +99,11 @@ numbers are in `ai-server/results/v8draft/eval.json`.
    A first try (prompt v2, 28 November) didn't help: on the 40-case development set
    (`ai-server/data/v8draft/teacher_dev40.jsonl`), "0" on cases with a passage went from 15 to 16 of 29, so the old
    prompt and labels stay. Next tries, each measured on the same 40: few-shot examples that include a partial
-   answer, and a yes/no question for each group.
+   answer, and a yes/no question for each group. Tried the same night: few-shot cut the "0"s to 13 of 29 but missed
+   the urgent a2-00326; the yes/no prompt was stricter (20 of 29). Neither is a clear win, so no relabeling. Next: a
+   diagnostic (do the groups sent for the 11 cases every prompt called "0" contain an answer at all?), then a split
+   where search decides whether to answer and the teacher only picks which groups, measured on the 40, with
+   a2-00326's urgent groups required.
    - **Search fix:** the Tagalog "tenga" (ear) isn't translated for search, so "Kinakamot ng pusa ko ang tenga
      niya" (a2-00129) never gets the ear-mites passage.
 4. **A3 and A4:** rewrite the passages (including the gap list, such as a dog drinking more water than usual) and write
