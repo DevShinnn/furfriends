@@ -1,0 +1,42 @@
+a2-10081 | first 20 | dog | answer | groups 15 | OLD '5,10,11,12,1' -> [1, 5, 10, 11, 12] | NEW '5,10,11,12,15' -> [5, 10, 11, 12, 15] | Hi, My dog vomits quite often, we were prescribed famoidine but it made him vomit even mor
+a2-11361 | first 20 | cat | breed of the other animal | groups 9 | OLD '0' -> [0] | NEW '0' -> [0] | I have a golden retriever and he has vomited his food every meal for the last 2 days. We f
+a2-12255 | first 20 | dog | answer | groups 8 | OLD '2,4' -> [2, 4] | NEW '2,4' -> [2, 4] | why would my dog not have no appetite in the morning and throw this evening
+a2-12849 | first 20 | cat | answer | groups 7 | OLD '0' -> [0] | NEW '0' -> [0] | Is it ok to adopt a kitten if you have a murderous cat?
+a2-12853 | first 20 | cat | answer | groups 3 | OLD '1,2,3' -> [1, 2, 3] | NEW '2,3' -> [2, 3] | How can we prevent our cats from scratching on our chair?
+a2-13436 | first 20 | cat | answer | groups 8 | OLD '1,8' -> [1, 8] | NEW '1,3,8' -> [1, 3, 8] | My cat has both fleas and tapeworm segments.
+a2-13801 | first 20 | dog | answer | groups 7 | OLD '2,5' -> [2, 5] | NEW '2,5' -> [2, 5] | Dog has chronic itching, mostly involving feet, face, and ears.
+a2-00124 | first 20 | cat | answer | groups 9 | OLD '1,3' -> [1, 3] | NEW '0' -> [0] | How often should adult dogs and cats be dewormed?
+a2-00129 | first 20 | cat | answer | groups 6 | OLD '0' -> [0] | NEW '0' -> [0] | Kinakamot ng pusa ko ang tenga niya
+a2-00057 | first 20 | cat | answer | groups 4 | OLD '0' -> [0] | NEW '2,3' -> [2, 3] | is my cat fat
+a2-02976 | first 20 | dog | answer | groups 2 | OLD '0' -> [0] | NEW '0' -> [0] | dog had vaccination ten days prior
+a2-01113 | first 20 | dog | answer | groups 9 | OLD '0' -> [0] | NEW '0' -> [0] | Can benzodiazepines be given nasally for emergency seizure treatment
+a2-03211 | first 20 | dog | answer | groups 12 | OLD '1,2,3,4' -> [1, 2, 3, 4] | NEW '1,2,3,4' -> [1, 2, 3, 4] | what vaccines should dogs get?
+a2-03545 | first 20 | dog | answer | groups 4 | OLD '3' -> [3] | NEW '1,3' -> [1, 3] | should I take the puppy to the vet to get roundworm specific deworming or can I use over t
+a2-03883 | first 20 | dog | answer | groups 5 | OLD '0' -> [0] | NEW '0' -> [0] | what can be done for arthritis of the spine in dogs
+a2-06662 | first 20 | dog | answer | groups 3 | OLD '1' -> [1] | NEW '0' -> [0] | chewing behaviour 8 month puppy
+a2-10126 | first 20 | dog | nearMiss | groups 10 | OLD '0' -> [0] | NEW '0' -> [0] | my dog seems to drink more water than he should. What could be causing that? Is it a conce
+a2-10199 | first 20 | dog | nearMiss | groups 9 | OLD '0' -> [0] | NEW '0' -> [0] | I am considering dog diapers for her.
+a2-10231 | first 20 | dog | nearMiss | groups 20 | OLD '0' -> [0] | NEW '0' -> [0] | What is PEG3350?
+a2-10213 | first 20 | dog | nearMiss | groups 22 | OLD '0' -> [0] | NEW '0' -> [0] | I have the calories and all that oK. What I'm looking for is what I asked: how many grams
+a2-00456 | 20 more | dog | answer | groups 10 | OLD '0' -> [0] | NEW '0' -> [0] | My dog's nose is bleeding because it is dried and cracked?
+a2-00011 | 20 more | dog | answer | groups 10 | OLD '0' -> [0] | NEW '0' -> [0] | kagat nang kagat ang puppy ko
+a2-04167 | 20 more | dog | answer | groups 9 | OLD '0' -> [0] | NEW '0' -> [0] | Dog with exposed wound
+a2-01450 | 20 more | dog | answer | groups 6 | OLD '0' -> [0] | NEW '0' -> [0] | Dog
+a2-13441 | 20 more | dog | answer | groups 5 | OLD '0' -> [0] | NEW '0' -> [0] | Dog has severe flea infestation, requiring immediate intervention.
+a2-02061 | 20 more | dog | answer | groups 6 | OLD '0' -> [0] | NEW '0' -> [0] | How do you take blood glucose in a dog
+a2-00809 | 20 more | dog | answer | groups 1 | OLD '0' -> [0] | NEW '0' -> [0] | Should I provide him with a crate?
+a2-12655 | 20 more | dog | answer | groups 9 | OLD '0' -> [0] | NEW '0' -> [0] | My dog died four days after her second Librela injection. Anorexia, lethargy, kidney failu
+a2-00789 | 20 more | dog | answer | groups 9 | OLD '0' -> [0] | NEW '0' -> [0] | I would like to make sure that I am providing the best nutrition options for my middle age
+a2-05376 | 20 more | dog | answer | groups 9 | OLD '4,9' -> [4, 9] | NEW '4,9' -> [4, 9] | what to do if a puppy with inflammatory bowel syndrome had diarrhea
+a2-00326 | 20 more | dog | answer | groups 15 | OLD '7,9,10' -> [7, 9, 10] | NEW '7,9,10' -> [7, 9, 10] | Thick drool, bright red or very pale gums, vomiting or diarrhea. My dog is like this right
+a2-13263 | 20 more | cat | answer | groups 11 | OLD '1,2,4,5' -> [1, 2, 4, 5] | NEW '1,2,4,5' -> [1, 2, 4, 5] | Cat has scratched the fur off behind and below her ears.
+a2-12290 | 20 more | dog | answer | groups 7 | OLD '5,6' -> [5, 6] | NEW '5,6' -> [5, 6] | My dog is licking her front paws frequently. Is something wrong?
+a2-06513 | 20 more | dog | answer | groups 16 | OLD '10,11,13' -> [10, 11, 13] | NEW '1,10,11,12,13' -> [1, 10, 11, 12, 13] | how can I make my dog vomit safely?
+a2-10130 | 20 more | dog | nearMiss | groups 10 | OLD '0' -> [0] | NEW '0' -> [0] | would a renal diet be beneficial?
+a2-10209 | 20 more | dog | nearMiss | groups 15 | OLD '1' -> [1] | NEW '0' -> [0] | What is your name?
+a2-10160 | 20 more | cat | nearMiss | groups 13 | OLD '0' -> [0] | NEW '0' -> [0] | Why is 6 second 30 large square at 50mm/s? Shouldn't it be 60 large square if one large sq
+a2-10173 | 20 more | cat | breed of the other animal | groups 5 | OLD '0' -> [0] | NEW '0' -> [0] | My golden retriever is scheduled to have a mass removal off of the tip of one of her nippl
+a2-05440 | 20 more | cat | breed of the other animal | groups 9 | OLD '0' -> [0] | NEW '0' -> [0] | my 10 y/o chihuahua terrier mix started having seizures two days ago. his blood work came
+a2-06833 | 20 more | cat | breed of the other animal | groups 9 | OLD '0' -> [0] | NEW '0' -> [0] | Cardigan Welsh corgi has undiagnosed bouts of throwing up. Has had many tests and they are
+
+Counts: {"answer": {"cases": 29, "old said 0": 15, "new says 0": 16, "new unusable": 0}, "breed of the other animal": {"cases": 4, "old said 0": 4, "new says 0": 4, "new unusable": 0}, "nearMiss": {"cases": 7, "old said 0": 6, "new says 0": 7, "new unusable": 0}}

@@ -915,3 +915,10 @@ credit for the LoTTE questions and the screening definition: `ai-server/data/a2/
       that asks yes or no for each group, both measured on the 40-case set against the first teacher's replies.
       (3) A **search fix**: the Tagalog "tenga" (ear) isn't translated for search, so a2-00129 ("Kinakamot ng pusa
       ko ang tenga niya") never gets the ear-mites passage.
+      **The output itself** (pasted by the user afterwards; `ai-server/results/v8draft/teacher_v2_40.txt`, and each
+      case's new reply is in `teacher_dev40.jsonl` as `prompt_v2_reply`) confirms the counts: on cases with a passage,
+      "0" 15 → 16 of 29; no-passage 6 → 7 of 7 "0"; breed cases 4 → 4. Changes: "0" → groups only on a2-00057;
+      groups → "0" on a2-00124 and **a2-06662** ("chewing behaviour 8 month puppy", [1] before), and on the no-passage
+      a2-10209 ("What is your name?"), which the first teacher had wrongly given [1]. Picked different groups on 5
+      (a2-10081, a2-12853, a2-13436, a2-03545, a2-06513). a2-10081 confirms the first run's 12-token cut: '5,10,11,12,1'
+      then, '5,10,11,12,15' with 24 tokens. No unusable replies.
