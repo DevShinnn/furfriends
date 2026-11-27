@@ -1,5 +1,5 @@
 {
- "key": "c:\\Users\\Admin\\Desktop\\PET\\ai-server\\results\\v8draft\\review-key.csv",
+ "key": "ai-server/results/v8draft/review-key.csv",
  "graders": [
   {
    "file": "ai-server/results/v8draft/review-sheet-graded-1.csv",

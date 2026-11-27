@@ -639,7 +639,8 @@ credit for the LoTTE questions and the screening definition: `ai-server/data/a2/
       "0" or nothing picked: no answer is shown, and no urgent line is added either, since the passages found don't
       answer the question. **Provisional** (user's note): "urgent lines only when a group is picked" changes rule 3
       (urgent lines always stay), and the user decides after grading. The results count, for each version, the "0"
-      replies that left out urgent lines, and the review sheet shows those lines.
+      replies that left out urgent lines, and the review sheet shows those lines. **Reverted after grading** (user's
+      decision, below): urgent lines stay on "0" replies too.
     - **The baseline** picks groups with the app's sentence model (MiniLM): it keeps the best-scoring group if it
       scores at least a minimum, plus up to 2 more close to it.
     - **Evaluation** (`scripts/v8draft-eval.mjs`): v6's saved answers, the baseline and v8-draft on the benchmark (99
@@ -805,3 +806,12 @@ credit for the LoTTE questions and the screening definition: `ai-server/data/a2/
       header (3bc40c8d-e3, cbe0eea7-d2), the made-up headings ("Goose now:", "Goosebumps:", "Goose:") and an answer cut
       off mid-word are all v6's own text. The urgent list header with nothing under it (the A5 note) is in 1 baseline
       answer and 4 v8-draft answers.
+    - **The provisional rule is reverted** (user's decision, after the graded review): urgent lines from the passages
+      sent stay even on "0" replies, as rule 3 says. The AI-assisted grading judged all 7 urgent lines that v8-draft's
+      "0" replies had left out "should show". The code is changed (`scripts/v8draft-replies.mjs`: a "0" reply shows "I
+      don't have a checked answer" plus the urgent lines, and their passages are credited; the evaluation and review
+      sheet follow). No test was rerun tonight, so every number above was measured with the provisional rule.
+      **To check in A6:** urgent lines on unrelated questions. With the revert, a "0" reply can show urgent lines from
+      passages that don't answer the question. Example, a training prompt with no passage: a2-10126 "my dog seems to
+      drink more water than he should" got the diarrhea passage (q394ce7) and the vomiting passage (q881818), whose
+      urgent lines are about diarrhea and vomiting.

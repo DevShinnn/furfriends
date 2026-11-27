@@ -11,7 +11,7 @@
      urgent_should_show   per letter, "A: yes, C: no" (only meaningful where that answer's urgent lines were left out)
    Rows whose set is GUIDE are the grading guide and are skipped. */
 import { existsSync, writeFileSync } from "node:fs";
-import { dirname, join, resolve } from "node:path";
+import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { readCsv } from "./csv.mjs";
 
@@ -75,7 +75,7 @@ function counts(rows) {
 }
 
 const graders = files.map(read);
-const result = { key: keyAt, graders: [] };
+const result = { key: relative(ROOT, keyAt).split("\\").join("/"), graders: [] };   // no local paths in what's shared
 for (const g of graders) {
   const ties = new Set(g.rows.filter((r) => r.tie).map((r) => r.id)).size;
   const summary = { file: g.file, questions: g.questions, problems: g.problems, ties, all: counts(g.rows),

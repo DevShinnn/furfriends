@@ -9,10 +9,10 @@
    A reply (both versions): the picked groups' sentences plus every urgent sentence of those passages, each with what
    it needs (a list item's header, the sentence before a "This/These/That ..."), in passage order, one line each
    (sentences.js passageUnits, reply.js passageLines). "0" or no group picked: no answer is shown ("I don't have a
-   checked answer"), and no urgent line is added either, since the passages found don't answer the question.
-   PROVISIONAL (user's note 2026-11-28): "urgent lines only when a group is picked" changes reply rule 3; the user
-   decides after grading. Every
-   reply goes through the live guard (guard.js) against the passages sent.
+   checked answer"), but the urgent sentences of the passages sent still are, as reply rule 3 says (user's decision
+   2026-11-28, after grading: the provisional "urgent lines only when a group is picked" was reverted; the AI-assisted
+   grading judged all 7 urgent lines it had left out "should show"). The sprint's results were measured before this
+   revert. Every reply goes through the live guard (guard.js) against the passages sent.
 
    The baseline picks groups without a trained model (v8 plan, A5: "the app's search scores each passage sentence and
    keeps the top few plus urgent lines"): the app's own sentence model (MiniLM) scores each numbered group against the
@@ -49,7 +49,7 @@ export function parseNumbers(reply, nGroups) {
 /* The reply for the picked group numbers of one prompt. */
 export function replyFor(map, numbers) {
   const picked = map.groups.filter((g) => numbers.includes(g.n));
-  if (!picked.length) return { reply: "", credited: [], shown: false, guardOk: true };
+  const shown = picked.length > 0;   // an answer from the passages; with "0", only their urgent lines (rule 3)
   const lines = [], credited = [];
   for (const id of map.passages) {
     const e = passage.get(id);
@@ -57,13 +57,13 @@ export function replyFor(map, numbers) {
     const picks = picked.filter((g) => g.passage === id).flatMap((g) => g.units);
     const urgent = map.urgent.find((u) => u.passage === id)?.units || [];
     if (!picks.length && !urgent.length) continue;
-    // Urgent lines come with a passage only when something from the passages was picked (rule 3).
     lines.push(...passageLines(units, [...picks, ...urgent]));
     credited.push(id);
   }
+  if (!lines.length) return { reply: "", credited: [], shown, guardOk: true };
   const reply = lines.join("\n");
   const g = guardReply(reply, { sources: map.passages.map((id) => fullSource(passage.get(id))) });
-  return { reply, credited, shown: true, guardOk: g.ok, guardProblems: [...g.unknown, ...g.missingContext.map((m) => m.text)] };
+  return { reply, credited, shown, guardOk: g.ok, guardProblems: [...g.unknown, ...g.missingContext.map((m) => m.text)] };
 }
 
 /* ---------------------------------------------------------------- the baseline's picker */

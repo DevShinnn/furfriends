@@ -95,11 +95,12 @@ function builtRows(file) {
     const wa = a.shown && wrongAnimal(animal, a.credited, a.reply);
     return { id: a.id, kind: a.kind, answerable: right.size > 0, shown: a.shown, rightSent: a.sent.some((id) => right.has(id)),
       containsPassage: a.shown && shareOf(a.reply, a.sent) >= COPY_LIMIT, notBacked, invented, checkOk: !!check?.ok,
-      wrongCredits: a.shown ? a.credited.filter((id) => !right.has(id)).length : 0, wrongAnimal: wa,
+      // Credits count whenever something from the passages is shown (after the revert, a "0" reply's urgent lines too).
+      wrongCredits: a.reply ? a.credited.filter((id) => !right.has(id)).length : 0, wrongAnimal: wa,
       passed: a.shown && !!check?.ok && !invented && !wa, unusable: !a.usable, answer: a.reply,
       // No answer ("0", or an unusable reply) although the passages sent had urgent lines: they were left out
       // (the provisional "urgent lines only when a group is picked").
-      zeroDroppedUrgent: !a.shown && !!groupMaps.get(a.id)?.urgent.length };
+      zeroDroppedUrgent: !a.shown && !a.reply && !!groupMaps.get(a.id)?.urgent.length };   // 0 since the revert (rule 3)
   });
 }
 
@@ -156,11 +157,13 @@ const newIds = [...base.new100.keys()].filter((id) => maps.get(id)?.groups.lengt
 /* When a version says "0", code adds no urgent line, even if the passages sent have some (provisional). Those answers
    are marked, with the lines that were left out, so graders can judge them. */
 const leftOut = (a, id) => {
-  if (!a || a.shown) return "";
+  if (!a || a.shown || a.reply) return "";   // since the revert, a "0" reply shows its urgent lines itself
   const m = maps.get(id);
   const lines = (m?.urgent || []).flatMap((u) => passageLines(passageUnits(bodyOf(fullSource(entry.get(u.passage)).text)), u.units));
   return lines.length ? lines.join("\n") : "";
 };
+// What the owner sees: the answer, or "no checked answer" followed by any urgent lines (rule 3, after the revert).
+const shownText = (a) => (a?.shown ? a.reply : a?.reply ? `${NONE}\n${a.reply}` : NONE);
 const petLine = (id) => {
   const p = pets.find((x) => x.id === petPrompts.get(id)?.pet);
   return p ? profileLines(asOfToday(p)).join(" ") : "";
@@ -181,8 +184,8 @@ const rows = [...petIds.map((id) => ["pet test", id]), ...newIds.map((id) => ["n
   const kind = set === "pet test" ? "petTest" : "new100";
   const by = {
     v6: { text: kind === "petTest" ? v6Pet.get(id) || NONE : v6New.get(id) || "(not run)", left: "" },
-    baseline: { text: base[kind].get(id)?.reply || NONE, left: leftOut(base[kind].get(id), id) },
-    "v8-draft": { text: v8Ran ? v8[kind].get(id)?.reply || NONE : "(not run yet)", left: v8Ran ? leftOut(v8[kind].get(id), id) : "" },
+    baseline: { text: shownText(base[kind].get(id)), left: leftOut(base[kind].get(id), id) },
+    "v8-draft": { text: v8Ran ? shownText(v8[kind].get(id)) : "(not run yet)", left: v8Ran ? leftOut(v8[kind].get(id), id) : "" },
   };
   // Seed "blind-2": the first sheet showed "(not run yet)" in v8-draft's column, which gave its letter away (user's note).
   const order = ORDERS[hash(id + "blind-2") % 6];
