@@ -881,3 +881,6 @@ credit for the LoTTE questions and the screening definition: `ai-server/data/a2/
       otherPets; {others} only in otherPets. Checked: no line matches the app's health-word test (`SYMPTOM`), with
       {name} filled in as a name and as "your pet". Two comfort lines ("Here's what I found") carry a note: only when
       an answer or urgent lines follow.
+    - **Unsure draft tags outside the look_first list** (`docs/animal-tags/unsure-rest.csv`, on `ai-evidence-check`;
+      a copy on the user's Desktop): of the 107 draft tags marked unsure, 68 are look_first=yes rows (tagged above or
+      held) and **39** aren't (draft `all` 24, `cat` 9, `dog` 6; 21 of them name no animal). None has a team_tag.
