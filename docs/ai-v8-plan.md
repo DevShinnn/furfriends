@@ -815,3 +815,19 @@ credit for the LoTTE questions and the screening definition: `ai-server/data/a2/
       passages that don't answer the question. Example, a training prompt with no passage: a2-10126 "my dog seems to
       drink more water than he should" got the diarrhea passage (q394ce7) and the vomiting passage (q881818), whose
       urgent lines are about diarrhea and vomiting.
+
+20. **Tags, the teacher's prompt, credits and the urgent header** (user's decisions, the night of 2026-11-28, until
+    about 03:30). No locked test was rerun.
+    - **Tag decisions** (`docs/animal-tags/animal-tags.csv`, on `ai-evidence-check`), recorded with `checked_by` =
+      "reviewer 1 (AI-assisted)" (no name was given). Only the 80 look_first=yes rows were touched; the 327
+      look_first=no rows weren't. **71 rows now have a team_tag** (29 all, 25 other, 9 dog, 8 cat):
+      - Splits approved: q95d19a-dog, qca693b-dog, qca693b-cat, qa9bf28-dog, qf65362-dog, qf65362-cat (dog / cat as named).
+        q0c19b6-dog waits for its credit check. Held, credit to fix: q0c19b6-cat, q95d19a-cat, qa9bf28-cat. A3 note
+        on both qf65362 splits: "Older dogs and cats..." and "For both..." read oddly in a one-animal passage.
+      - qca693b and qf65362 have both splits approved, so the splits replace them (a team_note says so; the originals'
+        tags are left blank). The other 3 mixed originals are unchanged.
+      - The other 65 look_first=yes rows take `suggested_tag`, except: qbd12ee `cat`; qb22048 `dog`; `all` for
+        qdb2bc6, q75621c, qec8780, q4b1991, qb3053f, qd2d323, q28d471, gov-10, gov-11, gov-12, gov-68,
+        guide-accident, guide-urinary and guide-vomiting.
+      - team_note "index list, not an answer; clean up in A3" on gov-2, gov-7, gov-10, gov-11, gov-12, gov-69.
+      - `node scripts/animal-tags.mjs`: checkedByTeam 65 (it counts the 397 passages, not the splits), splitsApproved 6.
