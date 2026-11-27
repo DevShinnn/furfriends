@@ -48,7 +48,7 @@ Work in two phases:
 
 | Part | Comes from | Made by |
 |---|---|---|
-| Pet details ("Mochi is a 4-month-old female Puspin cat." "She weighs 1.8 kg."; see Decisions 15) | Pet profile and health log | App code (template) |
+| Pet details ("Mochi is a 4-month-old female Puspin cat." "She weighed 1.8 kg on 12 November."; see Decisions 15 and 16) | Pet profile and health log | App code (template) |
 | Health facts | Checked library | Search + the model's choice (or the baseline's) |
 | Chat lines (greetings, comfort, clarifying questions) | Approved chat lines written by the team | The model's choice (or code rules in the baseline) |
 | Next step ("Add this to Mochi's vet list?") | Reminders, vet visits, vet list | App code |
@@ -85,6 +85,11 @@ The team writes these in step A4, with **at least 3 versions per type** so repli
 | Clarifying question | "What is {name} doing differently: eating, sleeping, walking, or something else?" |
 | Which pet | "Which pet is this about?" |
 | Out of scope | "I can only help with pet health questions." |
+| No checked answer *(added, Decisions 15)* | "I don't have a checked answer for that yet." |
+| Grief: one of the owner's pets died *(added, Decisions 15)* | "I'm so sorry about {name}." |
+| Grief: another animal died, no `{name}` *(added, Decisions 17)* | "I'm so sorry to hear that." |
+
+Where the team writes them: `docs/chat-lines/chat-lines.csv`, as explained in `docs/team-tasks.md` (task 5).
 
 ## Chat handling (app code)
 
@@ -95,7 +100,9 @@ The team writes these in step A4, with **at least 3 versions per type** so repli
 | "hi", "thanks", "who are you?" | Approved chat line with the pet's name |
 | A vague worry ("she's acting weird") | Approved clarifying question |
 | Grief or panic | Approved comfort line, plus urgent lines if a passage applies |
-| Owner has several pets | Uses the pet selected in the chat. If none is selected, asks which pet |
+| One of the owner's pets died, the selected one or another by name *(Decisions 15–17)* | Grief line with that pet's name, plus urgent lines if a passage applies. Grief mode in that pet's chat |
+| Another animal died and nothing is asked *(Decisions 17)* | A kind grief line that names no pet. Never the out-of-scope or "no checked answer" line |
+| Owner has several pets | Uses the pet selected in the chat. If none is selected, asks which pet (after a death message is handled) |
 
 Send the model only the last 1–2 turns, a one- or two-line profile summary, and only the log entries that
 matter for the question. Shorter input means faster replies on Vercel's free CPU.
@@ -218,6 +225,20 @@ Set before seeing results. Targets can be changed before testing starts. Report 
 - Say code checked every training reply and the team checked a sample.
 - There is no vet review, which is reported as a limitation. Describe the app as a health-tracking chat
   companion that explains checked information about the owner's pet, not as a vet.
+
+## Known limits and later improvements
+
+*(Added 2026-11-27, Decisions 17.)*
+
+**Known limit: pet ages can be out of date.** The profile line says the age exactly as the owner typed it (years
+and months). Nothing updates it as time passes, so a "4-month-old" kitten stays 4 months old until the owner edits it.
+This follows the reply rules (pet details come only from the profile), but the detail can be stale.
+
+**Later app improvements, not part of v8.** Both change the Supabase pet records, so each needs the user's OK first:
+
+1. **A birthday field** on pet records, so the age is worked out each day instead of typed in.
+2. **A "passed away" mark** on pet records, so a grieving owner never gets "How's Bantay today?" in a new chat. Today
+   grief mode lasts only as long as the messages the app has.
 
 ## Decisions
 
@@ -476,7 +497,8 @@ credit for the LoTTE questions and the screening definition: `ai-server/data/a2/
       *For A3,* passages that lose sentences to the cut: qc6c64c, q1eee29, q17e7fd, q163a45, q1d0b4f, gov-56, gov-98,
       gov-99, gov-100, gov-131, gov-144, gov-145, gov-146, gov-149, gov-167, gov-175, gov-177, breed-shih-tzu.
       The live app (v6) still cuts mid-sentence (`prompt.js sourcesFor`, the format v6 was trained on). Changing that
-      for v6 is a separate decision. v8's training data must be built with `modelSource` (phase B).
+      for v6 is a separate decision (decided in 17: v6's input stays the same, and q4e6b63's urgent sentence moves to
+      the start). v8's training data must be built with `modelSource` (phase B).
     - **Grief is about one pet** (`saysPetDied` in `route.js`). Someone else's animal ("my neighbour's dog"), an
       earlier pet ("my last cat"), another of the owner's pets by name, or "my dog" in a cat's chat is not grief for
       this pet. The message is answered as usual: "My neighbour's dog died after eating chocolate. Bantay ate some too."
@@ -491,3 +513,48 @@ credit for the LoTTE questions and the screening definition: `ai-server/data/a2/
     - **Line breaks in the chat:** the app's reply view already shows single line breaks as new lines and "- " lines as
       a list (`Reply` in `src/pages/Assistant.jsx`). The reply builder keeps each list item's marker. Check again when
       connecting to the live chat in A5.
+17. **The cut urgent line, ages, other deaths, team tasks** (user's decisions, the same day):
+    - **q4e6b63: the passage changes, not v6's input.** v6 was trained on today's format (the first 160 words, cut
+      mid-sentence), so what it's sent stays the same. Instead, the passage's last sentence, "In an emergency, go to a
+      vet now and use the kit on the way, not instead of going.", moves to the start, with no word changed. It is
+      prepared in `ai-server/data/passages/passage_changes.csv`, status **needs check**, on branch `ai-evidence-check`
+      (pushed, so the team can check it; task 2 in `docs/team-tasks.md`). `tests/passage-changes.test.js` checks that
+      only that sentence moved and that the library keeps the old text until a teammate has checked it. With the
+      change, v6's 160 words include the urgent line; today they don't.
+      **Measured** locally, with the cached search model and no connection, through the app's own search and evidence
+      check, with both versions of the passage embedded the same way: 112 labelled questions (also as a dog owner and as
+      a cat owner), the 100 new real questions, and the 10,206 questions kept in A2. **No question's sent passages or
+      shown answer changed.** Whether v6 then puts the line in its answers isn't measured yet; A6 will show it.
+      **Next:** a teammate checks it → Claude tells the user → **the user's OK to deploy.** Applying it changes the
+      passage in `ai-server/data/open/researched_qa.csv`, `ai-server/data/train.jsonl` and `public/knowledge/index.json`,
+      and recomputes only this entry's search vector. Re-embedding today's text gives cosine 0.9968 with the stored
+      vector, so a full `npm run knowledge` would shift all 610 vectors slightly; that would be a separate change to
+      measure. The companion test that expects the line to be missing from v6's input changes at the same time.
+      **v6's A6 numbers use the updated library.** The v6 numbers in the go-live bar were measured with the old order.
+      If the change isn't live by A6, the A6 report says so.
+    - **Ages stay as the owner typed them.** Recorded under "Known limits and later improvements", with two later
+      improvements that are not for now: a birthday field and a "passed away" mark on pet records. Both change Supabase
+      and need the user's OK.
+    - **A death message always gets a kind reply** (`route.js`, tests in `tests/companion.test.js`). **Measured first:**
+      today's search sends no passage and shows no answer for "My neighbour's dog died.", "Bantay passed away.", "My
+      dog died this morning" or "My friend's cat passed away last week.". The library has no passage on a pet's death
+      (3 passages mention "put to sleep", about rabies and the law). So without this, "Bantay passed away." in Mochi's
+      chat would have got the out-of-scope line (it has no pet or health word), and "My neighbour's dog died." the
+      "no checked answer" line.
+      - Another animal died (someone else's, an earlier pet, "my dog" in a cat's chat) and nothing more is asked: a
+        `griefOther` line, a new chat-line type with no `{name}` ("My neighbour's dog died.", "My last cat died of
+        kidney disease.", "Namatay yung aso ng kapitbahay namin.").
+      - It asks something, or says something about the owner's own pet's health: answered as usual ("...Bantay ate
+        some too." gets the chocolate urgent lines; "...now my dog is not breathing!" is panic).
+      - Another of the owner's pets by name ("Bantay passed away." while Mochi is selected): grief with that pet's name
+        ("I'm so sorry about Bantay."). Grief mode applies in Bantay's chat; Mochi's chat goes on as usual. With no pet
+        selected, the owner isn't asked "which pet?" first.
+      - A grief message that asks nothing more gets only the urgent lines of what's found, and no "no checked answer"
+        line when nothing is found (`urgentOnly`).
+      - Tagalog puts who died after the verb ("namatay yung aso ng kapitbahay namin"), so the rest of the sentence is
+        read too, and Tagalog words for someone else's animal (kapitbahay, kaibigan, kapatid...) were added.
+      Limit of word rules: "My neighbour's dog died. She was sick for weeks." is answered as a health question, because
+      "she" could be the owner's pet, and "She ate some too" must get the urgent lines (rule 3 beats a kind line).
+    - **Team tasks:** `docs/team-tasks.md` lists the five tasks, the file for each, how to do it and what it unblocks.
+      There's also an empty `docs/chat-lines/chat-lines.csv` for A4 (10 types, `griefOther` included). Both are on
+      `ai-evidence-check`, pushed; `v8-a5-groundwork` is not pushed.

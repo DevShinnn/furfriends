@@ -4,7 +4,9 @@
    writes and approves the real lines (at least 3 per type). Every placeholder starts with "[placeholder]", so one can
    never pass for an approved line by mistake. Reply rule 7: chat lines never contain health facts.
    Types: the plan's greeting, thanks, who, comfort, clarify, whichPet, outOfScope, plus noAnswer (reply rule 4's "I
-   don't have a checked answer") and grief (for a pet that has died), both approved by the user on 2026-11-27.
+   don't have a checked answer") and grief (for a pet that has died), both approved by the user on 2026-11-27, and
+   griefOther (a death that isn't one of the owner's pets: a neighbour's dog, an earlier pet; user's decision later the
+   same day). griefOther and whichPet lines never have {name}: there is no pet to name.
    Each line says whether it still fits after the owner has said the pet died (afterLoss). Once grief is confirmed,
    lines that ask how the pet is or wish it well aren't used for the rest of the conversation (route.js). In A4 the
    team marks this for each of its lines too. */
@@ -29,7 +31,10 @@ export const CHAT_LINES = {
   noAnswer: [L("[placeholder] I don't have a checked answer for that yet."), L("[placeholder] I couldn't find a checked answer for that."),
     L("[placeholder] There's no checked answer for that in my library yet.")],
   grief: [L("[placeholder] I'm so sorry for your loss."), L("[placeholder] I'm very sorry. Losing a pet is hard."), L("[placeholder] I'm so sorry about {name}.")],
+  griefOther: [L("[placeholder] I'm so sorry to hear that."), L("[placeholder] That's very sad news. I'm sorry."),
+    L("[placeholder] I'm sorry. That must be hard to hear.")],
 };
+export const NO_NAME_TYPES = ["whichPet", "griefOther"];
 
 /* A line of a type with the pet's name filled in, or null when no line of that type fits (after a loss, a type whose
    lines all ask how the pet is). `turn` picks one of the versions (e.g. the number of messages so far), so replies

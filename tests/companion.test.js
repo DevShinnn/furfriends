@@ -2,8 +2,8 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { guardReply } from "../src/lib/companion/guard";
 import { profileLines } from "../src/lib/companion/profile";
-import { CHAT_LINES, CHAT_LINES_STATUS, allChatLines, chatLine } from "../src/lib/companion/chatLines";
-import { routeMessage, saysDied, saysPetDied } from "../src/lib/companion/route";
+import { CHAT_LINES, CHAT_LINES_STATUS, NO_NAME_TYPES, allChatLines, chatLine } from "../src/lib/companion/chatLines";
+import { asksMore, routeMessage, saysDied, saysPetDied } from "../src/lib/companion/route";
 import { followUpPlan, lastSentIds, passagesToSend } from "../src/lib/companion/followUp";
 import { isCutOff, passageBody, passageUnits, sentencesOf } from "../src/lib/companion/sentences";
 import { buildReply, passageLines, withContext } from "../src/lib/companion/reply";
@@ -39,9 +39,11 @@ describe("v8 groundwork, not in the app yet: the profile template", () => {
 describe("v8 groundwork, not in the app yet: chat lines", () => {
   it("[FR10.2] v8 groundwork, not in the app yet: every chat line type has at least 3 versions, all marked as placeholders and free of health facts", () => {
     expect(CHAT_LINES_STATUS).toBe("placeholder");
-    for (const type of ["greeting", "thanks", "who", "comfort", "clarify", "whichPet", "outOfScope", "noAnswer", "grief"]) {
+    for (const type of ["greeting", "thanks", "who", "comfort", "clarify", "whichPet", "outOfScope", "noAnswer", "grief", "griefOther"]) {
       expect(CHAT_LINES[type]?.length, type).toBeGreaterThanOrEqual(3);
     }
+    // Which pet? and another animal's death have no pet to name.
+    for (const type of NO_NAME_TYPES) for (const { text } of CHAT_LINES[type]) expect(text, type).not.toContain("{name}");
     for (const { text } of Object.values(CHAT_LINES).flat()) {
       expect(text.startsWith("[placeholder] "), text).toBe(true);
       expect(SYMPTOM.test(text), `health word in ${text}`).toBe(false);   // reply rule 7
@@ -87,8 +89,10 @@ describe("v8 groundwork, not in the app yet: chat handling", () => {
       ["We put her to sleep yesterday", undefined], ["We had to put him down last week", asBantay], ["the vet euthanized him", asBantay],
       ["namatay na yung aso ko", asBantay], ["Mochi died last night. Could it have been the lilies?", undefined]]) {
       expect(saysDied(died), died).toBe(true);
-      expect(route(died, opts), died).toMatchObject({ kind: "grief", chat: ["grief"], search: true, grieving: true });   // a question in it is still answered
+      // A question in it is still answered; without one, found passages give only their urgent lines.
+      expect(route(died, opts), died).toMatchObject({ kind: "grief", chat: ["grief"], search: true, grieving: true, urgentOnly: !died.includes("?") });
     }
+    expect(route("My dog died after eating chocolate", asBantay).urgentOnly).toBe(true);   // the cause of its death isn't a question
     for (const alive of ["my dog is dying", "help! my cat is not breathing", "She collapsed in the yard", "Is my dog dead?", "he's unconscious and won't wake up"]) {
       expect(saysDied(alive), alive).toBe(false);
       expect(route(alive), alive).toMatchObject({ kind: "comfort", chat: ["comfort"], search: true, grieving: false });
@@ -112,6 +116,43 @@ describe("v8 groundwork, not in the app yet: chat handling", () => {
     expect(saysPetDied("Bantay died yesterday", MOCHI, TWO_PETS)).toBe(false);
     expect(saysPetDied("my dog died yesterday", MOCHI, TWO_PETS)).toBe(false);
     expect(saysPetDied("my dog died yesterday", BANTAY, TWO_PETS)).toBe(true);
+    // Said in one sentence, the owner's own pet's exposure still makes it a health question.
+    expect(route("My neighbour's dog died after eating chocolate and my dog ate some too.", asBantay)).toMatchObject({ kind: "health", search: true });
+    // Panic about the owner's own pet is panic: the comfort line and the urgent lines.
+    expect(route("My neighbour's dog died and now my dog is not breathing!", asBantay)).toMatchObject({ kind: "comfort", search: true });
+  });
+
+  it("[FR10.4] v8 groundwork, not in the app yet: another animal's death with nothing asked gets a kind line that names no pet, never 'out of scope' or 'no checked answer'", () => {
+    const asMochi = { pet: MOCHI, pets: TWO_PETS };
+    for (const [text, opts] of [["My neighbour's dog died.", asMochi], ["My neighbour's dog died.", asBantay], ["My neighbour's dog died.", { pet: null, pets: TWO_PETS }],
+      ["My neighbour's dog died after eating chocolate.", asBantay], ["My friend's cat passed away last week.", asMochi],
+      ["My last cat died of kidney disease.", asMochi], ["my dog died yesterday", asMochi], ["My neighbour's dog died. I'm so sad.", asMochi],
+      ["Namatay yung aso ng kapitbahay namin.", asMochi], ["Namatay yung aso ng kapitbahay namin.", asBantay]]) {
+      expect(asksMore(text, opts.pets), text).toBe(false);
+      expect(route(text, opts), text).toMatchObject({ kind: "griefOther", chat: ["griefOther"], search: false, grieving: false, griefFor: null,
+        show: { profile: true, vetList: true } });
+    }
+    const line = chatLine("griefOther", { name: "Mochi" });
+    expect(line).not.toMatch(/Mochi|your pet|\{name\}/);
+    // Nothing is said about the owner's own pets afterwards: Mochi's chat goes on as usual.
+    const before = [user("My neighbour's dog died.", MOCHI), { role: "assistant", content: line, petId: MOCHI.id }];
+    expect(routeMessage([...before, user("hi", MOCHI)], asMochi)).toMatchObject({ kind: "greeting", grieving: false });
+  });
+
+  it("[FR10.4] v8 groundwork, not in the app yet: another of the owner's pets by name gets grief mode for that pet, with its name in the grief line", () => {
+    const said = user("Bantay passed away.", MOCHI);   // in Mochi's chat
+    const now = routeMessage([said], { pet: MOCHI, pets: TWO_PETS });
+    expect(now).toMatchObject({ kind: "grief", chat: ["grief"], griefFor: { id: BANTAY.id, name: "Bantay" }, urgentOnly: true,
+      grieving: false, show: { profile: true, vetList: true } });   // Mochi's chat keeps Mochi's profile line
+    expect(chatLine("grief", { name: now.griefFor.name, turn: 2, grieving: true })).toBe("[placeholder] I'm so sorry about Bantay.");
+    // Grief mode belongs to Bantay: his chat drops the lines that ask how he is, the profile line and vet-list offers.
+    const before = [said, { role: "assistant", content: "…", petId: MOCHI.id }];
+    expect(routeMessage([...before, user("hi", BANTAY)], { pet: BANTAY, pets: TWO_PETS })).toMatchObject({ kind: "greeting", grieving: true, show: { profile: false, vetList: false } });
+    expect(routeMessage([...before, user("hi", MOCHI)], { pet: MOCHI, pets: TWO_PETS })).toMatchObject({ kind: "greeting", grieving: false });
+    // With no pet selected, the owner isn't asked "which pet?" first.
+    expect(routeMessage([user("Bantay passed away.", null)], { pet: null, pets: TWO_PETS })).toMatchObject({ kind: "grief", griefFor: { name: "Bantay" } });
+    // A question about the other pet is still answered.
+    expect(route("Bantay died after eating chocolate. Mochi ate some too.", { pet: MOCHI, pets: TWO_PETS })).toMatchObject({ kind: "grief", griefFor: { name: "Bantay" }, urgentOnly: false });
   });
 
   it("[FR10.4] v8 groundwork, not in the app yet: grief is about one pet: its chat drops the profile line and vet-list offers; another pet's chat works as usual", () => {
