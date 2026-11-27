@@ -1073,3 +1073,37 @@ credit for the LoTTE questions and the screening definition: `ai-server/data/a2/
         flea infestation...") got the passage about a dog's flea spot-on put on a cat instead of the library's flea
         passages. With the team tags that passage is no longer sent to a dog; whether search now finds the flea
         passages hasn't been measured.
+    - **Tags recorded for the rest of the sheet** (user's decision; `docs/animal-tags/animal-tags.csv`, checked_by
+      "T1 (AI-assisted)"). Every row without a team_tag (the 327 look_first=no rows; not the 5 mixed originals or the 4
+      held splits) takes `suggested_tag`, except: `other` for gov-60, gov-130, gov-131, gov-135, gov-138, gov-139,
+      gov-140, gov-144, gov-145, gov-146, gov-148, gov-151, gov-202; `all` for gov-6, gov-9, gov-17, gov-30, gov-32,
+      gov-51, gov-56, gov-157, gov-165, gov-170, gov-178, gov-198; `dog` for guide-bloat, qafc899, q4dd1f5. Notes: gov-6
+      and gov-9 "index list, not an answer; clean up in A3"; gov-140 "large cats means wild big cats"; gov-145 and
+      gov-146 "first aid for people, not pet chats; pet steps are in guide-snake"; gov-39, gov-46, gov-53 "US-specific;
+      review in A3".
+    - **People first aid tagged `other` for now** (user's decision, after the v4 check, where a2-04167 "Dog with exposed
+      wound" got first aid for a person from gov-100): q2d422a, q4eaffb, q799bb8, gov-78, gov-100, gov-101, gov-102, note
+      "advice for a person who was bitten, not a pet; decide a people category in A3".
+    - **Tags now:** 398 rows have a team_tag: 392 of the 397 passages (all but the 5 mixed originals) and 6 of the 10
+      splits (163 all, 124 dog, 73 cat, 38 other before the 7 people passages moved to `other`). `node
+      scripts/animal-tags.mjs`: checkedByTeam 392, splitsApproved 6. No earlier tag changed; only the team columns did.
+    - **The 1,500 training prompts rebuilt with all confirmed tags** (`--v8draft2`): **33 of the 1,500 differ** from
+      the 71-tag build (23 prompts changed, 10 questions swapped); 1,428 are identical to v8-draft's. 1,199 are answer
+      cases for the teacher, 151 are "0" by search, 150 have no passage. **No prompt sends a people-first-aid passage**
+      (v8-draft's prompts had 21, the 71-tag build 17), and no `other` passage is sent at all. a2-04167 is no longer in
+      the set: its only passages were people first aid. None of the 1,500 is a test question.
+    - **Teacher check v4 results** (`ai-server/results/v8draft/teacher_v4_40.txt`; V4's replies are in
+      `teacher_dev40.jsonl` as `prompt_v4_reply`):
+      - **Answer cases left without an answer: 15 (OLD) -> 5**: 2 by search (a2-01113 at 0.445, a2-00789 at 0.245) and 3
+        teacher refusals ("None": a2-13441, a2-02061, a2-12655). **The 3 refusals were correct** (user's review): the
+        groups sent don't answer those questions (the search diagnostic above).
+      - **a2-00326 passes:** V4 picked 3,9,10 (both [9] and [10]).
+      - The 7 no-passage and 4 breed cases were all held (0 by search; skipped by the breed check).
+      - **The 10 new picks where OLD said 0** (user's review): **4 fit**: a2-00057, a2-03883, a2-00011 and a2-00129
+        (partial); **5 don't**: a2-04167 (first aid for a person, from gov-100), a2-01450 ("Dog"), a2-02976, a2-00809 and
+        a2-12849; a2-00456 is borderline. The 5 are cases where the groups sent don't answer the question and search
+        still scored them over 0.45: the split approach passes search's mistakes on to the labels.
+    - **Refusals count as "0"** (user's decision): in the v4 check and the relabel, a teacher reply with no group number
+      ("None", words only, or "0") is labeled 0, not dropped. Other rule breaks (more than 4, a number that isn't a group)
+      are still left out of training. `relabel_v4.ipynb` and `teacher_check_v4.ipynb` regenerated; the relabel cell ran
+      again here on 20 rebuilt prompts with the stand-in model. Still not run on Colab.

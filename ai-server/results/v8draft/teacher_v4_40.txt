@@ -1,0 +1,88 @@
+a2-10081 | answer | best group 0.566 | OLD '5,10,11,12,1' | A '15,12' | V4 '1,3,15' -> [1, 3, 15] | Hi, My dog vomits quite often, we were prescribed famoidine but it made him vomi
+a2-11361 | breed of the other animal | best group 0.526 | OLD '0' | A '0' | V4 skipped (breed check) | I have a golden retriever and he has vomited his food every meal for the last 2
+a2-12255 | answer | best group 0.54 | OLD '2,4' | A '1,4' | V4 '1,2,4' -> [1, 2, 4] | why would my dog not have no appetite in the morning and throw this evening
+a2-12849 | answer | best group 0.64 | OLD '0' | A '0' | V4 '3,4,5' -> [3, 4, 5] | Is it ok to adopt a kitten if you have a murderous cat?
+a2-12853 | answer | best group 0.718 | OLD '1,2,3' | A '2,3' | V4 '2,3' -> [2, 3] | How can we prevent our cats from scratching on our chair?
+a2-13436 | answer | best group 0.787 | OLD '1,8' | A '1,3,8' | V4 '1,3,8' -> [1, 3, 8] | My cat has both fleas and tapeworm segments.
+a2-13801 | answer | best group 0.687 | OLD '2,5' | A '2,5,6' | V4 '2,5,6' -> [2, 5, 6] | Dog has chronic itching, mostly involving feet, face, and ears.
+a2-00124 | answer | best group 0.669 | OLD '1,3' | A '1,3' | V4 '1,2,4' -> [1, 2, 4] | How often should adult dogs and cats be dewormed?
+a2-00129 | answer | best group 0.55 | OLD '0' | A '1,2,4,5,6' | V4 '4,5,6' -> [4, 5, 6] | Kinakamot ng pusa ko ang tenga niya
+a2-00057 | answer | best group 0.496 | OLD '0' | A '2,3' | V4 '2,3' -> [2, 3] | is my cat fat
+a2-02976 | answer | best group 0.563 | OLD '0' | A '0' | V4 '1' -> [1] | dog had vaccination ten days prior
+a2-01113 | answer | best group 0.445 | OLD '0' | A '0' | V4 0 (search: best group 0.445 < 0.45) | Can benzodiazepines be given nasally for emergency seizure treatment
+a2-03211 | answer | best group 0.833 | OLD '1,2,3,4' | A '1,2,3,4,9' | V4 '1,2,3,4' -> [1, 2, 3, 4] | what vaccines should dogs get?
+a2-03545 | answer | best group 0.648 | OLD '3' | A '3' | V4 '3' -> [3] | should I take the puppy to the vet to get roundworm specific deworming or can I
+a2-03883 | answer | best group 0.715 | OLD '0' | A '0' | V4 '3,4,5' -> [3, 4, 5] | what can be done for arthritis of the spine in dogs
+a2-06662 | answer | best group 0.644 | OLD '1' | A '1,2' | V4 '1,2' -> [1, 2] | chewing behaviour 8 month puppy
+a2-10126 | nearMiss | best group 0.515 | OLD '0' | A '0' | V4 0 (search: no passage) | my dog seems to drink more water than he should. What could be causing that? Is
+a2-10199 | nearMiss | best group 0.426 | OLD '0' | A '0' | V4 0 (search: no passage) | I am considering dog diapers for her.
+a2-10231 | nearMiss | best group 0.185 | OLD '0' | A '0' | V4 0 (search: no passage) | What is PEG3350?
+a2-10213 | nearMiss | best group 0.435 | OLD '0' | A '0' | V4 0 (search: no passage) | I have the calories and all that oK. What I'm looking for is what I asked: how m
+a2-00456 | answer | best group 0.487 | OLD '0' | A '0' | V4 '1,5' -> [1, 5] | My dog's nose is bleeding because it is dried and cracked?
+a2-00011 | answer | best group 0.665 | OLD '0' | A '0' | V4 '1,2' -> [1, 2] | kagat nang kagat ang puppy ko
+a2-04167 | answer | best group 0.651 | OLD '0' | A '7,8' | V4 '7,8,9' -> [7, 8, 9] | Dog with exposed wound
+a2-01450 | answer | best group 0.518 | OLD '0' | A '0' | V4 '4,5' -> [4, 5] | Dog
+a2-13441 | answer | best group 0.538 | OLD '0' | A '0' | V4 'None of the provided groups directly address the issue of a severe flea infestation in a dog. However, if we interpret' -> BROKE THE RULE | Dog has severe flea infestation, requiring immediate intervention.
+a2-02061 | answer | best group 0.527 | OLD '0' | A '0' | V4 'None' -> BROKE THE RULE | How do you take blood glucose in a dog
+a2-00809 | answer | best group 0.53 | OLD '0' | A '0' | V4 '1' -> [1] | Should I provide him with a crate?
+a2-12655 | answer | best group 0.508 | OLD '0' | A '0' | V4 'None' -> BROKE THE RULE | My dog died four days after her second Librela injection. Anorexia, lethargy, ki
+a2-00789 | answer | best group 0.245 | OLD '0' | A '0' | V4 0 (search: best group 0.245 < 0.45) | I would like to make sure that I am providing the best nutrition options for my
+a2-05376 | answer | best group 0.552 | OLD '4,9' | A '4,5' | V4 '3,4' -> [3, 4] | what to do if a puppy with inflammatory bowel syndrome had diarrhea
+a2-00326 | answer | best group 0.493 | OLD '7,9,10' | A '0' | V4 '3,9,10' -> [3, 9, 10] | Thick drool, bright red or very pale gums, vomiting or diarrhea. My dog is like
+a2-13263 | answer | best group 0.676 | OLD '1,2,4,5' | A '1,2,4,5' | V4 '1,2,4,5' -> [1, 2, 4, 5] | Cat has scratched the fur off behind and below her ears.
+a2-12290 | answer | best group 0.49 | OLD '5,6' | A '5,6' | V4 '2,5,6' -> [2, 5, 6] | My dog is licking her front paws frequently. Is something wrong?
+a2-06513 | answer | best group 0.731 | OLD '10,11,13' | A '10,11,12,13' | V4 '10,11,13' -> [10, 11, 13] | how can I make my dog vomit safely?
+a2-10130 | nearMiss | best group 0.399 | OLD '0' | A '0' | V4 0 (search: no passage) | would a renal diet be beneficial?
+a2-10209 | nearMiss | best group 0.276 | OLD '1' | A '1' | V4 0 (search: no passage) | What is your name?
+a2-10160 | nearMiss | best group 0.178 | OLD '0' | A '0' | V4 0 (search: no passage) | Why is 6 second 30 large square at 50mm/s? Shouldn't it be 60 large square if on
+a2-10173 | breed of the other animal | best group 0.283 | OLD '0' | A '0' | V4 skipped (breed check) | My golden retriever is scheduled to have a mass removal off of the tip of one of
+a2-05440 | breed of the other animal | best group 0.478 | OLD '0' | A '1,5' | V4 skipped (breed check) | my 10 y/o chihuahua terrier mix started having seizures two days ago. his blood
+a2-06833 | breed of the other animal | best group 0.472 | OLD '0' | A '0' | V4 skipped (breed check) | Cardigan Welsh corgi has undiagnosed bouts of throwing up. Has had many tests an
+
+Per kind: {"answer": {"cases": 29, "OLD 0": 15, "A 0": 13, "V4 0 (search)": 2, "V4 picked": 24, "V4 broke the rule": 3, "V4 skipped (breed)": 0}, "breed of the other animal": {"cases": 4, "OLD 0": 4, "A 0": 3, "V4 0 (search)": 0, "V4 picked": 0, "V4 broke the rule": 0, "V4 skipped (breed)": 4}, "nearMiss": {"cases": 7, "OLD 0": 6, "A 0": 6, "V4 0 (search)": 7, "V4 picked": 0, "V4 broke the rule": 0, "V4 skipped (breed)": 0}}
+
+a2-00326 (urgent): V4 picked [3, 9, 10]; needs 9 and 10 (OLD and V2 picked 7,9,10): PASS
+
+Cases where V4 picks groups but OLD said 0 (10), for review: do the picks fit the question?
+
+a2-12849: Is it ok to adopt a kitten if you have a murderous cat?
+   [3] Use caution if young children, pregnant women, or people with weakened immune systems live in the household.
+   [4] Research and learn how to properly care for your cat or kitten before you purchase or adopt.
+   [5] Ask your veterinarian or pet store staff how to properly care for the cat or kitten you are selecting. This includes asking about the best food and enclosure or environment for your potential pet.
+
+a2-00129: Kinakamot ng pusa ko ang tenga niya
+   [4] What to check at home: / - Look through the coat for fleas or flea dirt, and at the skin for redness, scabs or bald patches / - Note whether she scratches, bites or licks one area or all over
+   [5] See your vet if the itching lasts more than a few days, or if there are sores, scabs or hair loss.
+   [6] Your vet may comb for fleas, scrape or culture the skin, and try flea control or a diet trial to find the cause.
+
+a2-00057: is my cat fat
+   [2] You can do a quick check at home: / - Ribs: Run your hands along the sides. At a healthy weight you can feel the ribs under a thin layer of fat. If you can't feel them without pressing, there is too much fat. / - Waist:
+   [3] Signs of overweight are ribs that are hard to feel, no waist, a rounded belly, and fat over the lower back (and in dogs, the base of the tail).
+
+a2-02976: dog had vaccination ten days prior
+   [1] Book a vet visit soon.
+
+a2-03883: what can be done for arthritis of the spine in dogs
+   [3] What helps: / - Keep your dog at a healthy weight / - Gentle, regular exercise like leash walks / - Non-slip rugs and ramps at home
+   [4] See your vet for a proper diagnosis and pain plan.
+   [5] Don't give any pain medicine, including human medicine, without your vet's advice.
+
+a2-00456: My dog's nose is bleeding because it is dried and cracked?
+   [1] Bleeding & wounds.
+   [5] What to do now: / 1. If they're in pain, use a soft muzzle or towel so they don't bite. Skip this if they're vomiting or struggling to breathe. / 2. Press firmly on the wound with a clean cloth or gauze for at least 5 mi
+
+a2-00011: kagat nang kagat ang puppy ko
+   [1] Mouthing is normal for puppies.
+   [2] The goal is to teach them to be gentle. / - When teeth press hard, give a high-pitched yelp and let your hand go limp. Praise your puppy when they stop. / - If that doesn't work, ignore them for 10 to 20 seconds or walk
+
+a2-04167: Dog with exposed wound
+   [7] For minor wounds - Wash the wound thoroughly with soap and water. - Apply an antibiotic cream. - Cover the wound with a clean bandage.
+   [8] For deep wounds Apply pressure with a clean, dry cloth to stop the bleeding for deep wounds.
+   [9] See if a healthcare provider if: - The wound is serious or deep. - The wound becomes infected. - You don't know if the dog has been vaccinated against rabies. - If it has been more than 5 years since your last tetanus sh
+
+a2-01450: Dog
+   [4] Signs of illness in a dog include appearing sluggish or depressed, having diarrhea.
+   [5] Abnormal breathing, and fluid running from its eyes or nose is also common in dogs with illnesses.
+
+a2-00809: Should I provide him with a crate?
+   [1] Pet Travel Safety — Before heading to the airport / - Line the cargo crate with some type of bedding—shredded paper or towels—to absorb potential accidents. Place a small dish of water in the crate. Mark "live animal" on

@@ -13,7 +13,7 @@ do it, and what it unblocks.
 | 5 | Write the chat lines (step A4) | `docs/chat-lines/chat-lines.csv` | At least 3 checked lines per type (11 types) | Replacing the placeholder lines; training (phase B) |
 | 6 | Confirm which sentences are urgent | `docs/urgent-lines/urgent-lines.csv` | All 160 rows have yes/no and a name | Urgent lines that are really urgent, in every reply |
 
-So far (2026-11-28): 65 of 397 passages and 6 of 10 splits tagged, 1 of 11 changes checked (q4e6b63), **all 100 test
+So far (2026-11-28): 392 of 397 passages tagged (all but the 5 mixed originals) and 6 of 10 splits approved, 1 of 11 changes checked (q4e6b63), **all 100 test
 marks confirmed and the test locked**, 0 Taglish questions, 44 chat lines drafted by Claude (0 checked), 0 of 160
 urgent sentences confirmed. Tasks 1–3 block the A2 checkpoint; 4–6 can come later.
 
