@@ -27,7 +27,9 @@ def main():
     torch.set_num_threads(os.cpu_count() or 4)
     tok = AutoTokenizer.from_pretrained(BASE)   # LoRA doesn't change the tokenizer
     tok.padding_side = "left"
-    model = PeftModel.from_pretrained(AutoModelForCausalLM.from_pretrained(BASE, dtype=torch.float32), ADAPTER).eval()
+    base = AutoModelForCausalLM.from_pretrained(BASE, dtype=torch.float32)
+    # V8DRAFT_ADAPTER=none: the base model alone, for a dry run of the pipeline before the adapter exists.
+    model = (base if ADAPTER == "none" else PeftModel.from_pretrained(base, ADAPTER)).eval()
     rows = [json.loads(l) for l in open(PROMPTS, encoding="utf-8") if l.strip()]
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     done = {json.loads(l)["id"] for l in open(OUT, encoding="utf-8")} if os.path.exists(OUT) else set()

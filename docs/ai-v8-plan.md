@@ -716,3 +716,15 @@ credit for the LoTTE questions and the screening definition: `ai-server/data/a2/
     - **The baseline's limits, tuned once and locked** (`ai-server/results/v8draft/baseline-limits.json`): **min 0.45,
       near 0.12, max 3**. Mean F1 0.489 against the teacher on 985 training prompts (the kept prompts, leaving out the
       472 with a passage labeled "0"). The baseline's test run then ran once with these limits.
+    - **Dry run of v8-draft's test pipeline** (while cell 6 trained): the base Qwen2.5-0.5B-Instruct with no adapter
+      (`V8DRAFT_ADAPTER=none`), from this computer's cache, on 5 test prompts. It answered with numbers (about 1.8 s a
+      prompt), and the replies built from them passed the live guard. The dry run's outputs were deleted.
+    - **The review sheet is blind** (user's decision; `ai-server/results/v8draft/review-sheet.csv`, key in
+      `review-key.csv`). For each of the 30 questions the three answers are shuffled, in a fixed order per question,
+      and labeled A, B, C. Each answer is what the owner would see. "No checked answer" reads the same for every
+      version, and v6's notes about the app's check are removed. A grading guide is in the first rows (set = GUIDE):
+      correct / partly / wrong / fair no-answer / unfair no-answer, wrong-animal facts, misleading content, and whether a
+      left-out urgent line should have been shown. The 15 pet-test rows are drawn, in the same fixed order, from the 66
+      prompts where v6's shown answer is known; for the other 2, the app showed its search answer, which wasn't saved.
+      Limit: graders may still tell v6 apart by its style (it writes its own sentences; the other two quote the
+      library).

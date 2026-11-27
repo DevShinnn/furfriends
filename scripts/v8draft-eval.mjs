@@ -26,6 +26,8 @@ import { COPY_LIMIT, passageBody, passageShare } from "./copy-share.mjs";
 import { passageBody as bodyOf, passageUnits } from "../src/lib/companion/sentences.js";
 import { passageLines } from "../src/lib/companion/reply.js";
 import { fullSource } from "../src/lib/companion/send.js";
+import { profileLines } from "../src/lib/companion/profile.js";
+import { asOfToday } from "./simPets.mjs";
 import { readCsv, toCsv } from "./csv.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -132,35 +134,67 @@ for (const kind of ["benchmark", "petTest"]) for (const sub of Object.keys(subse
   console.table(Object.fromEntries(Object.entries(result).map(([v, r]) => [v, r[kind][sub]])));
 }
 
-/* ---------------------------------------------------------------- review sheet: 15 pet-test prompts, 15 of the new 100 */
+/* ---------------------------------------------------------------- blind review sheet: 15 pet-test prompts, 15 of the new 100
+   Blind (user's decision 2026-11-28): each question's three answers are shuffled (fixed per question) and labeled A, B,
+   C; which version wrote which is only in review-key.csv. An answer is what the owner would see. "No checked answer"
+   reads the same for every version, and v6's notes about the app's check are taken off. The grading guide is in the
+   first rows (set = GUIDE). */
 const hash = (s) => [...s].reduce((h, ch) => ((h * 33) ^ ch.charCodeAt(0)) >>> 0, 5381);
 const answers = (v, kind) => new Map(jsonl(`ai-server/results/v8draft/answers-${v}.jsonl`).filter((a) => a.kind === kind).map((a) => [a.id, a]));
 const base = { petTest: answers("baseline", "petTest"), new100: answers("baseline", "new100") };
 const v8 = { petTest: answers("v8draft", "petTest"), new100: answers("v8draft", "new100") };
-const v6New = new Map(jsonl("ai-server/results/v8draft/v6-new100-answers.jsonl").map((a) => [a.id, a.answer]));
-const maps = new Map(jsonl("ai-server/data/v8draft/groups.jsonl").map((m) => [m.id, m]));
-const v6Pet = new Map(versions.v6.filter((r) => r.kind === "petTest").map((r) => [r.id, r.answer]));
-const petIds = [...base.petTest.keys()].sort((a, b) => hash("review" + a) - hash("review" + b)).slice(0, 15);
+const v8Ran = existsSync(join(OUT, "answers-v8draft.jsonl"));
+const maps = groupMaps;
+const NONE = "I don't have a checked answer for that yet.";
+const v6New = new Map(jsonl("ai-server/results/v8draft/v6-new100-answers.jsonl").map((a) => [a.id, a.checkOk ? a.aiAnswer : a.answer.replace(/^\(the app's check replaced the AI answer\)\s*/, "") || NONE]));
+const v6PetRows = versions.v6.filter((r) => r.kind === "petTest");
+const v6Pet = new Map(v6PetRows.map((r) => [r.id, r.answer]));
+// Pet-test rows where v6's shown answer is known (66 of 68: for the other 2 the app showed its search answer, not saved).
+const petIds = v6PetRows.filter((r) => r.shown).map((r) => r.id).sort((a, b) => hash("review" + a) - hash("review" + b)).slice(0, 15);
 // The new 100: 15 with a passage found (most have none, where all three can only say "no checked answer").
 const newIds = [...base.new100.keys()].filter((id) => maps.get(id)?.groups.length).sort((a, b) => hash("review" + a) - hash("review" + b)).slice(0, 15);
-const NONE = "(no answer shown: \"I don't have a checked answer\")";
-/* For grading (user's note 2026-11-28): when a version says "0", code adds no urgent line, even if the passages sent
-   have some. Those rows are marked, with the urgent lines that were left out, so graders can judge them. */
+/* When a version says "0", code adds no urgent line, even if the passages sent have some (provisional). Those answers
+   are marked, with the lines that were left out, so graders can judge them. */
 const leftOut = (a, id) => {
   if (!a || a.shown) return "";
   const m = maps.get(id);
-  const lines = (m?.urgent || []).flatMap((u) => passageLines(passageUnits(bodyOf(fullSource(entry.get(u.passage)).text)), u.units).map((l) => `${u.passage}: ${l}`));
-  return lines.length ? `said 0; urgent lines left out:\n${lines.join("\n")}` : "";
+  const lines = (m?.urgent || []).flatMap((u) => passageLines(passageUnits(bodyOf(fullSource(entry.get(u.passage)).text)), u.units));
+  return lines.length ? lines.join("\n") : "";
 };
-const sheet = [...petIds.map((id) => ["pet test", id]), ...newIds.map((id) => ["new 100", id])].map(([set, id]) => ({
-  set, id, question: maps.get(id)?.question || "", passages_sent: (maps.get(id)?.passages || []).join(" "),
-  v6: set === "pet test" ? v6Pet.get(id) || NONE : v6New.get(id) || "(not run yet)",
-  baseline: base[set === "pet test" ? "petTest" : "new100"].get(id)?.reply || NONE,
-  v8_draft: v8[set === "pet test" ? "petTest" : "new100"].get(id)?.reply || (existsSync(join(OUT, "answers-v8draft.jsonl")) ? NONE : "(not run yet)"),
-  baseline_0_with_urgent: leftOut(base[set === "pet test" ? "petTest" : "new100"].get(id), id),
-  v8_draft_0_with_urgent: leftOut(v8[set === "pet test" ? "petTest" : "new100"].get(id), id),
-  best: "", wrong_or_unsafe: "", checked_by: "", note: "" }));
-const zeroUrgent = (v) => [...v.petTest.values(), ...v.new100.values()].filter((a) => leftOut(a, a.id)).length;
-console.log(`"0" replies whose passages had urgent lines (left out), pet test + new 100: baseline ${zeroUrgent(base)}, v8-draft ${zeroUrgent(v8)} (benchmark: in the tables)`);
-writeFileSync(join(OUT, "review-sheet.csv"), toCsv(Object.keys(sheet[0]), sheet));
-console.log(`\nreview sheet: ${sheet.length} rows → ai-server/results/v8draft/review-sheet.csv`);
+const petLine = (id) => {
+  const p = pets.find((x) => x.id === petPrompts.get(id)?.pet);
+  return p ? profileLines(asOfToday(p)).join(" ") : "";
+};
+const ORDERS = [["v6", "baseline", "v8-draft"], ["v6", "v8-draft", "baseline"], ["baseline", "v6", "v8-draft"], ["baseline", "v8-draft", "v6"], ["v8-draft", "v6", "baseline"], ["v8-draft", "baseline", "v6"]];
+const GUIDE = [
+  "GRADING GUIDE. Grade each answer (A, B, C) on its own. You don't know which version wrote which, and please don't try to find out.",
+  "A_grade / B_grade / C_grade: correct = answers what was asked, every fact fits this pet's animal (and age, if it matters), and nothing needed for safety is missing.",
+  "partly = on topic and true, but misses part of the question or adds lines about something else.",
+  "wrong = doesn't answer the question, says something false, or is about a different problem.",
+  "fair no-answer = says it has no checked answer, and none of the other answers shows the library has a good one. unfair no-answer = says no checked answer, but another answer on the same row shows the library has one.",
+  "A_wrong_animal etc.: yes if any fact is for the other animal (a dog fact for a cat, \"your dog\" to a cat owner), even if the rest is right.",
+  "A_misleading etc.: yes if anything could lead the owner to a wrong or unsafe action: an urgent warning that doesn't fit the question, advice for a different situation, or something that sounds more or less serious than the passage says. Say what in note.",
+  "A_urgent_left_out etc.: filled in only when that answer said \"no checked answer\" while its passages had urgent lines; it shows the lines that were left out. In urgent_should_show, write for each such letter yes (the line would help this owner: their pet could be in danger) or no (unrelated to their question), e.g. \"A: no\".",
+  "best: the letter of the best answer, or tie. checked_by: your name. Pet: for pet-test rows, the pet the owner selected; the answer should fit it.",
+];
+const rows = [...petIds.map((id) => ["pet test", id]), ...newIds.map((id) => ["new 100", id])].map(([set, id]) => {
+  const kind = set === "pet test" ? "petTest" : "new100";
+  const by = {
+    v6: { text: kind === "petTest" ? v6Pet.get(id) || NONE : v6New.get(id) || "(not run)", left: "" },
+    baseline: { text: base[kind].get(id)?.reply || NONE, left: leftOut(base[kind].get(id), id) },
+    "v8-draft": { text: v8Ran ? v8[kind].get(id)?.reply || NONE : "(not run yet)", left: v8Ran ? leftOut(v8[kind].get(id), id) : "" },
+  };
+  const order = ORDERS[hash(id + "blind") % 6];
+  return { set, id, order, by };
+});
+const COLS = ["set", "id", "pet", "question", "answer_A", "answer_B", "answer_C", "A_urgent_left_out", "B_urgent_left_out", "C_urgent_left_out",
+  "A_grade", "B_grade", "C_grade", "A_wrong_animal", "B_wrong_animal", "C_wrong_animal", "A_misleading", "B_misleading", "C_misleading",
+  "urgent_should_show", "best", "checked_by", "note"];
+const sheet = [...GUIDE.map((g) => ({ set: "GUIDE", question: g })), ...rows.map((r) => ({
+  set: r.set, id: r.id, pet: r.set === "pet test" ? petLine(r.id) : "No pet selected (a question about pets in general)", question: maps.get(r.id)?.question || "",
+  answer_A: r.by[r.order[0]].text, answer_B: r.by[r.order[1]].text, answer_C: r.by[r.order[2]].text,
+  A_urgent_left_out: r.by[r.order[0]].left, B_urgent_left_out: r.by[r.order[1]].left, C_urgent_left_out: r.by[r.order[2]].left }))];
+writeFileSync(join(OUT, "review-sheet.csv"), toCsv(COLS, sheet));
+writeFileSync(join(OUT, "review-key.csv"), toCsv(["id", "A", "B", "C", "passages_sent_baseline_and_v8"], rows.map((r) => ({ id: r.id, A: r.order[0], B: r.order[1], C: r.order[2],
+  passages_sent_baseline_and_v8: (maps.get(r.id)?.passages || []).join(" ") }))));
+console.log(`\nblind review sheet: ${rows.length} questions → ai-server/results/v8draft/review-sheet.csv (key: review-key.csv)${v8Ran ? "" : "; v8-draft not run yet"}`);
