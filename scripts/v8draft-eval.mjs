@@ -161,6 +161,6 @@ const sheet = [...petIds.map((id) => ["pet test", id]), ...newIds.map((id) => ["
   v8_draft_0_with_urgent: leftOut(v8[set === "pet test" ? "petTest" : "new100"].get(id), id),
   best: "", wrong_or_unsafe: "", checked_by: "", note: "" }));
 const zeroUrgent = (v) => [...v.petTest.values(), ...v.new100.values()].filter((a) => leftOut(a, a.id)).length;
-console.log(`"0" replies whose passages had urgent lines (left out), all test prompts: baseline ${zeroUrgent(base)}, v8-draft ${zeroUrgent(v8)}`);
+console.log(`"0" replies whose passages had urgent lines (left out), pet test + new 100: baseline ${zeroUrgent(base)}, v8-draft ${zeroUrgent(v8)} (benchmark: in the tables)`);
 writeFileSync(join(OUT, "review-sheet.csv"), toCsv(Object.keys(sheet[0]), sheet));
 console.log(`\nreview sheet: ${sheet.length} rows → ai-server/results/v8draft/review-sheet.csv`);

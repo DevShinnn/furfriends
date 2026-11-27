@@ -1,0 +1,12 @@
+{
+ "model": "Qwen/Qwen2.5-7B-Instruct",
+ "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+ "engine": "transformers + bitsandbytes nf4",
+ "decoding": "greedy, at most 12 new tokens",
+ "libraries": {
+  "torch": "2.14.0",
+  "transformers": "5.22.1",
+  "bitsandbytes": "0.50.2"
+ },
+ "gpu": "Tesla T4, 15360 MiB"
+}

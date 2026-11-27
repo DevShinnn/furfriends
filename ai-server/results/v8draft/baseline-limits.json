@@ -1,0 +1,36 @@
+{
+ "made": "2026-11-27T17:34:45.760Z",
+ "limits": {
+  "min": 0.45,
+  "near": 0.12,
+  "max": 3
+ },
+ "meanF1OnTraining": 0.489,
+ "examples": 985,
+ "labels": "ai-server/data/v8draft/labels.jsonl",
+ "grid": {
+  "min": [
+   0.3,
+   0.35,
+   0.4,
+   0.45,
+   0.5,
+   0.55,
+   0.6,
+   0.65
+  ],
+  "near": [
+   0,
+   0.03,
+   0.05,
+   0.08,
+   0.12
+  ],
+  "max": [
+   1,
+   2,
+   3
+  ]
+ },
+ "rule": "mean F1 against the teacher's groups on the kept training prompts, leaving out prompts with a passage where the teacher said 0; ties: higher min, lower max, lower near"
+}

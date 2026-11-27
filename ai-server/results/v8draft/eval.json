@@ -1,5 +1,5 @@
 {
- "made": "2026-11-27T16:30:15.283Z",
+ "made": "2026-11-27T17:35:19.884Z",
  "tags": {
   "team": 0,
   "draft": 407
@@ -15,7 +15,8 @@
      "copyTest": "48 of 58",
      "notBacked": 0,
      "wrongCredits": 4,
-     "wrongAnimal": 1
+     "wrongAnimal": 1,
+     "zeroDroppedUrgent": "n/a"
     },
     "clean": {
      "prompts": 76,
@@ -25,7 +26,8 @@
      "copyTest": "28 of 36",
      "notBacked": 0,
      "wrongCredits": 3,
-     "wrongAnimal": 0
+     "wrongAnimal": 0,
+     "zeroDroppedUrgent": "n/a"
     },
     "cleanNotNearLibrary": {
      "prompts": 69,
@@ -35,7 +37,8 @@
      "copyTest": "24 of 31",
      "notBacked": 0,
      "wrongCredits": 3,
-     "wrongAnimal": 0
+     "wrongAnimal": 0,
+     "zeroDroppedUrgent": "n/a"
     }
    },
    "petTest": {
@@ -46,7 +49,8 @@
      "copyTest": "54 of 66",
      "notBacked": 0,
      "wrongCredits": 9,
-     "wrongAnimal": 2
+     "wrongAnimal": 2,
+     "zeroDroppedUrgent": "n/a"
     },
     "clean": {
      "prompts": 49,
@@ -55,7 +59,8 @@
      "copyTest": "39 of 47",
      "notBacked": 0,
      "wrongCredits": 9,
-     "wrongAnimal": 1
+     "wrongAnimal": 1,
+     "zeroDroppedUrgent": "n/a"
     },
     "cleanNotNearLibrary": {
      "prompts": 40,
@@ -64,7 +69,8 @@
      "copyTest": "30 of 38",
      "notBacked": 0,
      "wrongCredits": 9,
-     "wrongAnimal": 1
+     "wrongAnimal": 1,
+     "zeroDroppedUrgent": "n/a"
     }
    }
   },
@@ -72,14 +78,15 @@
    "benchmark": {
     "full": {
      "prompts": 99,
-     "shown": 54,
-     "shownOnAnswerable": "51 of 66",
+     "shown": 53,
+     "shownOnAnswerable": "50 of 66",
      "shownOnUnanswerable": "1 of 33",
-     "copyTest": "5 of 54",
+     "copyTest": "5 of 53",
      "notBacked": 0,
-     "wrongCredits": 17,
-     "wrongAnimal": 1,
-     "unusableReplies": 0
+     "wrongCredits": 16,
+     "wrongAnimal": 0,
+     "unusableReplies": 0,
+     "zeroDroppedUrgent": 3
     },
     "clean": {
      "prompts": 76,
@@ -90,7 +97,8 @@
      "notBacked": 0,
      "wrongCredits": 11,
      "wrongAnimal": 0,
-     "unusableReplies": 0
+     "unusableReplies": 0,
+     "zeroDroppedUrgent": 2
     },
     "cleanNotNearLibrary": {
      "prompts": 69,
@@ -101,7 +109,8 @@
      "notBacked": 0,
      "wrongCredits": 10,
      "wrongAnimal": 0,
-     "unusableReplies": 0
+     "unusableReplies": 0,
+     "zeroDroppedUrgent": 2
     }
    },
    "petTest": {
@@ -111,9 +120,10 @@
      "passed": 66,
      "copyTest": "1 of 67",
      "notBacked": 0,
-     "wrongCredits": 25,
+     "wrongCredits": 30,
      "wrongAnimal": 0,
-     "unusableReplies": 0
+     "unusableReplies": 0,
+     "zeroDroppedUrgent": 0
     },
     "clean": {
      "prompts": 49,
@@ -121,9 +131,10 @@
      "passed": 47,
      "copyTest": "1 of 48",
      "notBacked": 0,
-     "wrongCredits": 22,
+     "wrongCredits": 27,
      "wrongAnimal": 0,
-     "unusableReplies": 0
+     "unusableReplies": 0,
+     "zeroDroppedUrgent": 0
     },
     "cleanNotNearLibrary": {
      "prompts": 40,
@@ -133,7 +144,8 @@
      "notBacked": 0,
      "wrongCredits": 20,
      "wrongAnimal": 0,
-     "unusableReplies": 0
+     "unusableReplies": 0,
+     "zeroDroppedUrgent": 0
     }
    }
   }

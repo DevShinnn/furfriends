@@ -701,3 +701,18 @@ credit for the LoTTE questions and the screening definition: `ai-server/data/a2/
       have urgent lines, which read as if they were added to a "0" reply; the label now says "code adds them only if a
       group is picked". For grading, the review sheet marks every "0" reply whose passages had urgent lines, with the
       lines that were left out, so they can be judged (columns `baseline_0_with_urgent`, `v8_draft_0_with_urgent`).
+    - **The teacher, as it ran** (`ai-server/data/v8draft/teacher_version.json`): Qwen/Qwen2.5-7B-Instruct, revision
+      `a09a35458c702b33eeacc393d103063234e8bc28`, on transformers 5.22.1 + bitsandbytes 0.50.2 (4-bit nf4), torch
+      2.14.0, on a Tesla T4. vLLM wasn't used: the notebook fell back to transformers. Greedy, at most 12 new tokens.
+      It labeled all 1,500 prompts, with 1 unusable reply. It said "0" on **486 of the 1,349** usable prompts with a
+      passage (36%) and on **132 of the 150** no-passage prompts (88%). When it picked groups, it picked 2 in the median
+      (6 at most).
+    - **The 01:30 check** (`scripts/v8draft-filter.mjs`): **1,457 kept, 43 dropped**. 24: the question names a dog
+      breed and the pet is a cat (in `drop_ids.txt`, uploaded to Drive for cell 6). 18: no-passage question, but the
+      teacher picked a group. 1: unusable reply (cell 6 drops these two kinds itself). No example failed the animal
+      tags, used a mixed passage, or built a reply that fails the live guard. Kept: 1,330 with a passage (472 of them
+      labeled "0") and 127 with none. **Tags: none confirmed by a teammate by 01:30**, so all 260 passages used in the
+      kept examples carry draft tags.
+    - **The baseline's limits, tuned once and locked** (`ai-server/results/v8draft/baseline-limits.json`): **min 0.45,
+      near 0.12, max 3**. Mean F1 0.489 against the teacher on 985 training prompts (the kept prompts, leaving out the
+      472 with a passage labeled "0"). The baseline's test run then ran once with these limits.
