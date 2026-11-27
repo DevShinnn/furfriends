@@ -959,3 +959,4 @@ credit for the LoTTE questions and the screening definition: `ai-server/data/a2/
         small amounts of water, bland food if the vet agrees) and [5]-[6] (don't give human anti-diarrhea or stomach
         medicines; some are toxic) answer the first part; no group says how long to wait, so the second part isn't
         answered; [7]-[8] are about cats, and the pet is a dog. Examples 1 and 3 were approved by the user.
+      - **Example 2 approved** by the user as 4,5,6. All three few-shot examples are now approved.
