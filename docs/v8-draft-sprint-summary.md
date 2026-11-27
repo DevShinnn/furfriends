@@ -80,6 +80,8 @@ numbers are in `ai-server/results/v8draft/eval.json`.
 - **One grader, AI-assisted,** not two teammates. **No vet review.**
 - **30 graded questions** only: small numbers.
 - **The teacher's labels** weren't checked by a person, and it looks too strict.
+- **54 of the 1,457 training labels may be cut short** by the teacher's 12-token limit (8 end in a comma; in 11 the
+  last number is probably a cut-off longer one). See the plan, Decisions 20.
 - **"Not backed by a passage" undercounts:** the app's evidence check let through v6 answers with words that are in
   no passage ("Goose now:", "Goosebumps:").
 - The results were measured **before the urgent-line rule was reverted**.

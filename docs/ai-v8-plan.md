@@ -922,3 +922,15 @@ credit for the LoTTE questions and the screening definition: `ai-server/data/a2/
       a2-10209 ("What is your name?"), which the first teacher had wrongly given [1]. Picked different groups on 5
       (a2-10081, a2-12853, a2-13436, a2-03545, a2-06513). a2-10081 confirms the first run's 12-token cut: '5,10,11,12,1'
       then, '5,10,11,12,15' with 24 tokens. No unusable replies.
+    - **Known issue in v8-draft's training labels: the teacher's 12-token limit** (counted after the a2-10081 case;
+      nothing changed or retrained; `ai-server/results/v8draft/labels-12-token-cut.json` lists the ids). The Qwen2.5
+      tokenizer writes each digit and comma as its own token. Of the 1,500 labels in `labels.jsonl`, **54 used all 12
+      tokens**, so they may have been cut off (a reply that ends exactly at 12 can't be told apart from a cut one).
+      All 54 are prompts with a passage, and **all 54 were kept for training**. Of them:
+      - **8 end in a comma**: cut, with at least one more group number lost.
+      - **46 end in a digit**. In **11** of these the last number is the start of a bigger group number that exists
+        for that prompt (e.g. a2-10081 '5,10,11,12,1' with 15 groups, where the first run gave '15'; a2-00167
+        '1,14,15,16,1' with 19). Those 11 labels probably name the wrong group (the cut "1" is read as group 1) as well
+        as missing groups. In the other 35, the last number can't be longer, but more numbers may still have been lost.
+      In all, 54 of the 1,457 training examples (3.7%) may be cut short. A retrain's labels need more than 12 tokens
+      (cell 4b used 24).
