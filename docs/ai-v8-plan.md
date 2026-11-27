@@ -728,3 +728,21 @@ credit for the LoTTE questions and the screening definition: `ai-server/data/a2/
       prompts where v6's shown answer is known; for the other 2, the app showed its search answer, which wasn't saved.
       Limit: graders may still tell v6 apart by its style (it writes its own sentences; the other two quote the
       library).
+    - **v8-draft's training run** (cell 6, Colab T4): 1,457 examples, all 92 steps in about 10 minutes. Loss went
+      from 1.00 at step 10 to 0.34 at step 90. Batch 1 × 16 (effective 16, the same as v6's 4 × 4); otherwise v6's
+      settings, as above (`v8_draft_info.json` in the adapter; transformers 4.57.0, peft 0.17.1, trl 0.23.1, torch
+      2.14.0). The adapter (12 MB) is in Google Drive and in `ai-server/adapters/v8-draft/` on this computer, not in
+      git. v8-draft's test run used this computer's CPU, greedy, at most 12 new tokens, with the prompts exactly as
+      in training.
+    - **The review sheet was reshuffled** when v8-draft's answers went in, with a new seed (`blind-2`), and
+      `review-key.csv` was rewritten (user's note). The first version showed "(not run yet)" in v8-draft's column on
+      every row, which gave its letter away to anyone who saw it.
+    - **Notes from reading the sheet** (user's notes; no code changed and the locked baseline not rerun tonight):
+      - *A5:* the reply builder can show an urgent list header without its items: "Go to the vet now if he:" with
+        nothing under it (row bd80159c-a1). The header is urgent by its words, but rule 10 only brings a list item's
+        header, not a header's items. Fix in A5.
+      - *A3:* library sentences have a fixed he or she, so an answer built from them can use the wrong pronoun for
+        the pet. A rewrite item for A3.
+      - *Limit:* the app's evidence check let through answers with words that are in no passage ("Goose now:",
+        "Goosebumps:"), so "not backed by a passage" undercounts. It's reported as a limit of that count. The
+        baseline's and v8-draft's replies also pass the live guard, which allows only whole library sentences.

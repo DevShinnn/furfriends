@@ -184,7 +184,8 @@ const rows = [...petIds.map((id) => ["pet test", id]), ...newIds.map((id) => ["n
     baseline: { text: base[kind].get(id)?.reply || NONE, left: leftOut(base[kind].get(id), id) },
     "v8-draft": { text: v8Ran ? v8[kind].get(id)?.reply || NONE : "(not run yet)", left: v8Ran ? leftOut(v8[kind].get(id), id) : "" },
   };
-  const order = ORDERS[hash(id + "blind") % 6];
+  // Seed "blind-2": the first sheet showed "(not run yet)" in v8-draft's column, which gave its letter away (user's note).
+  const order = ORDERS[hash(id + "blind-2") % 6];
   return { set, id, order, by };
 });
 const COLS = ["set", "id", "pet", "question", "answer_A", "answer_B", "answer_C", "A_urgent_left_out", "B_urgent_left_out", "C_urgent_left_out",
