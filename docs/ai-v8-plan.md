@@ -951,3 +951,11 @@ credit for the LoTTE questions and the screening definition: `ai-server/data/a2/
         1,500 prompts; the cell ran end to end on this CPU with the small Qwen2.5-0.5B in place of the teacher (its
         A and B picks are meaningless and were deleted; its OLD and V2 counts match: 15 and 16 "0"s of 29).
         No labels changed, no retraining.
+      - **Example 2 replaced** (user's decision): a2-12157 ("How do I stop barking" with separation-anxiety groups)
+        taught advice for a situation the owner didn't describe, which the grading marks as misleading. Now
+        **a2-03024**, a two-part training question (not among the 40, not dropped, not a test question): "My dog has
+        diarrhea. What should I do in response to make it better? How long should it persist before I take her to the
+        vet?" with the vomiting-and-diarrhea guide's 9 groups. **Answer 4,5,6:** [4] "What to do now" (call the vet,
+        small amounts of water, bland food if the vet agrees) and [5]-[6] (don't give human anti-diarrhea or stomach
+        medicines; some are toxic) answer the first part; no group says how long to wait, so the second part isn't
+        answered; [7]-[8] are about cats, and the pet is a dog. Examples 1 and 3 were approved by the user.
