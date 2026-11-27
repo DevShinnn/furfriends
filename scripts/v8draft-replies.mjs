@@ -14,7 +14,8 @@
 
    The baseline picks groups without a trained model (v8 plan, A5: "the app's search scores each passage sentence and
    keeps the top few plus urgent lines"): the app's own sentence model (MiniLM) scores each numbered group against the
-   question; it keeps the best group if it scores at least MIN, plus up to 2 more within NEAR of it. */
+   question; it keeps the best group if it scores at least `min`, plus more within `near` of it, up to `max` groups
+   (limits: tuned once, below). */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -76,8 +77,19 @@ async function groupScores(map) {
   }
   return out.sort((a, b) => b.score - a.score);
 }
-export const LIMITS = { min: 0.45, near: 0.08, max: 3 };
-const pick = (scores, l = LIMITS) => (scores[0]?.score >= l.min ? scores.filter((s, i) => i < l.max && s.score >= scores[0].score - l.near).map((s) => s.n) : []);
+/* The baseline's limits are tuned ONCE, on the training prompts only, against the teacher's picks, then locked
+   (user's decision 2026-11-28). Fixed before any label existed:
+     grid       min 0.30-0.65 (steps of 0.05) x near 0, 0.03, 0.05, 0.08, 0.12 x max 1, 2, 3 (120 settings)
+     examples   the labeled training prompts kept for training: usable numbers; a no-passage prompt only if the
+                teacher said 0; not in drop_ids.txt (the 01:20 check)
+     score      the mean, over those prompts, of the F1 between the baseline's groups and the teacher's (1 when both
+                pick nothing, 0 when only one does)
+     ties       the higher min, then the lower max, then the lower near (fewer sentences)
+   `tune` refuses to run again once baseline-limits.json exists, and `baseline` refuses to run without it. */
+export const GRID = { min: [0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65], near: [0, 0.03, 0.05, 0.08, 0.12], max: [1, 2, 3] };
+const LOCK = join(RESULTS, "baseline-limits.json");
+const pick = (scores, l) => (scores[0]?.score >= l.min ? scores.filter((s, i) => i < l.max && s.score >= scores[0].score - l.near).map((s) => s.n) : []);
+const f1 = (got, want) => (!got.length && !want.length ? 1 : !got.length || !want.length ? 0 : (2 * got.filter((n) => want.includes(n)).length) / (got.length + want.length));
 
 /* ---------------------------------------------------------------- run */
 const [mode, file] = process.argv.slice(2);
@@ -86,29 +98,33 @@ if (["baseline", "v8draft", "tune"].includes(mode)) {
   const tests = jsonl(join(D, "test_prompts.jsonl"));
   if (mode === "baseline" || mode === "tune") embed = await pipeline("feature-extraction", EMBED_MODEL, { dtype: "q8" });
   if (mode === "tune") {
-    // Agreement with the teacher on the training prompts: exact match of the picked set, and "0" agreement.
-    const labels = jsonl(file).filter((l) => l.numbers);
+    if (existsSync(LOCK)) throw new Error(`Locked: the limits were tuned once already (${LOCK}). They are not tuned again.`);
+    const drop = new Set(existsSync(join(D, "drop_ids.txt")) ? readFileSync(join(D, "drop_ids.txt"), "utf8").split(/\s+/).filter(Boolean) : []);
+    const kept = jsonl(file).map((l) => ({ ...l, map: maps.get(l.id) })).filter((l) => l.map && (l.map.kind === "answer" || l.map.kind === "nearMiss") && !drop.has(l.id))
+      .map((l) => ({ ...l, want: parseNumbers(l.reply, l.map.groups.length) }))
+      .filter((l) => l.want !== null && (l.map.kind === "answer" || !l.want.length));
     const scored = [];
-    for (const l of labels.slice(0, 600)) scored.push({ want: l.numbers.filter((n) => n), scores: await groupScores(maps.get(l.id)) });
+    for (const l of kept) scored.push({ want: l.want, scores: await groupScores(l.map) });
     let best;
-    for (const min of [0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6]) for (const near of [0, 0.03, 0.05, 0.08, 0.12]) for (const max of [1, 2, 3]) {
-      const l = { min, near, max };
-      let exact = 0, overlap = 0;
-      for (const s of scored) {
-        const got = pick(s.scores, l);
-        if (got.join() === s.want.join()) exact++;
-        if ((!got.length && !s.want.length) || got.some((n) => s.want.includes(n))) overlap++;
-      }
-      if (!best || exact + overlap > best.exact + best.overlap) best = { ...l, exact, overlap, of: scored.length };
+    for (const min of GRID.min) for (const max of GRID.max) for (const near of GRID.near) {
+      const score = scored.reduce((t, s) => t + f1(pick(s.scores, { min, near, max }), s.want), 0) / scored.length;
+      const better = !best || score > best.score + 1e-12
+        || (Math.abs(score - best.score) <= 1e-12 && (min > best.min || (min === best.min && (max < best.max || (max === best.max && near < best.near)))));
+      if (better) best = { min, near, max, score };
     }
-    console.log("best limits on the training prompts:", best);
+    const lock = { made: new Date().toISOString(), limits: { min: best.min, near: best.near, max: best.max }, meanF1OnTraining: Math.round(best.score * 1000) / 1000,
+      examples: scored.length, labels: file, grid: GRID, rule: "mean F1 against the teacher's groups on the kept training prompts; ties: higher min, lower max, lower near" };
+    writeFileSync(LOCK, JSON.stringify(lock, null, 1));
+    console.log("Locked:", lock);
   } else {
+    if (mode === "baseline" && !existsSync(LOCK)) throw new Error("Tune first (once, on the training prompts): the baseline's test run uses only the locked limits.");
+    var LIMITS_LOCKED = mode === "baseline" ? JSON.parse(readFileSync(LOCK, "utf8")).limits : null;
     const out = [];
     const numbersFrom = mode === "v8draft" ? new Map(jsonl(file).map((r) => [r.id, r.reply])) : null;
     for (const t of tests) {
       const map = maps.get(t.id);
       let raw, numbers;
-      if (mode === "baseline") { const s = await groupScores(map); numbers = pick(s); raw = numbers.join(",") || "0"; }
+      if (mode === "baseline") { const s = await groupScores(map); numbers = pick(s, LIMITS_LOCKED); raw = numbers.join(",") || "0"; }
       else { raw = numbersFrom.get(t.id) ?? ""; numbers = parseNumbers(raw, map.groups.length); }
       const r = replyFor(map, numbers || []);
       out.push({ id: t.id, kind: t.kind, raw, numbers, usable: numbers !== null, sent: map.passages, ...r });

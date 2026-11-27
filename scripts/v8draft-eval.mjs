@@ -19,7 +19,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { decodeIndex, speciesOf } from "../src/lib/knowledge.js";
+import { decodeIndex, speciesOf, withEnglish } from "../src/lib/knowledge.js";
 import { checkAnswer } from "../src/lib/evidence.js";
 import { sourcesFor } from "../src/lib/prompt.js";
 import { COPY_LIMIT, passageBody, passageShare } from "./copy-share.mjs";
@@ -46,7 +46,7 @@ const pets = JSON.parse(read("ai-server/data/training_pets.json")).pets;
 const caseOf = (id, kind) => (kind === "petTest" ? cases.get(id.slice(id.indexOf("-") + 1)) : cases.get(id));
 const animalOf = (id, kind) => {
   if (kind === "petTest") return (pets.find((p) => p.id === petPrompts.get(id)?.pet)?.species || "").toLowerCase();
-  return speciesOf(caseOf(id, kind)?.turns.join(" ") || "") || "";
+  return speciesOf(withEnglish(caseOf(id, kind)?.turns.join(" ") || "")) || "";   // "pusa ko" is a cat
 };
 const OTHER = { dog: /\byour (cat|kitten)s?\b/i, cat: /\byour (dog|pupp(y|ies))\b/i };
 const wrongAnimal = (animal, credited, text) => !!animal && (credited.some((id) => ["dog", "cat"].includes(tagOf(id)) && tagOf(id) !== animal) || OTHER[animal].test(text || ""));

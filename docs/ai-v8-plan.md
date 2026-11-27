@@ -647,3 +647,28 @@ credit for the LoTTE questions and the screening definition: `ai-server/data/a2/
     - **Skipped tonight** (still in the plan, not done): conversations (multi-turn), the model choosing chat lines,
       the 30 hand-written profiles test, the Taglish test, the blind 40, the practice questions written by the 7B
       model (B2), and the B5 check by two teammates.
+    - **The baseline's limits are tuned once, on the training prompts only, then locked** (user's decision). This was
+      fixed before any teacher label existed. Grid: min 0.30–0.65 in steps of 0.05, × near 0, 0.03, 0.05, 0.08, 0.12,
+      × max 1, 2, 3 (120 settings). Examples: the labeled training prompts kept for training. Score: the mean F1
+      between the baseline's groups and the teacher's (1 when both pick nothing). Ties: the higher min, then the lower
+      max, then the lower near. `tune` writes `ai-server/results/v8draft/baseline-limits.json` and refuses to run
+      again; the baseline's test run refuses to start without it, and the tests are run once with the locked limits.
+      Before tuning, one test run had used untuned limits (min 0.45, near 0.08, max 3, set before any result). It's
+      kept as `answers-baseline-untuned.jsonl` and isn't the baseline's result.
+    - **Found in that first test run, and fixed before the locked run:** with no pet selected (the benchmark and the
+      new 100), the test prompts applied no animal filter, even when the question names the animal. Now the animal
+      the question names sets the filter, Tagalog included; the search itself still runs as the app runs it. This
+      changed 2 of the 280 test prompts: r18 ("My senior dog is drinking a lot more water than usual") lost its only
+      passage, qf8b878 (tagged `cat`), and t07 ("Nalalagas ang balahibo ng pusa ko") lost the dogs' hair-loss passage.
+      The 1,500 training prompts always had a pet and are unchanged. The evaluation's wrong-animal check now reads
+      Tagalog too ("pusa ko" is a cat); before, it missed t07.
+    - **The two wrong-animal cases' tags are right under the sheet's rules,** so they weren't moved up the team's list.
+      qf8b878 ("How much water should my pet drink...") is from Cornell's Feline Health Center and has two facts only
+      for cats, so it's `cat` (marked unsure). q17e7fd is the Merck dogs' hair-loss page, so it's `dog`. Trade-off for
+      the team: with qf8b878 as `cat`, the library has nothing for a dog that drinks more than usual.
+    - **The untuned baseline's 17 wrong credits on the benchmark:** **0** where the credit names a passage the sentence
+      didn't come from (credits are built from where each sentence came from; checked for every sentence); **17**
+      where the sentence comes from a passage other than the expected one, credited correctly. Of the 17, 14 came from
+      groups the baseline picked and 3 from urgent lines code added. In 13 the expected passage was also used (a
+      second passage on top); in 4 it wasn't, and in 2 of those (r08, t06) the expected passage is one of the 5 mixed
+      passages left out tonight. Pet test: 0 and 25.

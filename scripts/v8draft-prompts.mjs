@@ -124,12 +124,15 @@ const embed = await pipeline("feature-extraction", EMBED_MODEL, { dtype: "q8" })
 const vec = async (t) => Array.from((await embed(t, EMBED_OPTIONS)).data);
 
 /* What the app sends for one owner message (and earlier turns), for a pet or none: evidence after the animal filter. */
-async function sendFor(turns, pet, { species = (pet?.species || "").toLowerCase() } = {}) {
+/* The search runs as the app runs it (species = the selected pet's); the animal filter uses the pet's animal, or with
+   no pet selected, the animal the question names ("pusa ko" too), as found after the first test run (2026-11-28). */
+async function sendFor(turns, pet, { species = (pet?.species || "").toLowerCase(), filter = species || speciesOf(withEnglish(turns.join(" "))) || "" } = {}) {
   const messages = turns.map((t) => ({ role: "user", content: pet ? petAsSpecies(t, pet) : t }));
   const q = queryText(messages), last = messages.at(-1).content;
-  const results = search(index, await vec(q), q, { species, limit: 12 }).filter((e) => allowed(e, species)).slice(0, 3);
-  return { q, results, evidence: planAnswer(index, results, q, last).evidence.filter((e) => allowed(e, species)) };
+  const results = search(index, await vec(q), q, { species, limit: 12 }).filter((e) => allowed(e, filter)).slice(0, 3);
+  return { q, results, evidence: planAnswer(index, results, q, last).evidence.filter((e) => allowed(e, filter)) };
 }
+const TESTS_ONLY = process.argv.includes("--tests-only");
 
 mkdirSync(OUT, { recursive: true });
 const testIds = new Set(jsonl("ai-server/data/a2/test_real_100.jsonl").map((r) => r.id));
@@ -137,7 +140,7 @@ const pool = jsonl("ai-server/data/a2/questions.jsonl").filter((r) => !r.dropped
   .sort((a, b) => hash("v8draft" + a.id) - hash("v8draft" + b.id)).slice(0, POOL);
 const train = [], near = [];
 let done = 0;
-for (const r of pool) {
+for (const r of TESTS_ONLY ? [] : pool) {
   if (train.length >= N_ANSWER && near.length >= N_NEAR) break;
   const pet = petFor(r.text, r.id);
   const s = await sendFor([r.text], pet);
@@ -153,7 +156,9 @@ const add = (out, id, kind, question, earlier, pet, entries, extra = {}) => {
   maps.push({ id, kind, question, pet: pet?.id || null, passages: entries.map((e) => e.of || e.id), groups: g.groups, urgent: g.urgent });
 };
 for (const t of [...train, ...near]) add(rows, t.r.id, t.kind, t.r.text, [], t.pet, t.entries, { source: t.r.source });
-writeFileSync(join(OUT, "train_prompts.jsonl"), rows.map((r) => JSON.stringify(r)).join("\n") + "\n");
+// --tests-only: the training prompts (already labeled on Colab) stay exactly as they are.
+if (TESTS_ONLY) maps.push(...readFileSync(join(OUT, "groups.jsonl"), "utf8").split("\n").filter((l) => l.trim()).map((l) => JSON.parse(l)).filter((m) => m.kind === "answer" || m.kind === "nearMiss"));
+else writeFileSync(join(OUT, "train_prompts.jsonl"), rows.map((r) => JSON.stringify(r)).join("\n") + "\n");
 
 // Tests: the benchmark (112; 99 scored), the pet test (the 68 prompts v6 answered), the new 100 real questions.
 const tests = [];
