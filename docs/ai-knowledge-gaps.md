@@ -45,6 +45,16 @@ answered by them, and owners ask them often:
 | Taking a pet abroad | o20: "Can I take my cat with me when I move to Japan?" | Bureau of Animal Industry (export permit) and the destination country's official animal-import page. Point owners to those pages rather than listing rules that change. |
 | Local rules on how many dogs | o28: barangay limits | These are city or barangay ordinances, so the answer can only say to ask the barangay or city vet's office. |
 
+## For A3 (v8 plan): gaps the animal filter opens
+
+The v8 app sends only passages tagged for the pet's animal, or for all pets. Where the only passage on a topic is
+for the other animal, owners of this animal get no answer. Write a passage for them in A3; don't retag the other
+animal's passage `all`, because that would send its facts to the wrong animal.
+
+| Topic | Example | Why there's a gap | Where to look |
+|---|---|---|---|
+| Dog drinking more water than usual | r18 "My senior dog is drinking a lot more water than usual" | The only passage on it, qf8b878 ("How much water should my pet drink, and how do I spot dehydration?"), is from Cornell's Feline Health Center and has facts only for cats, so it stays tagged `cat` (user's decision, 2026-11-28) | Merck Veterinary Manual (dog owners): increased thirst and urination |
+
 ## Checked answers that only partly answer a question
 Found on 2026-11-20 while writing v7's training answers (`ai-server/written_answers.py`). These questions are in the
 library as "other ways owners ask" a checked answer, but that answer doesn't fully cover them, so the AI can only
