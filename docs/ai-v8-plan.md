@@ -863,3 +863,14 @@ credit for the LoTTE questions and the screening definition: `ai-server/data/a2/
     - **q4e6b63 shown before and after** for the user's check (`passage_changes.csv`, still "needs check"): the
       urgent sentence is the last of "before" and the first of "after"; with it taken out, the two texts are
       identical, character for character (790 characters and 148 words each). `tests/passage-changes.test.js` passes.
+    - **The dangling urgent header is fixed** (the A5 note in 19; user's decision): a list header ending in ":" is
+      never shown without at least one of its items. `passageUnits` lists each such header's `items`; the reply
+      builder (`withContext`) brings all of them when none was picked (rather than leaving the header out, so an
+      urgent header keeps its signs, rule 3), and the live guard fails a reply that shows such a header with none of
+      its items after it (`danglingHeaders`). The library has 150 ":" headers; cutting a passage for the model never
+      strands one. One ":" line ends its passage with nothing after it (gov-52, "...here are suggestions to keep your
+      pet safe:"): the builder leaves it out and the guard fails it alone. **For A3:** gov-52 is missing its list.
+      Tests in `tests/companion.test.js` (q0e1e08 "Go to the vet now if he:", the row bd80159c-a1 case; gov-52; the
+      round trip over every passage). All 289 unit tests pass. **Not rerun:** the baseline and v8-draft tests. Their
+      saved answers still have the bug (1 baseline and 4 v8-draft answers in the graded sheet); the scripts would
+      give the fixed replies on their next run.

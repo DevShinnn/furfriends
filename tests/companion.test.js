@@ -292,6 +292,41 @@ describe("v8 groundwork, not in the app yet: list items and sentences that need 
     expect(alone).toMatchObject({ ok: false, unknown: [] });
     expect(alone.missingContext[0].needs).toEqual(["benefits include"]);
   });
+
+  it("[FR10.4] v8 groundwork, not in the app yet: an urgent list header never shows without its items: the builder brings them, and the guard fails a header alone", () => {
+    // The A5 bug (Decisions 19, row bd80159c-a1): "Go to the vet now if he:" was shown with nothing under it.
+    const limp = passage("q0e1e08");
+    const sources = [fullSource(limp)];
+    const lu = passageUnits(limp.a);
+    const header = lu.find((u) => u.text === "Go to the vet now if he:");
+    expect(isUrgent(header.text)).toBe(true);
+    expect(header.items.map((i) => lu[i].text)).toEqual(["Won't put any weight on the leg, or the leg looks bent or swollen", "Can't stand or walk without help",
+      "Was hit by a vehicle or attacked by another animal", "Is in severe pain, or the limp came on suddenly and badly"]);
+    // Picked alone (as code adds an urgent header): all of its items come with it.
+    const lines = passageLines(lu, [header.i]);
+    expect(lines).toEqual(["Go to the vet now if he:", "- Won't put any weight on the leg, or the leg looks bent or swollen", "- Can't stand or walk without help",
+      "- Was hit by a vehicle or attacked by another animal", "- Is in severe pain, or the limp came on suddenly and badly"]);
+    expect(guardReply(lines.join("\n"), { sources }).ok).toBe(true);
+    // With one of its items picked, only that item is shown (the header comes with it, as before).
+    expect(passageLines(lu, [header.items[1]])).toEqual(["Go to the vet now if he:", "- Can't stand or walk without help"]);
+    expect(passageLines(lu, [header.i, header.items[1]])).toEqual(["Go to the vet now if he:", "- Can't stand or walk without help"]);
+    // A header that isn't a list header (no ":") brings nothing: "Limping usually means pain..." stays one line.
+    expect(lu[0].items).toEqual([]);
+    // The guard: the header with nothing under it fails, even with other sentences of the passage around it.
+    const bad = guardReply(["Go to the vet now if he:", "See your vet within 24 hours if the limp lasts more than a day or is getting worse."].join("\n"), { sources });
+    expect(bad).toMatchObject({ ok: false, unknown: [], missingContext: [], danglingHeaders: ["Go to the vet now if he:"] });
+    // An item placed before its header doesn't count as under it (and fails on its own context too).
+    expect(guardReply(["- Can't stand or walk without help", "Go to the vet now if he:"].join("\n"), { sources }).danglingHeaders).toEqual(["Go to the vet now if he:"]);
+    expect(guardReply(["First aid at home:", "- Keep him calm and limit his activity."].join("\n"), { sources }).ok).toBe(true);
+    // A ":" line that ends its passage has no items (gov-52): the builder leaves it out and the guard fails it alone.
+    const plane = passage("gov-52");
+    const pu = passageUnits(plane.a);
+    const last = pu.at(-1);
+    expect(last.text).toBe("If you must bring your pet on a flight, here are suggestions to keep your pet safe:");
+    expect(passageLines(pu, [last.i])).toEqual([]);
+    expect(passageLines(pu, pu.map((u) => u.i))).toEqual(["Traveling with pets by plane takes careful preparation and planning and could also be costly."]);
+    expect(guardReply(last.text, { sources: [fullSource(plane)] }).danglingHeaders).toEqual([last.text]);
+  });
 });
 
 describe("v8 groundwork, not in the app yet: what is sent", () => {
@@ -349,11 +384,14 @@ describe("v8 groundwork, not in the app yet: the live guard", () => {
   it("[FR10.3] v8 groundwork, not in the app yet: round trip: every sentence of every passage passes with its context and fails without it, every whole passage passes, and so do the chat and profile lines", () => {
     const failures = [];
     let sentences = 0, needContext = 0, listItems = 0, thisThat = 0;
+    const leftOut = new Set();
     for (const e of passages) {
       for (const [what, sent] of [["baseline", fullSource(e)], ["model", modelSource(e)]]) {   // what the baseline and the model get
         const units = passageUnits(passageBody(sent.text));
         for (const u of units) {
-          if (!guardReply(passageLines(units, [u.i]).join("\n"), { sources: [sent] }).ok) failures.push(`${e.id} (${what}): with context: ${u.text}`);
+          const lines = passageLines(units, [u.i]);
+          if (!lines.length) { leftOut.add(`${e.id}: ${u.text}`); continue; }   // a ":" line ending its passage (A5 fix)
+          if (!guardReply(lines.join("\n"), { sources: [sent] }).ok) failures.push(`${e.id} (${what}): with context: ${u.text}`);
           if (u.needs.length && guardReply(u.text, { sources: [sent] }).ok) failures.push(`${e.id} (${what}): passed without context: ${u.text}`);
         }
         if (units.length && !guardReply(passageLines(units, units.map((u) => u.i)).join("\n"), { sources: [sent] }).ok) failures.push(`${e.id} (${what}): whole passage`);
@@ -371,6 +409,7 @@ describe("v8 groundwork, not in the app yet: the live guard", () => {
       if (!guardReply(line, { profileLines: profileLines(pet, { today: TODAY }) }).ok) failures.push(`profile line: ${line}`);
     }
     expect(failures).toEqual([]);
+    expect([...leftOut]).toEqual(["gov-52: If you must bring your pet on a flight, here are suggestions to keep your pet safe:"]);
     expect({ sentences, listItems, thisThat }).toEqual({ sentences: 3099, listItems: 857, thisThat: 80 });
     expect(needContext).toBeGreaterThan(900);
   });

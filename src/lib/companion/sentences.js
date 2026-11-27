@@ -42,8 +42,12 @@ export function sentencesOf(text) {
      - a sentence starting with "This", "These" or "That" needs the sentence before it (none if it opens the passage:
        then it refers to the owner's question, e.g. "This is an emergency.").
    Needs are followed through (a "This ..." after a list item also needs that item's header).
-     → [{ i, text, marker, line, block, list, header, needs: [indices, in passage order] }] */
+   And the other way (A5 fix, 2026-11-28, Decisions 20): a list header ending in ":" ("Go to the vet now if he:") is
+   never shown without at least one of its items. `items` lists them (empty for any other unit); reply.js withContext
+   brings them when none was picked, and the guard rejects a reply that shows such a header with none of them.
+     → [{ i, text, marker, line, block, list, header, needs: [indices, in passage order], items: [indices] }] */
 const NEEDS_BEFORE = /^(This|These|That)\b/;
+export const isListHeader = (text) => /:\s*$/.test(text || "");
 
 export function passageUnits(text) {
   const units = [];
@@ -56,7 +60,7 @@ export function passageUnits(text) {
     const mine = [];
     for (const s of splitLine(raw.replace(MARKER, "").trim()).map((x) => x.trim()).filter(Boolean)) {
       const i = units.length;
-      units.push({ i, text: s, marker: mine.length ? "" : marker.trim(), line, block, list, header, needs: [] });
+      units.push({ i, text: s, marker: mine.length ? "" : marker.trim(), line, block, list, header, needs: [], items: [] });
       mine.push(i);
     }
     if (!list) lastPlainLine = mine;
@@ -68,6 +72,7 @@ export function passageUnits(text) {
     direct.forEach(walk);
     u.needs = [...seen].sort((a, b) => a - b);
   }
+  for (const u of units) if (u.header !== null && isListHeader(units[u.header].text)) units[u.header].items.push(u.i);
   return units;
 }
 

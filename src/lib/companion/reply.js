@@ -10,15 +10,21 @@
      withContext(units, picked)          → the picked unit indices plus everything they need, in passage order
      passageLines(units, picked)         → the lines for those units
      buildReply({ chat, profile, passages: [{ text, picks }], next }) → the reply text */
-import { passageUnits } from "./sentences";
+import { isListHeader, passageUnits } from "./sentences";
 
 export function withContext(units, picked) {
   const all = new Set();
-  for (const i of picked) {
-    if (!units[i]) continue;
-    all.add(i);
-    units[i].needs.forEach((j) => all.add(j));
+  const take = (i) => { if (!units[i] || all.has(i)) return; all.add(i); units[i].needs.forEach((j) => all.add(j)); };
+  picked.forEach(take);
+  // A list header ending in ":" never stands alone (A5 fix, 2026-11-28, Decisions 20): when none of its items was
+  // picked, all of them come with it. Bringing them, not leaving the header out, keeps an urgent header's signs (rule 3).
+  for (const i of [...all]) {
+    const items = units[i].items || [];
+    if (items.length && !items.some((j) => all.has(j))) items.forEach(take);
   }
+  // A ":" line that ends the passage has no items to bring (gov-52 ends "...keep your pet safe:"): it's left out.
+  const last = units.length - 1;
+  if (all.has(last) && isListHeader(units[last].text) && !units[last].items.length) all.delete(last);
   return [...all].sort((a, b) => a - b);
 }
 
