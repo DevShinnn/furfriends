@@ -8,7 +8,10 @@ here). Only the **questions** of other datasets are used. Their answers are neve
 | `questions.jsonl` | Every gathered row: source, reference, text, language (`lang`), why it was dropped or what it is (question, follow-up, chat line), topic |
 | `test_screen.csv` | Screening of the new 100-question test (below). Claude's marks and the team's confirmations |
 | `test_real_100.jsonl` | The new test: 100 real owner questions, kept aside. Nothing close to them is used elsewhere |
-| `report.json` | The counts per source and filter, the topic mix, and samples of every filter |
+| `report.json` | The counts per source and filter, the topic mix (word rules, and corrected: `topicMixRealCorrected`), and samples of every filter |
+| `topic_check.csv` | 150 untagged real questions graded by hand: does it have a real topic, and which. Used for the corrected topic mix (B2 uses it) |
+| `count_path.json` | How the real-question count went from 7,934 to 7,910 (`python ai-server/a2_count_path.py`) |
+| `taglish_test.csv` | The Taglish test, written outside the team (below) |
 | `raw/` | The downloaded files. Not in git; `fetch` gets the same ones again |
 
 ## Sources

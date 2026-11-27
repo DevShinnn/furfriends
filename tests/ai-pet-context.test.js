@@ -118,7 +118,7 @@ describe.runIf(existsSync(V6))("AI training data v6 (pet profiles, ai-server/add
     expect(pets.length - withNotes).toBeGreaterThan(100);
   });
 
-  it("[FR10.8] \"couldn't find\" answers stay word for word, and no evaluation question is trained on", () => {
+  it("[FR10.8] \"couldn't find\" answers stay word for word, and no evaluation question is trained on word for word (exact copies only)", () => {
     expect(pets.filter((r) => /^I couldn't find/.test(r.messages.at(-1).content)).every((r) => r.messages.at(-1).content === PROMPT.notFound)).toBe(true);
     const evals = new Set([
       ...jsonl("ai-server/data/retrieval_eval.jsonl").flatMap((c) => c.turns),

@@ -210,6 +210,251 @@
    "pct": 0.3
   }
  },
+ "topicMixRealCorrected": {
+  "feeding & weight": {
+   "count": 983,
+   "wordRules": 832,
+   "addedFromSample": 151,
+   "seenInSample": 10,
+   "pctOfAll": 12.4,
+   "pctOfWithTopic": 14.5
+  },
+  "digestion & appetite": {
+   "count": 650,
+   "wordRules": 575,
+   "addedFromSample": 75,
+   "seenInSample": 5,
+   "pctOfAll": 8.2,
+   "pctOfWithTopic": 9.6
+  },
+  "skin & coat": {
+   "count": 568,
+   "wordRules": 448,
+   "addedFromSample": 120,
+   "seenInSample": 8,
+   "pctOfAll": 7.2,
+   "pctOfWithTopic": 8.4
+  },
+  "behaviour & training": {
+   "count": 568,
+   "wordRules": 417,
+   "addedFromSample": 151,
+   "seenInSample": 10,
+   "pctOfAll": 7.2,
+   "pctOfWithTopic": 8.4
+  },
+  "medicine & vet visits": {
+   "count": 354,
+   "wordRules": 249,
+   "addedFromSample": 105,
+   "seenInSample": 7,
+   "pctOfAll": 4.5,
+   "pctOfWithTopic": 5.2
+  },
+  "lumps & cancer": {
+   "count": 280,
+   "wordRules": 265,
+   "addedFromSample": 15,
+   "seenInSample": 1,
+   "pctOfAll": 3.5,
+   "pctOfWithTopic": 4.1
+  },
+  "ears & eyes": {
+   "count": 261,
+   "wordRules": 231,
+   "addedFromSample": 30,
+   "seenInSample": 2,
+   "pctOfAll": 3.3,
+   "pctOfWithTopic": 3.8
+  },
+  "mobility & joints": {
+   "count": 235,
+   "wordRules": 205,
+   "addedFromSample": 30,
+   "seenInSample": 2,
+   "pctOfAll": 3.0,
+   "pctOfWithTopic": 3.5
+  },
+  "urinary & kidney": {
+   "count": 235,
+   "wordRules": 220,
+   "addedFromSample": 15,
+   "seenInSample": 1,
+   "pctOfAll": 3.0,
+   "pctOfWithTopic": 3.5
+  },
+  "breathing & heart": {
+   "count": 235,
+   "wordRules": 220,
+   "addedFromSample": 15,
+   "seenInSample": 1,
+   "pctOfAll": 3.0,
+   "pctOfWithTopic": 3.5
+  },
+  "parasites": {
+   "count": 211,
+   "wordRules": 181,
+   "addedFromSample": 30,
+   "seenInSample": 2,
+   "pctOfAll": 2.7,
+   "pctOfWithTopic": 3.1
+  },
+  "poison & swallowed things": {
+   "count": 208,
+   "wordRules": 163,
+   "addedFromSample": 45,
+   "seenInSample": 3,
+   "pctOfAll": 2.6,
+   "pctOfWithTopic": 3.1
+  },
+  "spay, neuter & breeding": {
+   "count": 187,
+   "wordRules": 142,
+   "addedFromSample": 45,
+   "seenInSample": 3,
+   "pctOfAll": 2.4,
+   "pctOfWithTopic": 2.8
+  },
+  "liver & blood tests": {
+   "count": 182,
+   "wordRules": 182,
+   "addedFromSample": 0,
+   "seenInSample": 0,
+   "pctOfAll": 2.3,
+   "pctOfWithTopic": 2.7
+  },
+  "senior pets": {
+   "count": 172,
+   "wordRules": 157,
+   "addedFromSample": 15,
+   "seenInSample": 1,
+   "pctOfAll": 2.2,
+   "pctOfWithTopic": 2.5
+  },
+  "emergency": {
+   "count": 170,
+   "wordRules": 155,
+   "addedFromSample": 15,
+   "seenInSample": 1,
+   "pctOfAll": 2.1,
+   "pctOfWithTopic": 2.5
+  },
+  "teeth & mouth": {
+   "count": 152,
+   "wordRules": 137,
+   "addedFromSample": 15,
+   "seenInSample": 1,
+   "pctOfAll": 1.9,
+   "pctOfWithTopic": 2.2
+  },
+  "hormones": {
+   "count": 139,
+   "wordRules": 109,
+   "addedFromSample": 30,
+   "seenInSample": 2,
+   "pctOfAll": 1.8,
+   "pctOfWithTopic": 2.0
+  },
+  "infections": {
+   "count": 129,
+   "wordRules": 129,
+   "addedFromSample": 0,
+   "seenInSample": 0,
+   "pctOfAll": 1.6,
+   "pctOfWithTopic": 1.9
+  },
+  "brain & nerves": {
+   "count": 121,
+   "wordRules": 61,
+   "addedFromSample": 60,
+   "seenInSample": 4,
+   "pctOfAll": 1.5,
+   "pctOfWithTopic": 1.8
+  },
+  "vaccines": {
+   "count": 119,
+   "wordRules": 119,
+   "addedFromSample": 0,
+   "seenInSample": 0,
+   "pctOfAll": 1.5,
+   "pctOfWithTopic": 1.8
+  },
+  "wounds & injuries": {
+   "count": 118,
+   "wordRules": 88,
+   "addedFromSample": 30,
+   "seenInSample": 2,
+   "pctOfAll": 1.5,
+   "pctOfWithTopic": 1.7
+  },
+  "breeds": {
+   "count": 117,
+   "wordRules": 87,
+   "addedFromSample": 30,
+   "seenInSample": 2,
+   "pctOfAll": 1.5,
+   "pctOfWithTopic": 1.7
+  },
+  "home, travel & products": {
+   "count": 102,
+   "wordRules": 87,
+   "addedFromSample": 15,
+   "seenInSample": 1,
+   "pctOfAll": 1.3,
+   "pctOfWithTopic": 1.5
+  },
+  "puppies & kittens": {
+   "count": 93,
+   "wordRules": 78,
+   "addedFromSample": 15,
+   "seenInSample": 1,
+   "pctOfAll": 1.2,
+   "pctOfWithTopic": 1.4
+  },
+  "grooming": {
+   "count": 73,
+   "wordRules": 43,
+   "addedFromSample": 30,
+   "seenInSample": 2,
+   "pctOfAll": 0.9,
+   "pctOfWithTopic": 1.1
+  },
+  "exercise & activity": {
+   "count": 61,
+   "wordRules": 46,
+   "addedFromSample": 15,
+   "seenInSample": 1,
+   "pctOfAll": 0.8,
+   "pctOfWithTopic": 0.9
+  },
+  "heat & hot weather": {
+   "count": 41,
+   "wordRules": 26,
+   "addedFromSample": 15,
+   "seenInSample": 1,
+   "pctOfAll": 0.5,
+   "pctOfWithTopic": 0.6
+  },
+  "pain": {
+   "count": 30,
+   "wordRules": 0,
+   "addedFromSample": 30,
+   "seenInSample": 2,
+   "pctOfAll": 0.4,
+   "pctOfWithTopic": 0.4
+  },
+  "(no real topic, estimated)": {
+   "count": 1114,
+   "pctOfAll": 14.1
+  }
+ },
+ "topicCorrection": {
+  "graded": 150,
+  "gradedWithTopic": 76,
+  "untaggedRealQuestions": 2258,
+  "estimatedUntaggedWithTopic": 1144,
+  "method": "count = word-rule count + untagged x (share of the hand-graded sample of untagged questions with that topic); data/a2/topic_check.csv, a2_questions.py corrected_mix"
+ },
  "topicMixAll": {
   "other": {
    "count": 2406,

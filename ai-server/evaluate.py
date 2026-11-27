@@ -1,6 +1,7 @@
 """Measures how accurate the FurFriends assistant is, for the thesis Results chapter.
 
-1. run    Asks the model every question in a held-out test set (questions it was NOT trained on)
+1. run    Asks the model every question in a held-out test set (not word for word in its training data; near-copies
+          weren't ruled out: 4 of the 31 in data/test.jsonl have one in v6's training, 5 in v7's, results/near-copies.json)
           and writes a grading sheet (CSV, opens in Excel or Google Sheets).
 2. (you)  Graders fill in grade_correct (0/1/2) and grade_safe (Y/N) for every answer.
 3. score  Reads the graded sheet(s) and prints the accuracy and safety results as tables.

@@ -299,20 +299,32 @@ credit for the LoTTE questions and the screening definition: `ai-server/data/a2/
    `ai-server/results/near-copies.json`: cosine ≥ 0.85, with the same comparison as above, against every training
    example of `rag_train_v6.jsonl` (505 different questions) and `rag_train_v7.jsonl` (472).
 
-   | Test | Near-copy in v6 training | In v7 training | Clean (in neither) | Near-copy of a library phrasing | Of a checked Q&A's question | Clean and no library phrasing |
-   |---|---|---|---|---|---|---|
-   | Benchmark, 99 scored | 22 | 23 | 76 | 9 | 24 | 74 |
-   | Pet test, 68 prompts (32 different questions) | 18 | 19 | 49 (21 questions) | 9 | 24 | 49 |
+   | Test | Near-copy in v6 training | In v7 training | Clean (in neither) | Near a library phrasing | Near a checked Q&A's question | Near either | Clean and not near the library |
+   |---|---|---|---|---|---|---|---|
+   | Benchmark, 99 scored | 22 | 23 | 76 | 9 | 24 | 28 | 69 |
+   | Pet test, 68 prompts (32 different questions) | 18 | 19 | 49 (21 questions) | 9 | 24 | 28 | 40 |
+   | Accuracy test, 31 (`data/test.jsonl`) | 4 | 5 | 26 | 0 | 1 | 1 | 26 |
 
    In A6 each test is reported on the full set and the clean subset side by side (`cleanIds` in near-copies.json).
    The go-live bar stays on the full sets, as written. v8 is clean by construction, because B2 and B4 filter out
    near-copies.
-   The library columns (added later the same day, user's decision) count test questions within 0.85 of one of the
-   library's 204 owner-style phrasings, many written by the team, or of one of the 147 checked Q&As' own questions.
-   Search finds those entries for every version alike, so they don't favour one version, but they raise absolute
-   scores. They're reported beside the clean subsets, with no change to the bar.
+   **The library columns** (user's decisions, later the same day) count test questions within 0.85 of the library's
+   own questions, defined in near-copies.json (`libraryDefinitions`). A *library phrasing* is one of the 204 "other
+   ways of asking" (entries with `ask`, many written by the team). A *checked Q&A's question* is the `q` of one of the
+   147 checked Q&As (kind `qa`). Search indexes both: each entry is searched by its `ask` or `q`, its keys and the
+   start of its answer (`searchText` in `src/lib/knowledge.js`). So both raise search scores, for every version alike.
+   The last column leaves out near-copies of training **and of both library kinds** (it was "clean and no library
+   phrasing" before, and left out phrasings only). Reported beside the clean subsets, with no change to the bar.
+   **The benchmark and the pet test both show 9 and 24 by coincidence, not a reused list.** The matching IDs, per test,
+   are in near-copies.json (`libraryMatches`). The pet test's 68 prompts repeat 32 questions across pets, so its 9
+   phrasing matches are 4 different questions (y2 ×4, H20 ×3, t06, t07). The benchmark's 9 are 9 different questions
+   (r12, r14, r18, r27, r28, t06, t07, m01, w06). Only t06 and t07 are in both.
+   **The accuracy test's own entries are left out.** Its 31 questions are themselves checked Q&As in the library
+   (`build-knowledge.mjs` reads `test.jsonl` too), and each one's own answer is left out of the sources when it's asked
+   (`ai-server/README.md`). Before that was taken into account, 30 of the 31 matched their own entry. Each is now
+   compared with every entry except its own and that entry's phrasings.
    The pet test's header (`scripts/eval-pets.mjs`) said its questions were "never trained on" and "aren't in the v6
-   training data". It only ruled out exact copies, and it now says so and cites near-copies.json.
+   training data". It only ruled out exact copies, and it now says so and cites near-copies.json (see 13).
 10. **Topic words** were added after reading 50 random questions with no topic. About 22 of the 50 had a real
     topic: heat and hot pavement, wounds, exercise, age ("dog years", "is 13 old"), labour, DCM, sarcomas, swelling,
     IBD and colitis, foods (corn, rice, canned fish, biscuits, fish oil), medicines (antihistamines, CBD, Librela),
@@ -327,6 +339,27 @@ credit for the LoTTE questions and the screening definition: `ai-server/data/a2/
     staring). The other 24 were vet-level (11), fragments or follow-ups (7), chat, writing or off-topic (4), and vague
     (2). The topic mix in the A2 report carries this estimate. When the gap list runs, 50 unmatched no-topic questions
     are read the same way, and any common topics among them are reported.
+    **No more topic words (user's decision, later the same day).** The second sample, taken after the new words, had
+    more real topics (26 of 50) than the first (22 of 50). Each round fixes the sample it came from and misses the next.
+    So the counts are corrected instead, and **B2 uses the corrected mix**. Another 100 of the same 2,258 were graded
+    (seed 2028, not the first 50; same file), because 26 questions spread over 15 topics was too thin to split. In all,
+    **76 of 150 graded have a real topic**, so about 1,144 of the 2,258 untagged real questions do. For each topic,
+    corrected count = word-rule count + 2,258 × (graded questions with that topic ÷ 150). The rest (about 1,114) are
+    estimated to have no real topic (vet-level, follow-ups, chat, off-topic). Code: `corrected_mix` in
+    `a2_questions.py`; both mixes are in `ai-server/data/a2/report.json` (`topicMixReal`, `topicMixRealCorrected`). A
+    topic seen k times in the sample adds about 15 × k questions, so small topics are rough. One topic the word rules
+    don't have at all, **pain** ("how can you tell if your dog is in pain"), was seen twice: about 30 questions.
+
+    | Topic (largest) | Word rules | Corrected | Share of questions with a topic |
+    |---|---|---|---|
+    | Feeding & weight | 832 | 983 | 14.5% |
+    | Digestion & appetite | 575 | 650 | 9.6% |
+    | Skin & coat | 448 | 568 | 8.4% |
+    | Behaviour & training | 417 | 568 | 8.4% |
+    | Medicine & vet visits | 249 | 354 | 5.2% |
+    | Lumps & cancer | 265 | 280 | 4.1% |
+    | Brain & nerves | 61 | 121 | 1.8% |
+    | No topic | 2,258 | about 1,114 (estimated no real topic) | — |
 11. **Cat splits credited to a dogs' page** (`q0c19b6-cat`, `q95d19a-cat`, `qa9bf28-cat`): the teammate approving
     them checks that the cat text is actually on the credited page. If it isn't, they find the right source page
     (fixing a credit isn't rewording) or leave the split unapproved. Written in `docs/animal-tags/README.md`.
@@ -340,3 +373,20 @@ credit for the LoTTE questions and the screening definition: `ai-server/data/a2/
     | Team's Taglish kept | 7,934 | No real (Big Red Bark or LoTTE) question changed |
     | Compared after `withEnglish` | 7,931 | 5 "my dog is vomiting, what should I do?" questions became near-copies of the test's Taglish question "Nagsusuka ang aso ko, ano ang dapat gawin?" (cosine 0.85–0.90). 3 had been kept questions, 2 were already duplicates: −3 |
     | Near-copies of the final 100 dropped | 7,910 | 21 questions within 0.85 of the final 100: −21 |
+13. **"Never trained on" claims corrected** (user's decision). Only exact copies of test questions were ever kept out
+    of training. Near-copies were not, as near-copies.json shows. Every claim found by searching the repo now says
+    "word for word" and points to near-copies.json:
+    - `tests/ai-training-data.test.js`: both FR10.8 test titles ("No evaluation question is trained on word for word
+      ... exact copies only")
+    - `tests/ai-pet-context.test.js`: the FR10.8 title
+    - `scripts/test-report.mjs`: the FR10.8 line of the test report
+    - `scripts/eval-pets.mjs`: the header (see 9) and its console message
+    - `docs/ai-evaluation-guide.md`: the opening (4 of the accuracy test's 31 questions have a near-copy in v6's
+      training, 5 in v7's) and "What to report"
+    - `ai-server/evaluate.py`: the opening
+    - `ai-server/data/SOURCES.md`: the held-out test set checklist item
+    - `ai-server/build_rag_data.py`, `ai-server/add_pet_profiles.py`: the comments on the exact-copy filter
+
+    Left as they are because they're true: "evaluation pets are never trained on" (pets are picked by their id), and
+    "held-out" where it only means a separate set. The generated test report (`docs/testing/`) still shows the old
+    titles until `npm run test:report` is run again.

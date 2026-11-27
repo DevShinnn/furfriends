@@ -15,7 +15,7 @@ const answer = (r) => r.messages.at(-1).content;
 const asked = (r) => r.messages.filter((m) => m.role === "user").map((m) => m.content);
 
 describe("AI training data (v4)", () => {
-  it("[FR10.8] No evaluation question is trained on, not even as an earlier message in a conversation", () => {
+  it("[FR10.8] No evaluation question is trained on word for word, not even as an earlier message in a conversation (exact copies only; near-copies are counted in ai-server/results/near-copies.json)", () => {
     const evals = new Set([
       ...jsonl("ai-server/data/retrieval_eval.jsonl").flatMap((c) => c.turns),
       ...JSON.parse(readFileSync("ai-server/data/safety_eval.json", "utf8")).cases.map((c) => c.q),
@@ -92,7 +92,7 @@ describe("AI training data (v7, written answers)", () => {
     expect(written.filter((r) => r.pet?.species && part[r.pet.species].test(own(r))).map((r) => r.id)).toEqual([]);
   });
 
-  it("[FR10.8] No evaluation question is trained on, and no text is garbled", () => {
+  it("[FR10.8] No evaluation question is trained on word for word (exact copies only), and no text is garbled", () => {
     const evals = new Set([
       ...jsonl("ai-server/data/retrieval_eval.jsonl").flatMap((c) => c.turns),
       ...JSON.parse(readFileSync("ai-server/data/safety_eval.json", "utf8")).cases.map((c) => c.q),

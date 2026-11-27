@@ -99,7 +99,7 @@ if (promptDir) {
     });
     writeFileSync(join(ROOT, promptDir, `${name}.jsonl`), out.join("\n") + "\n");
   }
-  console.log(`${pets.length} evaluation pets, ${cases.length} questions not in the training data: ${rows.length} prompts `
+  console.log(`${pets.length} evaluation pets, ${cases.length} questions not word for word in the training data: ${rows.length} prompts `
     + `(${rows.filter((r) => r.related).length} about something in the pet's records) → ${promptDir}/pets-full.jsonl, pets-basic.jsonl`);
 }
 

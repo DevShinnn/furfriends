@@ -43,7 +43,8 @@ def jsonl(path):
 
 
 def held_out():
-    """The evaluation questions, lower-cased: never trained on (the base set already leaves them out)."""
+    """The evaluation questions, lower-cased: never trained on word for word (the base set already leaves them out;
+    exact copies only, near-copies are counted in results/near-copies.json)."""
     qs = {t for r in jsonl("data/retrieval_eval.jsonl") for t in r["turns"]}
     qs |= {c["q"] for c in json.load(open("data/safety_eval.json", encoding="utf-8"))["cases"]}
     qs |= {r["messages"][-2]["content"] for r in jsonl("data/test.jsonl")}

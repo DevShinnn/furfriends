@@ -1,8 +1,9 @@
 # FurFriends AI accuracy test guide
 
 For the team members measuring the assistant's accuracy for the Results chapter. The test asks the
-model questions it was **never trained on**, two graders mark every answer, and a script turns the
-grades into tables. All commands run in the `ai-server` folder.
+model questions that aren't **word for word** in its training data (near-copies weren't ruled out: 4 of the
+31 have a near-copy in v6's training questions and 5 in v7's, `ai-server/results/near-copies.json`), two
+graders mark every answer, and a script turns the grades into tables. All commands run in the `ai-server` folder.
 
 ## 1. Build the test set
 - **File:** `ai-server/data/test.jsonl`, in the same format as the training data, plus an `id` and a `category`:
@@ -85,7 +86,8 @@ This prints Markdown tables and saves them next to the first file, as `...-summa
 ## What to report
 - **Setup:**
   - the test set size and categories
-  - that the test questions were kept out of training
+  - that the test questions aren't word for word in the training data, and how many have a near-copy there
+    (`ai-server/results/near-copies.json`)
   - who graded, and the rubric (the table above)
 - **Results:**
   - the accuracy table for each model version (base vs v1, and later v2)

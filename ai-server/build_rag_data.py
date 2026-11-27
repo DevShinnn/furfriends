@@ -183,7 +183,8 @@ def coverages(pairs):
 
 
 def held_out():
-    """The evaluation questions, lower-cased: never trained on."""
+    """The evaluation questions, lower-cased: never trained on word for word (exact copies only; near-copies are counted
+    in results/near-copies.json)."""
     qs = {t for l in open("data/retrieval_eval.jsonl", encoding="utf-8") if l.strip() for t in json.loads(l)["turns"]}
     qs |= {c["q"] for c in json.load(open("data/safety_eval.json", encoding="utf-8"))["cases"]}
     return {q.strip().lower() for q in qs}

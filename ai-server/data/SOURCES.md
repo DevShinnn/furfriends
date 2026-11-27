@@ -59,4 +59,4 @@ Before each training run:
 - [ ] Every answer was checked by the team against a trusted vet source (see docs/content-check) (for downloaded data: a checked random sample)
 - [ ] No owner's personal details (names, phone numbers) are in the data
 - [ ] Ratings exported from the app were reviewed, and `_review` was removed
-- [ ] A held-out test set (questions not used for training) is kept separate for evaluation
+- [ ] A held-out test set (questions not used word for word in training; near-copies are counted in `results/near-copies.json`) is kept separate for evaluation

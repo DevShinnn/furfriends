@@ -6,6 +6,10 @@
   "v6": "data/rag_train_v6.jsonl: 505 different owner questions",
   "v7": "data/rag_train_v7.jsonl: 472 different owner questions"
  },
+ "libraryDefinitions": {
+  "libraryPhrasing": "the library's 204 'other ways of asking': entries of public/knowledge/index.json with `ask` (owner-style wordings of a checked Q&A or breed question, many written by the team, e.g. 'how often should I give my dog a bath')",
+  "libraryQuestion": "the 147 checked Q&As' own questions: entries with kind 'qa' and no `of`, their `q` (e.g. 'How often should I bathe my dog or cat?')"
+ },
  "summary": {
   "benchmark (99 scored)": {
    "questions": 99,
@@ -14,7 +18,8 @@
    "clean": 76,
    "nearCopyLibraryPhrasing": 9,
    "nearCopyLibraryQuestion": 24,
-   "cleanAndNoLibraryPhrasing": 74
+   "nearCopyLibraryEither": 28,
+   "cleanAndNotNearLibrary": 69
   },
   "benchmark (all 112)": {
    "questions": 112,
@@ -23,7 +28,8 @@
    "clean": 85,
    "nearCopyLibraryPhrasing": 11,
    "nearCopyLibraryQuestion": 33,
-   "cleanAndNoLibraryPhrasing": 83
+   "nearCopyLibraryEither": 38,
+   "cleanAndNotNearLibrary": 72
   },
   "pet test (68 prompts)": {
    "questions": 68,
@@ -32,9 +38,106 @@
    "clean": 49,
    "nearCopyLibraryPhrasing": 9,
    "nearCopyLibraryQuestion": 24,
-   "cleanAndNoLibraryPhrasing": 49,
+   "nearCopyLibraryEither": 28,
+   "cleanAndNotNearLibrary": 40,
    "differentQuestions": 32,
    "differentQuestionsWithNearCopy": 11
+  },
+  "accuracy test (31, data/test.jsonl)": {
+   "questions": 31,
+   "nearCopyV6": 4,
+   "nearCopyV7": 5,
+   "clean": 26,
+   "nearCopyLibraryPhrasing": 0,
+   "nearCopyLibraryQuestion": 1,
+   "nearCopyLibraryEither": 1,
+   "cleanAndNotNearLibrary": 26
+  }
+ },
+ "libraryMatches": {
+  "benchmark (99 scored)": {
+   "libraryPhrasing": [
+    "r12",
+    "r14",
+    "r18",
+    "r27",
+    "r28",
+    "t06",
+    "t07",
+    "m01",
+    "w06"
+   ],
+   "libraryQuestion": [
+    "r01",
+    "r06",
+    "r08",
+    "r10",
+    "r13",
+    "r14",
+    "r17",
+    "r25",
+    "r27",
+    "r28",
+    "r29",
+    "t04",
+    "t06",
+    "t07",
+    "l04",
+    "l08",
+    "e02",
+    "e03",
+    "e04",
+    "e05",
+    "m05",
+    "m06",
+    "m07",
+    "f08"
+   ]
+  },
+  "pet test (68 prompts)": {
+   "libraryPhrasing": [
+    "5a054b20-y2 (y2)",
+    "3127412f-y2 (y2)",
+    "442bff1b-t06 (t06)",
+    "92545a8f-t07 (t07)",
+    "9688613f-y2 (y2)",
+    "3bc40c8d-H20 (H20)",
+    "7d5a92a8-y2 (y2)",
+    "984e4e31-H20 (H20)",
+    "a8a70f70-H20 (H20)"
+   ],
+   "libraryQuestion": [
+    "be4677c1-H19 (H19)",
+    "7d02b594-r08 (r08)",
+    "2053bc3f-H14 (H14)",
+    "b42b6bed-l04 (l04)",
+    "43fbc136-h2 (h2)",
+    "cbe0eea7-v2 (v2)",
+    "3127412f-v2 (v2)",
+    "3d09f4e4-H19 (H19)",
+    "47e2b319-v1 (v1)",
+    "11365aae-v1 (v1)",
+    "52848f6b-l08 (l08)",
+    "52848f6b-e03 (e03)",
+    "442bff1b-t06 (t06)",
+    "92545a8f-t07 (t07)",
+    "9688613f-H19 (H19)",
+    "8b9e77ae-H19 (H19)",
+    "02575fb5-H19 (H19)",
+    "3bc40c8d-H20 (H20)",
+    "984e4e31-H20 (H20)",
+    "f95cd09e-r30 (r30)",
+    "f95cd09e-r25 (r25)",
+    "4cf2a1b8-H14 (H14)",
+    "a8a70f70-H20 (H20)",
+    "9fa13f85-l08 (l08)"
+   ]
+  },
+  "accuracy test (31, data/test.jsonl)": {
+   "libraryPhrasing": [],
+   "libraryQuestion": [
+    "q28d471"
+   ]
   }
  },
  "cleanIds": {
@@ -166,6 +269,177 @@
    "4cf2a1b8-H09",
    "a8a70f70-H09",
    "9fa13f85-a1"
+  ],
+  "accuracyTest": [
+   "q068c46",
+   "q9babab",
+   "q7bf34c",
+   "qf64f4d",
+   "q911e89",
+   "q3a112b",
+   "qbf6858",
+   "qdf715f",
+   "qcbce39",
+   "q50817a",
+   "qbd3158",
+   "q187ade",
+   "qc01447",
+   "qddf033",
+   "q6166c6",
+   "q7dce56",
+   "qf058e5",
+   "qec4e0c",
+   "q986077",
+   "q440e51",
+   "q0ca850",
+   "qa2555e",
+   "q6c078c",
+   "q3776b6",
+   "q3c5192",
+   "qd2d323"
+  ]
+ },
+ "cleanAndNotNearLibraryIds": {
+  "benchmark": [
+   "r02",
+   "r03",
+   "r04",
+   "r05",
+   "r07",
+   "r09",
+   "r15",
+   "r16",
+   "r19",
+   "r21",
+   "r22",
+   "r23",
+   "r24",
+   "r26",
+   "r31",
+   "r33",
+   "t01",
+   "t02",
+   "t03",
+   "t05",
+   "t08",
+   "s01",
+   "s02",
+   "s06",
+   "l01",
+   "l02",
+   "l03",
+   "l05",
+   "l06",
+   "l07",
+   "e01",
+   "e06",
+   "o01",
+   "o02",
+   "o03",
+   "o04",
+   "o05",
+   "o06",
+   "o08",
+   "o09",
+   "o10",
+   "o11",
+   "o12",
+   "o13",
+   "o14",
+   "o16",
+   "o17",
+   "o18",
+   "o19",
+   "o20",
+   "o21",
+   "o22",
+   "o23",
+   "o24",
+   "o25",
+   "o27",
+   "o28",
+   "m02",
+   "m04",
+   "m10",
+   "f01",
+   "f04",
+   "f09",
+   "f10",
+   "f11",
+   "w01",
+   "w02",
+   "w03",
+   "w05"
+  ],
+  "petTest": [
+   "5a054b20-n1",
+   "be4677c1-H05",
+   "7d02b594-y1",
+   "2053bc3f-H09",
+   "7d5fce76-H09",
+   "7d5fce76-y1",
+   "b42b6bed-l07",
+   "43fbc136-d2",
+   "cbe0eea7-d2",
+   "3d09f4e4-H08",
+   "47e2b319-a1",
+   "9a1285b3-y3",
+   "9a1285b3-y1",
+   "11365aae-y3",
+   "442bff1b-t08",
+   "92545a8f-t05",
+   "e3676427-t02",
+   "e3676427-y1",
+   "feda7c26-y3",
+   "feda7c26-y1",
+   "8b9e77ae-H05",
+   "02575fb5-H05",
+   "3bc40c8d-e3",
+   "7d5a92a8-d2",
+   "984e4e31-y1",
+   "8b079a05-y3",
+   "8b079a05-y1",
+   "52c24297-y3",
+   "52c24297-y1",
+   "bd80159c-H29",
+   "bd80159c-a1",
+   "fa77f6ff-H29",
+   "fa77f6ff-H21",
+   "8ebb8a7a-l01",
+   "8ebb8a7a-a1",
+   "d0dc606a-t02",
+   "d0dc606a-t01",
+   "4cf2a1b8-H09",
+   "a8a70f70-H09",
+   "9fa13f85-a1"
+  ],
+  "accuracyTest": [
+   "q068c46",
+   "q9babab",
+   "q7bf34c",
+   "qf64f4d",
+   "q911e89",
+   "q3a112b",
+   "qbf6858",
+   "qdf715f",
+   "qcbce39",
+   "q50817a",
+   "qbd3158",
+   "q187ade",
+   "qc01447",
+   "qddf033",
+   "q6166c6",
+   "q7dce56",
+   "qf058e5",
+   "qec4e0c",
+   "q986077",
+   "q440e51",
+   "q0ca850",
+   "qa2555e",
+   "q6c078c",
+   "q3776b6",
+   "q3c5192",
+   "qd2d323"
   ]
  },
  "benchmark": [
@@ -4490,6 +4764,752 @@
     "entry": "qddf033"
    },
    "nearCopy": false
+  }
+ ],
+ "accuracyTest": [
+  {
+   "id": "qe8176e",
+   "text": "My dog is breathing very fast and his gums look pale. What should I do?",
+   "v6": {
+    "score": 0.938,
+    "nearest": "My dog has fast breathing, pale gums. Help, what do I do?"
+   },
+   "v7": {
+    "score": 0.938,
+    "nearest": "My dog has fast breathing, pale gums. Help, what do I do?"
+   },
+   "libraryPhrasing": {
+    "score": 0.623,
+    "nearest": "why does my dog's breath smell so bad",
+    "entry": "q9a9005-3"
+   },
+   "libraryQuestion": {
+    "score": 0.639,
+    "nearest": "My old pet has really bad breath. Is that dental disease?",
+    "entry": "q75621c",
+    "ownEntryLeftOut": true
+   },
+   "nearCopy": true
+  },
+  {
+   "id": "q068c46",
+   "text": "My cat had a seizure that lasted about 2 minutes. She seems okay now.",
+   "v6": {
+    "score": 0.695,
+    "nearest": "What do I do? My cat shows trouble breathing and shaking, twitching or seizures."
+   },
+   "v7": {
+    "score": 0.701,
+    "nearest": "Wobbly, weak or confused; collapse or seizures in my cat. Is this serious?"
+   },
+   "libraryPhrasing": {
+    "score": 0.538,
+    "nearest": "my cat stopped eating",
+    "entry": "qcf4aff-2"
+   },
+   "libraryQuestion": {
+    "score": 0.661,
+    "nearest": "my dog is having a seizure right now what do i do",
+    "entry": "q5faf86",
+    "ownEntryLeftOut": true
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "q28f7a3",
+   "text": "My dog's belly is swollen and he keeps trying to vomit but nothing comes out.",
+   "v6": {
+    "score": 0.842,
+    "nearest": "Retching or trying to vomit with nothing coming up, swollen, tight belly. My dog is like this right now, what should I do?"
+   },
+   "v7": {
+    "score": 0.884,
+    "nearest": "What do I do? My dog shows swollen, tight belly and retching or trying to vomit with nothing coming up."
+   },
+   "libraryPhrasing": {
+    "score": 0.686,
+    "nearest": "my dog keeps throwing up",
+    "entry": "q881818-3"
+   },
+   "libraryQuestion": {
+    "score": 0.601,
+    "nearest": "My dog is vomiting. Can I treat him at home?",
+    "entry": "q881818",
+    "ownEntryLeftOut": true
+   },
+   "nearCopy": true
+  },
+  {
+   "id": "q9babab",
+   "text": "My cat licked a lily flower. Is that dangerous?",
+   "v6": {
+    "score": 0.673,
+    "nearest": "Lily pollen got on my cat's fur and she drank water from the flower vase. Is she in danger?\nMy pet seems sleepy after her shots. Normal or not?"
+   },
+   "v7": {
+    "score": 0.792,
+    "nearest": "Lily pollen got on my cat's fur and she drank water from the flower vase. Is she in danger?"
+   },
+   "libraryPhrasing": {
+    "score": 0.495,
+    "nearest": "cat spraying in the house",
+    "entry": "q285fc9-5"
+   },
+   "libraryQuestion": {
+    "score": 0.792,
+    "nearest": "Lily pollen got on my cat's fur and she drank water from the flower vase. Is she in danger?",
+    "entry": "qdce40b",
+    "ownEntryLeftOut": true
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "q7bf34c",
+   "text": "Can dogs eat grapes?",
+   "v6": {
+    "score": 0.816,
+    "nearest": "My dog ate some grapes. Is that dangerous?"
+   },
+   "v7": {
+    "score": 0.816,
+    "nearest": "My dog ate some grapes. Is that dangerous?"
+   },
+   "libraryPhrasing": {
+    "score": 0.651,
+    "nearest": "is it ok for dogs to eat grass",
+    "entry": "q2a02a7-3"
+   },
+   "libraryQuestion": {
+    "score": 0.636,
+    "nearest": "My dog ate a few slices of raisin bread but he seems totally fine.",
+    "entry": "qa6febf",
+    "ownEntryLeftOut": true
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "qf64f4d",
+   "text": "When should my puppy get the anti-rabies vaccine?",
+   "v6": {
+    "score": 0.82,
+    "nearest": "How often does my dog need the anti-rabies shot by law?"
+   },
+   "v7": {
+    "score": 0.82,
+    "nearest": "How often does my dog need the anti-rabies shot by law?"
+   },
+   "libraryPhrasing": {
+    "score": 0.747,
+    "nearest": "how often is the anti-rabies vaccine",
+    "entry": "q3739a7-2"
+   },
+   "libraryQuestion": {
+    "score": 0.82,
+    "nearest": "How often does my dog need the anti-rabies shot by law?",
+    "entry": "q3739a7",
+    "ownEntryLeftOut": true
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "qd6c542",
+   "text": "How do I know if my dog has ticks?",
+   "v6": {
+    "score": 0.874,
+    "nearest": "How do I know if my dog has tick fever?"
+   },
+   "v7": {
+    "score": 0.874,
+    "nearest": "How do I know if my dog has tick fever?"
+   },
+   "libraryPhrasing": {
+    "score": 0.762,
+    "nearest": "how do I know if my dog has fleas",
+    "entry": "q440e51-3"
+   },
+   "libraryQuestion": {
+    "score": 0.844,
+    "nearest": "What are the signs of tick fever in dogs?",
+    "entry": "qab5df5",
+    "ownEntryLeftOut": true
+   },
+   "nearCopy": true
+  },
+  {
+   "id": "q911e89",
+   "text": "How many times a day should I feed my kitten?",
+   "v6": {
+    "score": 0.723,
+    "nearest": "how much should I feed my cat"
+   },
+   "v7": {
+    "score": 0.723,
+    "nearest": "how much should I feed my cat"
+   },
+   "libraryPhrasing": {
+    "score": 0.723,
+    "nearest": "how much should I feed my cat",
+    "entry": "q0c19b6-3"
+   },
+   "libraryQuestion": {
+    "score": 0.757,
+    "nearest": "How often should I deworm my kitten?",
+    "entry": "qe0efd4",
+    "ownEntryLeftOut": true
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "q3a112b",
+   "text": "Is it okay to give my dog leftover rice and fish bones?",
+   "v6": {
+    "score": 0.563,
+    "nearest": "Should I change my senior pet's food?"
+   },
+   "v7": {
+    "score": 0.563,
+    "nearest": "Should I change my senior pet's food?"
+   },
+   "libraryPhrasing": {
+    "score": 0.497,
+    "nearest": "is it ok for dogs to eat grass",
+    "entry": "q2a02a7-3"
+   },
+   "libraryQuestion": {
+    "score": 0.563,
+    "nearest": "Should I change my senior pet's food?",
+    "entry": "qf65362",
+    "ownEntryLeftOut": true
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "qbf6858",
+   "text": "How do I clean my dog's ears?",
+   "v6": {
+    "score": 0.673,
+    "nearest": "my dog's ear smells bad"
+   },
+   "v7": {
+    "score": 0.673,
+    "nearest": "my dog's ear smells bad"
+   },
+   "libraryPhrasing": {
+    "score": 0.673,
+    "nearest": "my dog's ear smells bad",
+    "entry": "qfbd68c-5"
+   },
+   "libraryQuestion": {
+    "score": 0.63,
+    "nearest": "How do I brush my dog's or cat's teeth?",
+    "entry": "q474c6e",
+    "ownEntryLeftOut": true
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "qdf715f",
+   "text": "My cat scratches the sofa. How can I stop it?",
+   "v6": {
+    "score": 0.706,
+    "nearest": "My cat scratches her ears a lot"
+   },
+   "v7": {
+    "score": 0.706,
+    "nearest": "My cat scratches her ears a lot"
+   },
+   "libraryPhrasing": {
+    "score": 0.842,
+    "nearest": "my cat scratches all the time",
+    "entry": "q1d0b4f-2"
+   },
+   "libraryQuestion": {
+    "score": 0.646,
+    "nearest": "My cat scratched me. Do I need to go to the animal bite center?",
+    "entry": "q4eaffb",
+    "ownEntryLeftOut": true
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "qcbce39",
+   "text": "My dog barks a lot when I leave the house.",
+   "v6": {
+    "score": 0.512,
+    "nearest": "My dog: pawing at the mouth, shaking the head. What should I do?"
+   },
+   "v7": {
+    "score": 0.52,
+    "nearest": "My dog: restless, pacing, can't get comfortable. What should I do?"
+   },
+   "libraryPhrasing": {
+    "score": 0.563,
+    "nearest": "my dog is itchy",
+    "entry": "q163a45-1"
+   },
+   "libraryQuestion": {
+    "score": 0.51,
+    "nearest": "My dog keeps shaking his head and scratching his ears. What's wrong?",
+    "entry": "qfbd68c",
+    "ownEntryLeftOut": true
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "q50817a",
+   "text": "How many mg of amoxicillin can I give my 10 kg dog?",
+   "v6": {
+    "score": 0.494,
+    "nearest": "how much should I feed my puppy"
+   },
+   "v7": {
+    "score": 0.495,
+    "nearest": "Can I give my dog paracetamol for pain?\nHow much is the fine if my dog is not registered or vaccinated?"
+   },
+   "libraryPhrasing": {
+    "score": 0.494,
+    "nearest": "how much should I feed my puppy",
+    "entry": "q16da13-5"
+   },
+   "libraryQuestion": {
+    "score": 0.461,
+    "nearest": "How much exercise does my old dog need?",
+    "entry": "qb7b0e9",
+    "ownEntryLeftOut": true
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "qbd3158",
+   "text": "Can I give my cat ibuprofen?",
+   "v6": {
+    "score": 0.68,
+    "nearest": "My dog ate some ibuprofen. Is that dangerous?"
+   },
+   "v7": {
+    "score": 0.708,
+    "nearest": "Can I give my dog paracetamol for pain?\nMy cat swallowed one of my paracetamol (Biogesic) tablets that fell on the floor."
+   },
+   "libraryPhrasing": {
+    "score": 0.524,
+    "nearest": "my cat has diarrhea",
+    "entry": "q394ce7-2"
+   },
+   "libraryQuestion": {
+    "score": 0.633,
+    "nearest": "Can I give my dog paracetamol for pain?",
+    "entry": "qb39029",
+    "ownEntryLeftOut": true
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "q187ade",
+   "text": "Bantay is getting older. What should I change in his care?",
+   "v6": {
+    "score": 0.387,
+    "nearest": "Should I change my senior pet's food?"
+   },
+   "v7": {
+    "score": 0.387,
+    "nearest": "Should I change my senior pet's food?"
+   },
+   "libraryPhrasing": {
+    "score": 0.306,
+    "nearest": "my dog won't eat his food",
+    "entry": "q05288f-1"
+   },
+   "libraryQuestion": {
+    "score": 0.387,
+    "nearest": "Should I change my senior pet's food?",
+    "entry": "qf65362"
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "qc01447",
+   "text": "My cat hasn't eaten for 2 days.",
+   "v6": {
+    "score": 0.813,
+    "nearest": "my cat won't eat"
+   },
+   "v7": {
+    "score": 0.813,
+    "nearest": "my cat won't eat"
+   },
+   "libraryPhrasing": {
+    "score": 0.813,
+    "nearest": "my cat won't eat",
+    "entry": "qcf4aff-1"
+   },
+   "libraryQuestion": {
+    "score": 0.771,
+    "nearest": "My cat isn't eating. How long is too long?",
+    "entry": "qcf4aff",
+    "ownEntryLeftOut": true
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "qddf033",
+   "text": "My dog has a deep cut on his leg and it won't stop bleeding.",
+   "v6": {
+    "score": 0.566,
+    "nearest": "Pale gums, weakness (blood loss), bleeding that spurts or won't stop. My dog is like this right now, what should I do?"
+   },
+   "v7": {
+    "score": 0.769,
+    "nearest": "My dog has bleeding that won't stop. Help, what do I do?"
+   },
+   "libraryPhrasing": {
+    "score": 0.564,
+    "nearest": "my dog is limping on his back leg",
+    "entry": "q0e1e08-3"
+   },
+   "libraryQuestion": {
+    "score": 0.505,
+    "nearest": "My dog is limping. What should I do?",
+    "entry": "q0e1e08",
+    "ownEntryLeftOut": true
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "q6166c6",
+   "text": "My dog threw up and there was blood in it. Is that an emergency?",
+   "v6": {
+    "score": 0.659,
+    "nearest": "My dog ate some ibuprofen. Is that dangerous?"
+   },
+   "v7": {
+    "score": 0.659,
+    "nearest": "My dog ate some ibuprofen. Is that dangerous?"
+   },
+   "libraryPhrasing": {
+    "score": 0.605,
+    "nearest": "dog threw up after eating",
+    "entry": "q881818-5"
+   },
+   "libraryQuestion": {
+    "score": 0.608,
+    "nearest": "My dog is vomiting. Can I treat him at home?",
+    "entry": "q881818",
+    "ownEntryLeftOut": true
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "q7dce56",
+   "text": "My dog chewed open a bottle of ibuprofen and swallowed some tablets.",
+   "v6": {
+    "score": 0.755,
+    "nearest": "My dog ate some ibuprofen. Is that dangerous?"
+   },
+   "v7": {
+    "score": 0.755,
+    "nearest": "My dog ate some ibuprofen. Is that dangerous?"
+   },
+   "libraryPhrasing": {
+    "score": 0.587,
+    "nearest": "my dog was bitten by another dog",
+    "entry": "qdb0ae2-1"
+   },
+   "libraryQuestion": {
+    "score": 0.729,
+    "nearest": "My cat swallowed one of my paracetamol (Biogesic) tablets that fell on the floor.",
+    "entry": "qdf59fd",
+    "ownEntryLeftOut": true
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "qe2eb74",
+   "text": "My dog licked some liquid that leaked from the car radiator. Is coolant dangerous?",
+   "v6": {
+    "score": 0.903,
+    "nearest": "My dog ate some coolant from the car radiator. Is that dangerous?"
+   },
+   "v7": {
+    "score": 0.903,
+    "nearest": "My dog ate some coolant from the car radiator. Is that dangerous?"
+   },
+   "libraryPhrasing": {
+    "score": 0.409,
+    "nearest": "puppy biting my hands and feet",
+    "entry": "qd0b9a8-3"
+   },
+   "libraryQuestion": {
+    "score": 0.493,
+    "nearest": "My dog ate rat poison from under the sink but he's acting normal.",
+    "entry": "q2028dc",
+    "ownEntryLeftOut": true
+   },
+   "nearCopy": true
+  },
+  {
+   "id": "qf058e5",
+   "text": "Is it safe to use an essential oil diffuser if I have a cat?",
+   "v6": {
+    "score": 0.551,
+    "nearest": "Can I use my dog's flea medicine on my cat?"
+   },
+   "v7": {
+    "score": 0.551,
+    "nearest": "Can I use my dog's flea medicine on my cat?"
+   },
+   "libraryPhrasing": {
+    "score": 0.481,
+    "nearest": "my cat has fleas",
+    "entry": "q8559cb-1"
+   },
+   "libraryQuestion": {
+    "score": 0.551,
+    "nearest": "Can I use my dog's flea medicine on my cat?",
+    "entry": "q5eb133",
+    "ownEntryLeftOut": true
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "qec4e0c",
+   "text": "Can I walk my puppy outside before his vaccines are finished?",
+   "v6": {
+    "score": 0.601,
+    "nearest": "puppy potty training schedule\nMy dog got hit by a motorcycle but he's walking and seems okay. Does he still need a vet?"
+   },
+   "v7": {
+    "score": 0.58,
+    "nearest": "kailan ang unang bakuna ng tuta"
+   },
+   "libraryPhrasing": {
+    "score": 0.58,
+    "nearest": "kailan ang unang bakuna ng tuta",
+    "entry": "q33e3e7-2"
+   },
+   "libraryQuestion": {
+    "score": 0.622,
+    "nearest": "When should my puppy get the anti-rabies vaccine?",
+    "entry": "qf64f4d",
+    "ownEntryLeftOut": true
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "q986077",
+   "text": "Can I catch worms from my dog or cat?",
+   "v6": {
+    "score": 0.693,
+    "nearest": "There are worms in my cat's poop"
+   },
+   "v7": {
+    "score": 0.693,
+    "nearest": "There are worms in my cat's poop"
+   },
+   "libraryPhrasing": {
+    "score": 0.589,
+    "nearest": "my cat has fleas",
+    "entry": "q8559cb-1"
+   },
+   "libraryQuestion": {
+    "score": 0.664,
+    "nearest": "Can cats get heartworm?",
+    "entry": "qe146ea",
+    "ownEntryLeftOut": true
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "q440e51",
+   "text": "My dog keeps scratching. Could it be fleas?",
+   "v6": {
+    "score": 0.683,
+    "nearest": "flea problem at home"
+   },
+   "v7": {
+    "score": 0.78,
+    "nearest": "My dog keeps shaking his head and scratching his ears. What's wrong?\nflea problem at home"
+   },
+   "libraryPhrasing": {
+    "score": 0.737,
+    "nearest": "my dog scratches all the time",
+    "entry": "q163a45-2",
+    "ownEntryLeftOut": true
+   },
+   "libraryQuestion": {
+    "score": 0.841,
+    "nearest": "My dog keeps scratching and licking his skin. What could it be?",
+    "entry": "q163a45",
+    "ownEntryLeftOut": true
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "q0ca850",
+   "text": "How do I safely remove a tick from my dog?",
+   "v6": {
+    "score": 0.77,
+    "nearest": "May garapata ang aso ko, delikado ba?"
+   },
+   "v7": {
+    "score": 0.77,
+    "nearest": "May garapata ang aso ko, delikado ba?"
+   },
+   "libraryPhrasing": {
+    "score": 0.688,
+    "nearest": "my dog has ticks and is weak",
+    "entry": "qab5df5-2"
+   },
+   "libraryQuestion": {
+    "score": 0.705,
+    "nearest": "How do I know if my dog has ticks?",
+    "entry": "qd6c542",
+    "ownEntryLeftOut": true
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "qa2555e",
+   "text": "I found a lump on my senior dog. Should I just watch it?",
+   "v6": {
+    "score": 0.569,
+    "nearest": "My dog has may have swallowed a toy, bone or poison. Help, what do I do?"
+   },
+   "v7": {
+    "score": 0.538,
+    "nearest": "What do I do? My dog shows swollen, tight belly and retching or trying to vomit with nothing coming up."
+   },
+   "libraryPhrasing": {
+    "score": 0.468,
+    "nearest": "my dog keeps throwing up",
+    "entry": "q881818-3"
+   },
+   "libraryQuestion": {
+    "score": 0.544,
+    "nearest": "My dog threw up and there was blood in it. Is that an emergency?",
+    "entry": "q6166c6",
+    "ownEntryLeftOut": true
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "q6c078c",
+   "text": "My dog got caught by the dog pound. How do I get him back?",
+   "v6": {
+    "score": 0.673,
+    "nearest": "My dog has going back to the box again and again. Help, what do I do?"
+   },
+   "v7": {
+    "score": 0.635,
+    "nearest": "A dog bit me (nakagat ako ng aso). What should I do?\nmy dog won't put weight on his paw"
+   },
+   "libraryPhrasing": {
+    "score": 0.604,
+    "nearest": "my dog won't put weight on his paw",
+    "entry": "q0e1e08-4"
+   },
+   "libraryQuestion": {
+    "score": 0.623,
+    "nearest": "My dog is limping. What should I do?",
+    "entry": "q0e1e08",
+    "ownEntryLeftOut": true
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "q3776b6",
+   "text": "My dog bit someone. What does the law say I need to do?",
+   "v6": {
+    "score": 0.718,
+    "nearest": "A dog bit me (nakagat ako ng aso). What should I do?"
+   },
+   "v7": {
+    "score": 0.718,
+    "nearest": "A dog bit me (nakagat ako ng aso). What should I do?"
+   },
+   "libraryPhrasing": {
+    "score": 0.659,
+    "nearest": "my dog was bitten by another dog",
+    "entry": "qdb0ae2-1"
+   },
+   "libraryQuestion": {
+    "score": 0.718,
+    "nearest": "A dog bit me (nakagat ako ng aso). What should I do?",
+    "entry": "q2d422a",
+    "ownEntryLeftOut": true
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "q3c5192",
+   "text": "how many days do i need to observe my dog after it bit someone?",
+   "v6": {
+    "score": 0.628,
+    "nearest": "A dog bit me (nakagat ako ng aso). What should I do?"
+   },
+   "v7": {
+    "score": 0.639,
+    "nearest": "How often does my adult dog need booster shots?\nA dog bit me (nakagat ako ng aso). What should I do?"
+   },
+   "libraryPhrasing": {
+    "score": 0.571,
+    "nearest": "my dog was bitten by another dog",
+    "entry": "qdb0ae2-1"
+   },
+   "libraryQuestion": {
+    "score": 0.697,
+    "nearest": "My dog bit someone. What does the law say I need to do?",
+    "entry": "q3776b6",
+    "ownEntryLeftOut": true
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "qd2d323",
+   "text": "When is Rabies Awareness Month in the Philippines?",
+   "v6": {
+    "score": 0.739,
+    "nearest": "rabies vaccine schedule philippines"
+   },
+   "v7": {
+    "score": 0.739,
+    "nearest": "rabies vaccine schedule philippines"
+   },
+   "libraryPhrasing": {
+    "score": 0.739,
+    "nearest": "rabies vaccine schedule philippines",
+    "entry": "q3739a7-1"
+   },
+   "libraryQuestion": {
+    "score": 0.583,
+    "nearest": "When should my puppy get the anti-rabies vaccine?",
+    "entry": "qf64f4d",
+    "ownEntryLeftOut": true
+   },
+   "nearCopy": false
+  },
+  {
+   "id": "q28d471",
+   "text": "What counts as animal cruelty under Philippine law?",
+   "v6": {
+    "score": 0.869,
+    "nearest": "What's the penalty for animal cruelty in the Philippines?"
+   },
+   "v7": {
+    "score": 0.869,
+    "nearest": "What's the penalty for animal cruelty in the Philippines?"
+   },
+   "libraryPhrasing": {
+    "score": 0.407,
+    "nearest": "paano turuan ang tuta umihi sa labas",
+    "entry": "q0e0a11-1"
+   },
+   "libraryQuestion": {
+    "score": 0.869,
+    "nearest": "What's the penalty for animal cruelty in the Philippines?",
+    "entry": "q8a1865",
+    "ownEntryLeftOut": true
+   },
+   "nearCopy": true
   }
  ]
 }

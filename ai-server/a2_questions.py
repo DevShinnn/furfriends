@@ -397,6 +397,7 @@ def report(rows, tests, screen):
         "replacedWhy": dict(Counter((m["claude_reason"] if not m["team_mark"] else m["team_note"]) or "?" for m in walked if eff(m) == "replace").most_common()),
         "sourcesInTest": dict(Counter(m["source"] for m in in_test)),
     }
+    corrected, correction = corrected_mix(real_pool)
     rng = random.Random(SEED)
     samples = {}
     for reason in sorted({r["dropped"] for r in rows if r["dropped"]}):
@@ -412,12 +413,44 @@ def report(rows, tests, screen):
                         "keptQuestions": sum(1 for r in taglish if not r["dropped"] and r["kind"] == "question")},
         "questionsLeft": {"all": len(pool), "real (Big Red Bark + LoTTE)": len(real_pool), "newTest": len(test)},
         "newTestScreening": screening,
-        "topicMixReal": mix(real_pool), "topicMixAll": mix(pool), "topicMixNewTest": mix(test),
+        "topicMixReal": mix(real_pool), "topicMixRealCorrected": corrected, "topicCorrection": correction,
+        "topicMixAll": mix(pool), "topicMixNewTest": mix(test),
         "samples": samples,
     }
     (OUT / "report.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print(json.dumps({k: out[k] for k in ["perSource", "teamTaglish", "questionsLeft", "newTestScreening"]}, indent=1))
     print("topic mix (real questions left):", json.dumps({t: v["count"] for t, v in out["topicMixReal"].items()}))
+    if corrected:
+        print("corrected (B2 uses this):", json.dumps({t: v["count"] for t, v in corrected.items()}))
+
+
+def corrected_mix(real_pool):
+    """The topic mix with the word rules' misses put back (user's decision 2026-11-27; B2 uses it). The word rules leave
+    many real topics untagged ("other"), and adding words only fixed the sample they came from. So a random sample of
+    the untagged real questions is graded by hand (data/a2/topic_check.csv), and each topic's count becomes
+    word-rule count + untagged × (share of the graded sample with that topic). The rest of the untagged are estimated
+    to have no real topic (vet-level, follow-ups, chat, off-topic). With 150 graded, a topic seen k times adds about
+    k × 15 questions, so small topics are rough."""
+    check = OUT / "topic_check.csv"
+    if not check.exists():
+        return None, None
+    with open(check, encoding="utf-8-sig", newline="") as f:
+        graded = list(csv.DictReader(f))
+    n = len(graded)
+    untagged = sum(1 for r in real_pool if r["topic"] == "other")
+    found = Counter(g["topic_it_would_have"] for g in graded if g["real_topic"] == "yes")
+    rules = Counter(r["topic"] for r in real_pool if r["topic"] != "other")
+    est = {t: rules.get(t, 0) + untagged * found.get(t, 0) / n for t in set(rules) | set(found)}
+    with_topic = sum(est.values())
+    no_topic = untagged * (n - sum(found.values())) / n
+    corrected = {t: {"count": round(v), "wordRules": rules.get(t, 0), "addedFromSample": round(v - rules.get(t, 0)), "seenInSample": found.get(t, 0),
+                     "pctOfAll": round(100 * v / len(real_pool), 1), "pctOfWithTopic": round(100 * v / with_topic, 1)}
+                 for t, v in sorted(est.items(), key=lambda kv: -kv[1])}
+    corrected["(no real topic, estimated)"] = {"count": round(no_topic), "pctOfAll": round(100 * no_topic / len(real_pool), 1)}
+    return corrected, {"graded": n, "gradedWithTopic": sum(found.values()), "untaggedRealQuestions": untagged,
+                       "estimatedUntaggedWithTopic": round(untagged * sum(found.values()) / n),
+                       "method": "count = word-rule count + untagged x (share of the hand-graded sample of untagged questions with that topic); "
+                                 "data/a2/topic_check.csv, a2_questions.py corrected_mix"}
 
 
 if __name__ == "__main__":
