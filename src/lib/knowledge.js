@@ -45,9 +45,9 @@ export function safetyReply(question) {
 }
 
 /* Greetings, thanks and "what can you do?" get a short reply instead of the closest pet-care answer. */
-const GREETING = /^(hi+|hello+|hey+|helo|good (morning|afternoon|evening|day)|kumusta|kamusta|musta|magandang (umaga|hapon|gabi)|yo|sup)\b[\s!.,?]*(po|there|furfriends)?[\s!.,?]*$/i;
-const THANKS = /^(thanks?|thank you|thank u|ty|salamat( po)?|maraming salamat|ok(ay)?|got it|noted|sige)\b[\s\w!.,]{0,20}$/i;
-const ABOUT = /^(what can you do|what do you do|who are you|what are you|how do (i|you) use (this|you)|help|ano(ng)? (kaya mong gawin|ginagawa mo))\b[\s!.,?]*$/i;
+export const GREETING = /^(hi+|hello+|hey+|helo|good (morning|afternoon|evening|day)|kumusta|kamusta|musta|magandang (umaga|hapon|gabi)|yo|sup)\b[\s!.,?]*(po|there|furfriends)?[\s!.,?]*$/i;
+export const THANKS = /^(thanks?|thank you|thank u|ty|salamat( po)?|maraming salamat|ok(ay)?|got it|noted|sige)\b[\s\w!.,]{0,20}$/i;
+export const ABOUT = /^(what can you do|what do you do|who are you|what are you|how do (i|you) use (this|you)|help|ano(ng)? (kaya mong gawin|ginagawa mo))\b[\s!.,?]*$/i;
 export const INTRO = "Hi! I answer common questions about caring for cats and dogs, from FurFriends' first-aid guides and checked pet-care answers. For example:\n\n"
   + "- My dog ate chocolate, what do I do?\n- How often should I deworm my kitten?\n- When does my puppy need the anti-rabies shot?\n- Ayaw kumain ng pusa ko\n\n"
   + "Ask about one thing at a time, and say if it's a cat or a dog. I'm not a vet: in an emergency, go to a vet now.";
@@ -193,7 +193,7 @@ const REFERS_BACK = /\b(it|its|that|this|they|them|those|these|ganyan|ganyang|ga
 // "Is it okay to give grapes to dogs?": this "it" points forward, not back.
 const EMPTY_IT = /\bit('?s| is)? (okay|ok|safe|normal|bad|good|true|possible|necessary|dangerous|fine|alright|legal|common|better|best|wise|important|harmful)( for \w+)? (to|if|that|when)\b/gi;
 const CARRY = 30;   // words of the earlier question carried along, so long chains stay focused
-function leansBack(text) {
+export function leansBack(text) {
   const names = DOG.test(text) || CAT.test(text);
   if (FOLLOWS.test(text)) return true;
   if (SHORT_FOLLOW_UP.test(text) && text.split(/\s+/).length < 5) return true;

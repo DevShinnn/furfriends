@@ -390,3 +390,26 @@ credit for the LoTTE questions and the screening definition: `ai-server/data/a2/
     Left as they are because they're true: "evaluation pets are never trained on" (pets are picked by their id), and
     "held-out" where it only means a separate set. The generated test report (`docs/testing/`) still shows the old
     titles until `npm run test:report` is run again.
+14. **A5 groundwork while the team works** (user's decision; it changes the step order). The parts of A5 that don't
+    need tags, chat lines or rewritten passages are built on branch `v8-a5-groundwork`, locally, **not used by the app
+    yet**, with no Vercel or Supabase connection (that waits for the A5 checkpoint). Code in `src/lib/companion/`,
+    tests in `tests/companion.test.js` (11 tests, simulated pets in `tests/fixtures/companion-profiles.js`):
+    - `sentences.js`: what a "sentence" is, defined once for the guard, the baseline and the training data (a line
+      without its list marker, split at sentence ends).
+    - `guard.js`: the live guard. Every sentence must be word for word a sent passage sentence, a chat line or a
+      profile line, or the reply fails.
+    - `profile.js`: the profile template ("Mochi is a 4-month-old female Puspin cat." "She weighs 1.8 kg."). It
+      uses only what the record has. **Finding:** pet records have no spayed/neutered field, so that's said only when
+      the health log has a spay or neuter surgery. The plan's example "not spayed" would be a guess about a missing
+      detail (reply rule 5), so it is never said.
+    - `chatLines.js`: **placeholder** chat lines, 3 per type, each starting with "[placeholder]", until the team's A4
+      lines replace them. Two types are proposed beyond the plan's list: `noAnswer` (reply rule 4) and `grief` (a
+      comfort line for a pet that has died, which "I'm sorry {name} isn't feeling well" doesn't fit). The team decides
+      in A4.
+    - `route.js`: chat handling (greeting, thanks, who, which pet, vague worry → clarifying question, grief and panic
+      → comfort plus search, follow-up, health question; out of scope only when nothing is found and the message has
+      no pet or health word).
+    - `followUp.js`: follow-up search. The app's `queryText` already joins a follow-up to the question before it;
+      this adds re-sending last turn's passages first.
+    Not built yet (they need the team's work): the animal filter (tags), the baseline sentence picker and its tests
+    (final passages), the vet-list next step, and wiring all of it into the chat.
