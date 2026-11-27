@@ -17,9 +17,14 @@
    (offTopicIfNothingFound) → outOfScope line; nothing found otherwise → noAnswer line (reply rule 4).
 
    Grief only when the owner says the pet HAS died. "Dying", "not breathing", "collapsed", "is he dead?" are panic, so
-   the urgent lines still come (user's decision 2026-11-27). "Should I put her down?" is a question, not grief. Once the
-   owner has said the pet died, for the rest of the conversation: `grieving` is set, so no chat line that asks how the
-   pet is (chatLines.js afterLoss), no profile line and no vet-list offer (show.profile, show.vetList are false). */
+   the urgent lines still come (user's decision 2026-11-27). "Should I put her down?" is a question, not grief.
+   Grief is about one pet (user's decision, later the same day): the selected pet. "My neighbour's dog died", "my last
+   cat died", another of the owner's pets by name, or "my dog" in a cat's chat is not grief for this pet: the message
+   is answered as usual ("My neighbour's dog died after eating chocolate. Bantay ate some too" gets the chocolate
+   urgent lines). Once the owner has said this pet died, for the rest of its conversation (messages about this pet:
+   `petId`, or no petId in a one-pet chat): `grieving` is set, so no chat line that asks how the pet is (chatLines.js
+   afterLoss), no profile line and no vet-list offer (show.profile, show.vetList are false). A grief message that also
+   asks something is still searched and answered ("Mochi died last night. Could it have been the lilies?"). */
 import { ABOUT, GREETING, SYMPTOM, THANKS, leansBack, withEnglish } from "../knowledge";
 import { samePetAsLastAnswer } from "./followUp";
 
@@ -31,25 +36,56 @@ const VAGUE = /\b(acting (weird|strange|odd|off|funny|different)|not (himself|he
 // Pet and health words: a message with none of them, about which nothing was found, is out of scope.
 const PET_OR_HEALTH = /\b(dogs?|pupp(y|ies)|cats?|kittens?|pets?|aso|pusa|vets?|eat\w*|food|drink\w*|water|poop|pee|walk\w*|sleep\w*|play\w*|fur|skin|ears?|eyes?|paws?|teeth|nails?|weight|vaccin\w*|deworm\w*|fleas?|ticks?|worms?|spay\w*|neuter\w*|sick|ill|hurt\w*|pain|bleed\w*|injur\w*|swallow\w*|ate|poison\w*)\b/i;
 
-/* The owner says the pet has died (not "is dying", not "should I put her down?"). */
-export function saysDied(text) {
+// Whose death: someone else's animal, or an earlier pet, isn't this pet's.
+const SOMEONE_ELSES = /\b(neighbou?r'?s?|friend'?s?|sister'?s?|brother'?s?|mom'?s|mother'?s|dad'?s|father'?s|cousin'?s?|aunt'?s?|uncle'?s?|lola'?s|someone'?s|(his|her|their) (dog|cat|pet|puppy|kitten)|a stray|another|my (last|old|previous|former|other|first|late|childhood)|our (last|old|previous|former|other|first|late))\b/i;
+const DOG_WORD = /\b(dogs?|pupp(y|ies)|aso|tuta)\b/i, CAT_WORD = /\b(cats?|kittens?|pusa|kuting)\b/i;
+
+/* Each place the owner says an animal has died (not "is dying", not "should I put her down?"): the words before it in
+   its sentence. */
+function deaths(text) {
+  const out = [];
   for (const m of (text || "").matchAll(DIED)) {
-    if (!NOT_HAPPENED.test(text.slice(Math.max(0, m.index - 50), m.index))) return true;
+    const before = text.slice(0, m.index);
+    if (NOT_HAPPENED.test(before.slice(-50))) continue;
+    out.push(before.slice(Math.max(before.lastIndexOf("."), before.lastIndexOf("!"), before.lastIndexOf("?")) + 1));
   }
-  return false;
+  return out;
 }
+
+/* The owner says an animal has died (any animal). */
+export const saysDied = (text) => deaths(text).length > 0;
+
+/* The owner says THIS pet has died: not someone else's animal, not an earlier pet, not another of the owner's pets, and
+   not an animal of the other species. In a chat about pets in general (no pet), any death of their own pet counts. */
+const names = (name) => new RegExp(`\\b${name.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`);
+export function saysPetDied(text, pet = null, pets = []) {
+  const others = pets.filter((p) => p.id !== pet?.id && p.name).map((p) => names(p.name));
+  const species = (pet?.species || "").toLowerCase();
+  return deaths(text).some((clause) => {
+    if (SOMEONE_ELSES.test(clause)) return false;
+    const lower = clause.toLowerCase();
+    if (others.some((re) => re.test(lower))) return false;
+    if (pet?.name && names(pet.name).test(lower)) return true;
+    if (species === "cat" && DOG_WORD.test(clause) && !CAT_WORD.test(clause)) return false;
+    if (species === "dog" && CAT_WORD.test(clause) && !DOG_WORD.test(clause)) return false;
+    return true;
+  });
+}
+
+/* Owner messages about the pet selected now: those that record it (petId), or that record none (a one-pet chat). */
+const aboutThisPet = (m, pet) => !("petId" in m) || (m.petId ?? null) === (pet?.id ?? null);
 
 export function routeMessage(messages, { pets = [], pet = null } = {}) {
   const owner = messages.filter((m) => m.role === "user" && !m.error);
   const text = (owner.at(-1)?.content || "").trim();
-  const grieving = owner.some((m) => saysDied(m.content));
+  const grieving = owner.some((m) => aboutThisPet(m, pet) && saysPetDied(m.content, pet, pets));
   const route = (kind, chat = [], search = false, extra = {}) => ({ kind, chat, search, carry: false, offTopicIfNothingFound: false,
     grieving, show: { profile: !grieving, vetList: !grieving }, ...extra });
   if (GREETING.test(text)) return route("greeting", ["greeting"]);
   if (THANKS.test(text)) return route("thanks", ["thanks"]);
   if (ABOUT.test(text)) return route("who", ["who"]);
   if (!pet && pets.length > 1) return route("whichPet", ["whichPet"]);
-  if (saysDied(text)) return route("grief", ["grief"], true);
+  if (saysPetDied(text, pet, pets)) return route("grief", ["grief"], true);
   if (PANIC.test(text)) return route("comfort", ["comfort"], true);
   if (VAGUE.test(text) && !SYMPTOM.test(text)) return route("clarify", ["clarify"]);
   if (owner.length > 1 && leansBack(text)) return route("followUp", [], true, { carry: samePetAsLastAnswer(messages, pet) });

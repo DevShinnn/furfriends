@@ -68,6 +68,8 @@ The app sends only passages about the pet's animal (or all pets).
 7. Chat lines never contain health facts.
 8. If a message is too vague to search, ask one approved clarifying question instead of guessing.
 9. Credits name the passage each library sentence came from.
+10. *(Added 2026-11-27, Decisions 16.)* A list item comes with its header line, and a sentence starting with "This",
+    "These" or "That" comes with the sentence before it, in passage order.
 
 ## Approved chat lines
 
@@ -109,6 +111,8 @@ profile template, show the fallback instead.
 - Every pet detail exists in the profile.
 - Credits point to the right passage.
 - In follow-ups, the passage used was re-sent from the last turn or found by the combined search.
+- *(Added 2026-11-27, Decisions 16.)* Every list item used has its header earlier in the reply, and every
+  "This/These/That" sentence has the sentence before it (also checked by the live guard).
 
 Rules 4, 6 and 8 can't be fully checked by code. The team checks them by hand.
 
@@ -446,3 +450,44 @@ credit for the LoTTE questions and the screening definition: `ai-server/data/a2/
         item without its heading.
     - **A6 reports every test three ways:** the full set (the go-live bar), clean of v6/v7 training, and clean and not
       near the library (`cleanIds` and `cleanAndNotNearLibraryIds` in `ai-server/results/near-copies.json`).
+16. **List items, cut passages, grief per pet, dated weights** (user's decisions, the same day; branch
+    `v8-a5-groundwork`, `src/lib/companion/`, tests in `tests/companion.test.js`):
+    - **Reply rule 10: sentences that need context.** A list item comes with its header line (the last sentence of the
+      nearest line above it that isn't a list item, also across a blank line), and a "This/These/That" sentence with the
+      sentence before it, in passage order. "Grapes and raisins" without "Toxic foods:" would say the opposite of the
+      passage, and the live guard alone can't see that, because every word is from the library. Built into the reply
+      builder for the baseline and v8 (`reply.js`: `withContext`, `buildReply`; `sentences.js`: `passageUnits`) and into
+      the live guard and the automatic checks (`missingContext` in `guard.js`). **Coverage, over the 407 whole passages
+      (3,099 sentences):** 857 list items, all with a header line. 80 "This/These/That" sentences: 70 come with the
+      sentence before; 10 open their passage and refer to the owner's question ("This is an emergency."), so they stand
+      alone. Round trip: every sentence passes the guard with its context and fails without it, for both what the
+      baseline and what the model is sent.
+      *For A3:* write list items as full sentences that make sense alone. The 10 opening "This" sentences should name
+      their subject: q6ea1d7, qfbd68c, q83170a, q4dd1f5, q68e395, qdf59fd, qbd12ee, qab6eae, qb22048, qcbce39.
+    - **Cut passages** (`send.js`). For the model: each passage is cut at the last whole sentence within 160 words,
+      never mid-sentence, and every urgent sentence after the cut is sent anyway, with its context (`modelSource`). The
+      baseline scores whole passages (`fullSource`): it has no model input to keep short. First-aid guides were never
+      cut (the guess that they'd be most affected doesn't apply). Urgent sentences are matched by a keyword list
+      (`URGENT`: "vet now", "go now", "right away", "immediately", "emergency", "24-hour", "urgent", "can be fatal",
+      "within 24 hours"...); 188 library sentences match. **Of the 21 passages the live app cuts, 1 has an urgent
+      sentence after its cut:** q4e6b63, "In an emergency, go to a vet now and use the kit on the way, not instead of
+      going." v6 never sees it. With the new cut it's sent: that passage fits whole once list markers aren't counted as
+      words, and so do q0e1e08 and q83b3c0. The other 18 are still cut, with no urgent sentence after the cut.
+      *For A3,* passages that lose sentences to the cut: qc6c64c, q1eee29, q17e7fd, q163a45, q1d0b4f, gov-56, gov-98,
+      gov-99, gov-100, gov-131, gov-144, gov-145, gov-146, gov-149, gov-167, gov-175, gov-177, breed-shih-tzu.
+      The live app (v6) still cuts mid-sentence (`prompt.js sourcesFor`, the format v6 was trained on). Changing that
+      for v6 is a separate decision. v8's training data must be built with `modelSource` (phase B).
+    - **Grief is about one pet** (`saysPetDied` in `route.js`). Someone else's animal ("my neighbour's dog"), an
+      earlier pet ("my last cat"), another of the owner's pets by name, or "my dog" in a cat's chat is not grief for
+      this pet. The message is answered as usual: "My neighbour's dog died after eating chocolate. Bantay ate some too."
+      is a health question and gets the poisoning first-aid guide; "My last cat died of kidney disease. How do I keep
+      Mochi's kidneys healthy?" is a health question. Grief mode follows the pet (messages record `petId`): when the owner
+      switches to another pet, everything works normally. A grief message that also asks something is still searched
+      and answered.
+    - **Weight comes with the day it was logged**, from the weight log ("She weighed 1.8 kg on 12 November.", with
+      the year if it isn't this year). The profile's own weight number has no date, so it isn't said. Age is shown as
+      the record has it: it's typed in (years and months), not worked out from a birthday, so it can be out of date too.
+      A birthday field would be a Supabase change and hasn't been decided.
+    - **Line breaks in the chat:** the app's reply view already shows single line breaks as new lines and "- " lines as
+      a list (`Reply` in `src/pages/Assistant.jsx`). The reply builder keeps each list item's marker. Check again when
+      connecting to the live chat in A5.

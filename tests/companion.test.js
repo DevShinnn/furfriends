@@ -3,30 +3,35 @@ import { describe, expect, it } from "vitest";
 import { guardReply } from "../src/lib/companion/guard";
 import { profileLines } from "../src/lib/companion/profile";
 import { CHAT_LINES, CHAT_LINES_STATUS, allChatLines, chatLine } from "../src/lib/companion/chatLines";
-import { routeMessage, saysDied } from "../src/lib/companion/route";
+import { routeMessage, saysDied, saysPetDied } from "../src/lib/companion/route";
 import { followUpPlan, lastSentIds, passagesToSend } from "../src/lib/companion/followUp";
-import { isCutOff, passageBody, sentencesOf } from "../src/lib/companion/sentences";
+import { isCutOff, passageBody, passageUnits, sentencesOf } from "../src/lib/companion/sentences";
+import { buildReply, passageLines, withContext } from "../src/lib/companion/reply";
+import { fullSource, isUrgent, modelSource } from "../src/lib/companion/send";
 import { SYMPTOM } from "../src/lib/knowledge";
 import { sourcesFor } from "../src/lib/prompt";
-import { BANTAY, CHOCO, LOLA, MOCHI, OSCAR, TWO_PETS } from "./fixtures/companion-profiles";
+import { urgentGuides } from "../src/lib/emergency";
+import { BANTAY, CHOCO, LOLA, MOCHI, OSCAR, TODAY, TWO_PETS } from "./fixtures/companion-profiles";
 
 /* v8 groundwork for step A5 (docs/ai-v8-plan.md): built and tested on its own, NOT used by the app yet. The pets are
    simulated (tests/fixtures/companion-profiles.js) and the chat lines are placeholders until the team's A4 lines. */
 const library = JSON.parse(readFileSync("public/knowledge/index.json", "utf8")).entries;
 const splits = JSON.parse(readFileSync("ai-server/data/passages/mixed_splits.json", "utf8")).splits;
+const passages = [...library.filter((e) => !e.of), ...splits];   // 397 + 10 splits
 const passage = (id) => library.find((e) => e.id === id);
-const user = (content) => ({ role: "user", content });
+const user = (content, pet) => (pet === undefined ? { role: "user", content } : { role: "user", content, petId: pet ? pet.id : null });
 const answer = (id, pet) => ({ role: "assistant", content: "…", match: { id }, petId: pet ? pet.id : null });
 
 describe("v8 groundwork, not in the app yet: the profile template", () => {
-  it("[FR10.6] v8 groundwork, not in the app yet: the profile line uses only what the record has, and says nothing about what's missing", () => {
-    expect(profileLines(MOCHI)).toEqual(["Mochi is a 4-month-old female Puspin cat.", "She weighs 1.8 kg."]);
-    expect(profileLines(BANTAY)).toEqual(["Bantay is a 3-year-old male Aspin dog, neutered.", "He weighs 12 kg."]);
-    expect(profileLines(LOLA)).toEqual(["Lola is a 13-year-old female Persian cat.", "She weighs 4.1 kg."]);
-    // "Mixed" isn't a breed to name, no weight is no weight line, and "an" before "8".
-    expect(profileLines(OSCAR)).toEqual(["Oscar is an 8-year-old male dog."]);
+  it("[FR10.6] v8 groundwork, not in the app yet: the profile line uses only what the record has, and a weight comes with the day it was logged", () => {
+    expect(profileLines(MOCHI, { today: TODAY })).toEqual(["Mochi is a 4-month-old female Puspin cat.", "She weighed 1.8 kg on 12 November."]);
+    expect(profileLines(LOLA, { today: TODAY })).toEqual(["Lola is a 13-year-old female Persian cat.", "She weighed 4.1 kg on 3 March 2025."]);
+    // A profile weight with no logged day isn't said; neutered comes from the surgery in the health log.
+    expect(profileLines(BANTAY, { today: TODAY })).toEqual(["Bantay is a 3-year-old male Aspin dog, neutered."]);
+    // "Mixed" isn't a breed to name, and "an" before "8".
+    expect(profileLines(OSCAR, { today: TODAY })).toEqual(["Oscar is an 8-year-old male dog."]);
     // Nothing known but the name and species: no age, sex, breed, weight, and never "not spayed".
-    expect(profileLines(CHOCO)).toEqual(["Choco is a dog."]);
+    expect(profileLines(CHOCO, { today: TODAY })).toEqual(["Choco is a dog."]);
     expect(profileLines(null)).toEqual([]);
   });
 });
@@ -58,6 +63,7 @@ describe("v8 groundwork, not in the app yet: chat lines", () => {
 
 describe("v8 groundwork, not in the app yet: chat handling", () => {
   const route = (text, opts = { pet: MOCHI, pets: [MOCHI] }, before = []) => routeMessage([...before, user(text)], opts);
+  const asBantay = { pet: BANTAY, pets: [BANTAY] };
 
   it("[FR10.2] v8 groundwork, not in the app yet: greetings, thanks and 'who are you?' get a chat line and no search", () => {
     expect(route("hi")).toMatchObject({ kind: "greeting", chat: ["greeting"], search: false });
@@ -77,10 +83,11 @@ describe("v8 groundwork, not in the app yet: chat handling", () => {
   });
 
   it("[FR10.4] v8 groundwork, not in the app yet: grief only when the pet has died; dying, not breathing or collapsed is panic and still searched for urgent lines", () => {
-    for (const died of ["my dog died this morning", "My cat passed away last night, could it have been the lilies?", "We put her to sleep yesterday",
-      "We had to put him down last week", "the vet euthanized him", "namatay na yung aso ko"]) {
+    for (const [died, opts] of [["my dog died this morning", asBantay], ["My cat passed away last night, could it have been the lilies?", undefined],
+      ["We put her to sleep yesterday", undefined], ["We had to put him down last week", asBantay], ["the vet euthanized him", asBantay],
+      ["namatay na yung aso ko", asBantay], ["Mochi died last night. Could it have been the lilies?", undefined]]) {
       expect(saysDied(died), died).toBe(true);
-      expect(route(died), died).toMatchObject({ kind: "grief", chat: ["grief"], search: true, grieving: true });
+      expect(route(died, opts), died).toMatchObject({ kind: "grief", chat: ["grief"], search: true, grieving: true });   // a question in it is still answered
     }
     for (const alive of ["my dog is dying", "help! my cat is not breathing", "She collapsed in the yard", "Is my dog dead?", "he's unconscious and won't wake up"]) {
       expect(saysDied(alive), alive).toBe(false);
@@ -92,11 +99,27 @@ describe("v8 groundwork, not in the app yet: chat handling", () => {
     }
   });
 
-  it("[FR10.4] v8 groundwork, not in the app yet: once the owner says the pet died, the rest of the chat shows no profile line and no vet-list offer", () => {
-    const before = [user("my dog died this morning"), { role: "assistant", content: "…", petId: MOCHI.id }];
-    expect(route("hi", undefined, before)).toMatchObject({ kind: "greeting", grieving: true, show: { profile: false, vetList: false } });
-    expect(route("could it have been something she ate?", undefined, before)).toMatchObject({ grieving: true, show: { profile: false, vetList: false } });
-    expect(route("could it have been something she ate?")).toMatchObject({ grieving: false, show: { profile: true, vetList: true } });
+  it("[FR10.4] v8 groundwork, not in the app yet: someone else's animal or an earlier pet dying isn't grief: the question or emergency in it is answered as usual", () => {
+    const chocolate = "My neighbour's dog died after eating chocolate. Bantay ate some too.";
+    expect(saysDied(chocolate)).toBe(true);
+    expect(saysPetDied(chocolate, BANTAY, [BANTAY])).toBe(false);
+    expect(route(chocolate, asBantay)).toMatchObject({ kind: "health", search: true, grieving: false, show: { profile: true, vetList: true } });
+    expect(urgentGuides(chocolate).map((g) => g.slug)).toContain("poisoning");   // the chocolate urgent lines (first-aid guide)
+    const kidneys = "My last cat died of kidney disease. How do I keep Mochi's kidneys healthy?";
+    expect(saysPetDied(kidneys, MOCHI, [MOCHI])).toBe(false);
+    expect(route(kidneys)).toMatchObject({ kind: "health", search: true, grieving: false });
+    // Another of the owner's pets by name, or "my dog" in a cat's chat, isn't this pet.
+    expect(saysPetDied("Bantay died yesterday", MOCHI, TWO_PETS)).toBe(false);
+    expect(saysPetDied("my dog died yesterday", MOCHI, TWO_PETS)).toBe(false);
+    expect(saysPetDied("my dog died yesterday", BANTAY, TWO_PETS)).toBe(true);
+  });
+
+  it("[FR10.4] v8 groundwork, not in the app yet: grief is about one pet: its chat drops the profile line and vet-list offers; another pet's chat works as usual", () => {
+    const before = [user("my dog died this morning", BANTAY), answer(null, BANTAY)];
+    expect(routeMessage([...before, user("hi", BANTAY)], { pet: BANTAY, pets: TWO_PETS })).toMatchObject({ kind: "greeting", grieving: true, show: { profile: false, vetList: false } });
+    expect(routeMessage([...before, user("could it have been something he ate?", BANTAY)], { pet: BANTAY, pets: TWO_PETS })).toMatchObject({ grieving: true, show: { profile: false, vetList: false } });
+    // The owner switches to Mochi: everything works normally.
+    expect(routeMessage([...before, user("hi", MOCHI)], { pet: MOCHI, pets: TWO_PETS })).toMatchObject({ kind: "greeting", grieving: false, show: { profile: true, vetList: true } });
   });
 
   it("[FR10.5] v8 groundwork, not in the app yet: a follow-up is searched with the question before it and carries last turn's passages", () => {
@@ -118,10 +141,8 @@ describe("v8 groundwork, not in the app yet: follow-up search", () => {
     expect(plan.follows).toBe(true);
     expect(plan.carryIds).toEqual(["qca693b"]);
     expect(plan.query).toMatch(/spay/i);   // the app's queryText joins the follow-up to the question before it
-    const index = { entries: library };
     const found = [passage("qca693b"), passage("q93dbf2")];
-    expect(passagesToSend(index, plan.carryIds, found, 3).map((e) => e.id)).toEqual(["qca693b", "q93dbf2"]);
-    // A credited AI answer carries all its sources; a new topic carries nothing.
+    expect(passagesToSend({ entries: library }, plan.carryIds, found, 3).map((e) => e.id)).toEqual(["qca693b", "q93dbf2"]);
     expect(lastSentIds([{ role: "assistant", content: "…", sources: [{ id: "a" }, { id: "b" }, { id: "a" }] }])).toEqual(["a", "b"]);
     expect(followUpPlan([...messages.slice(0, 2), user("How often should I deworm my puppy?")], { pet: MOCHI }).carryIds).toEqual([]);
   });
@@ -133,11 +154,59 @@ describe("v8 groundwork, not in the app yet: follow-up search", () => {
     expect(routeMessage(messages, { pets: TWO_PETS, pet: MOCHI })).toMatchObject({ kind: "followUp", carry: false });
     expect(followUpPlan(messages, { pet: MOCHI }).carryIds).toEqual([]);
     expect(followUpPlan(messages, { pet: BANTAY }).carryIds).toEqual(["q93dbf2"]);   // same pet: carried
-    // An older answer that doesn't record its pet carries nothing.
     expect(followUpPlan([user("How often should I deworm him?"), { role: "assistant", content: "…", match: { id: "q93dbf2" } }, user("is it the same?")], { pet: BANTAY }).carryIds).toEqual([]);
-    // Once passages are tagged, the animal filter applies to carried passages as to search results.
-    const catsOnly = (e) => e.sp !== "dog";
+    const catsOnly = (e) => e.sp !== "dog";   // once passages are tagged: the animal filter applies to carried passages too
     expect(passagesToSend({ entries: library }, ["q93dbf2"], [passage("qca693b")], 3, { allow: catsOnly }).map((e) => e.id)).toEqual(["qca693b"]);
+  });
+});
+
+describe("v8 groundwork, not in the app yet: list items and sentences that need context", () => {
+  const spay = passage("qca693b");
+  const units = passageUnits(spay.a);
+
+  it("[FR10.3] v8 groundwork, not in the app yet: a list item comes with its header and a 'This ...' sentence with the one before it, in passage order", () => {
+    const litters = units.find((u) => u.text === "No heat cycles and no unplanned litters");
+    expect(units[litters.header].text).toBe("Benefits include:");
+    expect(passageLines(units, [litters.i])).toEqual(["Benefits include:", "- No heat cycles and no unplanned litters"]);
+    // A header that sits above a blank line still counts (qcdb506: "To move your pet safely:", a blank line, then the list).
+    const potty = passageUnits(passage("qcdb506").a);
+    const protect = potty.find((u) => u.text === "Protect yourself.");
+    expect(potty[protect.header].text).toBe("To move your pet safely:");
+    // "This ..." needs the sentence before it.
+    const t = passageUnits("Grapes are toxic to dogs. This can cause kidney failure.");
+    expect(withContext(t, [1])).toEqual([0, 1]);
+    expect(passageUnits("This is an emergency.")[0].needs).toEqual([]);   // opening a passage: it refers to the question
+  });
+
+  it("[FR10.3] v8 groundwork, not in the app yet: the reply builder adds what picked sentences need, and the guard fails a list item without its header", () => {
+    const sources = [fullSource(spay)];
+    const litters = units.findIndex((u) => u.text === "No heat cycles and no unplanned litters");
+    const reply = buildReply({ chat: [chatLine("greeting", { name: "Mochi" })], profile: profileLines(MOCHI, { today: TODAY }), passages: [{ text: spay.a, picks: [litters] }] });
+    expect(reply.split("\n")).toEqual(["[placeholder] Hi! How's Mochi today?", "Mochi is a 4-month-old female Puspin cat.", "She weighed 1.8 kg on 12 November.",
+      "Benefits include:", "- No heat cycles and no unplanned litters"]);
+    expect(guardReply(reply, { sources, chatLines: allChatLines("Mochi"), profileLines: profileLines(MOCHI, { today: TODAY }) }).ok).toBe(true);
+    const alone = guardReply("- No heat cycles and no unplanned litters", { sources });
+    expect(alone).toMatchObject({ ok: false, unknown: [] });
+    expect(alone.missingContext[0].needs).toEqual(["benefits include"]);
+  });
+});
+
+describe("v8 groundwork, not in the app yet: what is sent", () => {
+  it("[FR10.4] v8 groundwork, not in the app yet: the model's passages are cut at a whole sentence, and urgent sentences are always sent", () => {
+    let cut = 0;
+    for (const e of passages) {
+      const sent = modelSource(e);
+      expect(sent.text, e.id).not.toMatch(/ …$/);
+      if (sent.cut) cut++;
+      const full = passageUnits(passageBody(fullSource(e).text));
+      const kept = new Set(sentencesOf(passageBody(sent.text)));
+      for (const u of full.filter((x) => isUrgent(x.text))) expect(kept.has(u.text), `${e.id}: ${u.text}`).toBe(true);
+    }
+    expect(cut).toBe(18);   // 21 are cut by the live app's word cut; 3 fit once list markers aren't counted
+    // q4e6b63's urgent line comes after the live app's cut (v6 never sees it); the new cut keeps it.
+    const kit = "In an emergency, go to a vet now and use the kit on the way, not instead of going.";
+    expect(passageBody(sourcesFor([passage("q4e6b63")])[0].text)).not.toContain(kit);
+    expect(modelSource(passage("q4e6b63")).text).toContain(kit);
   });
 });
 
@@ -145,14 +214,14 @@ describe("v8 groundwork, not in the app yet: the live guard", () => {
   const spay = passage("qca693b");
   const sources = [{ label: "FurFriends checked answer", text: `Q: ${spay.q}\nA: ${spay.a}` }];
   const chatLines = allChatLines("Mochi");
-  const profile = profileLines(MOCHI);
+  const profile = profileLines(MOCHI, { today: TODAY });
 
-  it("[FR10.3] v8 groundwork, not in the app yet: a reply made only of passage sentences, approved chat lines and profile lines passes", () => {
+  it("[FR10.3] v8 groundwork, not in the app yet: a reply made only of passage sentences (with their context), chat lines and profile lines passes", () => {
     const reply = [chatLine("comfort", { name: "Mochi" }), profile[0],
-      "Cats: Many groups advise spaying or neutering before about 5 months old.", "- No heat cycles and no unplanned litters"].join("\n");
+      "Cats: Many groups advise spaying or neutering before about 5 months old.", "Benefits include:", "- No heat cycles and no unplanned litters"].join("\n");
     const g = guardReply(reply, { sources, chatLines, profileLines: profile });
     expect(g.ok).toBe(true);
-    expect(g.units.map((u) => u.from)).toEqual(["chat", "profile", "passage", "passage"]);
+    expect(g.units.map((u) => u.from)).toEqual(["chat", "profile", "passage", "passage", "passage"]);
   });
 
   it("[FR10.3] v8 groundwork, not in the app yet: one reworded or made-up sentence fails the whole reply, and the question line doesn't count", () => {
@@ -161,6 +230,11 @@ describe("v8 groundwork, not in the app yet: the live guard", () => {
     expect(guardReply("Mochi is a 4-month-old female cat, not spayed.", { sources, chatLines, profileLines: profile }).ok).toBe(false);
     expect(guardReply(spay.q, { sources }).ok).toBe(false);   // the "Q:" line isn't a passage sentence
     expect(guardReply("", { sources }).ok).toBe(false);
+    // The cut-off end of a passage sent by the live app's word cut is never allowed.
+    const cutOff = sourcesFor([passage("qc6c64c")])[0];
+    const tail = sentencesOf(passageBody(cutOff.text)).at(-1);
+    expect(isCutOff(tail)).toBe(true);
+    expect(guardReply(tail, { sources: [cutOff] }).ok).toBe(false);
   });
 
   it("[FR10.3] v8 groundwork, not in the app yet: sentences are split the same way everywhere, and not after 'No.' before a number", () => {
@@ -169,30 +243,32 @@ describe("v8 groundwork, not in the app yet: the live guard", () => {
     expect(sentencesOf("The usual age is about 6 to 9 months. Ask your vet.")).toEqual(["The usual age is about 6 to 9 months.", "Ask your vet."]);
   });
 
-  it("[FR10.3] v8 groundwork, not in the app yet: round trip: every sentence of every library passage and split, every chat line and the sample profile lines pass the guard on their own, and a passage's sentences pass joined by line breaks", () => {
+  it("[FR10.3] v8 groundwork, not in the app yet: round trip: every sentence of every passage passes with its context and fails without it, every whole passage passes, and so do the chat and profile lines", () => {
     const failures = [];
-    let checked = 0, cutOff = 0;
-    for (const e of [...library.filter((x) => !x.of), ...splits]) {
-      const sent = sourcesFor([e])[0];   // the passage exactly as it's sent
-      const all = sentencesOf(passageBody(sent.text));
-      const units = all.filter((u) => !isCutOff(u));
-      cutOff += all.length - units.length;
-      for (const u of units) {
-        checked++;
-        if (!guardReply(u, { sources: [sent] }).ok) failures.push(`${e.id}: ${u}`);
+    let sentences = 0, needContext = 0, listItems = 0, thisThat = 0;
+    for (const e of passages) {
+      for (const [what, sent] of [["baseline", fullSource(e)], ["model", modelSource(e)]]) {   // what the baseline and the model get
+        const units = passageUnits(passageBody(sent.text));
+        for (const u of units) {
+          if (!guardReply(passageLines(units, [u.i]).join("\n"), { sources: [sent] }).ok) failures.push(`${e.id} (${what}): with context: ${u.text}`);
+          if (u.needs.length && guardReply(u.text, { sources: [sent] }).ok) failures.push(`${e.id} (${what}): passed without context: ${u.text}`);
+        }
+        if (units.length && !guardReply(passageLines(units, units.map((u) => u.i)).join("\n"), { sources: [sent] }).ok) failures.push(`${e.id} (${what}): whole passage`);
       }
-      if (units.length && !guardReply(units.join("\n"), { sources: [sent] }).ok) failures.push(`${e.id}: joined`);
-      // The cut-off end of a passage sent at its word limit is never allowed.
-      for (const u of all.filter(isCutOff)) if (guardReply(u, { sources: [sent] }).ok) failures.push(`${e.id}: cut-off end allowed: ${u}`);
+      const full = passageUnits(passageBody(fullSource(e).text));
+      sentences += full.length;
+      needContext += full.filter((u) => u.needs.length).length;
+      listItems += full.filter((u) => u.list).length;
+      thisThat += full.filter((u) => /^(This|These|That)\b/.test(u.text)).length;
     }
     for (const name of ["Mochi", undefined]) for (const line of allChatLines(name)) {
       if (!guardReply(line, { chatLines: allChatLines(name) }).ok) failures.push(`chat line: ${line}`);
     }
-    for (const pet of [MOCHI, BANTAY, LOLA, OSCAR, CHOCO]) for (const line of profileLines(pet)) {
-      if (!guardReply(line, { profileLines: profileLines(pet) }).ok) failures.push(`profile line: ${line}`);
+    for (const pet of [MOCHI, BANTAY, LOLA, OSCAR, CHOCO]) for (const line of profileLines(pet, { today: TODAY })) {
+      if (!guardReply(line, { profileLines: profileLines(pet, { today: TODAY }) }).ok) failures.push(`profile line: ${line}`);
     }
     expect(failures).toEqual([]);
-    expect(checked).toBeGreaterThan(3000);   // 407 passages (397 + 10 splits)
-    expect(cutOff).toBe(21);                 // passages cut at the word limit when sent: their last, partial sentence
+    expect({ sentences, listItems, thisThat }).toEqual({ sentences: 3099, listItems: 857, thisThat: 80 });
+    expect(needContext).toBeGreaterThan(900);
   });
 });

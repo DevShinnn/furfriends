@@ -4,23 +4,43 @@
    profile template, show the fallback instead." Every unit of the reply (sentences.js) must be found word for word in
    one of the three. The guard runs on the reply as composed, before the display steps that only take text away or
    switch he/she to the pet's sex (tidyAnswer.js, matchPronouns in petAnswers.js).
+   Also checked (reply rule of 2026-11-27, Decisions 16): a passage sentence that needs context has it earlier in the
+   reply: a list item its header, a "This/These/That ..." sentence the one before it (sentences.js passageUnits).
 
      guardReply(reply, { sources, chatLines, profileLines })
-       sources       the passages as sent: [{ label, text }] (prompt.js sourcesFor) or plain strings
-       chatLines     the approved chat lines with the pet's name filled in (chatLines.js fill)
+       sources       the passages as sent: [{ label, text }] (send.js, prompt.js sourcesFor) or plain strings
+       chatLines     the approved chat lines with the pet's name filled in (chatLines.js allChatLines)
        profileLines  the profile template lines for this pet (profile.js)
-     → { ok, units: [{ text, from: "passage" | "chat" | "profile" | null }], unknown: [text] } */
-import { isCutOff, passageBody, sameUnit, sentencesOf } from "./sentences";
+     → { ok, units: [{ text, from: "passage" | "chat" | "profile" | null }], unknown: [text], missingContext: [{ text, needs }] } */
+import { isCutOff, passageBody, passageUnits, sameUnit, sentencesOf } from "./sentences";
 
 export function guardReply(reply, { sources = [], chatLines = [], profileLines = [] } = {}) {
-  const allowed = new Map();
-  // The cut-off end of a passage sent at its word limit ("... " + "…") is never a whole sentence, so it isn't allowed.
-  const add = (texts, from) => texts.forEach((t) => sentencesOf(t).filter((u) => !isCutOff(u))
-    .forEach((u) => { if (!allowed.has(sameUnit(u))) allowed.set(sameUnit(u), from); }));
-  add(profileLines, "profile");
-  add(chatLines, "chat");
-  add(sources.map((s) => passageBody(typeof s === "string" ? s : s.text)), "passage");
+  const allowed = new Map();   // unit → where it may come from
+  const add = (keys, from) => keys.forEach((k) => { if (!allowed.has(k)) allowed.set(k, from); });
+  add(profileLines.flatMap(sentencesOf).map(sameUnit), "profile");
+  add(chatLines.flatMap(sentencesOf).map(sameUnit), "chat");
+  // Each passage unit, with the units it needs. The cut-off end of a passage sent at its word limit ("…") is never a
+  // whole sentence, so it isn't allowed.
+  const occurrences = new Map();   // unit → [[needed unit, ...], ...] (one entry per place it appears)
+  for (const s of sources) {
+    const units = passageUnits(passageBody(typeof s === "string" ? s : s.text));
+    for (const u of units) {
+      if (isCutOff(u.text)) continue;
+      const k = sameUnit(u.text);
+      add([k], "passage");
+      if (!occurrences.has(k)) occurrences.set(k, []);
+      occurrences.get(k).push(u.needs.map((j) => sameUnit(units[j].text)));
+    }
+  }
   const units = sentencesOf(reply).map((text) => ({ text, from: allowed.get(sameUnit(text)) || null }));
   const unknown = units.filter((u) => !u.from).map((u) => u.text);
-  return { ok: units.length > 0 && unknown.length === 0, units, unknown };
+  const missingContext = [];
+  units.forEach((u, i) => {
+    if (u.from !== "passage") return;
+    const before = new Set(units.slice(0, i).map((x) => sameUnit(x.text)));
+    const places = occurrences.get(sameUnit(u.text)) || [];
+    if (places.some((needs) => needs.every((n) => before.has(n)))) return;
+    missingContext.push({ text: u.text, needs: places[0].filter((n) => !before.has(n)) });
+  });
+  return { ok: units.length > 0 && unknown.length === 0 && missingContext.length === 0, units, unknown, missingContext };
 }

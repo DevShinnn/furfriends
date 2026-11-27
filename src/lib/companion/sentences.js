@@ -34,6 +34,43 @@ export function sentencesOf(text) {
     .filter(Boolean);
 }
 
+/* The units of a passage with what each needs beside it (reply rule added 2026-11-27, docs/ai-v8-plan.md Decisions 16):
+     - a list item needs its header: the last unit of the nearest line above it that isn't a list item, even across a
+       blank line ("Benefits include:", "What to do now:", "To move your pet safely:" + blank line + "- Protect
+       yourself."). "Grapes and raisins" without "Toxic foods:" would say the opposite of the passage. A list that
+       opens a passage has no header;
+     - a sentence starting with "This", "These" or "That" needs the sentence before it (none if it opens the passage:
+       then it refers to the owner's question, e.g. "This is an emergency.").
+   Needs are followed through (a "This ..." after a list item also needs that item's header).
+     → [{ i, text, marker, line, block, list, header, needs: [indices, in passage order] }] */
+const NEEDS_BEFORE = /^(This|These|That)\b/;
+
+export function passageUnits(text) {
+  const units = [];
+  let block = 0, lastPlainLine = null;   // the units of the latest line above that isn't a list item
+  (text || "").split("\n").forEach((raw, line) => {
+    if (!raw.trim()) { block++; return; }
+    const marker = (raw.match(MARKER) || [""])[0];
+    const list = !!marker;
+    const header = list && lastPlainLine?.length ? lastPlainLine.at(-1) : null;
+    const mine = [];
+    for (const s of splitLine(raw.replace(MARKER, "").trim()).map((x) => x.trim()).filter(Boolean)) {
+      const i = units.length;
+      units.push({ i, text: s, marker: mine.length ? "" : marker.trim(), line, block, list, header, needs: [] });
+      mine.push(i);
+    }
+    if (!list) lastPlainLine = mine;
+  });
+  for (const u of units) {
+    const direct = [u.header, NEEDS_BEFORE.test(u.text) && u.i > 0 ? u.i - 1 : null].filter((x) => x !== null);
+    const seen = new Set();
+    const walk = (i) => { if (seen.has(i)) return; seen.add(i); const v = units[i]; [v.header, NEEDS_BEFORE.test(v.text) && i > 0 ? i - 1 : null].forEach((j) => j !== null && walk(j)); };
+    direct.forEach(walk);
+    u.needs = [...seen].sort((a, b) => a - b);
+  }
+  return units;
+}
+
 /* Two units are the same when they match word for word, ignoring case, spacing, curly quotes and the punctuation at
    the end ("Go to a vet now" = "Go to a vet now."). Nothing else is forgiven: a changed word is a different sentence. */
 export const sameUnit = (s) => s.toLowerCase().replace(/[“”]/g, '"').replace(/[‘’]/g, "'").replace(/\s+/g, " ")

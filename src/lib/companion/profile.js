@@ -6,11 +6,17 @@
    word for word:
      "Mochi is a 4-month-old female Puspin cat."      (only the parts the record has)
      "Bantay is a 3-year-old male Aspin dog, neutered."
-     "She weighs 1.8 kg."
+     "She weighed 1.8 kg on 12 November."
+   Weight changes, so it's given with the day it was logged (the weight log, `weights`: user's decision 2026-11-27):
+   "She weighs 1.8 kg" would be wrong for a growing kitten weighed two months ago. A weight with no logged day (the
+   profile's own number) isn't said. Age is shown as the record has it (ageYears, ageMonths: typed in, not worked out
+   from a birthday, so it can be out of date too; a birthday field would be a Supabase change, not decided).
    Spayed or neutered: the pet record has no such field, so it's said only when the health log has a surgery that
    says so (spay, neuter, castration, kapon). Without one, nothing is said: "not spayed" would be a guess about a
    missing detail. (The plan's example "not spayed" can't be made from today's records.)
    The health-log entries that matter for a question are added by the existing pet notes (petNotes.js), not here. */
+import { todayISO } from "../utils";
+
 const FIXED = /\b(spay\w*|neuter\w*|castrat\w*|kapon|kinapon)\b/i;
 const VAGUE_BREED = /^(mixed|mixed breed|mix|unknown|other|none|n\/a|-)$/i;
 
@@ -24,7 +30,14 @@ function ageWords(pet) {
 // "an 8-year-old", "an 11-month-old", "an 18-year-old", "an Aspin"; "a 3-year-old", "a male".
 const article = (words) => (/^(8|11|18|8\d)\b|^[aeiou]/i.test(words) ? "an" : "a");
 
-export function profileLines(pet) {
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+// "12 November", or "3 March 2025" when it isn't this year.
+const dayText = (iso, today) => {
+  const [y, m, d] = iso.split("-").map(Number);
+  return `${d} ${MONTHS[m - 1]}${String(y) === today.slice(0, 4) ? "" : ` ${y}`}`;
+};
+
+export function profileLines(pet, { today = todayISO() } = {}) {
   if (!pet?.name) return [];
   const sex = sexOf(pet);
   const species = /^(dog|cat)$/i.test(pet.species || "") ? pet.species.toLowerCase() : null;
@@ -32,7 +45,7 @@ export function profileLines(pet) {
   const words = [ageWords(pet), sex, breed, species || (breed ? null : "pet")].filter(Boolean).join(" ");
   const fixed = (pet.medical || []).some((r) => r.type === "Surgery" && FIXED.test(r.title || ""));
   const lines = [`${pet.name} is ${article(words)} ${words}${fixed ? (sex === "female" ? ", spayed" : ", neutered") : ""}.`];
-  const kg = Number(pet.weight);
-  if (kg > 0) lines.push(`${sex === "female" ? "She" : sex === "male" ? "He" : pet.name} weighs ${kg} kg.`);
+  const weighed = (pet.weights || []).filter((w) => w.date && w.date <= today && Number(w.kg) > 0).sort((a, b) => a.date.localeCompare(b.date)).at(-1);
+  if (weighed) lines.push(`${sex === "female" ? "She" : sex === "male" ? "He" : pet.name} weighed ${Number(weighed.kg)} kg on ${dayText(weighed.date, today)}.`);
   return lines;
 }
