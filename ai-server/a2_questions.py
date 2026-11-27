@@ -336,6 +336,17 @@ def build():
     report(rows, tests, screen)
 
 
+def effective_mark(m):
+    """The mark that counts: the team's if there is one, else Claude's. The team writes keep / replace, or (user's
+    decision 2026-11-28) agree / disagree with Claude's mark: disagree turns keep into replace and replace into keep."""
+    team, claude = (m.get("team_mark") or "").strip().lower(), (m.get("claude_mark") or "").strip().lower()
+    if team == "agree":
+        return claude
+    if team == "disagree":
+        return "keep" if claude == "replace" else "replace"
+    return team or claude
+
+
 def pick_test(rows):
     """The real questions in one random order (seed 2026), taken in that order unless marked "replace" (the team's
     mark if there is one, else Claude's), until 100 are in. Marks are kept in data/a2/test_screen.csv between runs."""
@@ -348,7 +359,7 @@ def pick_test(rows):
     sheet, n_in, spares = [], 0, 0
     for order, r in enumerate(real, 1):
         m = marks.get(r["id"], {})
-        mark = (m.get("team_mark") or m.get("claude_mark") or "").strip().lower()
+        mark = effective_mark(m)
         take = n_in < TEST_SIZE and mark != "replace"
         if take:
             n_in += 1
@@ -385,7 +396,7 @@ def report(rows, tests, screen):
     real_pool = [r for r in pool if r["source"] in ("brb", "lotte")]
     taglish = [r for r in rows if r["source"] == "team" and r.get("lang") == "tl"]
     mix = lambda rs: {t: {"count": n, "pct": round(100 * n / len(rs), 1)} for t, n in Counter(r["topic"] for r in rs).most_common()}
-    eff = lambda m: (m["team_mark"] or m["claude_mark"]).strip().lower()
+    eff = effective_mark
     last = max(int(m["order"]) for m in screen if m["in_test"] == "yes")
     walked = [m for m in screen if int(m["order"]) <= last]
     in_test = [m for m in walked if m["in_test"] == "yes"]
@@ -394,7 +405,9 @@ def report(rows, tests, screen):
         "inTestMarkedByClaude": sum(1 for m in in_test if m["claude_mark"]),
         "inTestConfirmedByTeam": sum(1 for m in in_test if m["team_mark"] and m["checked_by"]),
         "replaced": sum(1 for m in walked if eff(m) == "replace"),
-        "replacedWhy": dict(Counter((m["claude_reason"] if not m["team_mark"] else m["team_note"]) or "?" for m in walked if eff(m) == "replace").most_common()),
+        "replacedWhy": dict(Counter((m["team_note"] if m["team_mark"].strip().lower() not in ("", "agree") else m["claude_reason"]) or "?" for m in walked if eff(m) == "replace").most_common()),
+        "teamAgreed": sum(1 for m in walked if m["team_mark"].strip().lower() == "agree"),
+        "teamDisagreed": sum(1 for m in walked if m["team_mark"].strip().lower() == "disagree"),
         "sourcesInTest": dict(Counter(m["source"] for m in in_test)),
     }
     corrected, correction = corrected_mix(real_pool)

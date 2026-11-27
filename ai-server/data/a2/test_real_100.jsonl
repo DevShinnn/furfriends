@@ -3,7 +3,6 @@
 {"id": "a2-00748", "source": "brb", "ref": "row 366", "text": "9 year old GSD has limp and lower back twitches when touched", "topic": "mobility & joints"}
 {"id": "a2-00787", "source": "brb", "ref": "row 405", "text": "our 12 yr old dog who has a nasal tumor has started sleeping with her front legs straight out in front of her. Does this indicate pain or discomfort", "topic": "mobility & joints"}
 {"id": "a2-00844", "source": "brb", "ref": "row 462", "text": "My female lab chews on her legs. How can I help her be more comfortable", "topic": "feeding & weight"}
-{"id": "a2-01029", "source": "brb", "ref": "row 647", "text": "What's the difference between uric acid and Struvite crystals in a cats urine", "topic": "urinary & kidney"}
 {"id": "a2-01108", "source": "brb", "ref": "row 726", "text": "My dog had diarrhea yesterday and now he is either straining to poop very thin loops or feels like he has to go but nothing happens. Why is this and what can I give him to help", "topic": "digestion & appetite"}
 {"id": "a2-01151", "source": "brb", "ref": "row 769", "text": "does deteriorating organs in dogs and cats due to age have a natural solution", "topic": "other"}
 {"id": "a2-01418", "source": "brb", "ref": "row 1036", "text": "how do you deal with resource guarding with an 18 month old golden retriever", "topic": "breeds"}
@@ -13,6 +12,7 @@
 {"id": "a2-01749", "source": "brb", "ref": "row 1367", "text": "My dogs side bottom lip is swollen what should I do", "topic": "lumps & cancer"}
 {"id": "a2-01896", "source": "brb", "ref": "row 1514", "text": "my dog have a cough ,so what should I do?", "topic": "breathing & heart"}
 {"id": "a2-01938", "source": "brb", "ref": "row 1556", "text": "What is good to calm an apprehensive dog?", "topic": "other"}
+{"id": "a2-02017", "source": "brb", "ref": "row 1635", "text": "My dog was diagnosed with irritable colon - what is that? Vet gave him antibiotics", "topic": "medicine & vet visits"}
 {"id": "a2-02157", "source": "brb", "ref": "row 1775", "text": "Corgi limping and holding back leg up", "topic": "mobility & joints"}
 {"id": "a2-02229", "source": "brb", "ref": "row 1847", "text": "My cat had a URI as a kitten. He is now 4 years old and one of his eyes is runny. Like water.", "topic": "ears & eyes"}
 {"id": "a2-02312", "source": "brb", "ref": "row 1930", "text": "differences between rebound recuperation formula for dogs and royal canin gastrointestinal low fat liquid diet for dogs", "topic": "digestion & appetite"}
@@ -40,7 +40,6 @@
 {"id": "a2-05132", "source": "brb", "ref": "row 4750", "text": "Treating flatulence in dogs", "topic": "other"}
 {"id": "a2-05144", "source": "brb", "ref": "row 4762", "text": "My dog has been doing sudden shakes like when they are transitioning from one activity to another except there is no transitioning event going on", "topic": "brain & nerves"}
 {"id": "a2-05353", "source": "brb", "ref": "row 4971", "text": "Can you tell me why my dog sits and raises his rear paws when it is thundering", "topic": "other"}
-{"id": "a2-05387", "source": "brb", "ref": "row 5005", "text": "My cat likes clumps of wet food. How much glue and water should I use with dry food so that he will eat it?", "topic": "feeding & weight"}
 {"id": "a2-05465", "source": "brb", "ref": "row 5083", "text": "Can collegen good for hair grow in dog", "topic": "skin & coat"}
 {"id": "a2-05537", "source": "brb", "ref": "row 5155", "text": "tumor in nasal cavity dog", "topic": "lumps & cancer"}
 {"id": "a2-05645", "source": "brb", "ref": "row 5263", "text": "What vitamins is my dog lacking?", "topic": "feeding & weight"}
@@ -69,11 +68,11 @@
 {"id": "a2-08369", "source": "brb", "ref": "row 7987", "text": "how to control malteze ear infection", "topic": "ears & eyes"}
 {"id": "a2-08622", "source": "brb", "ref": "row 8240", "text": "What is the life expectancy for a dog diagnosed with DCM", "topic": "breathing & heart"}
 {"id": "a2-08671", "source": "brb", "ref": "row 8289", "text": "What medications treat focal seizures in dogs?", "topic": "emergency"}
-{"id": "a2-09088", "source": "brb", "ref": "row 8706", "text": "What are treatment options for pulmonic stenosis after stent placement if stent is not adequately controlliing?", "topic": "other"}
 {"id": "a2-09259", "source": "brb", "ref": "row 8877", "text": "Will trachea injuries heal in time or need care", "topic": "wounds & injuries"}
 {"id": "a2-09290", "source": "brb", "ref": "row 8908", "text": "How can I get my dog to sleep in her bed not mine?", "topic": "behaviour & training"}
 {"id": "a2-09339", "source": "brb", "ref": "row 8957", "text": "What is good diet for 18 pound diabetic dog with past pancreatitis", "topic": "digestion & appetite"}
 {"id": "a2-09431", "source": "brb", "ref": "row 9049", "text": "Canine heart murmurs", "topic": "breathing & heart"}
+{"id": "a2-09581", "source": "brb", "ref": "row 9199", "text": "I have a 15 year old shih tzu. She is having very watery diarrhea. What can I do to help her?", "topic": "digestion & appetite"}
 {"id": "a2-09688", "source": "brb", "ref": "row 9306", "text": "High ALP, shallow breathing, runny nose in canine", "topic": "breathing & heart"}
 {"id": "a2-09722", "source": "brb", "ref": "row 9340", "text": "What can I do if my dog has a hot spot", "topic": "skin & coat"}
 {"id": "a2-09796", "source": "brb", "ref": "row 9414", "text": "Mass on gsd spleen", "topic": "lumps & cancer"}
@@ -83,6 +82,7 @@
 {"id": "a2-10077", "source": "brb", "ref": "row 9695", "text": "Golden retriever skin tag", "topic": "skin & coat"}
 {"id": "a2-10402", "source": "brb", "ref": "row 10020", "text": "My 9 year old neutered male miniature australian shepherd dog has been straining to poop and only producing small amounts of foul smelling diarrhea and an occasional small solid piece of feces for 2 days now. He lost his appetite yesterday and is showing signs of discomfort. He has been drinking water, somewhat excessively. What might cause these symptoms?", "topic": "digestion & appetite"}
 {"id": "a2-10756", "source": "brb", "ref": "row 10374", "text": "When is the best time to spay a miniature dachshund?", "topic": "spay, neuter & breeding"}
+{"id": "a2-10827", "source": "brb", "ref": "row 10445", "text": "What causes hypothyroidism in a dog", "topic": "other"}
 {"id": "a2-10870", "source": "brb", "ref": "row 10488", "text": "What to do about kennel nose", "topic": "breathing & heart"}
 {"id": "a2-11145", "source": "brb", "ref": "row 10763", "text": "My dog got bit by a shark and is bleeding. What should I do?", "topic": "wounds & injuries"}
 {"id": "a2-11157", "source": "brb", "ref": "row 10775", "text": "What are some of the best treatments for IMPA and / or arthritis in dogs", "topic": "mobility & joints"}

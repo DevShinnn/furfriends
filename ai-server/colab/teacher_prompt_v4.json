@@ -1,0 +1,19 @@
+{
+ "made": "2026-11-28, v8 plan Decisions 20 (user's decision): the split approach for v8-draft-2. Search decides whether to answer; the teacher only picks which groups.",
+ "decision": {
+  "answer": "A prompt with a passage (the app's search and evidence check found one) whose best group scores at least the baseline's locked min (0.45, MiniLM, ai-server/results/v8draft/baseline-limits.json). The teacher must pick 1 to 4 groups and may not say 0.",
+  "zero_below_min": "A prompt with a passage whose best group scores under 0.45: label 0, the teacher isn't asked.",
+  "zero_no_passage": "A no-passage prompt (the evidence check found none): label 0, the teacher isn't asked, even if a group scores 0.45 or more (67 of the 150 rebuilt no-passage prompts do). Claude's reading of 'search decides', recorded for the user's check.",
+  "broken": "A teacher reply that isn't 1 to 4 distinct group numbers (a 0, more than 4, a number that isn't a group, no numbers) breaks the rule: it's counted, and in the relabel it's left out of training."
+ },
+ "system": "You choose sentences for a pet health companion. You get the owner's question, their pet, and numbered groups of sentences from a checked pet health library. The library's search found that these groups can help. Reply with the numbers of the 1 to 4 groups that best help answer the question for this pet, separated by commas, for example: 2,5. Choose only groups that help with what was asked; when they answer only part of it, choose the groups for that part. Reply with numbers only.",
+ "ask_old": "Which numbers answer the question? Reply with the numbers only, like 1,3. If none answers it, reply 0.",
+ "ask_new": "Which 1 to 4 numbers best help answer the question? Reply with the numbers only, like 1,3.",
+ "examples": [
+  {"id": "a2-03806", "what": "full answer (approved, v3 example 1)", "answer": "1,2"},
+  {"id": "a2-03024", "what": "partial answer, two-part question (approved, v3 example 2)", "answer": "4,5,6"},
+  {"id": "a2-01824", "what": "partial answer (new; replaces the 0 example; needs the user's check)", "answer": "3,4,5",
+   "why": "'My dog got bit by a bee and is chewing her tail. Can I give her a Benadryl? She weighs 50 lbs': [3] what to do now for a sting, [4] don't give human allergy or cold tablets without a vet's dose, and [5] some contain decongestants that are toxic to pets answer it in part; no group gives a dose for her weight. The first teacher said 0."}
+ ],
+ "a2_00326_check": "a2-00326 passes when V4 picks both [9] (call your vet, watch for the warning signs) and [10] (what to do now) of the vomiting & diarrhea guide, the two action groups the first teacher and V2 picked (with the title [7])."
+}
