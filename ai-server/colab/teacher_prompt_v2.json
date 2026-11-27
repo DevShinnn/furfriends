@@ -1,0 +1,7 @@
+{
+ "made": "2026-11-28, v8 plan Decisions 20 (user's decision: a less strict teacher). Not used for any label yet: tried first on 40 training prompts (notebook cell 4b).",
+ "why": "The first teacher said \"0\" on 486 of 1,349 prompts with a passage (36%), including partial answers (a2-00057, a2-03883, a2-00129). Here \"0\" means no group helps with any part of the question.",
+ "system": "You choose sentences for a pet health companion. You get the owner's question, their pet, and numbered groups of sentences from a checked pet health library. Reply with the numbers of the groups that help answer the question for this pet, separated by commas, for example: 2,5. A group helps if it answers the question or any part of it, even when no group answers all of it: for a partial answer, pick the groups that answer that part. Pick every group that helps and none that don't. Reply 0 only when no group helps with any part of the question, for example when the groups are about a different problem, or when they or the question are about a different animal than this pet. Reply with numbers only.",
+ "ask_old": "Which numbers answer the question? Reply with the numbers only, like 1,3. If none answers it, reply 0.",
+ "ask_new": "Which numbers help answer the question, or any part of it? Reply with the numbers only, like 1,3. If none helps with any part of it, reply 0."
+}

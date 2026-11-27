@@ -26,6 +26,7 @@ Google Drive. It uses public models that need no Hugging Face account, and it ne
 | 2 | Installs the teacher's engine (vLLM; if that fails, it switches to plain transformers by itself) | 3–6 min |
 | 3 | Downloads and loads the teacher, Qwen2.5-7B-Instruct, and saves its exact version | 3–8 min |
 | 4 | The teacher answers **20 test cases**. It prints 20 lines: **copy all 20 and send them to Claude** | 1 min |
+| 4b | (Added 2026-11-28; run on its own, on a **fresh runtime**.) A **less strict** teacher prompt on 40 cases, old and new replies side by side: **copy everything it prints and send it to Claude** | 10–15 min |
 | 5 | The teacher labels the other ~1,500, saving to Drive every 50 | 10–25 min (vLLM), up to ~60 min without |
 | — | **Runtime → Restart session** (frees the GPU), then run **cell 1** again | 1 min |
 | 6 | Trains v8-draft from Qwen2.5-0.5B-Instruct (v6's starting model) with v6's settings, saving to Drive | 10–25 min |
@@ -149,12 +150,93 @@ def numbers(reply, n_groups):
 first = [r for r in ROWS if r.get('first20')]
 lines = []
 for r, rep in zip(first, teach(first)):
-    lines.append(f"{r['id']} | {r['species'] or 'no pet'} | {r['kind']}{' | urgent added by code' if r['has_urgent'] else ''} | "
+    lines.append(f"{r['id']} | {r['species'] or 'no pet'} | {r['kind']}{' | passages have urgent lines (code adds them only if a group is picked)' if r['has_urgent'] else ''} | "
                  f"groups {r['n_groups']} | reply {rep!r} -> {numbers(rep, r['n_groups'])} | {r['question'][:100]}")
 text = '\n'.join(lines)
 open(f'{DIR}/teacher_first20.txt', 'w').write(text)
 print(text)
 """)
+"""Cell 4b (2026-11-28, Decisions 20): the less strict teacher prompt (teacher_prompt_v2.json) tried on 40 training
+prompts: cell 4's 20 (16 with a passage, among them a2-00057, a2-00129, a2-03883; the 4 near-miss cases) plus 20 more,
+drawn here with a fixed seed: 9 with a passage the first teacher labeled "0", 5 where it picked groups, 3 more
+no-passage prompts, and 3 questions naming a dog breed asked for a cat (drop_ids.txt), where "0" stays right.
+The old replies are the first teacher's labels (ai-server/data/v8draft/labels.jsonl), written into the cell, so it needs
+only train_prompts.jsonl in Drive. It loads the same teacher (same revision) with transformers in 4-bit, never vLLM,
+so it works on a fresh runtime."""
+import random
+DATA = os.path.join(HERE, "..", "data", "v8draft")
+_rows = [json.loads(l) for l in open(os.path.join(DATA, "colab", "train_prompts.jsonl"), encoding="utf-8")]
+_old = {l["id"]: l["reply"] for l in map(json.loads, open(os.path.join(DATA, "labels.jsonl"), encoding="utf-8"))}
+_drop = set(open(os.path.join(DATA, "drop_ids.txt"), encoding="utf-8").read().split())
+_teacher = json.load(open(os.path.join(DATA, "teacher_version.json"), encoding="utf-8"))
+PROMPT2 = json.load(open(os.path.join(HERE, "teacher_prompt_v2.json"), encoding="utf-8"))
+_first = [r["id"] for r in _rows if r.get("first20")]
+_rest = sorted((r for r in _rows if not r.get("first20")), key=lambda r: r["id"])
+_rng = random.Random("teacher-v2-40")
+def _draw(pool, n): return [r["id"] for r in _rng.sample(sorted(pool, key=lambda r: r["id"]), n)]
+_more = (_draw([r for r in _rest if r["kind"] == "answer" and r["id"] not in _drop and _old[r["id"]].strip() == "0"], 9)
+         + _draw([r for r in _rest if r["kind"] == "answer" and r["id"] not in _drop and _old[r["id"]].strip() != "0"], 5)
+         + _draw([r for r in _rest if r["kind"] == "nearMiss" and r["id"] not in _drop], 3)
+         + _draw([r for r in _rest if r["id"] in _drop and r["id"] in _old], 3))
+CASES40 = [{"id": i, "set": "first 20" if i in _first else "20 more", "old": _old[i]} for i in _first + _more]
+assert len(CASES40) == 40 and len({c["id"] for c in CASES40}) == 40
+for need in ["a2-00057", "a2-00129", "a2-03883"]: assert need in _first
+
+code(r"""# Cell 4b: the LESS STRICT teacher prompt on 40 cases, old and new replies side by side (10-15 minutes)
+# Run this on a FRESH runtime (Runtime -> Disconnect and delete runtime, check T4 GPU, then run only this cell).
+# It doesn't need cells 1-4: it connects Drive, installs what it needs and loads the teacher itself, with transformers
+# in 4-bit (never vLLM). It only reads train_prompts.jsonl in Drive and writes teacher_v2_40.txt there. No label changes.
+import os, json, re, subprocess, sys
+if 'model' in globals() or 'llm' in globals():
+    raise SystemExit('A teacher is already loaded (cell 3). Runtime -> Restart session first, then run only this cell.')
+from google.colab import drive
+drive.mount('/content/drive')
+DIR = '/content/drive/MyDrive/furfriends-v8draft'
+gpu = subprocess.run(['nvidia-smi', '--query-gpu=name', '--format=csv,noheader'], capture_output=True, text=True).stdout.strip()
+if not gpu: raise SystemExit('NO GPU: Runtime -> Change runtime type -> T4 GPU, then run this cell again')
+subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'bitsandbytes', 'accelerate'], check=True)
+import torch
+from transformers import AutoTokenizer, AutoModelForCausalLM, BitsAndBytesConfig
+MODEL, REVISION = %(model)r, %(revision)r     # the same teacher as the first labels (teacher_version.json)
+PROMPT2 = %(prompt)s
+CASES = %(cases)s
+tok = AutoTokenizer.from_pretrained(MODEL, revision=REVISION)
+tok.padding_side = 'left'
+model = AutoModelForCausalLM.from_pretrained(MODEL, revision=REVISION, device_map='auto',
+    quantization_config=BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type='nf4', bnb_4bit_compute_dtype=torch.float16))
+rows = {r['id']: r for r in map(json.loads, open(f'{DIR}/train_prompts.jsonl', encoding='utf-8'))}
+def new_messages(r):
+    sys_m, user_m = r['messages']
+    assert user_m['content'].endswith(PROMPT2['ask_old']), r['id']
+    return [{'role': 'system', 'content': PROMPT2['system']},
+            {'role': 'user', 'content': user_m['content'][:-len(PROMPT2['ask_old'])] + PROMPT2['ask_new']}]
+def numbers(reply, n_groups):
+    nums = [int(x) for x in re.findall(r'\d+', reply)]
+    if nums == [0]: return [0]
+    if not nums or any(x < 1 or x > n_groups for x in nums): return None
+    return sorted(set(nums))
+replies = []
+for i in range(0, len(CASES), 8):
+    batch = [rows[c['id']] for c in CASES[i:i + 8]]
+    enc = tok([tok.apply_chat_template(new_messages(r), tokenize=False, add_generation_prompt=True) for r in batch], return_tensors='pt', padding=True).to(model.device)
+    with torch.no_grad():
+        gen = model.generate(**enc, max_new_tokens=24, do_sample=False)   # 24, not 12: the first run cut off '5,10,11,12,1'
+    replies += [tok.decode(g[enc['input_ids'].shape[1]:], skip_special_tokens=True).strip() for g in gen]
+lines, count = [], {}
+for c, rep in zip(CASES, replies):
+    r = rows[c['id']]
+    old, new = numbers(c['old'], r['n_groups']), numbers(rep, r['n_groups'])
+    kind = 'breed of the other animal' if c.get('breed') else r['kind']
+    k = count.setdefault(kind, {'cases': 0, 'old said 0': 0, 'new says 0': 0, 'new unusable': 0})
+    k['cases'] += 1; k['old said 0'] += old == [0]; k['new says 0'] += new == [0]; k['new unusable'] += new is None
+    lines.append(f"{c['id']} | {c['set']} | {r['species'] or 'no pet'} | {kind} | groups {r['n_groups']} | "
+                 f"OLD {c['old']!r} -> {old} | NEW {rep!r} -> {new} | {r['question'][:90]}")
+text = '\n'.join(lines) + '\n\nCounts: ' + json.dumps(count)
+open(f'{DIR}/teacher_v2_40.txt', 'w', encoding='utf-8').write(text)
+print(text)
+print('\nCopy everything above and send it to Claude (also saved in Drive as teacher_v2_40.txt).')
+""" % {"model": _teacher["model"], "revision": _teacher["revision"], "prompt": json.dumps({k: PROMPT2[k] for k in ["system", "ask_old", "ask_new"]}, indent=1, ensure_ascii=False),
+       "cases": "[" + chr(10) + "".join(f" {c!r},{chr(10)}" for c in [{**c, **({"breed": True} if c["id"] in _drop else {})} for c in CASES40]) + "]"})
 code(r"""# Cell 5: label the rest, saving to Drive every 50 (10-25 min with vLLM). Safe to run again after a disconnect.
 OUT = f'{DIR}/labels.jsonl'
 done = {json.loads(l)['id'] for l in open(OUT)} if os.path.exists(OUT) else set()
