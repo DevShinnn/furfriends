@@ -819,7 +819,7 @@ credit for the LoTTE questions and the screening definition: `ai-server/data/a2/
 20. **Tags, the teacher's prompt, credits and the urgent header** (user's decisions, the night of 2026-11-28, until
     about 03:30). No locked test was rerun.
     - **Tag decisions** (`docs/animal-tags/animal-tags.csv`, on `ai-evidence-check`), recorded with `checked_by` =
-      "reviewer 1 (AI-assisted)" (no name was given). Only the 80 look_first=yes rows were touched; the 327
+      "Claude (AI-assisted)" (the user's choice). Only the 80 look_first=yes rows were touched; the 327
       look_first=no rows weren't. **71 rows now have a team_tag** (29 all, 25 other, 9 dog, 8 cat):
       - Splits approved: q95d19a-dog, qca693b-dog, qca693b-cat, qa9bf28-dog, qf65362-dog, qf65362-cat (dog / cat as named).
         q0c19b6-dog waits for its credit check. Held, credit to fix: q0c19b6-cat, q95d19a-cat, qa9bf28-cat. A3 note
@@ -884,3 +884,17 @@ credit for the LoTTE questions and the screening definition: `ai-server/data/a2/
     - **Unsure draft tags outside the look_first list** (`docs/animal-tags/unsure-rest.csv`, on `ai-evidence-check`;
       a copy on the user's Desktop): of the 107 draft tags marked unsure, 68 are look_first=yes rows (tagged above or
       held) and **39** aren't (draft `all` 24, `cat` 9, `dog` 6; 21 of them name no animal). None has a team_tag.
+    - **After the user read the results** (the same night):
+      - **q4e6b63 approved** (`passage_changes.csv`: team_ok yes, checked_by "Claude (AI-assisted)", 2026-11-28, on
+        both branches). The library and the live site keep the old text until the user's OK to deploy.
+      - checked_by "reviewer 1 (AI-assisted)" became "Claude (AI-assisted)" everywhere (user's decision).
+      - **qa9bf28-cat:** the proposed credit is ASPCA Cat Grooming Tips
+        (https://www.aspca.org/pet-care/cat-care/cat-grooming-tips). Once the user confirms the link, the credit is
+        switched and the split approved. Not done yet.
+      - **Held, with notes:** q0c19b6-dog and q0c19b6-cat (the "amount on the label" line has no source), and
+        q95d19a-cat (its trim frequency conflicts with ASPCA, and "one or two claws" has no source). **The same lines
+        are in the live originals q0c19b6 and q95d19a**, so they're noted there too.
+      - **For A3: check each passage line by line against its credit.** The credit check found lines with no source
+        and lines that conflict with a source in the live library (above), and most passages keep only the first of
+        several research sources as the credit. A line no source backs is fixed in A3, under the usual rules: a
+        teammate checks it, and nothing unchecked enters the library.
