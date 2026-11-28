@@ -106,10 +106,8 @@ async function askServer(messages, pet, used, { signal, onStatus, onText, noDecl
 }
 const SERVER_TIMEOUT = 300000;   // Vercel's limit; a sleeping Space can also take a minute or two to wake
 
-/* The model's own "I couldn't find this in FurFriends' checked sources ..." reply, and a draft that is still
-   becoming it ("I", "I couldn't ..."), which isn't shown. */
+/* The model's own "I couldn't find this in FurFriends' checked sources ..." reply. */
 const declines = (reply) => reply.trim().startsWith(PROMPT.notFound.slice(0, 40));
-const declineDraft = (text) => { const t = text.trim(); return PROMPT.notFound.startsWith(t) || declines(t); };
 
 /* ------------------------------------------------------------------ on-device knowledge search */
 let indexPromise = null;
@@ -171,10 +169,11 @@ async function askKnowledge({ messages, pet, signal, onStatus, onText }) {
   if (!evidence.length) return checked;
   // FurFriends' trained model writes the answer from the evidence: on the server, or on this device if the
   // owner turned that on.
-  // The model's "couldn't find" isn't shown while it's written: on the server it may be asked again (below).
-  const draft = onText && ((t) => { if (!declineDraft(t)) onText(sexed(tidy(t, true), true)); });
-  const write = ASSISTANT_URL ? (more = {}) => askServer(messages, pet, evidence, { signal, onStatus, onText: draft, ...more })
-    : (await chatReady()) ? () => generate(chatMessages(messages, pet, evidence, MODEL_HISTORY, knowsProfiles(CHAT_VERSION)), { signal, onStatus, onText: onText && ((t) => onText(sexed(tidy(t, true), true))) }).then((reply) => ({ reply, model: CHAT_VERSION }))
+  // Nothing the model writes is shown while it's written (2026-11-28): the owner could read text the checks then
+  // reject (the "Goosebumps:" answers). The app keeps its typing indicator until the checks below have finished and
+  // shows only the result, the AI answer or the checked answer. So `onText` isn't passed on to the model.
+  const write = ASSISTANT_URL ? (more = {}) => askServer(messages, pet, evidence, { signal, onStatus, ...more })
+    : (await chatReady()) ? () => generate(chatMessages(messages, pet, evidence, MODEL_HISTORY, knowsProfiles(CHAT_VERSION)), { signal, onStatus }).then((reply) => ({ reply, model: CHAT_VERSION }))
       : null;
   if (write) {
     try {
