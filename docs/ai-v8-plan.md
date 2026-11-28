@@ -1374,5 +1374,15 @@ credit for the LoTTE questions and the screening definition: `ai-server/data/a2/
         word).
       With variant 2, v6's shown answers on the saved tests go from 58 to 54 (benchmark), 66 to 62 (pet test) and 9 to
       5 (the 100). All 265 tests pass (`tests/strict-check.test.js`: 6), and the app builds.
-    - **Waiting on the user:** OK on variant 2's numbers → a Vercel preview of `v6-strict-check` → OK → merge into
-      main.
+    - **The user: variant 2 OK, with one change:** a missing full stop is no longer "cut off" (11365aae-v1 is a
+      complete line). Only an answer that ends mid-word (no closing punctuation, and its last word isn't an allowed
+      word, e.g. "Antihist") or stops at the length cap is flagged (commit 21da98e). **Variant 2 now blocks 11 of the 133
+      (benchmark 4, pet test 3, the 100 4): all 4 Goose answers and 7 others** (r03, f04, r25, f95cd09e-r25, m10, and
+      the two capped "Antihist" answers). v6's shown answers on the saved tests: 58 → 54, 66 → 63, 9 → 5. All 265
+      tests pass.
+    - **Vercel preview** (built by Vercel from the push of 21da98e; behind Vercel's login):
+      https://furfriends-bakzr6wmj-shin-8802.vercel.app. For the user's test: the 4 Goose questions in the "Pets in
+      general" chat, and "Can dogs eat grapes?" then "What about raisins?" (run here with v6 and the app's prompt, no
+      pet: the second answer reaches the 260-token cap; the old check rejects it too, so it shows that the server's
+      cap signal arrives). No question without a pet was found where the cap is the only fault.
+    - **Waiting on the user:** test the preview → OK → merge `v6-strict-check` into main.
