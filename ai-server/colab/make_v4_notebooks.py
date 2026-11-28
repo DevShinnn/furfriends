@@ -246,8 +246,9 @@ def notebook(cells):
     return {"cells": out, "metadata": {"accelerator": "GPU", "colab": {"provenance": [], "gpuType": "T4"},
             "kernelspec": {"name": "python3", "display_name": "Python 3"}, "language_info": {"name": "python"}}, "nbformat": 4, "nbformat_minor": 0}
 
-for name, cells in [("teacher_check_v4.ipynb", [("markdown", "**Teacher check v4 (one cell):** on a fresh T4 GPU runtime, run the one cell below and send Claude everything it prints."), ("code", CHECK)]),
-                    ("relabel_v4.ipynb", [("markdown", RELABEL_GUIDE), ("code", RELABEL), ("code", TRAIN)])]:
-    json.dump(notebook(cells), open(os.path.join(HERE, name), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
-    print("Wrote", name)
-print("decisions on the 40:", {d: sum(c["decision"] == d for c in cases) for d in ["answer", "zero", "skip"]})
+if __name__ == "__main__":   # importable (make_teacher_check_1234.py uses TEACHER and notebook)
+    for name, cells in [("teacher_check_v4.ipynb", [("markdown", "**Teacher check v4 (one cell):** on a fresh T4 GPU runtime, run the one cell below and send Claude everything it prints."), ("code", CHECK)]),
+                        ("relabel_v4.ipynb", [("markdown", RELABEL_GUIDE), ("code", RELABEL), ("code", TRAIN)])]:
+        json.dump(notebook(cells), open(os.path.join(HERE, name), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+        print("Wrote", name)
+    print("decisions on the 40:", {d: sum(c["decision"] == d for c in cases) for d in ["answer", "zero", "skip"]})

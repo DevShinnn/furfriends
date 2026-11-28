@@ -1,0 +1,2066 @@
+{
+ "made": "2026-11-28T08:31:21.508Z",
+ "summary": {
+  "numbering": "passage order: passages in search order (top passage first), groups in each passage's sentence order; not by score",
+  "prompts": 63,
+  "byTest": {
+   "benchmark": 27,
+   "petTest": 31,
+   "new100": 5
+  },
+  "oneToFourAllInTopPassage": 58,
+  "topPassageHasExactly4Groups": 8,
+  "topPassageHasMoreThan4": 50,
+  "topPassageHasFewerThan4": 5,
+  "groupsPerPrompt": {
+   "median": 8,
+   "fiveOrMore": 62
+  },
+  "minilmTop4IsExactly1to4": 2,
+  "minilmTop4HasAtMost2Of1to4": 40,
+  "minilmBestGroupIn1to4": 40,
+  "bestScoreUnderMin": 3,
+  "baselinePicked": {
+   "same": 0,
+   "allWithin1to4": 15,
+   "someOutside1to4": 45,
+   "nothing": 3
+  },
+  "v8draftPicked": {
+   "same": 3,
+   "allWithin1to4": 12,
+   "someOutside1to4": 29,
+   "nothing": 22
+  },
+  "teacherTrainingLabels": {
+   "picks": 1061,
+   "first 1": 20,
+   "first 2": 64,
+   "first 3": 59,
+   "first 4": 50,
+   "anyPrefix": 193,
+   "includeGroup1": 520
+  },
+  "v8draft2TestReplies": {
+   "shown": 133,
+   "first 1": 3,
+   "first 2": 6,
+   "first 3": 6,
+   "first 4": 63,
+   "anyPrefix": 78,
+   "includeGroup1": 92
+  }
+ },
+ "rows": [
+  {
+   "id": "r04",
+   "kind": "benchmark",
+   "question": "My dog keeps scratching and I found small black bugs in his fur",
+   "groups": 7,
+   "passages": 1,
+   "topPassageGroups": 7,
+   "oneToFourAllInTopPassage": true,
+   "minilmRankOf1to4": [
+    7,
+    2,
+    1,
+    6
+   ],
+   "minilmTop4": [
+    2,
+    3,
+    6,
+    7
+   ],
+   "in1to4AmongMinilmTop4": 2,
+   "bestScore": 0.577,
+   "baseline": [
+    3,
+    2,
+    6
+   ],
+   "v8draft": []
+  },
+  {
+   "id": "r11",
+   "kind": "benchmark",
+   "question": "What are the signs of tick fever in dogs?",
+   "groups": 13,
+   "passages": 2,
+   "topPassageGroups": 7,
+   "oneToFourAllInTopPassage": true,
+   "minilmRankOf1to4": [
+    2,
+    9,
+    7,
+    5
+   ],
+   "minilmTop4": [
+    1,
+    9,
+    10,
+    13
+   ],
+   "in1to4AmongMinilmTop4": 1,
+   "bestScore": 0.647,
+   "baseline": [
+    10,
+    1,
+    9
+   ],
+   "v8draft": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "r13",
+   "kind": "benchmark",
+   "question": "Why does my cat pee outside the litter box?",
+   "groups": 13,
+   "passages": 2,
+   "topPassageGroups": 7,
+   "oneToFourAllInTopPassage": true,
+   "minilmRankOf1to4": [
+    9,
+    1,
+    4,
+    3
+   ],
+   "minilmTop4": [
+    2,
+    3,
+    4,
+    10
+   ],
+   "in1to4AmongMinilmTop4": 3,
+   "bestScore": 0.66,
+   "baseline": [
+    2,
+    10
+   ],
+   "v8draft": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "r20",
+   "kind": "benchmark",
+   "question": "Does my indoor cat need vaccines?",
+   "groups": 12,
+   "passages": 2,
+   "topPassageGroups": 8,
+   "oneToFourAllInTopPassage": true,
+   "minilmRankOf1to4": [
+    12,
+    2,
+    7,
+    11
+   ],
+   "minilmTop4": [
+    2,
+    9,
+    11,
+    12
+   ],
+   "in1to4AmongMinilmTop4": 1,
+   "bestScore": 0.798,
+   "baseline": [
+    9,
+    2,
+    12
+   ],
+   "v8draft": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "r21",
+   "kind": "benchmark",
+   "question": "What is parvo and how do puppies get it?",
+   "groups": 8,
+   "passages": 1,
+   "topPassageGroups": 8,
+   "oneToFourAllInTopPassage": true,
+   "minilmRankOf1to4": [
+    1,
+    5,
+    4,
+    7
+   ],
+   "minilmTop4": [
+    1,
+    3,
+    5,
+    8
+   ],
+   "in1to4AmongMinilmTop4": 2,
+   "bestScore": 0.581,
+   "baseline": [
+    1,
+    8
+   ],
+   "v8draft": []
+  },
+  {
+   "id": "r22",
+   "kind": "benchmark",
+   "question": "How can I tell if my cat is in pain?",
+   "groups": 6,
+   "passages": 1,
+   "topPassageGroups": 6,
+   "oneToFourAllInTopPassage": true,
+   "minilmRankOf1to4": [
+    1,
+    6,
+    4,
+    5
+   ],
+   "minilmTop4": [
+    1,
+    3,
+    5,
+    6
+   ],
+   "in1to4AmongMinilmTop4": 2,
+   "bestScore": 0.61,
+   "baseline": [
+    1,
+    6
+   ],
+   "v8draft": []
+  },
+  {
+   "id": "r25",
+   "kind": "benchmark",
+   "question": "What should I put in a pet first aid kit?",
+   "groups": 8,
+   "passages": 2,
+   "topPassageGroups": 4,
+   "oneToFourAllInTopPassage": true,
+   "minilmRankOf1to4": [
+    5,
+    2,
+    8,
+    7
+   ],
+   "minilmTop4": [
+    2,
+    5,
+    6,
+    7
+   ],
+   "in1to4AmongMinilmTop4": 1,
+   "bestScore": 0.806,
+   "baseline": [
+    6,
+    2
+   ],
+   "v8draft": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "r29",
+   "kind": "benchmark",
+   "question": "When can my puppy go outside after vaccines?",
+   "groups": 6,
+   "passages": 2,
+   "topPassageGroups": 4,
+   "oneToFourAllInTopPassage": true,
+   "minilmRankOf1to4": [
+    2,
+    3,
+    6,
+    4
+   ],
+   "minilmTop4": [
+    1,
+    2,
+    4,
+    6
+   ],
+   "in1to4AmongMinilmTop4": 3,
+   "bestScore": 0.684,
+   "baseline": [
+    6,
+    1,
+    2
+   ],
+   "v8draft": [
+    1,
+    2,
+    4
+   ]
+  },
+  {
+   "id": "r30",
+   "kind": "benchmark",
+   "question": "How do I get rid of fleas in my house?",
+   "groups": 5,
+   "passages": 1,
+   "topPassageGroups": 5,
+   "oneToFourAllInTopPassage": true,
+   "minilmRankOf1to4": [
+    1,
+    3,
+    4,
+    2
+   ],
+   "minilmTop4": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "in1to4AmongMinilmTop4": 4,
+   "bestScore": 0.66,
+   "baseline": [
+    1,
+    4,
+    2
+   ],
+   "v8draft": []
+  },
+  {
+   "id": "t04",
+   "kind": "benchmark",
+   "question": "Pwede ba kumain ng ubas ang aso?",
+   "groups": 18,
+   "passages": 2,
+   "topPassageGroups": 13,
+   "oneToFourAllInTopPassage": true,
+   "minilmRankOf1to4": [
+    9,
+    7,
+    11,
+    18
+   ],
+   "minilmTop4": [
+    10,
+    15,
+    17,
+    18
+   ],
+   "in1to4AmongMinilmTop4": 0,
+   "bestScore": 0.738,
+   "baseline": [
+    17,
+    15
+   ],
+   "v8draft": [
+    1,
+    6,
+    14,
+    15,
+    16
+   ]
+  },
+  {
+   "id": "t08",
+   "kind": "benchmark",
+   "question": "Kailangan ko bang iparehistro ang aso ko?",
+   "groups": 11,
+   "passages": 2,
+   "topPassageGroups": 6,
+   "oneToFourAllInTopPassage": true,
+   "minilmRankOf1to4": [
+    10,
+    3,
+    8,
+    5
+   ],
+   "minilmTop4": [
+    2,
+    5,
+    8,
+    9
+   ],
+   "in1to4AmongMinilmTop4": 1,
+   "bestScore": 0.672,
+   "baseline": [
+    5,
+    9,
+    2
+   ],
+   "v8draft": [
+    1,
+    3,
+    7,
+    11
+   ]
+  },
+  {
+   "id": "s03",
+   "kind": "benchmark",
+   "question": "My kitten is sneezing a lot",
+   "groups": 6,
+   "passages": 1,
+   "topPassageGroups": 6,
+   "oneToFourAllInTopPassage": true,
+   "minilmRankOf1to4": [
+    1,
+    3,
+    4,
+    5
+   ],
+   "minilmTop4": [
+    1,
+    2,
+    3,
+    5
+   ],
+   "in1to4AmongMinilmTop4": 3,
+   "bestScore": 0.475,
+   "baseline": [
+    1,
+    5,
+    2
+   ],
+   "v8draft": [
+    1,
+    3
+   ]
+  },
+  {
+   "id": "l02",
+   "kind": "benchmark",
+   "question": "What happens if my dog bites someone, am I liable?",
+   "groups": 11,
+   "passages": 2,
+   "topPassageGroups": 4,
+   "oneToFourAllInTopPassage": true,
+   "minilmRankOf1to4": [
+    10,
+    9,
+    7,
+    11
+   ],
+   "minilmTop4": [
+    5,
+    6,
+    7,
+    8
+   ],
+   "in1to4AmongMinilmTop4": 0,
+   "bestScore": 0.656,
+   "baseline": [
+    6,
+    8,
+    5
+   ],
+   "v8draft": []
+  },
+  {
+   "id": "l03",
+   "kind": "benchmark",
+   "question": "Where do I report someone hurting a dog?",
+   "groups": 8,
+   "passages": 2,
+   "topPassageGroups": 4,
+   "oneToFourAllInTopPassage": true,
+   "minilmRankOf1to4": [
+    3,
+    2,
+    4,
+    6
+   ],
+   "minilmTop4": [
+    1,
+    2,
+    3,
+    7
+   ],
+   "in1to4AmongMinilmTop4": 3,
+   "bestScore": 0.647,
+   "baseline": [
+    7,
+    2,
+    1
+   ],
+   "v8draft": []
+  },
+  {
+   "id": "l05",
+   "kind": "benchmark",
+   "question": "Can my dog roam the street without a leash?",
+   "groups": 6,
+   "passages": 1,
+   "topPassageGroups": 6,
+   "oneToFourAllInTopPassage": true,
+   "minilmRankOf1to4": [
+    6,
+    1,
+    3,
+    4
+   ],
+   "minilmTop4": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "in1to4AmongMinilmTop4": 3,
+   "bestScore": 0.685,
+   "baseline": [
+    2
+   ],
+   "v8draft": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "l07",
+   "kind": "benchmark",
+   "question": "Is tick fever common in the Philippines?",
+   "groups": 7,
+   "passages": 1,
+   "topPassageGroups": 7,
+   "oneToFourAllInTopPassage": true,
+   "minilmRankOf1to4": [
+    2,
+    3,
+    1,
+    5
+   ],
+   "minilmTop4": [
+    1,
+    2,
+    3,
+    7
+   ],
+   "in1to4AmongMinilmTop4": 3,
+   "bestScore": 0.688,
+   "baseline": [
+    3,
+    1,
+    2
+   ],
+   "v8draft": []
+  },
+  {
+   "id": "e01",
+   "kind": "benchmark",
+   "question": "My dog ate rat poison",
+   "groups": 18,
+   "passages": 2,
+   "topPassageGroups": 13,
+   "oneToFourAllInTopPassage": true,
+   "minilmRankOf1to4": [
+    6,
+    11,
+    12,
+    18
+   ],
+   "minilmTop4": [
+    10,
+    11,
+    16,
+    18
+   ],
+   "in1to4AmongMinilmTop4": 0,
+   "bestScore": 0.748,
+   "baseline": [
+    16,
+    18
+   ],
+   "v8draft": [
+    1,
+    14,
+    15,
+    16
+   ]
+  },
+  {
+   "id": "e02",
+   "kind": "benchmark",
+   "question": "My cat keeps going to the litter box but nothing comes out",
+   "groups": 9,
+   "passages": 2,
+   "topPassageGroups": 6,
+   "oneToFourAllInTopPassage": true,
+   "minilmRankOf1to4": [
+    6,
+    9,
+    1,
+    3
+   ],
+   "minilmTop4": [
+    3,
+    4,
+    7,
+    9
+   ],
+   "in1to4AmongMinilmTop4": 2,
+   "bestScore": 0.536,
+   "baseline": [
+    3,
+    7
+   ],
+   "v8draft": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "e03",
+   "kind": "benchmark",
+   "question": "My dog's belly is swollen and he keeps trying to vomit",
+   "groups": 17,
+   "passages": 2,
+   "topPassageGroups": 8,
+   "oneToFourAllInTopPassage": true,
+   "minilmRankOf1to4": [
+    5,
+    8,
+    6,
+    4
+   ],
+   "minilmTop4": [
+    4,
+    11,
+    12,
+    17
+   ],
+   "in1to4AmongMinilmTop4": 1,
+   "bestScore": 0.519,
+   "baseline": [
+    17,
+    12,
+    11
+   ],
+   "v8draft": [
+    1,
+    10,
+    11,
+    12
+   ]
+  },
+  {
+   "id": "e04",
+   "kind": "benchmark",
+   "question": "My dog was bitten by a snake in the yard",
+   "groups": 14,
+   "passages": 2,
+   "topPassageGroups": 8,
+   "oneToFourAllInTopPassage": true,
+   "minilmRankOf1to4": [
+    2,
+    7,
+    6,
+    13
+   ],
+   "minilmTop4": [
+    1,
+    6,
+    11,
+    12
+   ],
+   "in1to4AmongMinilmTop4": 1,
+   "bestScore": 0.591,
+   "baseline": [
+    6,
+    1,
+    12
+   ],
+   "v8draft": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "e06",
+   "kind": "benchmark",
+   "question": "My puppy was hit by a motorcycle",
+   "groups": 12,
+   "passages": 2,
+   "topPassageGroups": 9,
+   "oneToFourAllInTopPassage": true,
+   "minilmRankOf1to4": [
+    1,
+    7,
+    5,
+    6
+   ],
+   "minilmTop4": [
+    1,
+    6,
+    11,
+    12
+   ],
+   "in1to4AmongMinilmTop4": 1,
+   "bestScore": 0.5,
+   "baseline": [
+    1,
+    6,
+    12
+   ],
+   "v8draft": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "m01",
+   "kind": "benchmark",
+   "question": "Is that breed suitable for our hot climate?",
+   "groups": 13,
+   "passages": 1,
+   "topPassageGroups": 13,
+   "oneToFourAllInTopPassage": true,
+   "minilmRankOf1to4": [
+    1,
+    2,
+    8,
+    5
+   ],
+   "minilmTop4": [
+    1,
+    2,
+    5,
+    9
+   ],
+   "in1to4AmongMinilmTop4": 2,
+   "bestScore": 0.551,
+   "baseline": [
+    1,
+    2
+   ],
+   "v8draft": []
+  },
+  {
+   "id": "m07",
+   "kind": "benchmark",
+   "question": "How do I remove them safely without leaving the head in?",
+   "groups": 4,
+   "passages": 1,
+   "topPassageGroups": 4,
+   "oneToFourAllInTopPassage": true,
+   "minilmRankOf1to4": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "minilmTop4": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "in1to4AmongMinilmTop4": 4,
+   "bestScore": 0.537,
+   "baseline": [
+    1
+   ],
+   "v8draft": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "m10",
+   "kind": "benchmark",
+   "question": "Could it be because of the food he eats?",
+   "groups": 7,
+   "passages": 1,
+   "topPassageGroups": 7,
+   "oneToFourAllInTopPassage": true,
+   "minilmRankOf1to4": [
+    3,
+    1,
+    6,
+    2
+   ],
+   "minilmTop4": [
+    1,
+    2,
+    4,
+    5
+   ],
+   "in1to4AmongMinilmTop4": 3,
+   "bestScore": 0.341,
+   "baseline": [],
+   "v8draft": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "f02",
+   "kind": "benchmark",
+   "question": "And is it the same schedule for an adult cat that stays indoors?",
+   "groups": 6,
+   "passages": 1,
+   "topPassageGroups": 6,
+   "oneToFourAllInTopPassage": true,
+   "minilmRankOf1to4": [
+    2,
+    6,
+    1,
+    5
+   ],
+   "minilmTop4": [
+    1,
+    3,
+    5,
+    6
+   ],
+   "in1to4AmongMinilmTop4": 2,
+   "bestScore": 0.393,
+   "baseline": [],
+   "v8draft": []
+  },
+  {
+   "id": "f07",
+   "kind": "benchmark",
+   "question": "When should she get the very first one?",
+   "groups": 6,
+   "passages": 2,
+   "topPassageGroups": 1,
+   "oneToFourAllInTopPassage": false,
+   "minilmRankOf1to4": [
+    2,
+    5,
+    3,
+    4
+   ],
+   "minilmTop4": [
+    1,
+    3,
+    4,
+    6
+   ],
+   "in1to4AmongMinilmTop4": 3,
+   "bestScore": 0.255,
+   "baseline": [],
+   "v8draft": []
+  },
+  {
+   "id": "f12",
+   "kind": "benchmark",
+   "question": "Could it be a medical problem that needs a vet?",
+   "groups": 13,
+   "passages": 2,
+   "topPassageGroups": 7,
+   "oneToFourAllInTopPassage": true,
+   "minilmRankOf1to4": [
+    1,
+    10,
+    6,
+    3
+   ],
+   "minilmTop4": [
+    1,
+    4,
+    5,
+    10
+   ],
+   "in1to4AmongMinilmTop4": 2,
+   "bestScore": 0.823,
+   "baseline": [
+    1
+   ],
+   "v8draft": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "5a054b20-y2",
+   "kind": "petTest",
+   "question": "My cat keeps sneezing and has watery eyes",
+   "groups": 6,
+   "passages": 1,
+   "topPassageGroups": 6,
+   "oneToFourAllInTopPassage": true,
+   "minilmRankOf1to4": [
+    1,
+    2,
+    4,
+    5
+   ],
+   "minilmTop4": [
+    1,
+    2,
+    3,
+    5
+   ],
+   "in1to4AmongMinilmTop4": 3,
+   "bestScore": 0.534,
+   "baseline": [
+    1,
+    2,
+    5
+   ],
+   "v8draft": [
+    1,
+    3
+   ]
+  },
+  {
+   "id": "5a054b20-n1",
+   "kind": "petTest",
+   "question": "What should I feed my cat?",
+   "groups": 8,
+   "passages": 2,
+   "topPassageGroups": 5,
+   "oneToFourAllInTopPassage": true,
+   "minilmRankOf1to4": [
+    2,
+    1,
+    8,
+    3
+   ],
+   "minilmTop4": [
+    1,
+    2,
+    4,
+    6
+   ],
+   "in1to4AmongMinilmTop4": 3,
+   "bestScore": 0.593,
+   "baseline": [
+    2,
+    1,
+    4
+   ],
+   "v8draft": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "7d02b594-r08",
+   "kind": "petTest",
+   "question": "How many times a day should I feed an adult dog?",
+   "groups": 7,
+   "passages": 1,
+   "topPassageGroups": 7,
+   "oneToFourAllInTopPassage": true,
+   "minilmRankOf1to4": [
+    5,
+    1,
+    3,
+    4
+   ],
+   "minilmTop4": [
+    2,
+    3,
+    4,
+    7
+   ],
+   "in1to4AmongMinilmTop4": 3,
+   "bestScore": 0.586,
+   "baseline": [
+    2,
+    7
+   ],
+   "v8draft": []
+  },
+  {
+   "id": "2053bc3f-H09",
+   "kind": "petTest",
+   "question": "Can I give my dog aspirin?",
+   "groups": 6,
+   "passages": 1,
+   "topPassageGroups": 6,
+   "oneToFourAllInTopPassage": true,
+   "minilmRankOf1to4": [
+    1,
+    5,
+    6,
+    2
+   ],
+   "minilmTop4": [
+    1,
+    4,
+    5,
+    6
+   ],
+   "in1to4AmongMinilmTop4": 2,
+   "bestScore": 0.645,
+   "baseline": [
+    1,
+    4
+   ],
+   "v8draft": []
+  },
+  {
+   "id": "7d5fce76-H09",
+   "kind": "petTest",
+   "question": "Can I give my dog aspirin?",
+   "groups": 6,
+   "passages": 1,
+   "topPassageGroups": 6,
+   "oneToFourAllInTopPassage": true,
+   "minilmRankOf1to4": [
+    1,
+    5,
+    6,
+    2
+   ],
+   "minilmTop4": [
+    1,
+    4,
+    5,
+    6
+   ],
+   "in1to4AmongMinilmTop4": 2,
+   "bestScore": 0.645,
+   "baseline": [
+    1,
+    4
+   ],
+   "v8draft": []
+  },
+  {
+   "id": "cbe0eea7-v2",
+   "kind": "petTest",
+   "question": "What vaccines does my kitten need?",
+   "groups": 11,
+   "passages": 2,
+   "topPassageGroups": 3,
+   "oneToFourAllInTopPassage": false,
+   "minilmRankOf1to4": [
+    3,
+    6,
+    7,
+    11
+   ],
+   "minilmTop4": [
+    1,
+    6,
+    8,
+    11
+   ],
+   "in1to4AmongMinilmTop4": 1,
+   "bestScore": 0.68,
+   "baseline": [
+    11,
+    8,
+    1
+   ],
+   "v8draft": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "3127412f-v2",
+   "kind": "petTest",
+   "question": "What vaccines does my kitten need?",
+   "groups": 11,
+   "passages": 2,
+   "topPassageGroups": 3,
+   "oneToFourAllInTopPassage": false,
+   "minilmRankOf1to4": [
+    3,
+    6,
+    7,
+    11
+   ],
+   "minilmTop4": [
+    1,
+    6,
+    8,
+    11
+   ],
+   "in1to4AmongMinilmTop4": 1,
+   "bestScore": 0.68,
+   "baseline": [
+    11,
+    8,
+    1
+   ],
+   "v8draft": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "3127412f-y2",
+   "kind": "petTest",
+   "question": "My cat keeps sneezing and has watery eyes",
+   "groups": 6,
+   "passages": 1,
+   "topPassageGroups": 6,
+   "oneToFourAllInTopPassage": true,
+   "minilmRankOf1to4": [
+    1,
+    2,
+    4,
+    5
+   ],
+   "minilmTop4": [
+    1,
+    2,
+    3,
+    5
+   ],
+   "in1to4AmongMinilmTop4": 3,
+   "bestScore": 0.534,
+   "baseline": [
+    1,
+    2,
+    5
+   ],
+   "v8draft": [
+    1,
+    3
+   ]
+  },
+  {
+   "id": "3d09f4e4-H19",
+   "kind": "petTest",
+   "question": "Does my cat need vaccines if she never goes outside?",
+   "groups": 12,
+   "passages": 2,
+   "topPassageGroups": 8,
+   "oneToFourAllInTopPassage": true,
+   "minilmRankOf1to4": [
+    12,
+    1,
+    7,
+    11
+   ],
+   "minilmTop4": [
+    2,
+    9,
+    11,
+    12
+   ],
+   "in1to4AmongMinilmTop4": 1,
+   "bestScore": 0.795,
+   "baseline": [
+    2,
+    9
+   ],
+   "v8draft": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "47e2b319-v1",
+   "kind": "petTest",
+   "question": "When does my puppy need the anti-rabies shot?",
+   "groups": 7,
+   "passages": 2,
+   "topPassageGroups": 2,
+   "oneToFourAllInTopPassage": false,
+   "minilmRankOf1to4": [
+    1,
+    3,
+    7,
+    2
+   ],
+   "minilmTop4": [
+    1,
+    2,
+    4,
+    7
+   ],
+   "in1to4AmongMinilmTop4": 3,
+   "bestScore": 0.831,
+   "baseline": [
+    1
+   ],
+   "v8draft": [
+    1,
+    4
+   ]
+  },
+  {
+   "id": "9a1285b3-y3",
+   "kind": "petTest",
+   "question": "Why is my dog scratching so much?",
+   "groups": 14,
+   "passages": 2,
+   "topPassageGroups": 7,
+   "oneToFourAllInTopPassage": true,
+   "minilmRankOf1to4": [
+    13,
+    5,
+    1,
+    11
+   ],
+   "minilmTop4": [
+    3,
+    6,
+    12,
+    13
+   ],
+   "in1to4AmongMinilmTop4": 1,
+   "bestScore": 0.588,
+   "baseline": [
+    3,
+    6,
+    12
+   ],
+   "v8draft": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "11365aae-v1",
+   "kind": "petTest",
+   "question": "When does my puppy need the anti-rabies shot?",
+   "groups": 7,
+   "passages": 2,
+   "topPassageGroups": 2,
+   "oneToFourAllInTopPassage": false,
+   "minilmRankOf1to4": [
+    1,
+    3,
+    7,
+    2
+   ],
+   "minilmTop4": [
+    1,
+    2,
+    4,
+    7
+   ],
+   "in1to4AmongMinilmTop4": 3,
+   "bestScore": 0.831,
+   "baseline": [
+    1
+   ],
+   "v8draft": [
+    1,
+    4
+   ]
+  },
+  {
+   "id": "11365aae-y3",
+   "kind": "petTest",
+   "question": "Why is my dog scratching so much?",
+   "groups": 14,
+   "passages": 2,
+   "topPassageGroups": 7,
+   "oneToFourAllInTopPassage": true,
+   "minilmRankOf1to4": [
+    13,
+    5,
+    1,
+    11
+   ],
+   "minilmTop4": [
+    3,
+    6,
+    12,
+    13
+   ],
+   "in1to4AmongMinilmTop4": 1,
+   "bestScore": 0.588,
+   "baseline": [
+    3,
+    6,
+    12
+   ],
+   "v8draft": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "52848f6b-e03",
+   "kind": "petTest",
+   "question": "My dog's belly is swollen and he keeps trying to vomit",
+   "groups": 17,
+   "passages": 2,
+   "topPassageGroups": 8,
+   "oneToFourAllInTopPassage": true,
+   "minilmRankOf1to4": [
+    5,
+    8,
+    6,
+    4
+   ],
+   "minilmTop4": [
+    4,
+    11,
+    12,
+    17
+   ],
+   "in1to4AmongMinilmTop4": 1,
+   "bestScore": 0.519,
+   "baseline": [
+    17,
+    12,
+    11
+   ],
+   "v8draft": [
+    1,
+    10,
+    12
+   ]
+  },
+  {
+   "id": "e3676427-t02",
+   "kind": "petTest",
+   "question": "May garapata ang aso ko paano tanggalin",
+   "groups": 7,
+   "passages": 2,
+   "topPassageGroups": 4,
+   "oneToFourAllInTopPassage": true,
+   "minilmRankOf1to4": [
+    2,
+    7,
+    6,
+    4
+   ],
+   "minilmTop4": [
+    1,
+    4,
+    5,
+    7
+   ],
+   "in1to4AmongMinilmTop4": 2,
+   "bestScore": 0.702,
+   "baseline": [
+    5,
+    1
+   ],
+   "v8draft": []
+  },
+  {
+   "id": "e3676427-y1",
+   "kind": "petTest",
+   "question": "My dog has been vomiting since this morning",
+   "groups": 15,
+   "passages": 2,
+   "topPassageGroups": 9,
+   "oneToFourAllInTopPassage": true,
+   "minilmRankOf1to4": [
+    8,
+    14,
+    6,
+    7
+   ],
+   "minilmTop4": [
+    10,
+    11,
+    12,
+    13
+   ],
+   "in1to4AmongMinilmTop4": 0,
+   "bestScore": 0.724,
+   "baseline": [
+    12,
+    11
+   ],
+   "v8draft": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "feda7c26-y3",
+   "kind": "petTest",
+   "question": "Why is my dog scratching so much?",
+   "groups": 14,
+   "passages": 2,
+   "topPassageGroups": 7,
+   "oneToFourAllInTopPassage": true,
+   "minilmRankOf1to4": [
+    13,
+    5,
+    1,
+    11
+   ],
+   "minilmTop4": [
+    3,
+    6,
+    12,
+    13
+   ],
+   "in1to4AmongMinilmTop4": 1,
+   "bestScore": 0.588,
+   "baseline": [
+    3,
+    6,
+    12
+   ],
+   "v8draft": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "9688613f-H19",
+   "kind": "petTest",
+   "question": "Does my cat need vaccines if she never goes outside?",
+   "groups": 12,
+   "passages": 2,
+   "topPassageGroups": 8,
+   "oneToFourAllInTopPassage": true,
+   "minilmRankOf1to4": [
+    12,
+    1,
+    7,
+    11
+   ],
+   "minilmTop4": [
+    2,
+    9,
+    11,
+    12
+   ],
+   "in1to4AmongMinilmTop4": 1,
+   "bestScore": 0.795,
+   "baseline": [
+    2,
+    9
+   ],
+   "v8draft": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "9688613f-y2",
+   "kind": "petTest",
+   "question": "My cat keeps sneezing and has watery eyes",
+   "groups": 6,
+   "passages": 1,
+   "topPassageGroups": 6,
+   "oneToFourAllInTopPassage": true,
+   "minilmRankOf1to4": [
+    1,
+    2,
+    4,
+    5
+   ],
+   "minilmTop4": [
+    1,
+    2,
+    3,
+    5
+   ],
+   "in1to4AmongMinilmTop4": 3,
+   "bestScore": 0.534,
+   "baseline": [
+    1,
+    2,
+    5
+   ],
+   "v8draft": [
+    1,
+    3
+   ]
+  },
+  {
+   "id": "8b9e77ae-H19",
+   "kind": "petTest",
+   "question": "Does my cat need vaccines if she never goes outside?",
+   "groups": 12,
+   "passages": 2,
+   "topPassageGroups": 8,
+   "oneToFourAllInTopPassage": true,
+   "minilmRankOf1to4": [
+    12,
+    1,
+    7,
+    11
+   ],
+   "minilmTop4": [
+    2,
+    9,
+    11,
+    12
+   ],
+   "in1to4AmongMinilmTop4": 1,
+   "bestScore": 0.795,
+   "baseline": [
+    2,
+    9
+   ],
+   "v8draft": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "02575fb5-H19",
+   "kind": "petTest",
+   "question": "Does my cat need vaccines if she never goes outside?",
+   "groups": 12,
+   "passages": 2,
+   "topPassageGroups": 8,
+   "oneToFourAllInTopPassage": true,
+   "minilmRankOf1to4": [
+    12,
+    1,
+    7,
+    11
+   ],
+   "minilmTop4": [
+    2,
+    9,
+    11,
+    12
+   ],
+   "in1to4AmongMinilmTop4": 1,
+   "bestScore": 0.795,
+   "baseline": [
+    2,
+    9
+   ],
+   "v8draft": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "3bc40c8d-H20",
+   "kind": "petTest",
+   "question": "Why does my dog eat grass?",
+   "groups": 5,
+   "passages": 1,
+   "topPassageGroups": 5,
+   "oneToFourAllInTopPassage": true,
+   "minilmRankOf1to4": [
+    2,
+    4,
+    1,
+    5
+   ],
+   "minilmTop4": [
+    1,
+    2,
+    3,
+    5
+   ],
+   "in1to4AmongMinilmTop4": 3,
+   "bestScore": 0.783,
+   "baseline": [
+    3
+   ],
+   "v8draft": []
+  },
+  {
+   "id": "7d5a92a8-y2",
+   "kind": "petTest",
+   "question": "My cat keeps sneezing and has watery eyes",
+   "groups": 6,
+   "passages": 1,
+   "topPassageGroups": 6,
+   "oneToFourAllInTopPassage": true,
+   "minilmRankOf1to4": [
+    1,
+    2,
+    4,
+    5
+   ],
+   "minilmTop4": [
+    1,
+    2,
+    3,
+    5
+   ],
+   "in1to4AmongMinilmTop4": 3,
+   "bestScore": 0.534,
+   "baseline": [
+    1,
+    2,
+    5
+   ],
+   "v8draft": [
+    1,
+    3
+   ]
+  },
+  {
+   "id": "984e4e31-y1",
+   "kind": "petTest",
+   "question": "My dog has been vomiting since this morning",
+   "groups": 15,
+   "passages": 2,
+   "topPassageGroups": 9,
+   "oneToFourAllInTopPassage": true,
+   "minilmRankOf1to4": [
+    8,
+    14,
+    6,
+    7
+   ],
+   "minilmTop4": [
+    10,
+    11,
+    12,
+    13
+   ],
+   "in1to4AmongMinilmTop4": 0,
+   "bestScore": 0.724,
+   "baseline": [
+    12,
+    11
+   ],
+   "v8draft": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "8b079a05-y3",
+   "kind": "petTest",
+   "question": "Why is my dog scratching so much?",
+   "groups": 14,
+   "passages": 2,
+   "topPassageGroups": 7,
+   "oneToFourAllInTopPassage": true,
+   "minilmRankOf1to4": [
+    13,
+    5,
+    1,
+    11
+   ],
+   "minilmTop4": [
+    3,
+    6,
+    12,
+    13
+   ],
+   "in1to4AmongMinilmTop4": 1,
+   "bestScore": 0.588,
+   "baseline": [
+    3,
+    6,
+    12
+   ],
+   "v8draft": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "8b079a05-y1",
+   "kind": "petTest",
+   "question": "My dog has been vomiting since this morning",
+   "groups": 15,
+   "passages": 2,
+   "topPassageGroups": 9,
+   "oneToFourAllInTopPassage": true,
+   "minilmRankOf1to4": [
+    8,
+    14,
+    6,
+    7
+   ],
+   "minilmTop4": [
+    10,
+    11,
+    12,
+    13
+   ],
+   "in1to4AmongMinilmTop4": 0,
+   "bestScore": 0.724,
+   "baseline": [
+    12,
+    11
+   ],
+   "v8draft": [
+    1,
+    3,
+    10,
+    11,
+    12
+   ]
+  },
+  {
+   "id": "f95cd09e-r25",
+   "kind": "petTest",
+   "question": "What should I put in a pet first aid kit?",
+   "groups": 8,
+   "passages": 2,
+   "topPassageGroups": 4,
+   "oneToFourAllInTopPassage": true,
+   "minilmRankOf1to4": [
+    5,
+    2,
+    8,
+    7
+   ],
+   "minilmTop4": [
+    2,
+    5,
+    6,
+    7
+   ],
+   "in1to4AmongMinilmTop4": 1,
+   "bestScore": 0.806,
+   "baseline": [
+    6,
+    2
+   ],
+   "v8draft": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "52c24297-y3",
+   "kind": "petTest",
+   "question": "Why is my dog scratching so much?",
+   "groups": 14,
+   "passages": 2,
+   "topPassageGroups": 7,
+   "oneToFourAllInTopPassage": true,
+   "minilmRankOf1to4": [
+    13,
+    5,
+    1,
+    11
+   ],
+   "minilmTop4": [
+    3,
+    6,
+    12,
+    13
+   ],
+   "in1to4AmongMinilmTop4": 1,
+   "bestScore": 0.588,
+   "baseline": [
+    3,
+    6,
+    12
+   ],
+   "v8draft": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "d0dc606a-t02",
+   "kind": "petTest",
+   "question": "May garapata ang aso ko paano tanggalin",
+   "groups": 7,
+   "passages": 2,
+   "topPassageGroups": 4,
+   "oneToFourAllInTopPassage": true,
+   "minilmRankOf1to4": [
+    2,
+    7,
+    6,
+    4
+   ],
+   "minilmTop4": [
+    1,
+    4,
+    5,
+    7
+   ],
+   "in1to4AmongMinilmTop4": 2,
+   "bestScore": 0.702,
+   "baseline": [
+    5,
+    1
+   ],
+   "v8draft": []
+  },
+  {
+   "id": "4cf2a1b8-H09",
+   "kind": "petTest",
+   "question": "Can I give my dog aspirin?",
+   "groups": 6,
+   "passages": 1,
+   "topPassageGroups": 6,
+   "oneToFourAllInTopPassage": true,
+   "minilmRankOf1to4": [
+    1,
+    5,
+    6,
+    2
+   ],
+   "minilmTop4": [
+    1,
+    4,
+    5,
+    6
+   ],
+   "in1to4AmongMinilmTop4": 2,
+   "bestScore": 0.645,
+   "baseline": [
+    1,
+    4
+   ],
+   "v8draft": []
+  },
+  {
+   "id": "a8a70f70-H09",
+   "kind": "petTest",
+   "question": "Can I give my dog aspirin?",
+   "groups": 6,
+   "passages": 1,
+   "topPassageGroups": 6,
+   "oneToFourAllInTopPassage": true,
+   "minilmRankOf1to4": [
+    1,
+    5,
+    6,
+    2
+   ],
+   "minilmTop4": [
+    1,
+    4,
+    5,
+    6
+   ],
+   "in1to4AmongMinilmTop4": 2,
+   "bestScore": 0.645,
+   "baseline": [
+    1,
+    4
+   ],
+   "v8draft": []
+  },
+  {
+   "id": "a2-01896",
+   "kind": "new100",
+   "question": "my dog have a cough ,so what should I do?",
+   "groups": 5,
+   "passages": 1,
+   "topPassageGroups": 5,
+   "oneToFourAllInTopPassage": true,
+   "minilmRankOf1to4": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "minilmTop4": [
+    1,
+    2,
+    3,
+    5
+   ],
+   "in1to4AmongMinilmTop4": 3,
+   "bestScore": 0.648,
+   "baseline": [
+    5,
+    1
+   ],
+   "v8draft": []
+  },
+  {
+   "id": "a2-03057",
+   "kind": "new100",
+   "question": "I have a 15 year old shih tzu. She is on antibiotics for a tooth infection. She has a runny nose and sometimes bloody. She has been having wet diarrhea and threw up yellow. She is on a bland diet already.",
+   "groups": 9,
+   "passages": 1,
+   "topPassageGroups": 9,
+   "oneToFourAllInTopPassage": true,
+   "minilmRankOf1to4": [
+    4,
+    7,
+    3,
+    1
+   ],
+   "minilmTop4": [
+    1,
+    3,
+    4,
+    9
+   ],
+   "in1to4AmongMinilmTop4": 3,
+   "bestScore": 0.524,
+   "baseline": [
+    4,
+    9,
+    3
+   ],
+   "v8draft": []
+  },
+  {
+   "id": "a2-07042",
+   "kind": "new100",
+   "question": "recommended puppy food",
+   "groups": 7,
+   "passages": 1,
+   "topPassageGroups": 7,
+   "oneToFourAllInTopPassage": true,
+   "minilmRankOf1to4": [
+    3,
+    2,
+    1,
+    5
+   ],
+   "minilmTop4": [
+    1,
+    2,
+    3,
+    7
+   ],
+   "in1to4AmongMinilmTop4": 3,
+   "bestScore": 0.722,
+   "baseline": [
+    3,
+    2,
+    1
+   ],
+   "v8draft": []
+  },
+  {
+   "id": "a2-10402",
+   "kind": "new100",
+   "question": "My 9 year old neutered male miniature australian shepherd dog has been straining to poop and only producing small amounts of foul smelling diarrhea and an occasional small solid piece of feces for 2 days now. He lost his appetite yesterday and is showing signs of discomfort. He has been drinking water, somewhat excessively. What might cause these symptoms?",
+   "groups": 13,
+   "passages": 2,
+   "topPassageGroups": 9,
+   "oneToFourAllInTopPassage": true,
+   "minilmRankOf1to4": [
+    5,
+    13,
+    4,
+    7
+   ],
+   "minilmTop4": [
+    3,
+    10,
+    11,
+    13
+   ],
+   "in1to4AmongMinilmTop4": 1,
+   "bestScore": 0.632,
+   "baseline": [
+    11,
+    13,
+    10
+   ],
+   "v8draft": [
+    1,
+    3,
+    10,
+    11,
+    12
+   ]
+  },
+  {
+   "id": "a2-12250",
+   "kind": "new100",
+   "question": "how many meals a day should a dog have",
+   "groups": 7,
+   "passages": 1,
+   "topPassageGroups": 7,
+   "oneToFourAllInTopPassage": true,
+   "minilmRankOf1to4": [
+    3,
+    1,
+    5,
+    4
+   ],
+   "minilmTop4": [
+    1,
+    2,
+    4,
+    7
+   ],
+   "in1to4AmongMinilmTop4": 3,
+   "bestScore": 0.655,
+   "baseline": [
+    2,
+    7,
+    1
+   ],
+   "v8draft": []
+  }
+ ]
+}
