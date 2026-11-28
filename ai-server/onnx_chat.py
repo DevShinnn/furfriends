@@ -47,9 +47,10 @@ class OnnxChat:
         config, tokenizer, model = (get(f) for f in FILES)
         return cls(json.loads(config), Tokenizer.from_str(tokenizer.decode("utf-8")), model, threads)
 
-    def stream(self, messages, max_new_tokens=300, penalty=1.1, ban_first=()):
+    def stream(self, messages, max_new_tokens=300, penalty=1.1, ban_first=(), guard=None):
         """ban_first: tokens the answer may not start with (api/ask.py: the start of "I couldn't find this ...",
-        when the app's passages are strong, see no_decline_tokens)."""
+        when the app's passages are strong, see no_decline_tokens). guard: a guard_decoding.Guard, which picks the
+        best candidate that keeps the answer passable, or stops the answer (guard.stopped says why)."""
         ids = self.tok.encode(chat_text(messages), add_special_tokens=False).ids
         seen = np.zeros(self.tok.get_vocab_size(with_added_tokens=True) + 512, dtype=bool)
         seen[ids] = True
@@ -66,7 +67,13 @@ class OnnxChat:
             logits[hit] = np.where(logits[hit] > 0, logits[hit] / penalty, logits[hit] * penalty)
             if not out and ban_first:
                 logits[list(ban_first)] = -np.inf
-            nxt = int(logits.argmax())
+            if guard is None:
+                nxt = int(logits.argmax())
+            else:
+                nxt = guard.pick(logits)
+                if nxt is None:
+                    break
+                guard.take(nxt)
             if nxt in STOP:
                 break
             out.append(nxt)

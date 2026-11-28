@@ -192,7 +192,9 @@ export default function Assistant() {
                 : <div className="ai-bubble ai-typing" aria-label="The assistant is looking for an answer"><span /><span /><span /></div>}
               {preparing === "waking"
                 ? <small className="ai-preparing">Waking up the FurFriends AI. After a quiet day this takes a minute or two.</small>
-                : preparing !== null && <small className="ai-preparing">Getting the assistant ready on your device ({preparing}%). This only happens the first time.</small>}
+                : preparing === "checking"
+                  ? <small className="ai-preparing">Checking the answer…</small>
+                  : preparing !== null && <small className="ai-preparing">Getting the assistant ready on your device ({preparing}%). This only happens the first time.</small>}
             </div>
           )}
           {CHAT_MODEL && aiSupported && !aiChoice && (

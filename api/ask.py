@@ -36,7 +36,9 @@ from pydantic import BaseModel
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "ai-server"))
 from onnx_chat import OnnxChat  # noqa: E402
-from prompting import build_messages, knows_profiles  # noqa: E402
+from prompting import SYSTEM_PROMPT, build_messages, knows_profiles  # noqa: E402
+from guard_decoding import Guard, allowed_text  # noqa: E402
+from onnx_chat import STOP  # noqa: E402
 
 MODEL = os.getenv("FURFRIENDS_AI_MODEL") or "DevShin00/furfriends-rag-v6"   # empty counts as unset
 VERSION = MODEL.split("/")[-1].removeprefix("furfriends-")          # saved with ratings, e.g. "rag-v2"
@@ -46,7 +48,11 @@ PET_FULL = (os.getenv("FURFRIENDS_PET_CONTEXT") or ("full" if knows_profiles(VER
 LIMIT = float(os.getenv("AI_CPU_SECONDS_30D", str(3 * 3600)))      # 75% of the Hobby plan's 4 CPU-hours
 CHECK_USAGE = os.getenv("AI_USAGE_CHECK", "on") != "off"             # "off" only for testing on a laptop
 MAX_NEW_TOKENS = 260
-CAPPED = ""   # sent after the answer when it stopped at MAX_NEW_TOKENS; the app then blocks it (src/lib/strictCheck.js)
+# The decoding guard (ai-server/guard_decoding.py): v6 may only write words of the passages, the pet's details, the
+# owner's messages and its template, no line twice; "off" turns it off without a redeploy of the code.
+GUARD = os.getenv("FURFRIENDS_GUARD", "on") != "off"
+BLOCKED = "\u0004"   # sent after the answer when the guard stopped it; the app shows its checked answer instead
+CAPPED = "\u0003"   # sent after the answer when it stopped at MAX_NEW_TOKENS; the app then blocks it (src/lib/strictCheck.js)
 SUPABASE_URL = (os.getenv("SUPABASE_URL") or os.getenv("VITE_SUPABASE_URL") or "").rstrip("/")
 SUPABASE_KEY = os.getenv("SUPABASE_PUBLISHABLE_KEY") or os.getenv("VITE_SUPABASE_PUBLISHABLE_KEY") or ""
 
@@ -127,11 +133,14 @@ def ask(body: AskBody, authorization: str | None = Header(default=None)):
                 last, steps = "", 0
                 model = chat()
                 ban = model.no_decline_tokens() if body.no_decline else ()
-                for text in model.stream(msgs, max_new_tokens=MAX_NEW_TOKENS, ban_first=ban):
+                guard = Guard(model.tok, allowed_text(msgs, SYSTEM_PROMPT), STOP) if GUARD else None
+                for text in model.stream(msgs, max_new_tokens=MAX_NEW_TOKENS, ban_first=ban, guard=guard):
                     yield text[len(last):]
                     last, steps = text, steps + 1
-                # stream() yields once per new token and stops early only at an end token.
-                if steps >= MAX_NEW_TOKENS:
+                # stream() yields once per new token and stops early only at an end token, or when the guard stops it.
+                if guard is not None and guard.stopped:
+                    yield BLOCKED
+                elif steps >= MAX_NEW_TOKENS:
                     yield CAPPED
             finally:
                 used = time.process_time() - start

@@ -1,6 +1,16 @@
 {
  "made": "scripts/v6-template-words.py",
  "trainingExamples": 1113,
+ "phrases": [
+  "This sounds like it could be",
+  "Go to the vet now if there's:",
+  "What to do now:",
+  "Don't:",
+  "Go to your vet or the nearest 24-hour clinic now.",
+  "Call your vet for advice, and go in if it gets worse.",
+  "Yes, this can be dangerous. It's on FurFriends' list of common poisons:",
+  "I couldn't find this in FurFriends' checked sources, so I don't want to guess. Please ask your vet, and if your pet seems unwell or in pain, see them soon."
+ ],
  "fromPhrases": [
   "advice",
   "and",

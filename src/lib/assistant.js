@@ -20,7 +20,7 @@ import PROMPT from "./aiPrompt.json";
         Authorization: Bearer <Supabase access token>   (only logged-in FurFriends users get answers)
         body  { messages: [{ role, content }], pet: petContext(pet) | null, sources: [{ label, text }], stream: true }
         200 → the answer as plain text, streamed as it's written; header X-Model: the model version. If the model
-              stopped at its length cap, the text ends with CAPPED ("", api/ask.py), which isn't shown.
+              stopped at its length cap, the text ends with CAPPED ("\u0003", api/ask.py), which isn't shown.
    3. If the server can't answer (offline, the monthly free allowance used up...), the closest checked
       answer shows instead.
 
@@ -30,7 +30,8 @@ import PROMPT from "./aiPrompt.json";
    This is a thesis pilot: answers are only as accurate as the model's training data, and the UI says so. */
 
 export const ASSISTANT_URL = import.meta.env.VITE_ASSISTANT_URL ?? "/api/ask";
-export const CAPPED = "";   // api/ask.py CAPPED: the answer stopped at the length cap (strictCheck.js)
+export const BLOCKED = "\u0004";  // api/ask.py BLOCKED: the decoding guard stopped the answer (guard_decoding.py)
+export const CAPPED = "\u0003";   // api/ask.py CAPPED: the answer stopped at the length cap (strictCheck.js)
 const SLEEPS = /\.hf\.space\//.test(ASSISTANT_URL);   // a free Hugging Face Space sleeps when unused
 
 // The prompt (conversation, pet details, checked passages) is built in prompt.js.
@@ -88,13 +89,15 @@ async function askServer(messages, pet, used, { signal, onStatus, onText, noDecl
       for (;;) {
         const { value, done } = await reader.read();
         if (done) break;
+        // The model has started writing: the app says it's checking (Assistant.jsx), as nothing is shown until then.
+        if (!text) onStatus?.("checking");
         text += value;
-        onText?.(text.replace(CAPPED, ""));
+        onText?.(text.replace(CAPPED, "").replace(BLOCKED, ""));
       }
-      const capped = text.includes(CAPPED);
-      text = text.replace(CAPPED, "");
-      if (!text.trim()) throw new Error("empty answer");
-      return { reply: text.trim(), model: res.headers.get("X-Model") || "server", capped };
+      const capped = text.includes(CAPPED), blocked = text.includes(BLOCKED);
+      text = text.replace(CAPPED, "").replace(BLOCKED, "");
+      if (!text.trim() && !blocked) throw new Error("empty answer");
+      return { reply: text.trim(), model: res.headers.get("X-Model") || "server", capped, blocked };
     }
   } catch (e) {
     if (signal?.aborted) throw new Error("Cancelled");
@@ -178,12 +181,18 @@ async function askKnowledge({ messages, pet, signal, onStatus, onText }) {
   if (write) {
     try {
       let written = await write(), forced = false;
+      // The server's guard stopped the answer (it would have been blocked): the checked answer, at once.
+      if (written.blocked) {
+        console.warn("FurFriends AI answer stopped by the server's guard, showing the checked answer instead");
+        return checked;
+      }
       // rag-v6 often said "couldn't find" although a first-aid guide or a close match was among its passages.
       // Then it's asked once more with the answer not allowed to start with "I", "Yes" or "No" (api/ask.py), and
       // that answer is kept only if it passes the check below and forcedAnswerOk (evidence.js).
       if (ASSISTANT_URL && declines(stripPetNotes(written.reply)) && strongEvidence(evidence)) {
         written = await write({ noDecline: true });
         forced = true;
+        if (written.blocked) return checked;
       }
       // Notes about the pet the model wrote are swapped for the rule's own below, and aren't part of the check.
       const reply = stripPetNotes(written.reply), model = written.model;

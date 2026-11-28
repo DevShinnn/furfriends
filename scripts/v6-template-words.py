@@ -38,7 +38,7 @@ for line in open(os.path.join(ROOT, "ai-server", "data", "rag_train_v6.jsonl"), 
     for w in words(r["messages"][-1]["content"]) - words(given):
         added[w] = added.get(w, 0) + 1
 
-out = {"made": "scripts/v6-template-words.py", "trainingExamples": examples, "fromPhrases": sorted(fixed),
+out = {"made": "scripts/v6-template-words.py", "trainingExamples": examples, "phrases": PHRASES, "fromPhrases": sorted(fixed),
        "fromTraining": dict(sorted(added.items(), key=lambda kv: (-kv[1], kv[0]))), "words": sorted(fixed | set(added))}
 json.dump(out, open(os.path.join(ROOT, "src", "lib", "v6TemplateWords.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
 print(f"{len(out['words'])} words: {len(fixed)} from the fixed phrases, {len(added)} added by training answers ({examples} examples)")

@@ -350,6 +350,21 @@ describe("AI evidence: what the owner sees (askAssistant end to end)", () => {
     expect(r.reply).not.toMatch(/\u0003/);
   });
 
+  it("[FR10.3] An answer the server's guard stopped (BLOCKED) gets the checked answer at once, and the app says it's checking while the model writes", async () => {
+    const husky = index.entries.find((e) => e.id === "breed-siberian-husky");
+    const good = husky.a.split(/\n/).slice(0, 2).join(" ");
+    const status = [];
+    serverReply = `${good.slice(0, 40)}\u0004`;   // api/ask.py BLOCKED
+    let r = await askAssistant({ messages: cases.o04.turns.map((content) => ({ role: "user", content })), pet: null, onStatus: (x) => status.push(x) });
+    expect(r.generated).toBeFalsy();
+    expect(serverCalls).toHaveLength(1);
+    expect(status).toContain("checking");
+    serverReply = "\u0004";                        // stopped before a word was written
+    r = await ask("o04");
+    expect(r.generated).toBeFalsy();
+    expect(r.reply).not.toMatch(/\u0004/);
+  });
+
   it("[FR10.3] Nothing the AI writes is shown before the checks finish: no text while it streams, only the final answer", async () => {
     const husky = index.entries.find((e) => e.id === "breed-siberian-husky");
     const good = husky.a.split("\n").slice(0, 2).join(" ");
