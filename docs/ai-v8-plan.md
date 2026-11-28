@@ -1385,4 +1385,22 @@ credit for the LoTTE questions and the screening definition: `ai-server/data/a2/
       general" chat, and "Can dogs eat grapes?" then "What about raisins?" (run here with v6 and the app's prompt, no
       pet: the second answer reaches the 260-token cap; the old check rejects it too, so it shows that the server's
       cap signal arrives). No question without a pet was found where the cap is the only fault.
-    - **Waiting on the user:** test the preview → OK → merge `v6-strict-check` into main.
+    - **The user tested the preview:** the check works (the Goose answers were replaced, the console gave the right
+      reasons), but **the app showed v6's answer on screen while it was being written** and swapped it for the checked
+      answer only at the end, so an owner could read the unchecked text, "Goosebumps:" included. **The live site does
+      the same today** (main's `assistant.js` passes the model's text to the screen as it streams, `onText`). **Fixed on
+      `v6-strict-check`** (commit 436900f, user's decision): nothing the model writes reaches the screen; the typing
+      indicator stays until `checkAnswer` and the strict check have finished, and only the result is shown, the AI
+      answer or the checked answer. Test: an answer that passes and a "Goosebumps:" answer both send nothing to the
+      screen while they stream (`tests/ai-evidence.test.js`); all 266 tests pass. The cost: owners wait for the whole
+      answer (up to 260 tokens) behind the typing indicator instead of watching it appear.
+    - **For A5 (user's decision):** when v6's answer is blocked, **fall back to the baseline's answer** (the A5 baseline:
+      the passage's own sentences that score highest, plus its urgent lines) **instead of the search reply**. The
+      blocked answers were mostly real library text, and "no checked answer" loses it: on the 4 Goose questions v6 was
+      given the vomiting first-aid guide (pinned by the app's emergency check), but the search reply the app falls back
+      to doesn't use the pinned guide.
+    - **For the A3 search fixes (user's decision):** the 4 Goose questions (a2-09581, a2-01108, a2-03057, a2-03793:
+      diarrhea, straining after diarrhea, diarrhea with vomiting, repeated vomiting) **fall back to "I don't have a
+      checked answer for that yet"** although the library has those topics (the vomiting & diarrhea guide, which was sent
+      to v6). Added to the search-fix list in `docs/v8-draft-sprint-summary.md`.
+    - **Waiting on the user:** confirm the fix on the rebuilt preview → OK → merge `v6-strict-check` into main.
