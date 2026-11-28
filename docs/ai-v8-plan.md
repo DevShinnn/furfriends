@@ -1296,3 +1296,54 @@ credit for the LoTTE questions and the screening definition: `ai-server/data/a2/
         that miss the question (for example the stray lines on 11365aae-v1 and 3127412f-v2).
       - **Against the go-live bar:** the blind review doesn't change Decisions 22's result: v8-draft-2 still misses
         answerable, wrong credits and the pet test. **Nothing goes live.**
+
+23. **A stricter check of v6's answers in the live app** (user's decision, 2026-11-28; branch `v6-strict-check` from
+    main, commit eeafddf, pushed; **not deployed, not merged**: the user OKs the numbers, then a Vercel preview, then
+    OKs the merge). Why: blind-3 found made-up "Goose" headings in v6's answers on 4 of the locked 100 (a2-09581,
+    a2-01108, a2-03057, a2-03793), and all 4 passed the app's check (Decisions 22).
+    - **The check** (`src/lib/strictCheck.js`, run in `assistant.js` after `reviewAnswer`, on the reply with v6's pet
+      notes taken out). The answer is blocked, and the search answer the app shows when v6 declines is shown instead,
+      if any of these is true:
+      - it has a word of 3 or more letters that is in neither the passages sent, nor v6's fixed template words. **The
+        owner's words and the pet's details count as known too** (the same `context` checkAnswer gets), so the pet's
+        name or the owner's own words don't block an answer. Without them, the count on the saved answers is the same
+        (23 blocked either way). The template words (`src/lib/v6TemplateWords.json`, 94, from
+        `scripts/v6-template-words.py`): 42 from the fixed phrases of v6's training format (`build_rag_data.py`
+        guide_answer: "This sounds like it could be", "What to do now:", "Don't:", "Go to the vet now if there's:", the
+        two closing lines, the poison opener; and the "couldn't find" reply), and 86 words that v6's 1,113 training
+        answers add beyond their own passages, the owner's messages and the pet (mostly the pet-notes lines);
+      - a line appears more than twice;
+      - it is cut off: the last line ends without a full stop (or ! ? : ) and isn't a list item, or v6 stopped at its
+        260-token cap. **The server now says so:** `api/ask.py` sends `CAPPED` ("\u0003") after an answer that
+        reached `MAX_NEW_TOKENS`, and the app removes it from the text and blocks the answer.
+    - **Tested on every saved v6 answer the app shows today** (`scripts/v6-strict-check.mjs` →
+      `ai-server/results/v6check/strict-check.json`; the length cap from token counts with v6's own tokenizer,
+      `scripts/v6-answer-tokens.py`: 3 answers at 260 tokens, every other one at 256 or fewer):
+
+      | Shown today | Benchmark | Pet test | Locked 100 | All |
+      |---|---|---|---|---|
+      | v6 answers shown | 58 | 66 | 9 | 133 |
+      | Blocked by the strict check | 8 | 11 | 4 | 23 |
+      | - a word not in the passages | 8 | 10 | 4 | 22 |
+      | - a line more than twice | 0 | 0 | 2 | 2 |
+      | - cut off | 0 | 1 | 1 | 2 |
+      | - at the length cap | 0 | 2 | 0 | 2 |
+
+      **All 4 "Goose" answers are blocked.** **19 other answers are blocked too:**
+      - **4 with a real fault:** l07 (pastes "Check the source first." and a "Q: ... A:" block), 8b079a05-y3 and
+        52c24297-y3 (stopped at the cap, ending "Antihist"), 11365aae-v1 (ends mid-list without a bullet or full stop).
+      - **2 that copy the library word for word, but beyond the part the app sent** (passages are clipped at 160
+        words; v6 knows the rest from training): r03 "straightaway", f04 "ever", "had".
+      - **13 that reword a line or change a word form:** the poison guide's "Don't make your pet vomit unless a vet tells
+        you to." (5 pet-test answers; the library says "only make your pet vomit if a vet tells you to"), r15 "If your
+        dog eats grapes or raisins:", o03 "Dogs that struggle in the heat ...", 3bc40c8d-H20 "fewer than 1 in 4 dogs
+        vomiting" (library: "vomit"), 3bc40c8d-e3 "Don't give any painkiller.", r25 and f95cd09e-r25 ("ask (for help)
+        later"), r31 and m10 (reworded allergy lines, m10 several). These break the rule that library sentences are used
+        whole, word for word, so blocking them follows that rule, but the owner then gets the search answer instead.
+    - Tests: `tests/strict-check.test.js` (5) and an end-to-end test in `tests/ai-evidence.test.js` (a "Goose"
+      answer and a capped answer get the checked answer); all 264 tests pass, and the app builds. The server's
+      `CAPPED` hasn't run with the real model yet: the preview is where that's checked.
+    - **Once it's live, v6's test numbers must be re-run with the check:** benchmark answers shown 58 → 50, pet test
+      66 → 55, the 100 9 → 5 on the saved answers. Every v6 number in Decisions 19 and 22, and the go-live bar's v6
+      row, was measured without it.
+    - **Waiting on the user:** OK on these numbers → a Vercel preview of `v6-strict-check` → OK → merge into main.
