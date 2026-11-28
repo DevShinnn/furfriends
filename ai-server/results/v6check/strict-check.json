@@ -1,5 +1,5 @@
 {
- "made": "2026-11-28T15:11:16.902Z",
+ "made": "2026-11-28T15:16:21.874Z",
  "summary": {
   "benchmark": {
    "shownToday": 58,
@@ -30,28 +30,28 @@
   "petTest": {
    "shownToday": 66,
    "variant1": {
-    "blocked": 11,
+    "blocked": 10,
     "byRule": {
      "words": 10,
      "repeatedLine": 0,
-     "cutOff": 1,
+     "cutOff": 0,
      "lengthCap": 2
     },
     "goose": 0,
-    "other": 11
+    "other": 10
    },
    "variant2": {
-    "blocked": 4,
+    "blocked": 3,
     "byRule": {
      "words": 3,
      "repeatedLine": 0,
-     "cutOff": 1,
+     "cutOff": 0,
      "lengthCap": 2
     },
     "goose": 0,
-    "other": 4
+    "other": 3
    },
-   "variant1WithoutContext": 11
+   "variant1WithoutContext": 10
   },
   "test100": {
    "shownToday": 9,
@@ -71,7 +71,7 @@
     "byRule": {
      "words": 4,
      "repeatedLine": 2,
-     "cutOff": 1,
+     "cutOff": 0,
      "lengthCap": 0
     },
     "goose": 4,
@@ -82,28 +82,28 @@
   "all": {
    "shownToday": 133,
    "variant1": {
-    "blocked": 23,
+    "blocked": 22,
     "byRule": {
      "words": 22,
      "repeatedLine": 2,
-     "cutOff": 2,
+     "cutOff": 1,
      "lengthCap": 2
     },
     "goose": 4,
-    "other": 19
+    "other": 18
    },
    "variant2": {
-    "blocked": 12,
+    "blocked": 11,
     "byRule": {
      "words": 11,
      "repeatedLine": 2,
-     "cutOff": 2,
+     "cutOff": 0,
      "lengthCap": 2
     },
     "goose": 4,
-    "other": 8
+    "other": 7
    },
-   "variant1WithoutContext": 23
+   "variant1WithoutContext": 22
   },
   "gooseBlocked": {
    "variant1": {
@@ -1469,18 +1469,14 @@
    "tokens": 104,
    "goose": false,
    "variant1": {
-    "blocked": true,
-    "problems": [
-     "cut off mid-sentence"
-    ]
+    "blocked": false,
+    "problems": []
    },
    "variant2": {
-    "blocked": true,
-    "problems": [
-     "cut off mid-sentence"
-    ]
+    "blocked": false,
+    "problems": []
    },
-   "variant1WithoutContext": true,
+   "variant1WithoutContext": false,
    "answer": "Puppies usually get their first anti-rabies shot at about 3 months old, then boosters as your vet advises, usually every year. In the Philippines, the Anti-Rabies Act requires dogs to be vaccinated against rabies.\n\nMany LGUs hold free anti-rabies vaccination drives, so ask your barangay or city vet\nKeep the vaccination card, because you may need it for travel or boarding\nYour puppy also needs the core puppy shots (such as 5-in-1), which your vet will schedule"
   },
   {
@@ -2193,15 +2189,14 @@
     "problems": [
      "words not allowed: goose, diarrheal, think, might",
      "line repeated 4 times: - goose now:",
-     "cut off mid-sentence"
+     "cut off mid-word: might"
     ]
    },
    "variant2": {
     "blocked": true,
     "problems": [
      "words not allowed: goose, diarrheal",
-     "line repeated 4 times: - goose now:",
-     "cut off mid-sentence"
+     "line repeated 4 times: - goose now:"
     ]
    },
    "variant1WithoutContext": true,

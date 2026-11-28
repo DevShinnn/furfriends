@@ -6,8 +6,9 @@
    The answer is blocked, and the app shows the search answer it shows whenever the model declines, if:
      - it has a word of 3 or more letters that isn't allowed (below);
      - a line appears more than twice;
-     - it is cut off: the last line ends without a full stop (or ! ? : ) and isn't a list item, or the model stopped at
-       its length cap (`capped`, sent by the server: api/ask.py).
+     - it is cut off: it ends mid-word (no closing punctuation, and its last word isn't an allowed word, such as
+       "Antihist"), or the model stopped at its length cap (`capped`, sent by the server: api/ask.py). A complete line
+       without a full stop is not cut off (the user's decision, 2026-11-28: "which your vet will schedule").
    Allowed words, two variants (both tested on all saved v6 answers by scripts/v6-strict-check.mjs):
      1 (no `library`): the words of the passages sent (as clipped for the model), the owner's words and the pet's
        details (`context`, as for checkAnswer), and v6's fixed template words (v6TemplateWords.json, collected from v6's
@@ -22,8 +23,7 @@ import { sourcesFor } from "./prompt";
 
 const TEMPLATE_WORDS = new Set(TEMPLATE.words);
 const wordsOf = (text) => (String(text || "").toLowerCase().match(/\p{L}+/gu) || []).filter((w) => w.length >= 3);
-const END = /[.!?:)\]"'”’]\s*$/;
-const LIST_ITEM = /^\s*(?:[-*•]|\d+[.)])\s/;
+const END = /[.!?:;,)\]"'”’]\s*$/;
 
 /* One form for a word and its other forms: "vomiting", "vomited", "vomits" → "vomit"; "dogs" → "dog"; "puppies" →
    "puppy". Rough on purpose, and both sides get the same treatment: a final s, es, ed, ing or ly comes off, then a
@@ -70,7 +70,8 @@ export function strictCheck(answer, sources, { context = "", capped = false, lib
   const repeated = [...times].filter(([, n]) => n > 2);
   if (repeated.length) problems.push(`line repeated ${repeated[0][1]} times: ${repeated[0][0].slice(0, 40)}`);
   const last = lines.at(-1) || "";
+  const lastWord = (last.toLowerCase().match(/\p{L}+/gu) || []).at(-1) || "";
   if (capped) problems.push("stopped at the length cap");
-  else if (!END.test(last) && !LIST_ITEM.test(last)) problems.push("cut off mid-sentence");
+  else if (!END.test(last) && lastWord.length >= 3 && !allowed(lastWord)) problems.push(`cut off mid-word: ${lastWord}`);
   return { ok: !problems.length, problems, unknown };
 }

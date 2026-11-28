@@ -39,8 +39,9 @@ describe("Strict check of v6's answers", () => {
     expect(strictCheck("Goose now: offer small sips of water.", sources, { library }).unknown).toEqual(["goose"]);
   });
 
-  it("[FR10.3] An answer cut off mid-sentence, or stopped at the length cap, is blocked; a list item at the end is not cut off", () => {
-    expect(strictCheck("One episode in a bright, adult dog is often", sources).problems).toEqual(["cut off mid-sentence"]);
+  it("[FR10.3] An answer that ends mid-word, or stopped at the length cap, is blocked; a complete line without a full stop is not", () => {
+    expect(strictCheck("One episode in a bright, adult dog is often minor. Call your vet if it happ", sources).problems).toEqual(["words not allowed: happ", "cut off mid-word: happ"]);
+    expect(strictCheck("One episode in a bright, adult dog is often", sources).ok).toBe(true);
     expect(strictCheck("What to do now:\n- Offer small sips of water", sources).ok).toBe(true);
     expect(strictCheck("Offer small sips of water.", sources, { capped: true }).problems).toEqual(["stopped at the length cap"]);
   });
