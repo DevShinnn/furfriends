@@ -1332,8 +1332,10 @@ credit for the LoTTE questions and the screening definition: `ai-server/data/a2/
       **All 4 "Goose" answers are blocked.** **19 other answers are blocked too:**
       - **4 with a real fault:** l07 (pastes "Check the source first." and a "Q: ... A:" block), 8b079a05-y3 and
         52c24297-y3 (stopped at the cap, ending "Antihist"), 11365aae-v1 (ends mid-list without a bullet or full stop).
-      - **2 that copy the library word for word, but beyond the part the app sent** (passages are clipped at 160
-        words; v6 knows the rest from training): r03 "straightaway", f04 "ever", "had".
+      - **2 that add a word or clause** (corrected after variant 2: this first said they copy library text beyond the
+        160 words sent; that test compared only the start of each sentence, and the words are in neither the library
+        nor v6's training data): r03 "straightaway" (the library: "straight away"), f04 "if he's ever had this
+        before" (added).
       - **13 that reword a line or change a word form:** the poison guide's "Don't make your pet vomit unless a vet tells
         you to." (5 pet-test answers; the library says "only make your pet vomit if a vet tells you to"), r15 "If your
         dog eats grapes or raisins:", o03 "Dogs that struggle in the heat ...", 3bc40c8d-H20 "fewer than 1 in 4 dogs
@@ -1343,7 +1345,34 @@ credit for the LoTTE questions and the screening definition: `ai-server/data/a2/
     - Tests: `tests/strict-check.test.js` (5) and an end-to-end test in `tests/ai-evidence.test.js` (a "Goose"
       answer and a capped answer get the checked answer); all 264 tests pass, and the app builds. The server's
       `CAPPED` hasn't run with the real model yet: the preview is where that's checked.
-    - **Once it's live, v6's test numbers must be re-run with the check:** benchmark answers shown 58 → 50, pet test
-      66 → 55, the 100 9 → 5 on the saved answers. Every v6 number in Decisions 19 and 22, and the go-live bar's v6
+    - **Once it's live, v6's test numbers must be re-run with the check:** with variant 1, benchmark answers shown
+      58 → 50, pet test 66 → 55, the 100 9 → 5 on the saved answers (variant 2: below). Every v6 number in Decisions 19 and 22, and the go-live bar's v6
       row, was measured without it.
-    - **Waiting on the user:** OK on these numbers → a Vercel preview of `v6-strict-check` → OK → merge into main.
+    - **The user: not OK** (19 mostly fine answers blocked to catch 4; v6 was never word for word). **Variant 2**, on the
+      same branch (commit 59f1f74, pushed), **is now what the app uses**; variant 1 stays in the code for comparison.
+      Allowed words: **any word of the whole library** (every passage's full text, not only the 160 words sent; the
+      first-aid guides as the model gets them), v6's template words, the owner's words and the pet's details, **in any
+      form** (`wordForm`: a final s, es, ed, ing or ly, then a final e, come off both sides: vomit/vomiting,
+      dog/dogs). The repeated-line, cut-off and length-cap rules are kept. "Goose" is in neither the library nor the
+      first-aid guides.
+
+      | Blocked (of the v6 answers shown today) | Benchmark (58) | Pet test (66) | Locked 100 (9) | All (133) |
+      |---|---|---|---|---|
+      | Variant 1 | 8 | 11 | 4 | 23 |
+      | Variant 2 | 4 | 4 | 4 | 12 |
+      | - Goose answers | 0 | 0 | 4 | 4 of 4 |
+      | - other answers | 4 | 4 | 0 | 8 |
+
+      **Every other answer variant 2 blocks, with the reason:**
+      - r03 (benchmark): "straightaway"; the library has "tell the vet straight away".
+      - f04 (benchmark): "ever"; it adds "if he's ever had this before", which is in no passage.
+      - r25 (benchmark) and f95cd09e-r25 (pet test): "expiration"; the library says "check expiry dates every year".
+      - m10 (benchmark): "hidden"; a reworded line, "Check the food and treat labels for hidden ingredients".
+      - 11365aae-v1 (pet test): cut off: its last line, "...which your vet will schedule", has no full stop and
+        no bullet.
+      - 8b079a05-y3 and 52c24297-y3 (pet test): stopped at the 260-token cap, ending "Antihist" (also "antihist" isn't a
+        word).
+      With variant 2, v6's shown answers on the saved tests go from 58 to 54 (benchmark), 66 to 62 (pet test) and 9 to
+      5 (the 100). All 265 tests pass (`tests/strict-check.test.js`: 6), and the app builds.
+    - **Waiting on the user:** OK on variant 2's numbers → a Vercel preview of `v6-strict-check` → OK → merge into
+      main.
