@@ -1403,4 +1403,16 @@ credit for the LoTTE questions and the screening definition: `ai-server/data/a2/
       diarrhea, straining after diarrhea, diarrhea with vomiting, repeated vomiting) **fall back to "I don't have a
       checked answer for that yet"** although the library has those topics (the vomiting & diarrhea guide, which was sent
       to v6). Added to the search-fix list in `docs/v8-draft-sprint-summary.md`.
-    - **Waiting on the user:** confirm the fix on the rebuilt preview → OK → merge `v6-strict-check` into main.
+    - **The user confirmed the fix on the rebuilt preview** (https://furfriends-etep3odht-shin-8802.vercel.app: the Goose
+      answers never appear, not even briefly; "Can dogs eat grapes?" shows the AI answer with its line) **and OK'd the
+      merge.**
+    - **Merged into main (2026-11-28): merge commit ef33a7b** (`--no-ff`, main was at ced5439), pushed; Vercel's
+      production deploy completed. Before the push: all 266 tests passed and the app built.
+      - **Live check:** furfriends-black.vercel.app loads `assets/index-C7xBwa4t.js`, the same bundle as the local build,
+        and it contains the strict check's messages. `sw.js` is served with `Cache-Control: public, max-age=0,
+        must-revalidate` and precaches that bundle.
+      - **Installed apps:** `registerType: "autoUpdate"` with `registerSW({ immediate: true })` (`src/main.jsx`), so
+        the next time the app is opened the new service worker installs, takes over and reloads the page. An app left
+        open without reloading keeps the old code until it is reopened or reloaded (there is no periodic update check).
+      - **To revert:** `git revert -m 1 ef33a7b` on main and push. The branch `v6-strict-check` (436900f) is kept.
+      - **v6's test numbers** in Decisions 19 and 22 were measured without this check; re-run them with it.
