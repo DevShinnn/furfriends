@@ -110,6 +110,10 @@ numbers are in `ai-server/results/v8draft/eval.json`.
      - "Dog has severe flea infestation, requiring immediate intervention" (a2-13441) got the passage about a dog's
        flea spot-on put on a cat, not the library's flea passages. With the team tags that passage (tagged `cat`) is no
        longer sent to a dog, but whether search now finds the flea passages hasn't been measured.
+     - the 4 diarrhea and vomiting questions where v6 wrote "Goose" headings (a2-09581, a2-01108, a2-03057, a2-03793)
+       fall back to "I don't have a checked answer for that yet" when v6's answer is blocked, although the library has
+       those topics: the vomiting & diarrhea guide is pinned and sent to v6, but the search reply doesn't use it (plan,
+       Decisions 23). In A5, a blocked v6 answer falls back to the baseline's answer instead.
 4. **A3 and A4:** rewrite the passages (including the gap list, such as a dog drinking more water than usual) and write
    the chat lines.
 5. **A two-teammate grading check,** on a freshly shuffled sheet. The review key and the first graded sheet are in
