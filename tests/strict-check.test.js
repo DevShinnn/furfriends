@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { strictCheck } from "../src/lib/strictCheck";
+import { libraryWords, strictCheck, wordForm } from "../src/lib/strictCheck";
 
 /* The strict check of v6's answers (src/lib/strictCheck.js, 2026-11-28). */
 const sources = [{ label: "FurFriends first-aid guide: Vomiting", text: "Vomiting. One episode in a bright, adult dog is often minor.\nWhat to do now:\n1. Offer small sips of water.\n2. Call your vet if it happens again." }];
@@ -26,6 +26,17 @@ describe("Strict check of v6's answers", () => {
     const r = strictCheck("Offer small sips of water.\nOffer small sips of water.\n offer small sips of water.", sources);
     expect(r.ok).toBe(false);
     expect(r.problems.join()).toMatch(/line repeated 3 times/);
+  });
+
+  it("[FR10.3] Variant 2 (the app's): any word of the whole library, in any form, is allowed; made-up words still aren't", () => {
+    const library = libraryWords([{ id: "q1", kind: "qa", q: "Can my dog eat grapes?", a: "No. Grapes and raisins are toxic to dogs.", src: "FurFriends" }]);
+    expect(wordForm("vomiting")).toBe(wordForm("vomit"));
+    expect(wordForm("dogs")).toBe(wordForm("dog"));
+    expect(wordForm("puppies")).toBe("puppy");
+    const reply = "Vomiting dogs and raisins: offer small sips of water.";
+    expect(strictCheck(reply, sources).unknown).toEqual(["dogs", "raisins"]);   // variant 1: not in what was sent
+    expect(strictCheck(reply, sources, { library }).ok).toBe(true);                     // variant 2: in the library
+    expect(strictCheck("Goose now: offer small sips of water.", sources, { library }).unknown).toEqual(["goose"]);
   });
 
   it("[FR10.3] An answer cut off mid-sentence, or stopped at the length cap, is blocked; a list item at the end is not cut off", () => {

@@ -6,7 +6,7 @@ import { EVIDENCE, forcedAnswerOk, planAnswer, reviewAnswer, strongEvidence, wit
 import { noteQuery, petNotes, stripPetNotes, withPetNotes } from "./petNotes";
 import { matchPronouns, petAsSpecies, recordsReply } from "./petAnswers";
 import { speciesAsked, tidyAnswer } from "./tidyAnswer";
-import { strictCheck } from "./strictCheck";
+import { libraryWords, strictCheck } from "./strictCheck";
 import PROMPT from "./aiPrompt.json";
 
 /* Client for the FurFriends assistant.
@@ -195,9 +195,10 @@ async function askKnowledge({ messages, pet, signal, onStatus, onText }) {
         // (The pet details as this model was given them: the whole profile from v6 on, see knowsProfiles.)
         const context = [describePet(knowsProfiles(model) ? ctx : basicPet(ctx)), ...conversation(messages).filter((m) => m.role === "user").map((m) => m.content)].join("\n");
         const review = reviewAnswer(reply, evidence, { context });
-        // Stricter (strictCheck.js, 2026-11-28): no word the passages, the owner and the pet's details don't have
-        // (beyond v6's own template words), no line more than twice, not cut off or stopped at the length cap.
-        const strict = strictCheck(reply, sourcesFor(evidence), { context, capped: !!written.capped });
+        // Stricter (strictCheck.js, 2026-11-28, variant 2): no word, in any form, that the whole library, the owner's
+        // words, the pet's details and v6's template words don't have; no line more than twice; not cut off or
+        // stopped at the length cap.
+        const strict = strictCheck(reply, sourcesFor(evidence), { context, capped: !!written.capped, library: libraryWords(index.entries) });
         if (review.ok && strict.ok && (!forced || forcedAnswerOk(reply, review, evidence))) {
           const sources = review.used.map(pickSource);
           // The same vet advice as the checked answers get, when the question is about a symptom or something
