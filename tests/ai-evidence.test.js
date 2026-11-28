@@ -335,6 +335,21 @@ describe("AI evidence: what the owner sees (askAssistant end to end)", () => {
     expect(r2.reply).not.toMatch(/toe pad/);
   });
 
+  it("[FR10.3] Strict check, end to end: made-up words, or an answer the server says stopped at the length cap, get the checked answer instead", async () => {
+    const husky = index.entries.find((e) => e.id === "breed-siberian-husky");
+    const good = husky.a.split("\n").slice(0, 2).join(" ");
+    serverReply = good;
+    expect((await ask("o04")).generated).toBe(true);
+    serverReply = `Goose now: ${good}`;   // the v6 "Goose" answers (2026-11-28)
+    let r = await ask("o04");
+    expect(r.generated).toBeFalsy();
+    expect(r.reply).not.toMatch(/Goose/);
+    serverReply = `${good}\u0003`;        // api/ask.py CAPPED
+    r = await ask("o04");
+    expect(r.generated).toBeFalsy();
+    expect(r.reply).not.toMatch(/\u0003/);
+  });
+
   it("[FR10.3] A question with evidence goes to the AI with only that evidence, and the passage it uses is credited", async () => {
     const { evidence } = plan("r11");
     const passage = evidence[0];

@@ -6,6 +6,7 @@ import { EVIDENCE, forcedAnswerOk, planAnswer, reviewAnswer, strongEvidence, wit
 import { noteQuery, petNotes, stripPetNotes, withPetNotes } from "./petNotes";
 import { matchPronouns, petAsSpecies, recordsReply } from "./petAnswers";
 import { speciesAsked, tidyAnswer } from "./tidyAnswer";
+import { strictCheck } from "./strictCheck";
 import PROMPT from "./aiPrompt.json";
 
 /* Client for the FurFriends assistant.
@@ -18,7 +19,8 @@ import PROMPT from "./aiPrompt.json";
         POST  ASSISTANT_URL
         Authorization: Bearer <Supabase access token>   (only logged-in FurFriends users get answers)
         body  { messages: [{ role, content }], pet: petContext(pet) | null, sources: [{ label, text }], stream: true }
-        200 → the answer as plain text, streamed as it's written; header X-Model: the model version
+        200 → the answer as plain text, streamed as it's written; header X-Model: the model version. If the model
+              stopped at its length cap, the text ends with CAPPED ("", api/ask.py), which isn't shown.
    3. If the server can't answer (offline, the monthly free allowance used up...), the closest checked
       answer shows instead.
 
@@ -28,6 +30,7 @@ import PROMPT from "./aiPrompt.json";
    This is a thesis pilot: answers are only as accurate as the model's training data, and the UI says so. */
 
 export const ASSISTANT_URL = import.meta.env.VITE_ASSISTANT_URL ?? "/api/ask";
+export const CAPPED = "";   // api/ask.py CAPPED: the answer stopped at the length cap (strictCheck.js)
 const SLEEPS = /\.hf\.space\//.test(ASSISTANT_URL);   // a free Hugging Face Space sleeps when unused
 
 // The prompt (conversation, pet details, checked passages) is built in prompt.js.
@@ -86,10 +89,12 @@ async function askServer(messages, pet, used, { signal, onStatus, onText, noDecl
         const { value, done } = await reader.read();
         if (done) break;
         text += value;
-        onText?.(text);
+        onText?.(text.replace(CAPPED, ""));
       }
+      const capped = text.includes(CAPPED);
+      text = text.replace(CAPPED, "");
       if (!text.trim()) throw new Error("empty answer");
-      return { reply: text.trim(), model: res.headers.get("X-Model") || "server" };
+      return { reply: text.trim(), model: res.headers.get("X-Model") || "server", capped };
     }
   } catch (e) {
     if (signal?.aborted) throw new Error("Cancelled");
@@ -190,7 +195,10 @@ async function askKnowledge({ messages, pet, signal, onStatus, onText }) {
         // (The pet details as this model was given them: the whole profile from v6 on, see knowsProfiles.)
         const context = [describePet(knowsProfiles(model) ? ctx : basicPet(ctx)), ...conversation(messages).filter((m) => m.role === "user").map((m) => m.content)].join("\n");
         const review = reviewAnswer(reply, evidence, { context });
-        if (review.ok && (!forced || forcedAnswerOk(reply, review, evidence))) {
+        // Stricter (strictCheck.js, 2026-11-28): no word the passages, the owner and the pet's details don't have
+        // (beyond v6's own template words), no line more than twice, not cut off or stopped at the length cap.
+        const strict = strictCheck(reply, sourcesFor(evidence), { context, capped: !!written.capped });
+        if (review.ok && strict.ok && (!forced || forcedAnswerOk(reply, review, evidence))) {
           const sources = review.used.map(pickSource);
           // The same vet advice as the checked answers get, when the question is about a symptom or something
           // the pet ate and the answer doesn't already say to see a vet soon.
@@ -199,7 +207,7 @@ async function askKnowledge({ messages, pet, signal, onStatus, onText }) {
           return { reply: sexed(withEmergency(last, withAppetiteAdvice(q, personal(withVetAdvice(q, tidy(reply))), species, owner))), model, match: sources[0], sources, related: fallback.related, generated: true, uncertain,
             petNotes: petNotes(about, ctx).map((x) => x.topic), modelNotes: written.reply !== reply };
         }
-        console.warn("FurFriends AI answer isn't backed by its checked sources, showing the checked answer instead:", review.problems);
+        console.warn("FurFriends AI answer isn't backed by its checked sources, showing the checked answer instead:", [...review.problems, ...strict.problems]);
       }
     } catch (e) {
       if (e.message === "Cancelled") throw e;

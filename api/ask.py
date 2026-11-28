@@ -46,6 +46,7 @@ PET_FULL = (os.getenv("FURFRIENDS_PET_CONTEXT") or ("full" if knows_profiles(VER
 LIMIT = float(os.getenv("AI_CPU_SECONDS_30D", str(3 * 3600)))      # 75% of the Hobby plan's 4 CPU-hours
 CHECK_USAGE = os.getenv("AI_USAGE_CHECK", "on") != "off"             # "off" only for testing on a laptop
 MAX_NEW_TOKENS = 260
+CAPPED = ""   # sent after the answer when it stopped at MAX_NEW_TOKENS; the app then blocks it (src/lib/strictCheck.js)
 SUPABASE_URL = (os.getenv("SUPABASE_URL") or os.getenv("VITE_SUPABASE_URL") or "").rstrip("/")
 SUPABASE_KEY = os.getenv("SUPABASE_PUBLISHABLE_KEY") or os.getenv("VITE_SUPABASE_PUBLISHABLE_KEY") or ""
 
@@ -123,12 +124,15 @@ def ask(body: AskBody, authorization: str | None = Header(default=None)):
         with _run_lock:
             start = time.process_time()   # this process's CPU time, the same thing Vercel counts
             try:
-                last = ""
+                last, steps = "", 0
                 model = chat()
                 ban = model.no_decline_tokens() if body.no_decline else ()
                 for text in model.stream(msgs, max_new_tokens=MAX_NEW_TOKENS, ban_first=ban):
                     yield text[len(last):]
-                    last = text
+                    last, steps = text, steps + 1
+                # stream() yields once per new token and stops early only at an end token.
+                if steps >= MAX_NEW_TOKENS:
+                    yield CAPPED
             finally:
                 used = time.process_time() - start
                 if CHECK_USAGE:

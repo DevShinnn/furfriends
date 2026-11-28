@@ -1,0 +1,36 @@
+import { describe, expect, it } from "vitest";
+import { strictCheck } from "../src/lib/strictCheck";
+
+/* The strict check of v6's answers (src/lib/strictCheck.js, 2026-11-28). */
+const sources = [{ label: "FurFriends first-aid guide: Vomiting", text: "Vomiting. One episode in a bright, adult dog is often minor.\nWhat to do now:\n1. Offer small sips of water.\n2. Call your vet if it happens again." }];
+
+describe("Strict check of v6's answers", () => {
+  it("[FR10.3] An answer made only of its passage's words and v6's template words passes", () => {
+    const r = strictCheck("This sounds like it could be vomiting. One episode in a bright, adult dog is often minor.\n\nWhat to do now:\n- Offer small sips of water.", sources);
+    expect(r).toMatchObject({ ok: true, problems: [] });
+  });
+
+  it("[FR10.3] Made-up text is blocked: a word in neither the passages nor the template (the \"Goose\" answers)", () => {
+    const r = strictCheck("Vomiting. One episode is often minor.\nGoose now: offer small sips of water.", sources);
+    expect(r.ok).toBe(false);
+    expect(r.unknown).toEqual(["goose"]);
+  });
+
+  it("[FR10.3] The owner's words and the pet's details count as known", () => {
+    expect(strictCheck("Simba: offer small sips of water.", sources).ok).toBe(false);
+    expect(strictCheck("Simba: offer small sips of water.", sources, { context: "Pet: Simba, a cat" }).ok).toBe(true);
+  });
+
+  it("[FR10.3] A line that appears more than twice is blocked; twice is allowed", () => {
+    expect(strictCheck("Offer small sips of water.\nOffer small sips of water.", sources).ok).toBe(true);
+    const r = strictCheck("Offer small sips of water.\nOffer small sips of water.\n offer small sips of water.", sources);
+    expect(r.ok).toBe(false);
+    expect(r.problems.join()).toMatch(/line repeated 3 times/);
+  });
+
+  it("[FR10.3] An answer cut off mid-sentence, or stopped at the length cap, is blocked; a list item at the end is not cut off", () => {
+    expect(strictCheck("One episode in a bright, adult dog is often", sources).problems).toEqual(["cut off mid-sentence"]);
+    expect(strictCheck("What to do now:\n- Offer small sips of water", sources).ok).toBe(true);
+    expect(strictCheck("Offer small sips of water.", sources, { capped: true }).problems).toEqual(["stopped at the length cap"]);
+  });
+});
