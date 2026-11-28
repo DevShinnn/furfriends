@@ -7,3 +7,6 @@ data/feedback_*.jsonl
 data/open/cache/
 logs/
 exports/
+
+# Blind review keys (blind-3): kept off GitHub until both graders are done (user's decision 2026-11-28)
+results/v8draft2/private/
