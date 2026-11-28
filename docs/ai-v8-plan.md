@@ -1416,3 +1416,57 @@ credit for the LoTTE questions and the screening definition: `ai-server/data/a2/
         open without reloading keeps the old code until it is reopened or reloaded (there is no periodic update check).
       - **To revert:** `git revert -m 1 ef33a7b` on main and push. The branch `v6-strict-check` (436900f) is kept.
       - **v6's test numbers** in Decisions 19 and 22 were measured without this check; re-run them with it.
+
+24. **Stopping v6 from writing bad text in the first place: a decoding guard** (user's decision, 2026-11-28/29; branch
+    `v6-constrained` from main ef33a7b, commits 55120f2 and 8c1f44b, **local only: not pushed, not deployed**, as the
+    user asked to see the results first).
+    - **The guard** (`ai-server/guard_decoding.py`, used by `onnx_chat.py stream(guard=...)` and `api/ask.py`, switch
+      `FURFRIENDS_GUARD=off`). At each step v6's candidates are tried best first (top 64) and the first that passes is
+      taken: a word-piece with letters or digits must come from the passages sent, the pet's details, the owner's
+      messages or v6's template phrases and words; each word must be a whole word of that text (a word is continued
+      only while it starts an allowed word); each number must be a whole number of that text, not counting list numbers
+      (added after the first run joined allowed digits into "24-44 days", then "24-4 days"); no line twice; no
+      repeated run of 10 tokens in the answer. If nothing passes, v6 stops and the server sends `BLOCKED`; the app
+      shows its checked answer at once. The app shows "Checking the answer…" under the typing dots once v6 starts
+      writing. The app's checks (checkAnswer, the strict check) stay as the second net. 267 tests pass. (Also: the
+      length-cap marker was a raw control character in the code; written as the `\u0003` escape on this branch.)
+    - **Tested on every saved v6 prompt with passages** (`ai-server/guard_eval.py` → `results/v6guard/answers.jsonl`;
+      `scripts/v6-guard-compare.mjs` → `compare.json`): 162 prompts (benchmark 75, pet test 68, the 100's 19), each
+      answered on this computer without and with the guard, the app's checks applied to both, one answer per prompt
+      (no forced re-ask).
+
+      | 162 prompts | Without the guard | With the guard |
+      |---|---|---|
+      | Shown | 118 | 124 |
+      | Blocked by the app's checks (or the guard) | 15 | 9 |
+      | v6 declined | 29 | 29 |
+      | Stopped by the guard | – | 2 |
+      | At the length cap | 5 | 4 |
+      | A word outside the library | – | 2 (the capped "Antihist" pair) |
+      | A line repeated | 5 | 0 |
+      | Median / mean seconds | 8.6 / 8.2 | 9.0 / 8.4 |
+      | Median seconds where blocked without the guard (15) | 10.8 | 10.9 |
+
+    - **The 4 Goose questions:** no made-up word and no repeated line in any. a2-09581 and a2-03057 are now shown,
+      but their closing lines are made up from allowed words: "Call your vet for advice, and go in the next day." and
+      "...go in the next 24-24-hour." a2-01108 and a2-03793 run to the length cap ("- Your pet seems un") and are
+      blocked by the app.
+    - **What changes:** 54 of 162 answers change, but 26 only in v6's own pet-note lines, which the app strips and
+      replaces with its own. **28 change in what the app keeps; 20 of those are shown with the guard:**
+      - better (6): r03 "straight away", r25 and f95cd09e-r25 "expiry" (the library's words; blocked today), o03 adds
+        the passage's own "Aspin (5 of 5)" line, 3bc40c8d-H20 "vomit" as in the library, 11365aae-v1 (spacing only);
+      - about the same or a little worse to read (8): "24-hour Clinic" with a capital C (r16, f01, w03), the poison
+        guide's "Don't:" list run into one line (be4677c1-H05, 8b9e77ae-H05, 02575fb5-H05), r15 drops its "If your dog
+        eats grapes or raisins:" block, e03 drops part of its "Don't:" list;
+      - **worse: made-up claims that pass both checks (6):** m05 "many common food and treat labels list 'grapes and
+        raisins'", f05 "It's like trying to treat a pet medicine when there's a list of other pets on the list.", f04
+        "...if he's already on any other me[dicine]", r31 "when it's all in the itchy skin", and the two Goose closings.
+      - shown → blocked (2): l07 (today's shown answer pastes "Check the source first." and a Q/A block: a good block),
+        3127412f-v2 (the guard stopped in a pet-note line; the answer itself was fine).
+    - **Reading:** the guard removes made-up words, numbers and repeated lines, as asked, but **v6 then strings allowed
+      words into new claims** (the closing "go in the next day", "labels list grapes and raisins"), and some of those
+      pass both checks, where today they were blocked. It rarely stops early (2 of 162), so blocked answers don't come
+      back faster (median 10.8 → 10.9 s); answers overall take about 5% longer. **Not ready to deploy as it is.**
+      Limits: one computer's CPU, one run each, no forced re-ask, no person read every answer.
+    - **Waiting on the user:** whether to go on with the guard (for example stopping instead of steering when v6's top
+      choice isn't allowed, which would return blocked answers fast and not invent claims) or keep only the live check.
