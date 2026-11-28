@@ -13,6 +13,7 @@ the answer, seconds, new tokens, and why the guard stopped, if it did. Not the f
 no_decline): one answer per prompt."""
 import json
 import os
+import sys
 import time
 
 from guard_decoding import Guard, allowed_text
@@ -48,7 +49,24 @@ def run(chat, messages, guard=None):
     return text.strip(), round(time.perf_counter() - start, 2), steps
 
 
+def after_only():
+    """--after-only: answers "after" again (after a change to the guard) and keeps each "before" answer and time."""
+    chat = OnnxChat.from_folder("exports/furfriends-rag-v6", threads=os.cpu_count() or 0)
+    by = {(k, p["id"]): p for k, p in prompts()}
+    rows = [json.loads(line) for line in open(OUT, encoding="utf-8")]
+    for n, r in enumerate(rows, 1):
+        p = by[(r["set"], r["id"])]
+        g = Guard(chat.tok, allowed_text(p["messages"], SYSTEM_PROMPT), STOP)
+        r["after"], r["afterSeconds"], r["afterTokens"] = run(chat, p["messages"], g)
+        r["stopped"] = g.stopped
+        print(f"[{n}/{len(rows)}] {r['set']} {r['id']} after {r['afterSeconds']}s/{r['afterTokens']} {'STOPPED' if g.stopped else ''}", flush=True)
+    with open(OUT, "w", encoding="utf-8") as f:
+        f.writelines(json.dumps(r, ensure_ascii=False) + "\n" for r in rows)
+
+
 def main():
+    if "--after-only" in sys.argv:
+        return after_only()
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     done = {(r["set"], r["id"]) for r in map(json.loads, open(OUT, encoding="utf-8"))} if os.path.exists(OUT) else set()
     chat = OnnxChat.from_folder("exports/furfriends-rag-v6", threads=os.cpu_count() or 0)

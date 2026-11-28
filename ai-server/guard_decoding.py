@@ -9,6 +9,8 @@ first one that passes is taken:
   - words: every word must be a word of that text or a template word (case aside), so allowed pieces can't be
     joined into a new word: a word is only continued while it is still the start of an allowed word, and only ended
     when it is a whole one;
+  - numbers: the same for each run of digits, against the numbers of that text and the template ("24"): without
+    this, the first run joined allowed digit pieces into "24-44 days", and the app's check blocked it for "44";
   - repeated lines: a line can't be written a second time;
   - no_repeat_ngram: the same run of NGRAM tokens can't appear twice in the answer (the passages themselves can be
     copied: the prompt isn't counted).
@@ -26,6 +28,7 @@ TEMPLATE = json.load(open(_TEMPLATE_FILE, encoding="utf-8"))
 TOP_K = 64      # candidates tried per step, best first
 NGRAM = 10      # no_repeat_ngram_size, on the answer's own tokens
 WORD = re.compile(r"[^\W\d_]+")
+NUMBER = re.compile(r"\d+")
 
 
 def allowed_text(messages, system_prompt):
@@ -44,7 +47,12 @@ class Guard:
         words |= set(TEMPLATE["words"]) | set("abcdefghijklmnopqrstuvwxyz")
         self.words = words
         self.prefixes = {w[:i] for w in words for i in range(1, len(w) + 1)}
-        ids = set(tok.encode(text, add_special_tokens=False).ids)
+        # List numbers ("4. Call your vet") don't count, as in the app's number check (evidence.js numbersIn): with them,
+        # v6 wrote "go in the next 24-4 days".
+        listless = re.sub(r"(?m)^\s*\d+[.)]\s", "", text)
+        numbers = set(NUMBER.findall(listless)) | {n for p in TEMPLATE["phrases"] for n in NUMBER.findall(p)}
+        self.numbers, self.number_prefixes = numbers, {n[:i] for n in numbers for i in range(1, len(n) + 1)}
+        ids =set(tok.encode(text, add_special_tokens=False).ids)
         for p in TEMPLATE["phrases"]:
             ids.update(tok.encode(p, add_special_tokens=False).ids)
         for w in words:
@@ -59,32 +67,38 @@ class Guard:
             self.pieces[i] = self.tok.decode([i])
         return self.pieces[i]
 
-    def _partial(self):
-        m = re.search(r"[^\W\d_]+$", self.text)
+    def _partial(self, pattern):
+        m = re.search(pattern + "$", self.text)
         return m.group(0).lower() if m else ""
 
     def ok(self, i):
         """Would this token keep the answer passable?"""
-        partial, line = self._partial(), self.text.rsplit("\n", 1)[-1]
+        word, num, line = self._partial(r"[^\W\d_]+"), self._partial(r"\d+"), self.text.rsplit("\n", 1)[-1]
         if i in self.stop:
-            return (not partial or partial in self.words) and not self._seen(line)
+            return (not word or word in self.words) and (not num or num in self.numbers) and not self._seen(line)
         p = self.piece(i)
         if any(c.isalnum() for c in p) and i not in self.ids:
             return False
         for c in p:
-            if c.isalpha():
-                partial += c.lower()
-            else:
-                if partial and partial not in self.words:
+            if not c.isalpha():
+                if word and word not in self.words:
                     return False
-                partial = ""
+                word = ""
+            if not c.isdigit():
+                if num and num not in self.numbers:
+                    return False
+                num = ""
+            if c.isalpha():
+                word += c.lower()
+            elif c.isdigit():
+                num += c
             if c == "\n":
                 if self._seen(line):
                     return False
                 line = ""
             else:
                 line += c
-        if partial and partial not in self.prefixes:
+        if (word and word not in self.prefixes) or (num and num not in self.number_prefixes):
             return False
         if len(self.out) >= NGRAM - 1:
             gram = tuple(self.out[-(NGRAM - 1):]) + (i,)
