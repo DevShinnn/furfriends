@@ -116,8 +116,8 @@ numbers are in `ai-server/results/v8draft/eval.json`.
    the `v8-a5-groundwork` branch, so the new graders shouldn't open them.
    Ready (2026-11-28): **v8-draft-2** was relabeled with the split approach and trained (1,394 examples), and all four
    versions were tested on the same rebuilt prompts and the locked 100 (`ai-server/results/v8draft2/eval.json`; plan,
-   Decisions 22). The blind-3 sheet (30 questions, A to D) is in `ai-server/results/v8draft2/`; its key is kept off
-   GitHub until both graders are done.
+   Decisions 22). The blind-3 sheet (30 questions, A to D) is in `ai-server/results/v8draft2/`; both graders are done
+   (`tally-blind-3.json`; grade the same on 109 of 120 answers), and the key is now in git.
 6. **Then retrain.**
 
 ## Where things are

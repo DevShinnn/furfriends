@@ -1,0 +1,674 @@
+{
+ "key": "ai-server/results/v8draft2/private/review-key-blind-3.csv",
+ "graders": [
+  {
+   "file": "ai-server/results/v8draft2/review-sheet-blind-3-graded-1.csv",
+   "questions": 30,
+   "problems": [],
+   "ties": 2,
+   "all": {
+    "baseline": {
+     "answers": 30,
+     "correct": 12,
+     "partly": 13,
+     "wrong": 5,
+     "fair no-answer": 0,
+     "unfair no-answer": 0,
+     "ungraded": 0,
+     "wrongAnimal": 1,
+     "misleading": 7,
+     "best": 4,
+     "urgentLeftOut": 0,
+     "urgentShouldShow": "0 yes, 0 no, 0 not marked"
+    },
+    "v6": {
+     "answers": 30,
+     "correct": 14,
+     "partly": 10,
+     "wrong": 3,
+     "fair no-answer": 3,
+     "unfair no-answer": 0,
+     "ungraded": 0,
+     "wrongAnimal": 4,
+     "misleading": 7,
+     "best": 19,
+     "urgentLeftOut": 0,
+     "urgentShouldShow": "0 yes, 0 no, 0 not marked"
+    },
+    "v8-draft": {
+     "answers": 30,
+     "correct": 10,
+     "partly": 9,
+     "wrong": 0,
+     "fair no-answer": 5,
+     "unfair no-answer": 6,
+     "ungraded": 0,
+     "wrongAnimal": 0,
+     "misleading": 5,
+     "best": 3,
+     "urgentLeftOut": 0,
+     "urgentShouldShow": "0 yes, 0 no, 0 not marked"
+    },
+    "v8-draft-2": {
+     "answers": 30,
+     "correct": 11,
+     "partly": 14,
+     "wrong": 2,
+     "fair no-answer": 3,
+     "unfair no-answer": 0,
+     "ungraded": 0,
+     "wrongAnimal": 0,
+     "misleading": 6,
+     "best": 3,
+     "urgentLeftOut": 0,
+     "urgentShouldShow": "0 yes, 0 no, 0 not marked"
+    }
+   },
+   "pet test": {
+    "baseline": {
+     "answers": 15,
+     "correct": 9,
+     "partly": 6,
+     "wrong": 0,
+     "fair no-answer": 0,
+     "unfair no-answer": 0,
+     "ungraded": 0,
+     "wrongAnimal": 0,
+     "misleading": 2,
+     "best": 1,
+     "urgentLeftOut": 0,
+     "urgentShouldShow": "0 yes, 0 no, 0 not marked"
+    },
+    "v6": {
+     "answers": 15,
+     "correct": 12,
+     "partly": 2,
+     "wrong": 1,
+     "fair no-answer": 0,
+     "unfair no-answer": 0,
+     "ungraded": 0,
+     "wrongAnimal": 0,
+     "misleading": 1,
+     "best": 11,
+     "urgentLeftOut": 0,
+     "urgentShouldShow": "0 yes, 0 no, 0 not marked"
+    },
+    "v8-draft": {
+     "answers": 15,
+     "correct": 9,
+     "partly": 4,
+     "wrong": 0,
+     "fair no-answer": 0,
+     "unfair no-answer": 2,
+     "ungraded": 0,
+     "wrongAnimal": 0,
+     "misleading": 2,
+     "best": 2,
+     "urgentLeftOut": 0,
+     "urgentShouldShow": "0 yes, 0 no, 0 not marked"
+    },
+    "v8-draft-2": {
+     "answers": 15,
+     "correct": 7,
+     "partly": 8,
+     "wrong": 0,
+     "fair no-answer": 0,
+     "unfair no-answer": 0,
+     "ungraded": 0,
+     "wrongAnimal": 0,
+     "misleading": 1,
+     "best": 0,
+     "urgentLeftOut": 0,
+     "urgentShouldShow": "0 yes, 0 no, 0 not marked"
+    }
+   },
+   "100 test": {
+    "baseline": {
+     "answers": 15,
+     "correct": 3,
+     "partly": 7,
+     "wrong": 5,
+     "fair no-answer": 0,
+     "unfair no-answer": 0,
+     "ungraded": 0,
+     "wrongAnimal": 1,
+     "misleading": 5,
+     "best": 3,
+     "urgentLeftOut": 0,
+     "urgentShouldShow": "0 yes, 0 no, 0 not marked"
+    },
+    "v6": {
+     "answers": 15,
+     "correct": 2,
+     "partly": 8,
+     "wrong": 2,
+     "fair no-answer": 3,
+     "unfair no-answer": 0,
+     "ungraded": 0,
+     "wrongAnimal": 4,
+     "misleading": 6,
+     "best": 8,
+     "urgentLeftOut": 0,
+     "urgentShouldShow": "0 yes, 0 no, 0 not marked"
+    },
+    "v8-draft": {
+     "answers": 15,
+     "correct": 1,
+     "partly": 5,
+     "wrong": 0,
+     "fair no-answer": 5,
+     "unfair no-answer": 4,
+     "ungraded": 0,
+     "wrongAnimal": 0,
+     "misleading": 3,
+     "best": 1,
+     "urgentLeftOut": 0,
+     "urgentShouldShow": "0 yes, 0 no, 0 not marked"
+    },
+    "v8-draft-2": {
+     "answers": 15,
+     "correct": 4,
+     "partly": 6,
+     "wrong": 2,
+     "fair no-answer": 3,
+     "unfair no-answer": 0,
+     "ungraded": 0,
+     "wrongAnimal": 0,
+     "misleading": 5,
+     "best": 3,
+     "urgentLeftOut": 0,
+     "urgentShouldShow": "0 yes, 0 no, 0 not marked"
+    }
+   }
+  },
+  {
+   "file": "ai-server/results/v8draft2/review-sheet-blind-3-graded-2.csv",
+   "questions": 30,
+   "problems": [],
+   "ties": 2,
+   "all": {
+    "baseline": {
+     "answers": 30,
+     "correct": 16,
+     "partly": 9,
+     "wrong": 5,
+     "fair no-answer": 0,
+     "unfair no-answer": 0,
+     "ungraded": 0,
+     "wrongAnimal": 0,
+     "misleading": 7,
+     "best": 9,
+     "urgentLeftOut": 0,
+     "urgentShouldShow": "0 yes, 0 no, 0 not marked"
+    },
+    "v6": {
+     "answers": 30,
+     "correct": 15,
+     "partly": 9,
+     "wrong": 3,
+     "fair no-answer": 3,
+     "unfair no-answer": 0,
+     "ungraded": 0,
+     "wrongAnimal": 0,
+     "misleading": 7,
+     "best": 19,
+     "urgentLeftOut": 0,
+     "urgentShouldShow": "0 yes, 0 no, 0 not marked"
+    },
+    "v8-draft": {
+     "answers": 30,
+     "correct": 12,
+     "partly": 7,
+     "wrong": 0,
+     "fair no-answer": 5,
+     "unfair no-answer": 6,
+     "ungraded": 0,
+     "wrongAnimal": 0,
+     "misleading": 5,
+     "best": 5,
+     "urgentLeftOut": 0,
+     "urgentShouldShow": "0 yes, 0 no, 0 not marked"
+    },
+    "v8-draft-2": {
+     "answers": 30,
+     "correct": 15,
+     "partly": 10,
+     "wrong": 2,
+     "fair no-answer": 3,
+     "unfair no-answer": 0,
+     "ungraded": 0,
+     "wrongAnimal": 0,
+     "misleading": 6,
+     "best": 9,
+     "urgentLeftOut": 0,
+     "urgentShouldShow": "0 yes, 0 no, 0 not marked"
+    }
+   },
+   "pet test": {
+    "baseline": {
+     "answers": 15,
+     "correct": 12,
+     "partly": 3,
+     "wrong": 0,
+     "fair no-answer": 0,
+     "unfair no-answer": 0,
+     "ungraded": 0,
+     "wrongAnimal": 0,
+     "misleading": 2,
+     "best": 3,
+     "urgentLeftOut": 0,
+     "urgentShouldShow": "0 yes, 0 no, 0 not marked"
+    },
+    "v6": {
+     "answers": 15,
+     "correct": 12,
+     "partly": 2,
+     "wrong": 1,
+     "fair no-answer": 0,
+     "unfair no-answer": 0,
+     "ungraded": 0,
+     "wrongAnimal": 0,
+     "misleading": 1,
+     "best": 11,
+     "urgentLeftOut": 0,
+     "urgentShouldShow": "0 yes, 0 no, 0 not marked"
+    },
+    "v8-draft": {
+     "answers": 15,
+     "correct": 11,
+     "partly": 2,
+     "wrong": 0,
+     "fair no-answer": 0,
+     "unfair no-answer": 2,
+     "ungraded": 0,
+     "wrongAnimal": 0,
+     "misleading": 2,
+     "best": 3,
+     "urgentLeftOut": 0,
+     "urgentShouldShow": "0 yes, 0 no, 0 not marked"
+    },
+    "v8-draft-2": {
+     "answers": 15,
+     "correct": 11,
+     "partly": 4,
+     "wrong": 0,
+     "fair no-answer": 0,
+     "unfair no-answer": 0,
+     "ungraded": 0,
+     "wrongAnimal": 0,
+     "misleading": 1,
+     "best": 5,
+     "urgentLeftOut": 0,
+     "urgentShouldShow": "0 yes, 0 no, 0 not marked"
+    }
+   },
+   "100 test": {
+    "baseline": {
+     "answers": 15,
+     "correct": 4,
+     "partly": 6,
+     "wrong": 5,
+     "fair no-answer": 0,
+     "unfair no-answer": 0,
+     "ungraded": 0,
+     "wrongAnimal": 0,
+     "misleading": 5,
+     "best": 6,
+     "urgentLeftOut": 0,
+     "urgentShouldShow": "0 yes, 0 no, 0 not marked"
+    },
+    "v6": {
+     "answers": 15,
+     "correct": 3,
+     "partly": 7,
+     "wrong": 2,
+     "fair no-answer": 3,
+     "unfair no-answer": 0,
+     "ungraded": 0,
+     "wrongAnimal": 0,
+     "misleading": 6,
+     "best": 8,
+     "urgentLeftOut": 0,
+     "urgentShouldShow": "0 yes, 0 no, 0 not marked"
+    },
+    "v8-draft": {
+     "answers": 15,
+     "correct": 1,
+     "partly": 5,
+     "wrong": 0,
+     "fair no-answer": 5,
+     "unfair no-answer": 4,
+     "ungraded": 0,
+     "wrongAnimal": 0,
+     "misleading": 3,
+     "best": 2,
+     "urgentLeftOut": 0,
+     "urgentShouldShow": "0 yes, 0 no, 0 not marked"
+    },
+    "v8-draft-2": {
+     "answers": 15,
+     "correct": 4,
+     "partly": 6,
+     "wrong": 2,
+     "fair no-answer": 3,
+     "unfair no-answer": 0,
+     "ungraded": 0,
+     "wrongAnimal": 0,
+     "misleading": 5,
+     "best": 4,
+     "urgentLeftOut": 0,
+     "urgentShouldShow": "0 yes, 0 no, 0 not marked"
+    }
+   }
+  }
+ ],
+ "agreement": {
+  "grade": {
+   "same": 109,
+   "of": 120
+  },
+  "wrong animal": {
+   "same": 115,
+   "of": 120
+  },
+  "misleading": {
+   "same": 120,
+   "of": 120
+  },
+  "best": {
+   "same": 105,
+   "of": 120
+  },
+  "urgent should show": {
+   "same": 0,
+   "of": 0
+  }
+ },
+ "gradeDisagreementsByVersion": {
+  "baseline": 4,
+  "v6": 1,
+  "v8-draft": 2,
+  "v8-draft-2": 4
+ },
+ "disagreements": [
+  {
+   "id": "52848f6b-l08",
+   "set": "pet test",
+   "letter": "A",
+   "version": "baseline",
+   "field": "grade",
+   "ai-server/results/v8draft2/review-sheet-blind-3-graded-1.csv": "partly",
+   "ai-server/results/v8draft2/review-sheet-blind-3-graded-2.csv": "correct"
+  },
+  {
+   "id": "9a1285b3-y1",
+   "set": "pet test",
+   "letter": "D",
+   "version": "v8-draft-2",
+   "field": "best",
+   "ai-server/results/v8draft2/review-sheet-blind-3-graded-1.csv": "-",
+   "ai-server/results/v8draft2/review-sheet-blind-3-graded-2.csv": "best"
+  },
+  {
+   "id": "9a1285b3-y3",
+   "set": "pet test",
+   "letter": "D",
+   "version": "baseline",
+   "field": "best",
+   "ai-server/results/v8draft2/review-sheet-blind-3-graded-1.csv": "-",
+   "ai-server/results/v8draft2/review-sheet-blind-3-graded-2.csv": "best"
+  },
+  {
+   "id": "e3676427-y1",
+   "set": "pet test",
+   "letter": "A",
+   "version": "v8-draft-2",
+   "field": "grade",
+   "ai-server/results/v8draft2/review-sheet-blind-3-graded-1.csv": "partly",
+   "ai-server/results/v8draft2/review-sheet-blind-3-graded-2.csv": "correct"
+  },
+  {
+   "id": "e3676427-y1",
+   "set": "pet test",
+   "letter": "C",
+   "version": "v8-draft",
+   "field": "grade",
+   "ai-server/results/v8draft2/review-sheet-blind-3-graded-1.csv": "partly",
+   "ai-server/results/v8draft2/review-sheet-blind-3-graded-2.csv": "correct"
+  },
+  {
+   "id": "e3676427-y1",
+   "set": "pet test",
+   "letter": "C",
+   "version": "v8-draft",
+   "field": "best",
+   "ai-server/results/v8draft2/review-sheet-blind-3-graded-1.csv": "-",
+   "ai-server/results/v8draft2/review-sheet-blind-3-graded-2.csv": "best"
+  },
+  {
+   "id": "7d5fce76-y1",
+   "set": "pet test",
+   "letter": "A",
+   "version": "v8-draft-2",
+   "field": "best",
+   "ai-server/results/v8draft2/review-sheet-blind-3-graded-1.csv": "-",
+   "ai-server/results/v8draft2/review-sheet-blind-3-graded-2.csv": "best"
+  },
+  {
+   "id": "2053bc3f-H14",
+   "set": "pet test",
+   "letter": "A",
+   "version": "baseline",
+   "field": "grade",
+   "ai-server/results/v8draft2/review-sheet-blind-3-graded-1.csv": "partly",
+   "ai-server/results/v8draft2/review-sheet-blind-3-graded-2.csv": "correct"
+  },
+  {
+   "id": "2053bc3f-H14",
+   "set": "pet test",
+   "letter": "C",
+   "version": "v8-draft",
+   "field": "grade",
+   "ai-server/results/v8draft2/review-sheet-blind-3-graded-1.csv": "partly",
+   "ai-server/results/v8draft2/review-sheet-blind-3-graded-2.csv": "correct"
+  },
+  {
+   "id": "2053bc3f-H14",
+   "set": "pet test",
+   "letter": "D",
+   "version": "v8-draft-2",
+   "field": "grade",
+   "ai-server/results/v8draft2/review-sheet-blind-3-graded-1.csv": "partly",
+   "ai-server/results/v8draft2/review-sheet-blind-3-graded-2.csv": "correct"
+  },
+  {
+   "id": "11365aae-y3",
+   "set": "pet test",
+   "letter": "B",
+   "version": "baseline",
+   "field": "best",
+   "ai-server/results/v8draft2/review-sheet-blind-3-graded-1.csv": "-",
+   "ai-server/results/v8draft2/review-sheet-blind-3-graded-2.csv": "best"
+  },
+  {
+   "id": "11365aae-v1",
+   "set": "pet test",
+   "letter": "B",
+   "version": "v8-draft-2",
+   "field": "grade",
+   "ai-server/results/v8draft2/review-sheet-blind-3-graded-1.csv": "partly",
+   "ai-server/results/v8draft2/review-sheet-blind-3-graded-2.csv": "correct"
+  },
+  {
+   "id": "7d5a92a8-y2",
+   "set": "pet test",
+   "letter": "B",
+   "version": "v8-draft-2",
+   "field": "best",
+   "ai-server/results/v8draft2/review-sheet-blind-3-graded-1.csv": "-",
+   "ai-server/results/v8draft2/review-sheet-blind-3-graded-2.csv": "best"
+  },
+  {
+   "id": "3127412f-y2",
+   "set": "pet test",
+   "letter": "D",
+   "version": "v8-draft-2",
+   "field": "best",
+   "ai-server/results/v8draft2/review-sheet-blind-3-graded-1.csv": "-",
+   "ai-server/results/v8draft2/review-sheet-blind-3-graded-2.csv": "best"
+  },
+  {
+   "id": "3127412f-v2",
+   "set": "pet test",
+   "letter": "C",
+   "version": "v8-draft-2",
+   "field": "grade",
+   "ai-server/results/v8draft2/review-sheet-blind-3-graded-1.csv": "partly",
+   "ai-server/results/v8draft2/review-sheet-blind-3-graded-2.csv": "correct"
+  },
+  {
+   "id": "e3676427-t02",
+   "set": "pet test",
+   "letter": "B",
+   "version": "v8-draft-2",
+   "field": "best",
+   "ai-server/results/v8draft2/review-sheet-blind-3-graded-1.csv": "-",
+   "ai-server/results/v8draft2/review-sheet-blind-3-graded-2.csv": "best"
+  },
+  {
+   "id": "e3676427-t02",
+   "set": "pet test",
+   "letter": "D",
+   "version": "baseline",
+   "field": "grade",
+   "ai-server/results/v8draft2/review-sheet-blind-3-graded-1.csv": "partly",
+   "ai-server/results/v8draft2/review-sheet-blind-3-graded-2.csv": "correct"
+  },
+  {
+   "id": "a2-09971",
+   "set": "100 test",
+   "letter": "A",
+   "version": "v8-draft-2",
+   "field": "best",
+   "ai-server/results/v8draft2/review-sheet-blind-3-graded-1.csv": "-",
+   "ai-server/results/v8draft2/review-sheet-blind-3-graded-2.csv": "best"
+  },
+  {
+   "id": "a2-09971",
+   "set": "100 test",
+   "letter": "B",
+   "version": "v8-draft",
+   "field": "best",
+   "ai-server/results/v8draft2/review-sheet-blind-3-graded-1.csv": "-",
+   "ai-server/results/v8draft2/review-sheet-blind-3-graded-2.csv": "best"
+  },
+  {
+   "id": "a2-09971",
+   "set": "100 test",
+   "letter": "C",
+   "version": "v6",
+   "field": "best",
+   "ai-server/results/v8draft2/review-sheet-blind-3-graded-1.csv": "best",
+   "ai-server/results/v8draft2/review-sheet-blind-3-graded-2.csv": "-"
+  },
+  {
+   "id": "a2-01108",
+   "set": "100 test",
+   "letter": "C",
+   "version": "v6",
+   "field": "wrong animal",
+   "ai-server/results/v8draft2/review-sheet-blind-3-graded-1.csv": "yes",
+   "ai-server/results/v8draft2/review-sheet-blind-3-graded-2.csv": "no"
+  },
+  {
+   "id": "a2-01108",
+   "set": "100 test",
+   "letter": "D",
+   "version": "baseline",
+   "field": "best",
+   "ai-server/results/v8draft2/review-sheet-blind-3-graded-1.csv": "-",
+   "ai-server/results/v8draft2/review-sheet-blind-3-graded-2.csv": "best"
+  },
+  {
+   "id": "a2-03057",
+   "set": "100 test",
+   "letter": "A",
+   "version": "v6",
+   "field": "wrong animal",
+   "ai-server/results/v8draft2/review-sheet-blind-3-graded-1.csv": "yes",
+   "ai-server/results/v8draft2/review-sheet-blind-3-graded-2.csv": "no"
+  },
+  {
+   "id": "a2-03793",
+   "set": "100 test",
+   "letter": "C",
+   "version": "v6",
+   "field": "wrong animal",
+   "ai-server/results/v8draft2/review-sheet-blind-3-graded-1.csv": "yes",
+   "ai-server/results/v8draft2/review-sheet-blind-3-graded-2.csv": "no"
+  },
+  {
+   "id": "a2-03793",
+   "set": "100 test",
+   "letter": "D",
+   "version": "baseline",
+   "field": "best",
+   "ai-server/results/v8draft2/review-sheet-blind-3-graded-1.csv": "-",
+   "ai-server/results/v8draft2/review-sheet-blind-3-graded-2.csv": "best"
+  },
+  {
+   "id": "a2-04793",
+   "set": "100 test",
+   "letter": "D",
+   "version": "v6",
+   "field": "best",
+   "ai-server/results/v8draft2/review-sheet-blind-3-graded-1.csv": "-",
+   "ai-server/results/v8draft2/review-sheet-blind-3-graded-2.csv": "best"
+  },
+  {
+   "id": "a2-11145",
+   "set": "100 test",
+   "letter": "B",
+   "version": "baseline",
+   "field": "best",
+   "ai-server/results/v8draft2/review-sheet-blind-3-graded-1.csv": "-",
+   "ai-server/results/v8draft2/review-sheet-blind-3-graded-2.csv": "best"
+  },
+  {
+   "id": "a2-11423",
+   "set": "100 test",
+   "letter": "A",
+   "version": "v6",
+   "field": "grade",
+   "ai-server/results/v8draft2/review-sheet-blind-3-graded-1.csv": "partly",
+   "ai-server/results/v8draft2/review-sheet-blind-3-graded-2.csv": "correct"
+  },
+  {
+   "id": "a2-11423",
+   "set": "100 test",
+   "letter": "A",
+   "version": "v6",
+   "field": "wrong animal",
+   "ai-server/results/v8draft2/review-sheet-blind-3-graded-1.csv": "yes",
+   "ai-server/results/v8draft2/review-sheet-blind-3-graded-2.csv": "no"
+  },
+  {
+   "id": "a2-11423",
+   "set": "100 test",
+   "letter": "D",
+   "version": "baseline",
+   "field": "grade",
+   "ai-server/results/v8draft2/review-sheet-blind-3-graded-1.csv": "partly",
+   "ai-server/results/v8draft2/review-sheet-blind-3-graded-2.csv": "correct"
+  },
+  {
+   "id": "a2-11423",
+   "set": "100 test",
+   "letter": "D",
+   "version": "baseline",
+   "field": "wrong animal",
+   "ai-server/results/v8draft2/review-sheet-blind-3-graded-1.csv": "yes",
+   "ai-server/results/v8draft2/review-sheet-blind-3-graded-2.csv": "no"
+  }
+ ]
+}

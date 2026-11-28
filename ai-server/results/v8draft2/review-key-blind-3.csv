@@ -1,0 +1,31 @@
+﻿id,A,B,C,D,passages_sent_built_versions
+52848f6b-l08,baseline,v6,v8-draft,v8-draft-2,q210342 q3739a7
+52848f6b-e03,v8-draft-2,baseline,v6,v8-draft,guide-bloat guide-vomiting
+9a1285b3-y1,v8-draft,v6,baseline,v8-draft-2,guide-vomiting q881818
+9a1285b3-y3,v8-draft-2,v8-draft,v6,baseline,q440e51 q163a45
+e3676427-y1,v8-draft-2,v6,v8-draft,baseline,guide-vomiting q881818
+7d5fce76-y1,v8-draft-2,baseline,v6,v8-draft,guide-vomiting q881818
+2053bc3f-H14,baseline,v6,v8-draft,v8-draft-2,guide-seizure q5faf86
+2053bc3f-H09,v6,v8-draft,baseline,v8-draft-2,q7dce56
+8ebb8a7a-a1,v6,baseline,v8-draft-2,v8-draft,q0e1e08
+11365aae-y3,v8-draft-2,baseline,v6,v8-draft,q440e51 q163a45
+11365aae-v1,v8-draft,v8-draft-2,baseline,v6,qf64f4d q3739a7
+7d5a92a8-y2,v6,v8-draft-2,v8-draft,baseline,qce12f1
+3127412f-y2,baseline,v6,v8-draft,v8-draft-2,qce12f1
+3127412f-v2,v6,baseline,v8-draft-2,v8-draft,qb27a0e q8ca789
+e3676427-t02,v6,v8-draft-2,v8-draft,baseline,q0ca850 gov-114
+a2-09581,v8-draft-2,baseline,v8-draft,v6,guide-vomiting
+a2-09971,v8-draft-2,v8-draft,v6,baseline,guide-bleeding
+a2-08671,v6,baseline,v8-draft,v8-draft-2,guide-seizure
+a2-01896,v8-draft-2,v8-draft,v6,baseline,gov-112
+a2-01108,v8-draft,v8-draft-2,v6,baseline,guide-vomiting
+a2-01748,v8-draft-2,v6,baseline,v8-draft,q028111
+a2-03057,v6,baseline,v8-draft-2,v8-draft,guide-vomiting
+a2-03793,v8-draft-2,v8-draft,v6,baseline,guide-vomiting
+a2-04793,baseline,v8-draft,v8-draft-2,v6,qcbce39
+a2-07747,v8-draft-2,v6,v8-draft,baseline,guide-bleeding
+a2-07042,v6,baseline,v8-draft-2,v8-draft,q16da13
+a2-06917,baseline,v8-draft,v8-draft-2,v6,guide-seizure
+a2-06460,v6,v8-draft-2,baseline,v8-draft,qcbce39
+a2-11145,v6,baseline,v8-draft,v8-draft-2,guide-bleeding
+a2-11423,v6,v8-draft-2,v8-draft,baseline,guide-accident
