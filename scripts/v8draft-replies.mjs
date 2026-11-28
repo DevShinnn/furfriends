@@ -29,14 +29,20 @@ import { fullSource } from "../src/lib/companion/send.js";
 import { guardReply } from "../src/lib/companion/guard.js";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const D = join(ROOT, "ai-server", "data", "v8draft");
-const RESULTS = join(ROOT, "ai-server", "results", "v8draft");
+/* V8_SET=v8draft2 (2026-11-28, v8-draft-2's test run): the test prompts rebuilt with the tags as they are now
+   (data/v8draft2/test_prompts.jsonl, test_groups.jsonl), results in results/v8draft2/. The baseline keeps the limits
+   locked last night (results/v8draft/baseline-limits.json); they are never tuned again. Last night's files are untouched. */
+const SET = process.env.V8_SET || "v8draft";
+const D = join(ROOT, "ai-server", "data", SET);
+const RESULTS = join(ROOT, "ai-server", "results", SET);
 env.allowRemoteModels = false; env.localModelPath = join(ROOT, "node_modules", "@huggingface", "transformers", ".cache") + "/";
 const jsonl = (f) => (existsSync(f) ? readFileSync(f, "utf8").split("\n").filter((l) => l.trim()).map((l) => JSON.parse(l)) : []);
 
 const index = decodeIndex(JSON.parse(readFileSync(join(ROOT, "public/knowledge/index.json"), "utf8")));
 const passage = new Map(index.entries.filter((e) => !e.of).map((e) => [e.id, e]));
-export const maps = new Map(jsonl(join(D, "groups.jsonl")).map((m) => [m.id, m]));
+// The approved splits of mixed passages (sent instead of the original in v8draft2 prompts) aren't in the index.
+for (const sp of JSON.parse(readFileSync(join(ROOT, "ai-server/data/passages/mixed_splits.json"), "utf8")).splits) passage.set(sp.id, sp);
+export const maps = new Map([...jsonl(join(D, "groups.jsonl")), ...jsonl(join(D, "test_groups.jsonl"))].map((m) => [m.id, m]));
 
 /* "2,5" → [2, 5]; "0" → []; anything else (no numbers, a number that isn't a group) → null. */
 export function parseNumbers(reply, nGroups) {
@@ -71,7 +77,7 @@ let embed;
 const vec = async (t) => Array.from((await embed(t, EMBED_OPTIONS)).data);
 const dot = (a, b) => a.reduce((s, x, i) => s + x * b[i], 0);
 const SCORES = join(RESULTS, "group-scores-train.json");   // the training prompts' group scores: they don't depend on the labels
-const cached = existsSync(SCORES) ? JSON.parse(readFileSync(SCORES, "utf8")) : {};
+const cached = SET === "v8draft" && existsSync(SCORES) ? JSON.parse(readFileSync(SCORES, "utf8")) : {};
 async function groupScores(map) {
   if (cached[map.id]) return cached[map.id];
   const q = await vec(withEnglish(map.question));
@@ -95,13 +101,13 @@ async function groupScores(map) {
      ties       the higher min, then the lower max, then the lower near (fewer sentences)
    `tune` refuses to run again once baseline-limits.json exists, and `baseline` refuses to run without it. */
 export const GRID = { min: [0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65], near: [0, 0.03, 0.05, 0.08, 0.12], max: [1, 2, 3] };
-const LOCK = join(RESULTS, "baseline-limits.json");
+const LOCK = join(ROOT, "ai-server", "results", "v8draft", "baseline-limits.json");
 const pick = (scores, l) => (scores[0]?.score >= l.min ? scores.filter((s, i) => i < l.max && s.score >= scores[0].score - l.near).map((s) => s.n) : []);
 const f1 = (got, want) => (!got.length && !want.length ? 1 : !got.length || !want.length ? 0 : (2 * got.filter((n) => want.includes(n)).length) / (got.length + want.length));
 
 /* ---------------------------------------------------------------- run */
 const [mode, file] = process.argv.slice(2);
-if (["baseline", "v8draft", "tune", "scores"].includes(mode)) {
+if (["baseline", "v8draft", "v8draft2", "tune", "scores"].includes(mode)) {
   mkdirSync(RESULTS, { recursive: true });
   const tests = jsonl(join(D, "test_prompts.jsonl"));
   if (mode === "baseline" || mode === "tune" || mode === "scores") embed = await pipeline("feature-extraction", EMBED_MODEL, { dtype: "q8" });
@@ -114,6 +120,7 @@ if (["baseline", "v8draft", "tune", "scores"].includes(mode)) {
     process.exit(0);
   }
   if (mode === "tune") {
+    if (SET !== "v8draft") throw new Error("The baseline is tuned only once, on v8-draft's training prompts.");
     if (existsSync(LOCK)) throw new Error(`Locked: the limits were tuned once already (${LOCK}). They are not tuned again.`);
     const drop = new Set(existsSync(join(D, "drop_ids.txt")) ? readFileSync(join(D, "drop_ids.txt"), "utf8").split(/\s+/).filter(Boolean) : []);
     const kept = jsonl(file).map((l) => ({ ...l, map: maps.get(l.id) })).filter((l) => l.map && (l.map.kind === "answer" || l.map.kind === "nearMiss") && !drop.has(l.id))
@@ -136,7 +143,7 @@ if (["baseline", "v8draft", "tune", "scores"].includes(mode)) {
     if (mode === "baseline" && !existsSync(LOCK)) throw new Error("Tune first (once, on the training prompts): the baseline's test run uses only the locked limits.");
     var LIMITS_LOCKED = mode === "baseline" ? JSON.parse(readFileSync(LOCK, "utf8")).limits : null;
     const out = [];
-    const numbersFrom = mode === "v8draft" ? new Map(jsonl(file).map((r) => [r.id, r.reply])) : null;
+    const numbersFrom = mode.startsWith("v8draft") ? new Map(jsonl(file).map((r) => [r.id, r.reply])) : null;
     for (const t of tests) {
       const map = maps.get(t.id);
       let raw, numbers;

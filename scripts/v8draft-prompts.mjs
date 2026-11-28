@@ -37,7 +37,10 @@ import { asOfToday } from "./simPets.mjs";
 import { namesOtherAnimal } from "./v8draft-animals.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-/* --v8draft2 (v8 plan Decisions 20, 2026-11-28): the training prompts for v8-draft-2, rebuilt with the tags as they are
+/* --v8draft2 --tests-only (2026-11-28, for v8-draft-2's test run): the test prompts (benchmark, pet test, the locked
+   100) with the same tags and splits, into ai-server/data/v8draft2/test_prompts.jsonl and test_groups.jsonl; the
+   training files are not touched.
+   --v8draft2 (v8 plan Decisions 20, 2026-11-28): the training prompts for v8-draft-2, rebuilt with the tags as they are
    now (71 team tags, draft tags otherwise) into ai-server/data/v8draft2/. Training prompts only: the test prompts and
    v8-draft's own files are never touched. Also, only in this mode:
    - a mixed passage whose two splits are both approved (qca693b, qf65362) is sent as the split for the pet's animal;
@@ -178,7 +181,7 @@ const add = (out, id, kind, question, earlier, pet, entries, extra = {}) => {
   maps.push({ id, kind, question, pet: pet?.id || null, passages: entries.map((e) => e.of || e.id), groups: g.groups, urgent: g.urgent });
 };
 for (const t of [...train, ...near]) add(rows, t.r.id, t.kind, t.r.text, [], t.pet, t.entries, { source: t.r.source });
-if (V8DRAFT2) {
+if (V8DRAFT2 && !TESTS_ONLY) {
   // The baseline's score for each prompt (as v8draft-replies.mjs groupScores) and whether search says "answer".
   const MIN = JSON.parse(readFileSync(join(ROOT, "ai-server/results/v8draft/baseline-limits.json"), "utf8")).limits.min;
   const byId = new Map(maps.map((m) => [m.id, m]));
@@ -211,8 +214,8 @@ if (V8DRAFT2) {
   process.exit(0);
 }
 // --tests-only: the training prompts (already labeled on Colab) stay exactly as they are.
-if (TESTS_ONLY) maps.push(...readFileSync(join(OUT, "groups.jsonl"), "utf8").split("\n").filter((l) => l.trim()).map((l) => JSON.parse(l)).filter((m) => m.kind === "answer" || m.kind === "nearMiss"));
-else writeFileSync(join(OUT, "train_prompts.jsonl"), rows.map((r) => JSON.stringify(r)).join("\n") + "\n");
+if (TESTS_ONLY && !V8DRAFT2) maps.push(...readFileSync(join(OUT, "groups.jsonl"), "utf8").split("\n").filter((l) => l.trim()).map((l) => JSON.parse(l)).filter((m) => m.kind === "answer" || m.kind === "nearMiss"));
+else if (!TESTS_ONLY) writeFileSync(join(OUT, "train_prompts.jsonl"), rows.map((r) => JSON.stringify(r)).join("\n") + "\n");
 
 // Tests: the benchmark (112; 99 scored), the pet test (the 68 prompts v6 answered), the new 100 real questions.
 const tests = [];
@@ -236,7 +239,7 @@ for (const r of jsonl("ai-server/data/a2/test_real_100.jsonl")) {
   add(tests, r.id, "new100", r.text, [], null, s.evidence);
 }
 writeFileSync(join(OUT, "test_prompts.jsonl"), tests.map((r) => JSON.stringify(r)).join("\n") + "\n");
-writeFileSync(join(OUT, "groups.jsonl"), maps.map((r) => JSON.stringify(r)).join("\n") + "\n");
+writeFileSync(join(OUT, V8DRAFT2 ? "test_groups.jsonl" : "groups.jsonl"), maps.map((r) => JSON.stringify(r)).join("\n") + "\n");
 const len = (r) => words(r.messages.map((m) => m.content).join(" "));
 const lens = [...rows, ...tests].map(len).sort((a, b) => a - b);
 console.log({ searched: done, train: train.length, nearMiss: near.length, tests: tests.length, testsWithNoPassage: tests.filter((t) => !maps.find((m) => m.id === t.id)?.groups.length).length,

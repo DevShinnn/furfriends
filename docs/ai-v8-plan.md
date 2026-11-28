@@ -1107,3 +1107,110 @@ credit for the LoTTE questions and the screening definition: `ai-server/data/a2/
       ("None", words only, or "0") is labeled 0, not dropped. Other rule breaks (more than 4, a number that isn't a group)
       are still left out of training. `relabel_v4.ipynb` and `teacher_check_v4.ipynb` regenerated; the relabel cell ran
       again here on 20 rebuilt prompts with the stand-in model. Still not run on Colab.
+
+22. **v8-draft-2: relabeled, trained and tested** (user's decision, 2026-11-28). **Nothing goes live:** v6 stays on the
+    website, and nothing is merged into main.
+    - **The relabel** (`relabel_v4.ipynb` cell 1, run by the user on Colab's T4; `ai-server/data/v8draft2/labels_v4.jsonl`,
+      checked here against the file): **1,500 labels**. **By the teacher: 1,167** (the answer cases, best group at
+      0.45 or more); **teacher refused, labeled 0: 32**; **0 by search: 151** (best group under 0.45) and **150** (no
+      passage). **106 teacher replies broke the 1-to-4 rule and are left out of training: 102 picked more than 4 groups**
+      (5 groups: 50, 6: 39, 7: 8, 8: 3, 9: 1, 11: 1) **and 4 named a number that isn't a group** (a2-00216 "1,2,3,4",
+      a2-00983 "1,2", a2-01862 "1,4", a2-04438 "1,4", each on a prompt with only 1 group). The 106 are among the 1,167.
+    - **Kept for training: 1,394** = 1,061 teacher picks (1 group: 97, 2: 329, 3: 385, 4: 250) and 333 labeled "0"
+      (32 refusals, 151 + 150 by search). Against v8-draft: of the kept examples with a passage, v8-draft had 472 of
+      1,330 labeled "0" (35%); v8-draft-2 has 183 of 1,244 (15%: 32 refusals and 151 by search).
+    - **The training run** (cell 2, Colab T4): **1,394 examples, all 88 steps in 7 min 50 s; loss 1.04 → 0.40.** The same
+      settings as v8-draft (from Qwen2.5-0.5B-Instruct; LoRA r 16, alpha 32, dropout 0.05, attention layers, learning
+      rate 2e-4 cosine, 1 epoch, batch 1 × 16, full precision, max length 1,024; `v8_draft_info.json` in the adapter:
+      transformers 4.57.0, peft 0.17.1, trl 0.23.1, torch 2.14.1). The student sees the same prompts as v8-draft did
+      (not the teacher's v4 prompt) and learns the numbers. The adapter (`v8-draft-2-adapter.zip`, 12 MB) is in Google
+      Drive and in `ai-server/adapters/` on this computer, not in git.
+    - **The test run, all four versions on the same tests** (user's decision; `scripts/v8draft2-eval.mjs` →
+      `ai-server/results/v8draft2/eval.json`). How it was run:
+      - **The test prompts were rebuilt with the tags as they are now** (398 team tags, the 2 approved-both splits;
+        `npx vite-node scripts/v8draft-prompts.mjs --v8draft2 --tests-only` → `data/v8draft2/test_prompts.jsonl` and
+        `test_groups.jsonl`; the training files are byte-for-byte unchanged). Against last night's test prompts: 271 of
+        280 are the same; 6 changed with the tags (2 benchmark, 3 pet test, 1 of the 100), and 3 are the 100's
+        replaced questions.
+      - **The baseline, v8-draft and v8-draft-2 answered the same rebuilt prompts**, with today's reply code (urgent lines
+        stay on "0" replies, the revert; the dangling-header fix). The baseline used the limits locked last night (min
+        0.45, near 0.12, max 3), not tuned again (`tune` now refuses outside v8-draft's set). v8-draft and v8-draft-2 ran
+        on this computer's CPU, greedy, at most 12 new tokens (`V8DRAFT_PROMPTS`, `V8DRAFT_ADAPTER` in
+        `v8draft_answer.py`). v8-draft gave the same numbers as last night on 273 of the 277 shared prompts; the 4 others
+        are among the prompts the tags changed. Last night's result files are untouched.
+      - **v6:** the benchmark and the pet test from its saved answers, as last night (wrong animal now read with today's
+        tags). On the 100, **v6 answered all 100** (last night only the 15 on the review sheet), as the live app runs
+        it: no pet, no animal filter (`scripts/v8draft-v6prompts.mjs --all`, then `answer_prompts.py` with
+        `exports/furfriends-rag-v6`). Its answers on last night's 15 came out identical (15 of 15).
+      - **The locked 100** (`test_real_100.jsonl`) is used, not last night's 100: **last night's "new 100" results
+        (Decisions 19) used the earlier 100**, which differs in 3 questions. The 100 have no right-passage labels, so
+        "shown on answerable" and wrong credits aren't counted on them; their quality is for the blind review. **Clean
+        subsets of the 100** (`ai-server/near_copy_100.py` → `results/near-copies-100.json`, the same method as the
+        others): **all 100 are clean**: none within 0.85 of v6's or v7's training questions, the library's questions or
+        phrasings, or v8-draft's or v8-draft-2's training questions. So the 100's clean subsets equal the full set.
+      - A credit to an approved split (qca693b-cat) counts as a credit to its original passage.
+    - **Results, full sets, as counts** (every subset in `eval.json`):
+
+      | Benchmark (99 scored) | v6 | Baseline | v8-draft | v8-draft-2 |
+      |---|---|---|---|---|
+      | Answers shown | 58 | 54 | 35 | 50 |
+      | Shown on questions it can answer (66) | 56 | 51 | 35 | 47 |
+      | Shown on questions it can't answer (33) | 2 | 1 | 0 | 1 |
+      | Copy test: 90%+ of a passage | 48 of 58 | 5 of 54 | 9 of 35 | 10 of 50 |
+      | Not backed by a passage (undercounts) | 0 | 0 | 0 | 0 |
+      | Wrong credits | 4 | 16 | 8 | 10 |
+      | Wrong animal | 1 | 0 | 0 | 0 |
+      | "No checked answer" with urgent lines shown | n/a | 3 | 11 | 5 |
+
+      | Pet test (68) | v6 | Baseline | v8-draft | v8-draft-2 |
+      |---|---|---|---|---|
+      | Answers shown | 66 | 67 | 46 | 58 |
+      | Passed | 66 | 66 | 45 | 58 |
+      | Copy test | 54 of 66 | 1 of 67 | 7 of 46 | 13 of 58 |
+      | Wrong credits | 9 | 30 | 16 | 19 |
+      | Wrong animal | 1 | 0 | 0 | 0 |
+      | "No checked answer" with urgent lines shown | n/a | 0 | 13 | 5 |
+
+      | Locked 100 | v6 | Baseline | v8-draft | v8-draft-2 |
+      |---|---|---|---|---|
+      | A passage was sent | 19 | 19 | 19 | 19 |
+      | Answers shown | 9 | 19 | 7 | 15 |
+      | Copy test | 4 of 9 | 0 of 19 | 1 of 7 | 2 of 15 |
+      | Not backed by a passage | 0 | 0 | 0 | 0 |
+      | Wrong animal | 0 | 0 | 0 | 0 |
+      | "No checked answer" with urgent lines shown | n/a | 0 | 7 | 3 |
+
+      Clean subsets (v6 / baseline / v8-draft / v8-draft-2): benchmark clean (76), shown on answerable 34 / 34 / 21 / 29
+      of 43, wrong credits 3 / 11 / 5 / 5; clean and not near the library (69): 29 / 27 / 16 / 23 of 36, wrong credits
+      3 / 10 / 5 / 5. Pet test clean (49): passed 47 / 47 / 33 / 41; clean and not near the library (40): 38 / 38 / 25 /
+      33. The 100: the same as the full set. No unusable replies and no live-guard failures for the three built
+      versions. v6's "shown" on the 100 means its AI answer passed the app's check (9); on the other 91 the app shows
+      its search answer or "couldn't find".
+    - **What changed from last night's numbers for the baseline and v8-draft:** the 6 prompts the tags changed (baseline
+      benchmark: shown 53 → 54, on answerable 50 → 51), and the revert: a "0" reply now shows the urgent lines of the
+      passages sent and credits them, so those credits count. That is most of v8-draft's rise in wrong credits (pet
+      test 6 → 16, benchmark 6 → 8). v6's pet-test wrong animal went from 2 to 1 with today's tags.
+    - **v8-draft-2 against v8-draft:** it answers more (benchmark answerable 35 → 47 of 66; pet test passed 45 → 58;
+      the 100: 7 → 15 shown) with about the same wrong credits on the benchmark (8 → 10) and 0 wrong animal. It says
+      "0" on 147 of the 280 test prompts (v8-draft: 189). **A habit to look at:** v8-draft-2 replies exactly "1,2,3,4"
+      on 63 of the 280 test prompts (47% of its 133 shown answers), though only 50 of its 1,394 training labels are
+      "1,2,3,4" (4%). Most of these prompts have 5 or more groups; the blind review shows whether those answers fit.
+    - **Against the go-live bar** (set before any result): v8-draft-2 meets the copy test (10 of 50, under 40%), not
+      backed (0) and wrong animal (0); it misses answers shown on answerable questions (47 of 66 = 71.2%, the bar is
+      84.8%), wrong credits (10, the bar is 4 or fewer) and the pet test (58, the bar is 66). The baseline still misses
+      wrong credits (16) and answerable (51 of 66 = 77.3%). **Nothing goes live.** Limits as before: no vet review,
+      the teacher's labels not checked by a person, the 100 have no right-passage labels, and "not backed" undercounts.
+    - **Blind review sheet "blind-3"** (user's decision; `scripts/v8draft2-review.mjs`): **30 questions, the four
+      answers shuffled per question as A to D** with a fresh seed (`blind-3`): 15 from the pet test (of the 66 where
+      v6's shown answer is known) and 15 from the locked 100 (of the 19 where a passage was sent). Each version is A,
+      B, C or D on 3 to 11 rows. On 4 rows two or more versions' answers read the same (they picked the same groups).
+      13 of the 30 questions were also on last night's sheet (the 100 has only 19 with a passage), so the guide asks
+      the graders not to open the older sheets or keys. **Two people from the group grade separately:**
+      `ai-server/results/v8draft2/review-sheet-blind-3-grader-1.csv` and `-grader-2.csv` (the same sheet; copies on
+      the user's Desktop), with checked_by as each grader's person code. The urgent "left out" columns are gone: since
+      the revert a "no checked answer" reply shows its urgent lines itself, and the guide says how to grade those.
+      **The key is kept off GitHub until grading is done:** `ai-server/results/v8draft2/private/review-key-blind-3.csv`,
+      ignored by git (`ai-server/.gitignore`). The tally (`scripts/v8draft-tally.mjs`, now reading 2 to 4 letters from
+      the key; it gives last night's tally unchanged) runs with
+      `--key ai-server/results/v8draft2/private/review-key-blind-3.csv --out ai-server/results/v8draft2/tally-blind-3.json`
+      and lists every disagreement between the two graders.

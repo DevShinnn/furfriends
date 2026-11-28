@@ -19,7 +19,7 @@ from transformers import AutoModelForCausalLM, AutoTokenizer  # noqa: E402
 HERE = os.path.dirname(os.path.abspath(__file__))
 BASE = "Qwen/Qwen2.5-0.5B-Instruct"
 ADAPTER = os.environ.get("V8DRAFT_ADAPTER", os.path.join(HERE, "adapters", "v8-draft"))
-PROMPTS = os.path.join(HERE, "data", "v8draft", "colab", "test_prompts.jsonl")
+PROMPTS = os.environ.get("V8DRAFT_PROMPTS", os.path.join(HERE, "data", "v8draft", "colab", "test_prompts.jsonl"))
 OUT = os.environ.get("V8DRAFT_OUT", os.path.join(HERE, "results", "v8draft", "test_numbers.jsonl"))
 
 

@@ -1,0 +1,3227 @@
+{
+ "made": "2026-11-28",
+ "limit": 0.85,
+ "model": "sentence-transformers/all-MiniLM-L6-v2 on withEnglish(text)",
+ "test": "data/a2/test_real_100.jsonl (locked 2026-11-28)",
+ "libraryDefinitions": {
+  "libraryPhrasing": "the library's 204 'other ways of asking': entries of public/knowledge/index.json with `ask` (owner-style wordings of a checked Q&A or breed question, many written by the team, e.g. 'how often should I give my dog a bath')",
+  "libraryQuestion": "the 147 checked Q&As' own questions: entries with kind 'qa' and no `of`, their `q` (e.g. 'How often should I bathe my dog or cat?')"
+ },
+ "summary": {
+  "questions": 100,
+  "nearCopy v6": 0,
+  "nearCopy v7": 0,
+  "nearCopy v8-draft": 0,
+  "nearCopy v8-draft-2": 0,
+  "nearCopy libraryPhrasing": 0,
+  "nearCopy libraryQuestion": 0,
+  "clean": 100,
+  "cleanAndNotNearLibrary": 100
+ },
+ "cleanIds": [
+  "a2-00395",
+  "a2-00535",
+  "a2-00748",
+  "a2-00787",
+  "a2-00844",
+  "a2-01108",
+  "a2-01151",
+  "a2-01418",
+  "a2-01637",
+  "a2-01676",
+  "a2-01748",
+  "a2-01749",
+  "a2-01896",
+  "a2-01938",
+  "a2-02017",
+  "a2-02157",
+  "a2-02229",
+  "a2-02312",
+  "a2-02675",
+  "a2-02975",
+  "a2-03043",
+  "a2-03057",
+  "a2-03129",
+  "a2-03247",
+  "a2-03251",
+  "a2-03292",
+  "a2-03322",
+  "a2-03325",
+  "a2-03352",
+  "a2-03560",
+  "a2-03793",
+  "a2-03893",
+  "a2-04372",
+  "a2-04793",
+  "a2-04866",
+  "a2-05028",
+  "a2-05098",
+  "a2-05112",
+  "a2-05126",
+  "a2-05132",
+  "a2-05144",
+  "a2-05353",
+  "a2-05465",
+  "a2-05537",
+  "a2-05645",
+  "a2-05911",
+  "a2-05953",
+  "a2-06215",
+  "a2-06460",
+  "a2-06568",
+  "a2-06747",
+  "a2-06788",
+  "a2-06917",
+  "a2-06996",
+  "a2-07032",
+  "a2-07042",
+  "a2-07161",
+  "a2-07234",
+  "a2-07409",
+  "a2-07429",
+  "a2-07681",
+  "a2-07744",
+  "a2-07747",
+  "a2-07856",
+  "a2-07936",
+  "a2-07955",
+  "a2-08035",
+  "a2-08369",
+  "a2-08622",
+  "a2-08671",
+  "a2-09259",
+  "a2-09290",
+  "a2-09339",
+  "a2-09431",
+  "a2-09581",
+  "a2-09688",
+  "a2-09722",
+  "a2-09796",
+  "a2-09825",
+  "a2-09957",
+  "a2-09971",
+  "a2-10077",
+  "a2-10402",
+  "a2-10756",
+  "a2-10827",
+  "a2-10870",
+  "a2-11145",
+  "a2-11157",
+  "a2-11423",
+  "a2-11503",
+  "a2-11557",
+  "a2-11815",
+  "a2-11842",
+  "a2-11968",
+  "a2-12057",
+  "a2-12250",
+  "a2-12474",
+  "a2-12544",
+  "a2-12646",
+  "a2-12668"
+ ],
+ "cleanAndNotNearLibraryIds": [
+  "a2-00395",
+  "a2-00535",
+  "a2-00748",
+  "a2-00787",
+  "a2-00844",
+  "a2-01108",
+  "a2-01151",
+  "a2-01418",
+  "a2-01637",
+  "a2-01676",
+  "a2-01748",
+  "a2-01749",
+  "a2-01896",
+  "a2-01938",
+  "a2-02017",
+  "a2-02157",
+  "a2-02229",
+  "a2-02312",
+  "a2-02675",
+  "a2-02975",
+  "a2-03043",
+  "a2-03057",
+  "a2-03129",
+  "a2-03247",
+  "a2-03251",
+  "a2-03292",
+  "a2-03322",
+  "a2-03325",
+  "a2-03352",
+  "a2-03560",
+  "a2-03793",
+  "a2-03893",
+  "a2-04372",
+  "a2-04793",
+  "a2-04866",
+  "a2-05028",
+  "a2-05098",
+  "a2-05112",
+  "a2-05126",
+  "a2-05132",
+  "a2-05144",
+  "a2-05353",
+  "a2-05465",
+  "a2-05537",
+  "a2-05645",
+  "a2-05911",
+  "a2-05953",
+  "a2-06215",
+  "a2-06460",
+  "a2-06568",
+  "a2-06747",
+  "a2-06788",
+  "a2-06917",
+  "a2-06996",
+  "a2-07032",
+  "a2-07042",
+  "a2-07161",
+  "a2-07234",
+  "a2-07409",
+  "a2-07429",
+  "a2-07681",
+  "a2-07744",
+  "a2-07747",
+  "a2-07856",
+  "a2-07936",
+  "a2-07955",
+  "a2-08035",
+  "a2-08369",
+  "a2-08622",
+  "a2-08671",
+  "a2-09259",
+  "a2-09290",
+  "a2-09339",
+  "a2-09431",
+  "a2-09581",
+  "a2-09688",
+  "a2-09722",
+  "a2-09796",
+  "a2-09825",
+  "a2-09957",
+  "a2-09971",
+  "a2-10077",
+  "a2-10402",
+  "a2-10756",
+  "a2-10827",
+  "a2-10870",
+  "a2-11145",
+  "a2-11157",
+  "a2-11423",
+  "a2-11503",
+  "a2-11557",
+  "a2-11815",
+  "a2-11842",
+  "a2-11968",
+  "a2-12057",
+  "a2-12250",
+  "a2-12474",
+  "a2-12544",
+  "a2-12646",
+  "a2-12668"
+ ],
+ "cases": [
+  {
+   "id": "a2-00395",
+   "text": "the one year old cat is very fat. she weighs 11 lbs and should probably be 8 lbs. will playing with the kitten help her lose weight?",
+   "v6": {
+    "score": 0.545,
+    "nearest": "is my cat fat"
+   },
+   "v7": {
+    "score": 0.545,
+    "nearest": "is my cat fat"
+   },
+   "v8-draft": {
+    "score": 0.597,
+    "nearest": "Cat is losing weight but eating more than usual."
+   },
+   "v8-draft-2": {
+    "score": 0.597,
+    "nearest": "Cat is losing weight but eating more than usual."
+   },
+   "libraryPhrasing": {
+    "score": 0.545,
+    "nearest": "is my cat fat"
+   },
+   "libraryQuestion": {
+    "score": 0.455,
+    "nearest": "How can I tell if my dog or cat is overweight?"
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-00535",
+   "text": "My 2 years old mini golden doodle just ate some of the stuffing from my bed comforter. what should I do?",
+   "v6": {
+    "score": 0.592,
+    "nearest": "My dog has may have swallowed a toy, bone or poison. Help, what do I do?"
+   },
+   "v7": {
+    "score": 0.583,
+    "nearest": "My dog ate a chocolate bar. What should I do?"
+   },
+   "v8-draft": {
+    "score": 0.621,
+    "nearest": "My dog ate a milk chocolate herseys kiss without the wrapper. He is a 4yo MN 70lb golden retriever. What should I do"
+   },
+   "v8-draft-2": {
+    "score": 0.621,
+    "nearest": "My dog ate a milk chocolate herseys kiss without the wrapper. He is a 4yo MN 70lb golden retriever. What should I do"
+   },
+   "libraryPhrasing": {
+    "score": 0.5,
+    "nearest": "my dog won't eat his food"
+   },
+   "libraryQuestion": {
+    "score": 0.583,
+    "nearest": "My dog ate a chocolate bar. What should I do?"
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-00748",
+   "text": "9 year old GSD has limp and lower back twitches when touched",
+   "v6": {
+    "score": 0.491,
+    "nearest": "My dog is limping on his back leg"
+   },
+   "v7": {
+    "score": 0.491,
+    "nearest": "My dog is limping on his back leg"
+   },
+   "v8-draft": {
+    "score": 0.531,
+    "nearest": "my 6 year old dog started limping a few weeks ago. what are possible reasons?"
+   },
+   "v8-draft-2": {
+    "score": 0.531,
+    "nearest": "my 6 year old dog started limping a few weeks ago. what are possible reasons?"
+   },
+   "libraryPhrasing": {
+    "score": 0.491,
+    "nearest": "my dog is limping on his back leg"
+   },
+   "libraryQuestion": {
+    "score": 0.456,
+    "nearest": "My dog is limping. What should I do?"
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-00787",
+   "text": "our 12 yr old dog who has a nasal tumor has started sleeping with her front legs straight out in front of her. Does this indicate pain or discomfort",
+   "v6": {
+    "score": 0.499,
+    "nearest": "Restless, pacing, can't get comfortable in my dog. Is this serious?"
+   },
+   "v7": {
+    "score": 0.5,
+    "nearest": "Weakness, wobbliness, trouble breathing, collapse, a sudden yelp, swelling, puncture marks. My dog is like this right now, what should I do?"
+   },
+   "v8-draft": {
+    "score": 0.554,
+    "nearest": "My dog is constantly scratching her hind quarters and biting at her legs. Is it pain or allergies?"
+   },
+   "v8-draft-2": {
+    "score": 0.554,
+    "nearest": "My dog is constantly scratching her hind quarters and biting at her legs. Is it pain or allergies?"
+   },
+   "libraryPhrasing": {
+    "score": 0.439,
+    "nearest": "my dog is limping on his back leg"
+   },
+   "libraryQuestion": {
+    "score": 0.486,
+    "nearest": "My pet seems sleepy after her shots. Normal or not?"
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-00844",
+   "text": "My female lab chews on her legs. How can I help her be more comfortable",
+   "v6": {
+    "score": 0.549,
+    "nearest": "My dog: collapse, stiff or paddling legs. What should I do?"
+   },
+   "v7": {
+    "score": 0.544,
+    "nearest": "My dog has pawing at the mouth, gagging or retching. Help, what do I do?"
+   },
+   "v8-draft": {
+    "score": 0.701,
+    "nearest": "how do I stop my dog from wanting to lick her paws?"
+   },
+   "v8-draft-2": {
+    "score": 0.701,
+    "nearest": "how do I stop my dog from wanting to lick her paws?"
+   },
+   "libraryPhrasing": {
+    "score": 0.505,
+    "nearest": "why is my dog so itchy"
+   },
+   "libraryQuestion": {
+    "score": 0.518,
+    "nearest": "My puppy bites and nips a lot. How do I stop it?"
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-01108",
+   "text": "My dog had diarrhea yesterday and now he is either straining to poop very thin loops or feels like he has to go but nothing happens. Why is this and what can I give him to help",
+   "v6": {
+    "score": 0.722,
+    "nearest": "my dog has diarrhea"
+   },
+   "v7": {
+    "score": 0.722,
+    "nearest": "my dog has diarrhea"
+   },
+   "v8-draft": {
+    "score": 0.794,
+    "nearest": "My dog had diarrhea over last day and now is having either very thin poops and difficulty in pooping and wonder what this indicates"
+   },
+   "v8-draft-2": {
+    "score": 0.794,
+    "nearest": "My dog had diarrhea over last day and now is having either very thin poops and difficulty in pooping and wonder what this indicates"
+   },
+   "libraryPhrasing": {
+    "score": 0.722,
+    "nearest": "my dog has diarrhea"
+   },
+   "libraryQuestion": {
+    "score": 0.629,
+    "nearest": "My dog's belly is swollen and he keeps trying to vomit but nothing comes out."
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-01151",
+   "text": "does deteriorating organs in dogs and cats due to age have a natural solution",
+   "v6": {
+    "score": 0.476,
+    "nearest": "My old pet has really bad breath. Is that dental disease?\nis bad breath in dogs normal"
+   },
+   "v7": {
+    "score": 0.476,
+    "nearest": "Should I change my senior pet's food?"
+   },
+   "v8-draft": {
+    "score": 0.606,
+    "nearest": "Kidney disease in older dogs"
+   },
+   "v8-draft-2": {
+    "score": 0.606,
+    "nearest": "Kidney disease in older dogs"
+   },
+   "libraryPhrasing": {
+    "score": 0.456,
+    "nearest": "my cat has hair loss"
+   },
+   "libraryQuestion": {
+    "score": 0.476,
+    "nearest": "Should I change my senior pet's food?"
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-01418",
+   "text": "how do you deal with resource guarding with an 18 month old golden retriever",
+   "v6": {
+    "score": 0.515,
+    "nearest": "Where can I report animal abuse or neglect?\nLBM ang aso ko"
+   },
+   "v7": {
+    "score": 0.463,
+    "nearest": "My dog has redness, tearing, cloudiness. Help, what do I do?"
+   },
+   "v8-draft": {
+    "score": 0.593,
+    "nearest": "My Golden Retriever is very itchy. What can I do to help her?"
+   },
+   "v8-draft-2": {
+    "score": 0.593,
+    "nearest": "My Golden Retriever is very itchy. What can I do to help her?"
+   },
+   "libraryPhrasing": {
+    "score": 0.476,
+    "nearest": "Is the Golden Retriever a good dog for a hot, humid country?"
+   },
+   "libraryQuestion": {
+    "score": 0.46,
+    "nearest": "I just got a new puppy. What should I do first?"
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-01637",
+   "text": "My dog appears to be urinating in her sleep.",
+   "v6": {
+    "score": 0.673,
+    "nearest": "puppy keeps peeing inside the house"
+   },
+   "v7": {
+    "score": 0.673,
+    "nearest": "puppy keeps peeing inside the house"
+   },
+   "v8-draft": {
+    "score": 0.692,
+    "nearest": "My puppy keeps peeing in the house, several times in a row. Is it a UTI?"
+   },
+   "v8-draft-2": {
+    "score": 0.692,
+    "nearest": "My puppy keeps peeing in the house, several times in a row. Is it a UTI?"
+   },
+   "libraryPhrasing": {
+    "score": 0.673,
+    "nearest": "puppy keeps peeing inside the house"
+   },
+   "libraryQuestion": {
+    "score": 0.534,
+    "nearest": "My pet seems sleepy after her shots. Normal or not?"
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-01676",
+   "text": "What would you recommend for colitis?",
+   "v6": {
+    "score": 0.364,
+    "nearest": "My kitten has diarrhea, what should I do?"
+   },
+   "v7": {
+    "score": 0.364,
+    "nearest": "My kitten has diarrhea, what should I do?"
+   },
+   "v8-draft": {
+    "score": 0.505,
+    "nearest": "what to do if a puppy with inflammatory bowel syndrome had diarrhea"
+   },
+   "v8-draft-2": {
+    "score": 0.505,
+    "nearest": "what to do if a puppy with inflammatory bowel syndrome had diarrhea"
+   },
+   "libraryPhrasing": {
+    "score": 0.351,
+    "nearest": "my dog has diarrhea"
+   },
+   "libraryQuestion": {
+    "score": 0.304,
+    "nearest": "Can I give my cat ibuprofen?"
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-01748",
+   "text": "how to know your old dog needs pain medication?",
+   "v6": {
+    "score": 0.74,
+    "nearest": "How do I know if my old dog has arthritis?"
+   },
+   "v7": {
+    "score": 0.74,
+    "nearest": "How do I know if my old dog has arthritis?"
+   },
+   "v8-draft": {
+    "score": 0.74,
+    "nearest": "How do I know if my old dog has arthritis?"
+   },
+   "v8-draft-2": {
+    "score": 0.74,
+    "nearest": "How do I know if my old dog has arthritis?"
+   },
+   "libraryPhrasing": {
+    "score": 0.524,
+    "nearest": "how do I know if my dog has fleas"
+   },
+   "libraryQuestion": {
+    "score": 0.74,
+    "nearest": "How do I know if my old dog has arthritis?"
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-01749",
+   "text": "My dogs side bottom lip is swollen what should I do",
+   "v6": {
+    "score": 0.697,
+    "nearest": "My dog has swollen, tight belly. Help, what do I do?"
+   },
+   "v7": {
+    "score": 0.666,
+    "nearest": "My dog: swelling belly, bleeding from the nose or mouth. What should I do?"
+   },
+   "v8-draft": {
+    "score": 0.666,
+    "nearest": "My dog: swelling belly, bleeding from the nose or mouth. What should I do?"
+   },
+   "v8-draft-2": {
+    "score": 0.666,
+    "nearest": "My dog: swelling belly, bleeding from the nose or mouth. What should I do?"
+   },
+   "libraryPhrasing": {
+    "score": 0.561,
+    "nearest": "how do I know if my dog is too fat"
+   },
+   "libraryQuestion": {
+    "score": 0.613,
+    "nearest": "My dog is limping. What should I do?"
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-01896",
+   "text": "my dog have a cough ,so what should I do?",
+   "v6": {
+    "score": 0.681,
+    "nearest": "My dog: trouble breathing. What should I do?"
+   },
+   "v7": {
+    "score": 0.681,
+    "nearest": "My dog: trouble breathing. What should I do?"
+   },
+   "v8-draft": {
+    "score": 0.775,
+    "nearest": "cough treatments for dogs"
+   },
+   "v8-draft-2": {
+    "score": 0.775,
+    "nearest": "cough treatments for dogs"
+   },
+   "libraryPhrasing": {
+    "score": 0.558,
+    "nearest": "why does my dog's breath smell so bad"
+   },
+   "libraryQuestion": {
+    "score": 0.588,
+    "nearest": "my dog is having a seizure right now what do i do"
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-01938",
+   "text": "What is good to calm an apprehensive dog?",
+   "v6": {
+    "score": 0.65,
+    "nearest": "My dog has wobbly, unusually sleepy or overexcited. Help, what do I do?"
+   },
+   "v7": {
+    "score": 0.665,
+    "nearest": "Restless, pacing, can't get comfortable, retching or trying to vomit with nothing coming up. My dog is like this right now, what should I do?"
+   },
+   "v8-draft": {
+    "score": 0.738,
+    "nearest": "how to calm an upset stomach in a dog"
+   },
+   "v8-draft-2": {
+    "score": 0.738,
+    "nearest": "how to calm an upset stomach in a dog"
+   },
+   "libraryPhrasing": {
+    "score": 0.55,
+    "nearest": "my dog keeps throwing up"
+   },
+   "libraryQuestion": {
+    "score": 0.603,
+    "nearest": "My dog is limping. What should I do?"
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-02017",
+   "text": "My dog was diagnosed with irritable colon - what is that? Vet gave him antibiotics",
+   "v6": {
+    "score": 0.666,
+    "nearest": "my dog has watery poop"
+   },
+   "v7": {
+    "score": 0.666,
+    "nearest": "my dog has watery poop"
+   },
+   "v8-draft": {
+    "score": 0.671,
+    "nearest": "Dog has blood and mucus in his diarrhea."
+   },
+   "v8-draft-2": {
+    "score": 0.671,
+    "nearest": "Dog has blood and mucus in his diarrhea."
+   },
+   "libraryPhrasing": {
+    "score": 0.666,
+    "nearest": "my dog has watery poop"
+   },
+   "libraryQuestion": {
+    "score": 0.538,
+    "nearest": "My dog or cat has diarrhea. When do I need a vet?"
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-02157",
+   "text": "Corgi limping and holding back leg up",
+   "v6": {
+    "score": 0.62,
+    "nearest": "dog suddenly limping"
+   },
+   "v7": {
+    "score": 0.62,
+    "nearest": "dog suddenly limping"
+   },
+   "v8-draft": {
+    "score": 0.63,
+    "nearest": "Why is my old dog suddenly limping on hind leg"
+   },
+   "v8-draft-2": {
+    "score": 0.63,
+    "nearest": "Why is my old dog suddenly limping on hind leg"
+   },
+   "libraryPhrasing": {
+    "score": 0.62,
+    "nearest": "dog suddenly limping"
+   },
+   "libraryQuestion": {
+    "score": 0.601,
+    "nearest": "My dog is limping. What should I do?"
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-02229",
+   "text": "My cat had a URI as a kitten. He is now 4 years old and one of his eyes is runny. Like water.",
+   "v6": {
+    "score": 0.689,
+    "nearest": "my kitten has a runny nose and crusty eyes"
+   },
+   "v7": {
+    "score": 0.689,
+    "nearest": "my kitten has a runny nose and crusty eyes"
+   },
+   "v8-draft": {
+    "score": 0.689,
+    "nearest": "my kitten has a runny nose and crusty eyes"
+   },
+   "v8-draft-2": {
+    "score": 0.689,
+    "nearest": "my kitten has a runny nose and crusty eyes"
+   },
+   "libraryPhrasing": {
+    "score": 0.689,
+    "nearest": "my kitten has a runny nose and crusty eyes"
+   },
+   "libraryQuestion": {
+    "score": 0.634,
+    "nearest": "My old cat drinks a lot of water and pees a lot. Why?"
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-02312",
+   "text": "differences between rebound recuperation formula for dogs and royal canin gastrointestinal low fat liquid diet for dogs",
+   "v6": {
+    "score": 0.474,
+    "nearest": "How much exercise does my old dog need?\nmy dog has diarrhea"
+   },
+   "v7": {
+    "score": 0.438,
+    "nearest": "My dog has loose stool since yesterday"
+   },
+   "v8-draft": {
+    "score": 0.573,
+    "nearest": "do dogs with food responsive chronic diarrhea need to be on hydrolyzed diet long term?"
+   },
+   "v8-draft-2": {
+    "score": 0.573,
+    "nearest": "do dogs with food responsive chronic diarrhea need to be on hydrolyzed diet long term?"
+   },
+   "libraryPhrasing": {
+    "score": 0.434,
+    "nearest": "dog threw up after eating"
+   },
+   "libraryQuestion": {
+    "score": 0.4,
+    "nearest": "My dog got caught by the dog pound. How do I get him back?"
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-02675",
+   "text": "My dog a cavapoo 8 years old couldn't stand up for a few minutes he may have eaten rhododendrons he snapped out of it after three minutes",
+   "v6": {
+    "score": 0.568,
+    "nearest": "My dog suddenly started limping"
+   },
+   "v7": {
+    "score": 0.568,
+    "nearest": "My dog suddenly started limping"
+   },
+   "v8-draft": {
+    "score": 0.586,
+    "nearest": "Dog ate small pork bones. No choking or distress"
+   },
+   "v8-draft-2": {
+    "score": 0.586,
+    "nearest": "Dog ate small pork bones. No choking or distress"
+   },
+   "libraryPhrasing": {
+    "score": 0.551,
+    "nearest": "my dog lost his appetite"
+   },
+   "libraryQuestion": {
+    "score": 0.562,
+    "nearest": "My dog suddenly collapsed and isn't responding to me."
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-02975",
+   "text": "What foods may I safely feed a senior dog with chronic pancreatitis? They must be low in fat.",
+   "v6": {
+    "score": 0.565,
+    "nearest": "At what age is my dog considered a senior?\nShould I change my senior pet's food?"
+   },
+   "v7": {
+    "score": 0.563,
+    "nearest": "my dog won't eat his food"
+   },
+   "v8-draft": {
+    "score": 0.704,
+    "nearest": "I have a dog with ibd and pancreatitis"
+   },
+   "v8-draft-2": {
+    "score": 0.719,
+    "nearest": "what's the best food for my 3 senior small dogs"
+   },
+   "libraryPhrasing": {
+    "score": 0.563,
+    "nearest": "my dog won't eat his food"
+   },
+   "libraryQuestion": {
+    "score": 0.556,
+    "nearest": "Should I change my senior pet's food?"
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-03043",
+   "text": "Signs of a Mass in the neck canine",
+   "v6": {
+    "score": 0.569,
+    "nearest": "how do I know if my dog is too fat"
+   },
+   "v7": {
+    "score": 0.569,
+    "nearest": "how do I know if my dog is too fat"
+   },
+   "v8-draft": {
+    "score": 0.603,
+    "nearest": "What are signs of bloat in dogs?"
+   },
+   "v8-draft-2": {
+    "score": 0.603,
+    "nearest": "What are signs of bloat in dogs?"
+   },
+   "libraryPhrasing": {
+    "score": 0.569,
+    "nearest": "how do I know if my dog is too fat"
+   },
+   "libraryQuestion": {
+    "score": 0.514,
+    "nearest": "How can I tell if my dog or cat is overweight?"
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-03057",
+   "text": "I have a 15 year old shih tzu. She is on antibiotics for a tooth infection. She has a runny nose and sometimes bloody. She has been having wet diarrhea and threw up yellow. She is on a bland diet already.",
+   "v6": {
+    "score": 0.612,
+    "nearest": "My puppy has diarrhea"
+   },
+   "v7": {
+    "score": 0.612,
+    "nearest": "My puppy has diarrhea"
+   },
+   "v8-draft": {
+    "score": 0.716,
+    "nearest": "My 13 year old Shih Tzu, Lhasa Apsa has been very sick started with vomiting and vomited yellow stuff for 2 days. I've had her to her vet and also an ER vet. She will not eat she's been given fluids, antibiotics shot, pain shot, but she does drink."
+   },
+   "v8-draft-2": {
+    "score": 0.716,
+    "nearest": "My 13 year old Shih Tzu, Lhasa Apsa has been very sick started with vomiting and vomited yellow stuff for 2 days. I've had her to her vet and also an ER vet. She will not eat she's been given fluids, antibiotics shot, pain shot, but she does drink."
+   },
+   "libraryPhrasing": {
+    "score": 0.612,
+    "nearest": "my puppy has diarrhea"
+   },
+   "libraryQuestion": {
+    "score": 0.512,
+    "nearest": "My dog or cat has diarrhea. When do I need a vet?"
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-03129",
+   "text": "what are the signs that a puppy (not the dam) is in danger before whelping",
+   "v6": {
+    "score": 0.608,
+    "nearest": "How can I tell if my pet's problem is a real emergency or can wait?"
+   },
+   "v7": {
+    "score": 0.608,
+    "nearest": "How can I tell if my pet's problem is a real emergency or can wait?"
+   },
+   "v8-draft": {
+    "score": 0.608,
+    "nearest": "How can I tell if my pet's problem is a real emergency or can wait?"
+   },
+   "v8-draft-2": {
+    "score": 0.608,
+    "nearest": "How can I tell if my pet's problem is a real emergency or can wait?"
+   },
+   "libraryPhrasing": {
+    "score": 0.529,
+    "nearest": "puppy biting my hands and feet"
+   },
+   "libraryQuestion": {
+    "score": 0.608,
+    "nearest": "How can I tell if my pet's problem is a real emergency or can wait?"
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-03247",
+   "text": "Are almonds healthy for dogs?",
+   "v6": {
+    "score": 0.619,
+    "nearest": "My dog ate a handful of macadamia nuts from a cookie tin.\nMy dog ate a few slices of raisin bread but he seems totally fine."
+   },
+   "v7": {
+    "score": 0.557,
+    "nearest": "My dog ate a few slices of raisin bread but he seems totally fine."
+   },
+   "v8-draft": {
+    "score": 0.604,
+    "nearest": "Are raw food diets good for dogs"
+   },
+   "v8-draft-2": {
+    "score": 0.604,
+    "nearest": "Are raw food diets good for dogs"
+   },
+   "libraryPhrasing": {
+    "score": 0.456,
+    "nearest": "is it ok for dogs to eat grass"
+   },
+   "libraryQuestion": {
+    "score": 0.557,
+    "nearest": "My dog ate a few slices of raisin bread but he seems totally fine."
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-03251",
+   "text": "My dog has not been interested in drinking water throughout the day. She only seems interested in water during periods of intense exercise. Her behavior is otherwise normal. How can I encourage my dog to drink more water?",
+   "v6": {
+    "score": 0.747,
+    "nearest": "my dog is drinking a lot of water"
+   },
+   "v7": {
+    "score": 0.747,
+    "nearest": "my dog is drinking a lot of water"
+   },
+   "v8-draft": {
+    "score": 0.749,
+    "nearest": "my dog seems to drink more water than he should. What could be causing that? Is it a concern?"
+   },
+   "v8-draft-2": {
+    "score": 0.749,
+    "nearest": "my dog seems to drink more water than he should. What could be causing that? Is it a concern?"
+   },
+   "libraryPhrasing": {
+    "score": 0.747,
+    "nearest": "my dog is drinking a lot of water"
+   },
+   "libraryQuestion": {
+    "score": 0.629,
+    "nearest": "How much water should my pet drink, and how do I spot dehydration?"
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-03292",
+   "text": "Any recommendations for foods to consider to help with calories. Dog is extremely sensitive to fat. So no fat.",
+   "v6": {
+    "score": 0.606,
+    "nearest": "how do I know if my dog is too fat"
+   },
+   "v7": {
+    "score": 0.606,
+    "nearest": "how do I know if my dog is too fat"
+   },
+   "v8-draft": {
+    "score": 0.686,
+    "nearest": "Hi! My dog is fat. What should I do?"
+   },
+   "v8-draft-2": {
+    "score": 0.686,
+    "nearest": "Hi! My dog is fat. What should I do?"
+   },
+   "libraryPhrasing": {
+    "score": 0.606,
+    "nearest": "how do I know if my dog is too fat"
+   },
+   "libraryQuestion": {
+    "score": 0.495,
+    "nearest": "My dog ate a few slices of raisin bread but he seems totally fine."
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-03322",
+   "text": "How to rehome a dog",
+   "v6": {
+    "score": 0.615,
+    "nearest": "My dog has going back to the box again and again. Help, what do I do?"
+   },
+   "v7": {
+    "score": 0.579,
+    "nearest": "how to housebreak a puppy"
+   },
+   "v8-draft": {
+    "score": 0.592,
+    "nearest": "My dog is retching but not bringing anything up what should i do"
+   },
+   "v8-draft-2": {
+    "score": 0.592,
+    "nearest": "My dog is retching but not bringing anything up what should i do"
+   },
+   "libraryPhrasing": {
+    "score": 0.579,
+    "nearest": "how to housebreak a puppy"
+   },
+   "libraryQuestion": {
+    "score": 0.588,
+    "nearest": "My dog got caught by the dog pound. How do I get him back?"
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-03325",
+   "text": "What is Cosequin?",
+   "v6": {
+    "score": 0.234,
+    "nearest": "paano turuan ang tuta umihi sa labas"
+   },
+   "v7": {
+    "score": 0.234,
+    "nearest": "paano turuan ang tuta umihi sa labas"
+   },
+   "v8-draft": {
+    "score": 0.363,
+    "nearest": "My puppy has persistent diarrhea, vet found coccidia."
+   },
+   "v8-draft-2": {
+    "score": 0.363,
+    "nearest": "My puppy has persistent diarrhea, vet found coccidia."
+   },
+   "libraryPhrasing": {
+    "score": 0.259,
+    "nearest": "Is the Pembroke Welsh Corgi a good dog for a hot, humid country?"
+   },
+   "libraryQuestion": {
+    "score": 0.215,
+    "nearest": "What counts as animal cruelty under Philippine law?"
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-03352",
+   "text": "what is treatment for canine melanoma",
+   "v6": {
+    "score": 0.459,
+    "nearest": "My dog has pale gums, weakness (blood loss). Help, what do I do?"
+   },
+   "v7": {
+    "score": 0.537,
+    "nearest": "Can dogs have a dog flea treatment?"
+   },
+   "v8-draft": {
+    "score": 0.581,
+    "nearest": "dog cancer"
+   },
+   "v8-draft-2": {
+    "score": 0.581,
+    "nearest": "dog cancer"
+   },
+   "libraryPhrasing": {
+    "score": 0.439,
+    "nearest": "can I use human toothpaste on my dog"
+   },
+   "libraryQuestion": {
+    "score": 0.43,
+    "nearest": "my dog is having a seizure right now what do i do"
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-03560",
+   "text": "why do dogs twist and shake",
+   "v6": {
+    "score": 0.59,
+    "nearest": "My dog: pawing at the mouth, shaking the head. What should I do?"
+   },
+   "v7": {
+    "score": 0.567,
+    "nearest": "My dog keeps shaking his head and scratching his ears. What's wrong?"
+   },
+   "v8-draft": {
+    "score": 0.568,
+    "nearest": "Why do dog lick you?"
+   },
+   "v8-draft-2": {
+    "score": 0.568,
+    "nearest": "Why do dog lick you?"
+   },
+   "libraryPhrasing": {
+    "score": 0.514,
+    "nearest": "dog throwing up but acting normal"
+   },
+   "libraryQuestion": {
+    "score": 0.567,
+    "nearest": "My dog keeps shaking his head and scratching his ears. What's wrong?"
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-03793",
+   "text": "I have a 10 lb goldendoodle. He has vomited foamy bile about 8-10 times. What should I do and what could this be?",
+   "v6": {
+    "score": 0.642,
+    "nearest": "my dog keeps throwing up"
+   },
+   "v7": {
+    "score": 0.675,
+    "nearest": "Blood in the vomit or stool, or black, tarry stool, repeated vomiting, or they can't keep water down. My dog is like this right now, what should I do?"
+   },
+   "v8-draft": {
+    "score": 0.805,
+    "nearest": "i have a 10 lb goldendoodle that is having recurrent vomiting and diarrhea. what could be the causes"
+   },
+   "v8-draft-2": {
+    "score": 0.724,
+    "nearest": "my dog throws up bile like two times a month and noticed it when he does not eat for a long time.."
+   },
+   "libraryPhrasing": {
+    "score": 0.642,
+    "nearest": "my dog keeps throwing up"
+   },
+   "libraryQuestion": {
+    "score": 0.631,
+    "nearest": "My dog's belly is swollen and he keeps trying to vomit but nothing comes out."
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-03893",
+   "text": "what's recovery like for 2 year old lab after elbow arthroscopic surgery",
+   "v6": {
+    "score": 0.451,
+    "nearest": "My old dog is stiff and limps after resting"
+   },
+   "v7": {
+    "score": 0.498,
+    "nearest": "My dog: neck stretched out, elbows held out, belly heaving. What should I do?"
+   },
+   "v8-draft": {
+    "score": 0.531,
+    "nearest": "What to do for a 12 year old dog with joint problems"
+   },
+   "v8-draft-2": {
+    "score": 0.531,
+    "nearest": "What to do for a 12 year old dog with joint problems"
+   },
+   "libraryPhrasing": {
+    "score": 0.416,
+    "nearest": "my dog is limping on his back leg"
+   },
+   "libraryQuestion": {
+    "score": 0.443,
+    "nearest": "How do I know if my old dog has arthritis?"
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-04372",
+   "text": "My dog is only pooping in the house and even on the driveway at 1 year old, what do I do",
+   "v6": {
+    "score": 0.614,
+    "nearest": "My dog has loose stool since yesterday"
+   },
+   "v7": {
+    "score": 0.614,
+    "nearest": "My dog has loose stool since yesterday"
+   },
+   "v8-draft": {
+    "score": 0.679,
+    "nearest": "how can i keep my dog from eating its own poop?"
+   },
+   "v8-draft-2": {
+    "score": 0.679,
+    "nearest": "how can i keep my dog from eating its own poop?"
+   },
+   "libraryPhrasing": {
+    "score": 0.605,
+    "nearest": "my dog has watery poop"
+   },
+   "libraryQuestion": {
+    "score": 0.567,
+    "nearest": "My dog is vomiting. Can I treat him at home?"
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-04793",
+   "text": "How do I stop my dog from barking at animals on the tv",
+   "v6": {
+    "score": 0.546,
+    "nearest": "My dog has pawing at the mouth, shaking the head. Help, what do I do?"
+   },
+   "v7": {
+    "score": 0.533,
+    "nearest": "My dog has doesn't respond when you call or touch them. Help, what do I do?"
+   },
+   "v8-draft": {
+    "score": 0.82,
+    "nearest": "How to stop my dog from barking"
+   },
+   "v8-draft-2": {
+    "score": 0.82,
+    "nearest": "How to stop my dog from barking"
+   },
+   "libraryPhrasing": {
+    "score": 0.507,
+    "nearest": "my dog is itchy"
+   },
+   "libraryQuestion": {
+    "score": 0.651,
+    "nearest": "My dog barks a lot when I leave the house."
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-04866",
+   "text": "What does recovery from IBD look like with budesonide and prescription diet",
+   "v6": {
+    "score": 0.322,
+    "nearest": "My dog ate some ibuprofen. Is that dangerous?"
+   },
+   "v7": {
+    "score": 0.322,
+    "nearest": "My dog ate some ibuprofen. Is that dangerous?"
+   },
+   "v8-draft": {
+    "score": 0.606,
+    "nearest": "Dog with IBD on Budesonide eating home cooked diet, vomited and popped and was shaking after eating dinner"
+   },
+   "v8-draft-2": {
+    "score": 0.606,
+    "nearest": "Dog with IBD on Budesonide eating home cooked diet, vomited and popped and was shaking after eating dinner"
+   },
+   "libraryPhrasing": {
+    "score": 0.276,
+    "nearest": "dog threw up after eating"
+   },
+   "libraryQuestion": {
+    "score": 0.341,
+    "nearest": "My dog chewed open a bottle of ibuprofen and swallowed some tablets."
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-05028",
+   "text": "is a subcutaneous osteosarcoma bone cancer",
+   "v6": {
+    "score": 0.148,
+    "nearest": "Mabaho ang hininga ng aso ko"
+   },
+   "v7": {
+    "score": 0.148,
+    "nearest": "Mabaho ang hininga ng aso ko"
+   },
+   "v8-draft": {
+    "score": 0.395,
+    "nearest": "dog cancer"
+   },
+   "v8-draft-2": {
+    "score": 0.395,
+    "nearest": "dog cancer"
+   },
+   "libraryPhrasing": {
+    "score": 0.148,
+    "nearest": "mabaho ang hininga ng aso ko"
+   },
+   "libraryQuestion": {
+    "score": 0.201,
+    "nearest": "I found a lump on my senior dog. Should I just watch it?"
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-05098",
+   "text": "puppy socialization during 12–16 weeks of age",
+   "v6": {
+    "score": 0.57,
+    "nearest": "I just got a new puppy. What should I do first?"
+   },
+   "v7": {
+    "score": 0.57,
+    "nearest": "I just got a new puppy. What should I do first?"
+   },
+   "v8-draft": {
+    "score": 0.619,
+    "nearest": "When does my 6 month old cavapoo puppy start to calm down?"
+   },
+   "v8-draft-2": {
+    "score": 0.619,
+    "nearest": "When does my 6 month old cavapoo puppy start to calm down?"
+   },
+   "libraryPhrasing": {
+    "score": 0.569,
+    "nearest": "puppy feeding schedule"
+   },
+   "libraryQuestion": {
+    "score": 0.57,
+    "nearest": "I just got a new puppy. What should I do first?"
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-05112",
+   "text": "is it truly cushings disease if the tumor on adrenal gland is cancerous",
+   "v6": {
+    "score": 0.27,
+    "nearest": "My dog has ticks, can he get tick fever?"
+   },
+   "v7": {
+    "score": 0.27,
+    "nearest": "My dog has ticks, can he get tick fever?"
+   },
+   "v8-draft": {
+    "score": 0.469,
+    "nearest": "she does not otherwise have cushing's symptoms though, and the treatment could be hard on her very delicate GI tract which is already a problem, she doesn't tolerate many medications and can only eat 1 kind of dog food or she throws up and has diarrhea for days"
+   },
+   "v8-draft-2": {
+    "score": 0.469,
+    "nearest": "she does not otherwise have cushing's symptoms though, and the treatment could be hard on her very delicate GI tract which is already a problem, she doesn't tolerate many medications and can only eat 1 kind of dog food or she throws up and has diarrhea for days"
+   },
+   "libraryPhrasing": {
+    "score": 0.194,
+    "nearest": "my dog has fleas"
+   },
+   "libraryQuestion": {
+    "score": 0.234,
+    "nearest": "What is heartworm and how does my dog get it?"
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-05126",
+   "text": "https://www.petsmart.com/dog/food/dry-food/hills-science-diet-7-senior-dry-dog-food---chicken-barley-and-brown-rice-650.html would this be good?",
+   "v6": {
+    "score": 0.545,
+    "nearest": "Should I change my senior pet's food?"
+   },
+   "v7": {
+    "score": 0.545,
+    "nearest": "Should I change my senior pet's food?"
+   },
+   "v8-draft": {
+    "score": 0.613,
+    "nearest": "The effect of rice in a dog's diet"
+   },
+   "v8-draft-2": {
+    "score": 0.613,
+    "nearest": "The effect of rice in a dog's diet"
+   },
+   "libraryPhrasing": {
+    "score": 0.479,
+    "nearest": "adult dog feeding schedule"
+   },
+   "libraryQuestion": {
+    "score": 0.559,
+    "nearest": "Is it okay to give my dog leftover rice and fish bones?"
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-05132",
+   "text": "Treating flatulence in dogs",
+   "v6": {
+    "score": 0.528,
+    "nearest": "My pet ate something poisonous. Should I make him throw up at home?\nMy dog is vomiting. Can I treat him at home?"
+   },
+   "v7": {
+    "score": 0.534,
+    "nearest": "My pet ate something poisonous. Should I make him throw up at home?\ndog throwing up but acting normal"
+   },
+   "v8-draft": {
+    "score": 0.58,
+    "nearest": "How to stop dogs from eating feces"
+   },
+   "v8-draft-2": {
+    "score": 0.58,
+    "nearest": "How to stop dogs from eating feces"
+   },
+   "libraryPhrasing": {
+    "score": 0.491,
+    "nearest": "my dog has diarrhea"
+   },
+   "libraryQuestion": {
+    "score": 0.505,
+    "nearest": "My pet ate something poisonous. Should I make him throw up at home?"
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-05144",
+   "text": "My dog has been doing sudden shakes like when they are transitioning from one activity to another except there is no transitioning event going on",
+   "v6": {
+    "score": 0.629,
+    "nearest": "My dog keeps shaking his head and scratching his ears. What's wrong?"
+   },
+   "v7": {
+    "score": 0.692,
+    "nearest": "Wobbly, unusually sleepy or overexcited, shaking, twitching or seizures. My dog is like this right now, what should I do?"
+   },
+   "v8-draft": {
+    "score": 0.692,
+    "nearest": "Wobbly, unusually sleepy or overexcited, shaking, twitching or seizures. My dog is like this right now, what should I do?"
+   },
+   "v8-draft-2": {
+    "score": 0.692,
+    "nearest": "Wobbly, unusually sleepy or overexcited, shaking, twitching or seizures. My dog is like this right now, what should I do?"
+   },
+   "libraryPhrasing": {
+    "score": 0.49,
+    "nearest": "dog throwing up but acting normal"
+   },
+   "libraryQuestion": {
+    "score": 0.629,
+    "nearest": "My dog keeps shaking his head and scratching his ears. What's wrong?"
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-05353",
+   "text": "Can you tell me why my dog sits and raises his rear paws when it is thundering",
+   "v6": {
+    "score": 0.534,
+    "nearest": "My dog has pawing at the mouth, shaking the head. Help, what do I do?"
+   },
+   "v7": {
+    "score": 0.516,
+    "nearest": "My dog keeps shaking his head and scratching his ears. What's wrong?"
+   },
+   "v8-draft": {
+    "score": 0.589,
+    "nearest": "why does my dog have a hot spot on his back"
+   },
+   "v8-draft-2": {
+    "score": 0.589,
+    "nearest": "why does my dog have a hot spot on his back"
+   },
+   "libraryPhrasing": {
+    "score": 0.497,
+    "nearest": "my dog is limping on his back leg"
+   },
+   "libraryQuestion": {
+    "score": 0.516,
+    "nearest": "My dog keeps shaking his head and scratching his ears. What's wrong?"
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-05465",
+   "text": "Can collegen good for hair grow in dog",
+   "v6": {
+    "score": 0.469,
+    "nearest": "My dog is losing hair and very itchy. Is it mange?"
+   },
+   "v7": {
+    "score": 0.475,
+    "nearest": "My dog is losing hair. Is it normal shedding?\nPaano naman sa pusa?"
+   },
+   "v8-draft": {
+    "score": 0.598,
+    "nearest": "Hair loss dogs"
+   },
+   "v8-draft-2": {
+    "score": 0.598,
+    "nearest": "Hair loss dogs"
+   },
+   "libraryPhrasing": {
+    "score": 0.574,
+    "nearest": "my dog has hair loss"
+   },
+   "libraryQuestion": {
+    "score": 0.482,
+    "nearest": "My dog is losing hair. Is it normal shedding?"
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-05537",
+   "text": "tumor in nasal cavity dog",
+   "v6": {
+    "score": 0.504,
+    "nearest": "My dog has something stuck in the eye. Help, what do I do?"
+   },
+   "v7": {
+    "score": 0.522,
+    "nearest": "My dog: swelling belly, bleeding from the nose or mouth. What should I do?"
+   },
+   "v8-draft": {
+    "score": 0.637,
+    "nearest": "dog cancer"
+   },
+   "v8-draft-2": {
+    "score": 0.637,
+    "nearest": "dog cancer"
+   },
+   "libraryPhrasing": {
+    "score": 0.429,
+    "nearest": "why does my dog's breath smell so bad"
+   },
+   "libraryQuestion": {
+    "score": 0.488,
+    "nearest": "I found a lump on my senior dog. Should I just watch it?"
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-05645",
+   "text": "What vitamins is my dog lacking?",
+   "v6": {
+    "score": 0.568,
+    "nearest": "My dog has pale gums, weakness (blood loss). Help, what do I do?"
+   },
+   "v7": {
+    "score": 0.517,
+    "nearest": "My dog has redness, tearing, cloudiness. Help, what do I do?"
+   },
+   "v8-draft": {
+    "score": 0.639,
+    "nearest": "Does my dog must have chelated minerals in his dog food?"
+   },
+   "v8-draft-2": {
+    "score": 0.639,
+    "nearest": "Does my dog must have chelated minerals in his dog food?"
+   },
+   "libraryPhrasing": {
+    "score": 0.53,
+    "nearest": "my dog has hair loss"
+   },
+   "libraryQuestion": {
+    "score": 0.508,
+    "nearest": "My dog is limping. What should I do?"
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-05911",
+   "text": "Are all dogs chronically colonized with Giardia?",
+   "v6": {
+    "score": 0.601,
+    "nearest": "my dog has diarrhea"
+   },
+   "v7": {
+    "score": 0.601,
+    "nearest": "my dog has diarrhea"
+   },
+   "v8-draft": {
+    "score": 0.71,
+    "nearest": "My dog was exposed to Giardia the second week of March. He developed diarrhea Tuesday, April 6. Do you think it's coincidence or is this possibly connected?"
+   },
+   "v8-draft-2": {
+    "score": 0.71,
+    "nearest": "My dog was exposed to Giardia the second week of March. He developed diarrhea Tuesday, April 6. Do you think it's coincidence or is this possibly connected?"
+   },
+   "libraryPhrasing": {
+    "score": 0.601,
+    "nearest": "my dog has diarrhea"
+   },
+   "libraryQuestion": {
+    "score": 0.515,
+    "nearest": "My dog or cat has diarrhea. When do I need a vet?"
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-05953",
+   "text": "Are subacous cysts painful to dogs",
+   "v6": {
+    "score": 0.484,
+    "nearest": "My dog: an eye bulging out of its socket. What should I do?"
+   },
+   "v7": {
+    "score": 0.512,
+    "nearest": "Puncture wounds from another animal's bite, a deep or gaping wound, or one on the chest or belly. My dog is like this right now, what should I do?"
+   },
+   "v8-draft": {
+    "score": 0.552,
+    "nearest": "Dog seems to have abdominal cramps (stretching, looking at belly)."
+   },
+   "v8-draft-2": {
+    "score": 0.552,
+    "nearest": "Dog seems to have abdominal cramps (stretching, looking at belly)."
+   },
+   "libraryPhrasing": {
+    "score": 0.401,
+    "nearest": "my dog scratches all the time"
+   },
+   "libraryQuestion": {
+    "score": 0.444,
+    "nearest": "Can I give my dog paracetamol for pain?"
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-06215",
+   "text": "some of my Australian labradoodles hair is curly and some on her back is curlier than the rest of her body. She mostly has fleece hair. After the first cut, will her hair change?",
+   "v6": {
+    "score": 0.505,
+    "nearest": "My dog is losing hair and very itchy. Is it mange?"
+   },
+   "v7": {
+    "score": 0.509,
+    "nearest": "My dog is losing hair. Is it normal shedding?\nPaano naman sa pusa?"
+   },
+   "v8-draft": {
+    "score": 0.587,
+    "nearest": "Dog has hair loss in a pattern that follows the leash/collar line."
+   },
+   "v8-draft-2": {
+    "score": 0.587,
+    "nearest": "Dog has hair loss in a pattern that follows the leash/collar line."
+   },
+   "libraryPhrasing": {
+    "score": 0.567,
+    "nearest": "my dog has hair loss"
+   },
+   "libraryQuestion": {
+    "score": 0.508,
+    "nearest": "My dog is losing hair. Is it normal shedding?"
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-06460",
+   "text": "my dog is barking",
+   "v6": {
+    "score": 0.568,
+    "nearest": "My dog has pawing at the mouth, shaking the head. Help, what do I do?"
+   },
+   "v7": {
+    "score": 0.541,
+    "nearest": "my dog keeps throwing up"
+   },
+   "v8-draft": {
+    "score": 0.796,
+    "nearest": "How to stop my dog from barking"
+   },
+   "v8-draft-2": {
+    "score": 0.796,
+    "nearest": "How to stop my dog from barking"
+   },
+   "libraryPhrasing": {
+    "score": 0.617,
+    "nearest": "my dog is itchy"
+   },
+   "libraryQuestion": {
+    "score": 0.748,
+    "nearest": "My dog barks a lot when I leave the house."
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-06568",
+   "text": "I'm worried about my dogs condition. His vet said to put him on Prilosec for possible acid reflux. It seems to help but I don't want him on it for too long. How to proceed?",
+   "v6": {
+    "score": 0.514,
+    "nearest": "My dog has fast breathing, pale gums. Help, what do I do?"
+   },
+   "v7": {
+    "score": 0.514,
+    "nearest": "My dog has fast breathing, pale gums. Help, what do I do?"
+   },
+   "v8-draft": {
+    "score": 0.547,
+    "nearest": "Historically dog will vomit overnight if he fasts all night. What is the best timing for last meal to prevent acid reflux? He eats a hydrolyzed veterinary diet. Should I soak the dry kibble to make it more digestible"
+   },
+   "v8-draft-2": {
+    "score": 0.547,
+    "nearest": "Historically dog will vomit overnight if he fasts all night. What is the best timing for last meal to prevent acid reflux? He eats a hydrolyzed veterinary diet. Should I soak the dry kibble to make it more digestible"
+   },
+   "libraryPhrasing": {
+    "score": 0.436,
+    "nearest": "my dog has diarrhea"
+   },
+   "libraryQuestion": {
+    "score": 0.461,
+    "nearest": "My dog is vomiting. Can I treat him at home?"
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-06747",
+   "text": "scratching or rubbing his face on everything",
+   "v6": {
+    "score": 0.569,
+    "nearest": "My dog keeps shaking his head and scratching his ears. What's wrong?"
+   },
+   "v7": {
+    "score": 0.569,
+    "nearest": "My dog keeps shaking his head and scratching his ears. What's wrong?"
+   },
+   "v8-draft": {
+    "score": 0.62,
+    "nearest": "Why does my dog scratch his eyes?"
+   },
+   "v8-draft-2": {
+    "score": 0.62,
+    "nearest": "Why does my dog scratch his eyes?"
+   },
+   "libraryPhrasing": {
+    "score": 0.596,
+    "nearest": "my dog scratches all the time"
+   },
+   "libraryQuestion": {
+    "score": 0.65,
+    "nearest": "My dog keeps scratching and licking his skin. What could it be?"
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-06788",
+   "text": "Use of probiotics in dogs",
+   "v6": {
+    "score": 0.478,
+    "nearest": "my dog has diarrhea"
+   },
+   "v7": {
+    "score": 0.478,
+    "nearest": "my dog has diarrhea"
+   },
+   "v8-draft": {
+    "score": 0.794,
+    "nearest": "Can a dog overdose on probiotics"
+   },
+   "v8-draft-2": {
+    "score": 0.794,
+    "nearest": "Can a dog overdose on probiotics"
+   },
+   "libraryPhrasing": {
+    "score": 0.478,
+    "nearest": "my dog has diarrhea"
+   },
+   "libraryQuestion": {
+    "score": 0.458,
+    "nearest": "How many mg of amoxicillin can I give my 10 kg dog?"
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-06917",
+   "text": "can barking incessantly be some type of focal seizure?",
+   "v6": {
+    "score": 0.628,
+    "nearest": "my dog is having a seizure right now what do i do"
+   },
+   "v7": {
+    "score": 0.628,
+    "nearest": "my dog is having a seizure right now what do i do"
+   },
+   "v8-draft": {
+    "score": 0.678,
+    "nearest": "my dog is all of a sudden barking more. what can i do to stop this behavior"
+   },
+   "v8-draft-2": {
+    "score": 0.678,
+    "nearest": "my dog is all of a sudden barking more. what can i do to stop this behavior"
+   },
+   "libraryPhrasing": {
+    "score": 0.46,
+    "nearest": "puppy biting my hands and feet"
+   },
+   "libraryQuestion": {
+    "score": 0.628,
+    "nearest": "my dog is having a seizure right now what do i do"
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-06996",
+   "text": "Why won't my dog go on walks with me without freezing for several minutes partway through?",
+   "v6": {
+    "score": 0.603,
+    "nearest": "My dog was panting really hard after our walk in the heat and now he collapsed. What do I do?"
+   },
+   "v7": {
+    "score": 0.603,
+    "nearest": "My dog was panting really hard after our walk in the heat and now he collapsed. What do I do?"
+   },
+   "v8-draft": {
+    "score": 0.609,
+    "nearest": "My dog seems very hot after a walk."
+   },
+   "v8-draft-2": {
+    "score": 0.609,
+    "nearest": "My dog seems very hot after a walk."
+   },
+   "libraryPhrasing": {
+    "score": 0.498,
+    "nearest": "why is my dog not eating"
+   },
+   "libraryQuestion": {
+    "score": 0.603,
+    "nearest": "My dog was panting really hard after our walk in the heat and now he collapsed. What do I do?"
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-07032",
+   "text": "Is it OK to give my dog two Zyrtec a day during spring season?",
+   "v6": {
+    "score": 0.5,
+    "nearest": "how often should I give my dog a bath"
+   },
+   "v7": {
+    "score": 0.514,
+    "nearest": "deworming schedule for adult dogs\nMy pet ate something poisonous. Should I make him throw up at home?"
+   },
+   "v8-draft": {
+    "score": 0.606,
+    "nearest": "can the dog have this for 1 day?"
+   },
+   "v8-draft-2": {
+    "score": 0.606,
+    "nearest": "can the dog have this for 1 day?"
+   },
+   "libraryPhrasing": {
+    "score": 0.5,
+    "nearest": "how often should I give my dog a bath"
+   },
+   "libraryQuestion": {
+    "score": 0.486,
+    "nearest": "Can I give my dog paracetamol for pain?"
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-07042",
+   "text": "recommended puppy food",
+   "v6": {
+    "score": 0.689,
+    "nearest": "how much should I feed my puppy"
+   },
+   "v7": {
+    "score": 0.689,
+    "nearest": "how much should I feed my puppy"
+   },
+   "v8-draft": {
+    "score": 0.776,
+    "nearest": "what food is good to give to dogs"
+   },
+   "v8-draft-2": {
+    "score": 0.776,
+    "nearest": "what food is good to give to dogs"
+   },
+   "libraryPhrasing": {
+    "score": 0.689,
+    "nearest": "how much should I feed my puppy"
+   },
+   "libraryQuestion": {
+    "score": 0.621,
+    "nearest": "How often should I feed my puppy?"
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-07161",
+   "text": "My miniature poodle is almost ten years old. In the last few months, the exterior of her nose has been somewhat dry. Is this a problem? If so, what can I do to alleviate the problem?",
+   "v6": {
+    "score": 0.524,
+    "nearest": "My Shih Tzu got into a fight and one eye looks like it's bulging out of the socket.\ncat sneezing with watery eyes"
+   },
+   "v7": {
+    "score": 0.523,
+    "nearest": "My cat has a runny nose"
+   },
+   "v8-draft": {
+    "score": 0.69,
+    "nearest": "My dog's nose is bleeding because it is dried and cracked?"
+   },
+   "v8-draft-2": {
+    "score": 0.69,
+    "nearest": "My dog's nose is bleeding because it is dried and cracked?"
+   },
+   "libraryPhrasing": {
+    "score": 0.509,
+    "nearest": "my dog's ear smells bad"
+   },
+   "libraryQuestion": {
+    "score": 0.485,
+    "nearest": "My dog is breathing very fast and his gums look pale. What should I do?"
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-07234",
+   "text": "Why is dog obsessed with licking my ears and face?",
+   "v6": {
+    "score": 0.634,
+    "nearest": "My dog keeps shaking his head and scratching his ears. What's wrong?"
+   },
+   "v7": {
+    "score": 0.634,
+    "nearest": "My dog keeps shaking his head and scratching his ears. What's wrong?"
+   },
+   "v8-draft": {
+    "score": 0.821,
+    "nearest": "Why does my dog lick the hair on my head?"
+   },
+   "v8-draft-2": {
+    "score": 0.821,
+    "nearest": "Why does my dog lick the hair on my head?"
+   },
+   "libraryPhrasing": {
+    "score": 0.643,
+    "nearest": "my dog keeps licking his paws"
+   },
+   "libraryQuestion": {
+    "score": 0.663,
+    "nearest": "My dog keeps scratching and licking his skin. What could it be?"
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-07409",
+   "text": "How can I get my dog to speak when she's ready to come in the house?",
+   "v6": {
+    "score": 0.485,
+    "nearest": "My senior dog seems confused and paces at night. What's wrong?"
+   },
+   "v7": {
+    "score": 0.534,
+    "nearest": "My dog has doesn't respond when you call or touch them. Help, what do I do?"
+   },
+   "v8-draft": {
+    "score": 0.587,
+    "nearest": "how do i calm down a scared dog. she is scared of many things"
+   },
+   "v8-draft-2": {
+    "score": 0.587,
+    "nearest": "how do i calm down a scared dog. she is scared of many things"
+   },
+   "libraryPhrasing": {
+    "score": 0.478,
+    "nearest": "how to housebreak a puppy"
+   },
+   "libraryQuestion": {
+    "score": 0.509,
+    "nearest": "My dog barks a lot when I leave the house."
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-07429",
+   "text": "What conditions are characterized by rapid eye movement in a cat?",
+   "v6": {
+    "score": 0.54,
+    "nearest": "My cat is sneezing and has runny eyes. Is it cat flu?"
+   },
+   "v7": {
+    "score": 0.579,
+    "nearest": "What do I do? My cat shows redness, tearing, cloudiness and something stuck in the eye."
+   },
+   "v8-draft": {
+    "score": 0.621,
+    "nearest": "Cat has hair loss above the eyes."
+   },
+   "v8-draft-2": {
+    "score": 0.621,
+    "nearest": "Cat has hair loss above the eyes."
+   },
+   "libraryPhrasing": {
+    "score": 0.528,
+    "nearest": "cat sneezing with watery eyes"
+   },
+   "libraryQuestion": {
+    "score": 0.54,
+    "nearest": "My cat is sneezing and has runny eyes. Is it cat flu?"
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-07681",
+   "text": "I need to switch dog food for my dog who is a 10 year old goldendoodle. How should I best introduce a new food for him? He is eating only dry dog food",
+   "v6": {
+    "score": 0.661,
+    "nearest": "my dog won't eat his food"
+   },
+   "v7": {
+    "score": 0.661,
+    "nearest": "my dog won't eat his food"
+   },
+   "v8-draft": {
+    "score": 0.708,
+    "nearest": "What food should I feed my dog?"
+   },
+   "v8-draft-2": {
+    "score": 0.708,
+    "nearest": "What food should I feed my dog?"
+   },
+   "libraryPhrasing": {
+    "score": 0.661,
+    "nearest": "my dog won't eat his food"
+   },
+   "libraryQuestion": {
+    "score": 0.622,
+    "nearest": "Should I change my senior pet's food?"
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-07744",
+   "text": "Does a four-year-old Pug with chronic arthritis have a shortened lifespan. He's on a special diet and takes budesonide. What exactly is chronic arthritis and is it fatal?",
+   "v6": {
+    "score": 0.529,
+    "nearest": "How do I know if my old dog has arthritis?"
+   },
+   "v7": {
+    "score": 0.529,
+    "nearest": "How do I know if my old dog has arthritis?"
+   },
+   "v8-draft": {
+    "score": 0.584,
+    "nearest": "I have a four-year-old Pug. He is on budesonide. They originally thought he had IBD, but I challenged the diagnosis because they had no vomiting or diarrhea now they say it's chronic enteretis what is this and what is a long-term prognosis?"
+   },
+   "v8-draft-2": {
+    "score": 0.529,
+    "nearest": "How do I know if my old dog has arthritis?"
+   },
+   "libraryPhrasing": {
+    "score": 0.296,
+    "nearest": "my dog has ticks and is weak"
+   },
+   "libraryQuestion": {
+    "score": 0.529,
+    "nearest": "How do I know if my old dog has arthritis?"
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-07747",
+   "text": "How to treat my dog who won't stop licking small puncture cut on his right chest",
+   "v6": {
+    "score": 0.672,
+    "nearest": "My dog has mild: swelling and pain where they were stung, licking the spot. Help, what do I do?"
+   },
+   "v7": {
+    "score": 0.741,
+    "nearest": "Puncture wounds from another animal's bite, a deep or gaping wound, or one on the chest or belly. My dog is like this right now, what should I do?"
+   },
+   "v8-draft": {
+    "score": 0.741,
+    "nearest": "Puncture wounds from another animal's bite, a deep or gaping wound, or one on the chest or belly. My dog is like this right now, what should I do?"
+   },
+   "v8-draft-2": {
+    "score": 0.741,
+    "nearest": "Puncture wounds from another animal's bite, a deep or gaping wound, or one on the chest or belly. My dog is like this right now, what should I do?"
+   },
+   "libraryPhrasing": {
+    "score": 0.632,
+    "nearest": "my dog keeps licking his paws"
+   },
+   "libraryQuestion": {
+    "score": 0.632,
+    "nearest": "My dog keeps scratching and licking his skin. What could it be?"
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-07856",
+   "text": "I want to use a canine massage therapist for my dog's care and my vet is discouraging. What should I do?",
+   "v6": {
+    "score": 0.472,
+    "nearest": "When should I spay or neuter my dog or cat?"
+   },
+   "v7": {
+    "score": 0.494,
+    "nearest": "My dog has restless, pacing, can't get comfortable. Help, what do I do?"
+   },
+   "v8-draft": {
+    "score": 0.539,
+    "nearest": "My dog has arthritis diagnosed by the vet."
+   },
+   "v8-draft-2": {
+    "score": 0.539,
+    "nearest": "My dog has arthritis diagnosed by the vet."
+   },
+   "libraryPhrasing": {
+    "score": 0.448,
+    "nearest": "first vet visit for a new puppy"
+   },
+   "libraryQuestion": {
+    "score": 0.472,
+    "nearest": "When should I spay or neuter my dog or cat?"
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-07936",
+   "text": "My dog has a bump under her left eye that is visible through her gums. She's not in pain she is eating and playing. It draining more than usual but it is not colored or anything . Is she okay?",
+   "v6": {
+    "score": 0.716,
+    "nearest": "My dog has something stuck in the eye. Help, what do I do?"
+   },
+   "v7": {
+    "score": 0.642,
+    "nearest": "Redness, tearing, cloudiness, squinting, an eye held shut, pawing at it. My dog is like this right now, what should I do?"
+   },
+   "v8-draft": {
+    "score": 0.657,
+    "nearest": "What causes my dog to have pus in one eye?"
+   },
+   "v8-draft-2": {
+    "score": 0.657,
+    "nearest": "What causes my dog to have pus in one eye?"
+   },
+   "libraryPhrasing": {
+    "score": 0.493,
+    "nearest": "my dog scratches all the time"
+   },
+   "libraryQuestion": {
+    "score": 0.623,
+    "nearest": "My Shih Tzu got into a fight and one eye looks like it's bulging out of the socket."
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-07955",
+   "text": "Does degenerative myopothy cause loss of ability to hold urine",
+   "v6": {
+    "score": 0.37,
+    "nearest": "Jaw chomping, drooling, losing control of pee or poo in my cat. Is this serious?"
+   },
+   "v7": {
+    "score": 0.361,
+    "nearest": "My old cat drinks a lot of water and pees a lot. Why?"
+   },
+   "v8-draft": {
+    "score": 0.51,
+    "nearest": "Does degenerative myopathy create diarrhea"
+   },
+   "v8-draft-2": {
+    "score": 0.51,
+    "nearest": "Does degenerative myopathy create diarrhea"
+   },
+   "libraryPhrasing": {
+    "score": 0.269,
+    "nearest": "my cat is peeing on the bed"
+   },
+   "libraryQuestion": {
+    "score": 0.361,
+    "nearest": "My old cat drinks a lot of water and pees a lot. Why?"
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-08035",
+   "text": "my corgi gets snarls and bares his teeth when someone leaves his presence. What can I do?",
+   "v6": {
+    "score": 0.594,
+    "nearest": "My dog has fast breathing, pale gums. Help, what do I do?"
+   },
+   "v7": {
+    "score": 0.594,
+    "nearest": "My dog has fast breathing, pale gums. Help, what do I do?"
+   },
+   "v8-draft": {
+    "score": 0.614,
+    "nearest": "My dog is biting all the time. What do I do to calm it down"
+   },
+   "v8-draft-2": {
+    "score": 0.614,
+    "nearest": "My dog is biting all the time. What do I do to calm it down"
+   },
+   "libraryPhrasing": {
+    "score": 0.529,
+    "nearest": "puppy biting my hands and feet"
+   },
+   "libraryQuestion": {
+    "score": 0.605,
+    "nearest": "My dog is breathing very fast and his gums look pale. What should I do?"
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-08369",
+   "text": "how to control malteze ear infection",
+   "v6": {
+    "score": 0.454,
+    "nearest": "dog ear infection signs"
+   },
+   "v7": {
+    "score": 0.454,
+    "nearest": "dog ear infection signs"
+   },
+   "v8-draft": {
+    "score": 0.771,
+    "nearest": "What to do for possible ear infection"
+   },
+   "v8-draft-2": {
+    "score": 0.771,
+    "nearest": "What to do for possible ear infection"
+   },
+   "libraryPhrasing": {
+    "score": 0.454,
+    "nearest": "dog ear infection signs"
+   },
+   "libraryQuestion": {
+    "score": 0.486,
+    "nearest": "How do I clean my dog's ears?"
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-08622",
+   "text": "What is the life expectancy for a dog diagnosed with DCM",
+   "v6": {
+    "score": 0.478,
+    "nearest": "deworming schedule for adult dogs\nAt what age is my dog considered a senior?"
+   },
+   "v7": {
+    "score": 0.448,
+    "nearest": "At what age is my dog considered a senior?"
+   },
+   "v8-draft": {
+    "score": 0.515,
+    "nearest": "do dogs get dementia"
+   },
+   "v8-draft-2": {
+    "score": 0.515,
+    "nearest": "do dogs get dementia"
+   },
+   "libraryPhrasing": {
+    "score": 0.426,
+    "nearest": "LBM ang aso ko"
+   },
+   "libraryQuestion": {
+    "score": 0.448,
+    "nearest": "At what age is my dog considered a senior?"
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-08671",
+   "text": "What medications treat focal seizures in dogs?",
+   "v6": {
+    "score": 0.673,
+    "nearest": "my dog is having a seizure right now what do i do"
+   },
+   "v7": {
+    "score": 0.673,
+    "nearest": "my dog is having a seizure right now what do i do"
+   },
+   "v8-draft": {
+    "score": 0.771,
+    "nearest": "are focal psychomotor seizures always treated with medicine"
+   },
+   "v8-draft-2": {
+    "score": 0.771,
+    "nearest": "are focal psychomotor seizures always treated with medicine"
+   },
+   "libraryPhrasing": {
+    "score": 0.454,
+    "nearest": "what vaccines does my dog need"
+   },
+   "libraryQuestion": {
+    "score": 0.673,
+    "nearest": "my dog is having a seizure right now what do i do"
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-09259",
+   "text": "Will trachea injuries heal in time or need care",
+   "v6": {
+    "score": 0.296,
+    "nearest": "My old dog is stiff and limps after resting"
+   },
+   "v7": {
+    "score": 0.296,
+    "nearest": "My old dog is stiff and limps after resting"
+   },
+   "v8-draft": {
+    "score": 0.325,
+    "nearest": "My dog is limping. Is she in pain?"
+   },
+   "v8-draft-2": {
+    "score": 0.325,
+    "nearest": "My dog is limping. Is she in pain?"
+   },
+   "libraryPhrasing": {
+    "score": 0.28,
+    "nearest": "my dog is limping on his back leg"
+   },
+   "libraryQuestion": {
+    "score": 0.283,
+    "nearest": "My dog got hit by a motorcycle but he's walking and seems okay. Does he still need a vet?"
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-09290",
+   "text": "How can I get my dog to sleep in her bed not mine?",
+   "v6": {
+    "score": 0.562,
+    "nearest": "My dog has wobbly, unusually sleepy or overexcited. Help, what do I do?"
+   },
+   "v7": {
+    "score": 0.611,
+    "nearest": "My dog has restless, pacing, can't get comfortable. Help, what do I do?"
+   },
+   "v8-draft": {
+    "score": 0.74,
+    "nearest": "What can we do to help our older dog sleep through the night?"
+   },
+   "v8-draft-2": {
+    "score": 0.74,
+    "nearest": "What can we do to help our older dog sleep through the night?"
+   },
+   "libraryPhrasing": {
+    "score": 0.494,
+    "nearest": "my cat is peeing on the bed"
+   },
+   "libraryQuestion": {
+    "score": 0.549,
+    "nearest": "My dog is limping. What should I do?"
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-09339",
+   "text": "What is good diet for 18 pound diabetic dog with past pancreatitis",
+   "v6": {
+    "score": 0.523,
+    "nearest": "How much exercise does my old dog need?\nmy dog has diarrhea"
+   },
+   "v7": {
+    "score": 0.519,
+    "nearest": "My dog has loose stool since yesterday"
+   },
+   "v8-draft": {
+    "score": 0.71,
+    "nearest": "The dog also get pancreatitis often"
+   },
+   "v8-draft-2": {
+    "score": 0.71,
+    "nearest": "The dog also get pancreatitis often"
+   },
+   "libraryPhrasing": {
+    "score": 0.504,
+    "nearest": "my dog won't eat his food"
+   },
+   "libraryQuestion": {
+    "score": 0.464,
+    "nearest": "My dog ate a few slices of raisin bread but he seems totally fine."
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-09431",
+   "text": "Canine heart murmurs",
+   "v6": {
+    "score": 0.548,
+    "nearest": "My dog: no heartbeat on the left side of the chest, just behind the elbow. What should I do?"
+   },
+   "v7": {
+    "score": 0.517,
+    "nearest": "Doesn't respond when you call or touch them, no heartbeat on the left side of the chest, just behind the elbow. My dog is like this right now, what should I do?"
+   },
+   "v8-draft": {
+    "score": 0.517,
+    "nearest": "Doesn't respond when you call or touch them, no heartbeat on the left side of the chest, just behind the elbow. My dog is like this right now, what should I do?"
+   },
+   "v8-draft-2": {
+    "score": 0.517,
+    "nearest": "Doesn't respond when you call or touch them, no heartbeat on the left side of the chest, just behind the elbow. My dog is like this right now, what should I do?"
+   },
+   "libraryPhrasing": {
+    "score": 0.491,
+    "nearest": "is bad breath in dogs normal"
+   },
+   "libraryQuestion": {
+    "score": 0.503,
+    "nearest": "What is heartworm and how does my dog get it?"
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-09581",
+   "text": "I have a 15 year old shih tzu. She is having very watery diarrhea. What can I do to help her?",
+   "v6": {
+    "score": 0.716,
+    "nearest": "My puppy has diarrhea"
+   },
+   "v7": {
+    "score": 0.716,
+    "nearest": "My puppy has diarrhea"
+   },
+   "v8-draft": {
+    "score": 0.783,
+    "nearest": "My 11 year old dog has mucus in her diarrhea. What should I do?"
+   },
+   "v8-draft-2": {
+    "score": 0.783,
+    "nearest": "My 11 year old dog has mucus in her diarrhea. What should I do?"
+   },
+   "libraryPhrasing": {
+    "score": 0.716,
+    "nearest": "my puppy has diarrhea"
+   },
+   "libraryQuestion": {
+    "score": 0.575,
+    "nearest": "My dog or cat has diarrhea. When do I need a vet?"
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-09688",
+   "text": "High ALP, shallow breathing, runny nose in canine",
+   "v6": {
+    "score": 0.627,
+    "nearest": "My dog: trouble breathing. What should I do?"
+   },
+   "v7": {
+    "score": 0.627,
+    "nearest": "My dog: trouble breathing. What should I do?"
+   },
+   "v8-draft": {
+    "score": 0.634,
+    "nearest": "what are some reasons why my dog's breath smells horrid all of a sudden"
+   },
+   "v8-draft-2": {
+    "score": 0.634,
+    "nearest": "what are some reasons why my dog's breath smells horrid all of a sudden"
+   },
+   "libraryPhrasing": {
+    "score": 0.583,
+    "nearest": "why does my dog's breath smell so bad"
+   },
+   "libraryQuestion": {
+    "score": 0.619,
+    "nearest": "My dog or cat has bad breath. What causes it?"
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-09722",
+   "text": "What can I do if my dog has a hot spot",
+   "v6": {
+    "score": 0.633,
+    "nearest": "My dog was panting really hard after our walk in the heat and now he collapsed. What do I do?"
+   },
+   "v7": {
+    "score": 0.633,
+    "nearest": "My dog was panting really hard after our walk in the heat and now he collapsed. What do I do?"
+   },
+   "v8-draft": {
+    "score": 0.771,
+    "nearest": "why does my dog have a hot spot on his back"
+   },
+   "v8-draft-2": {
+    "score": 0.771,
+    "nearest": "why does my dog have a hot spot on his back"
+   },
+   "libraryPhrasing": {
+    "score": 0.513,
+    "nearest": "my dog scratches all the time"
+   },
+   "libraryQuestion": {
+    "score": 0.633,
+    "nearest": "My dog was panting really hard after our walk in the heat and now he collapsed. What do I do?"
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-09796",
+   "text": "Mass on gsd spleen",
+   "v6": {
+    "score": 0.285,
+    "nearest": "LBM ang aso ko"
+   },
+   "v7": {
+    "score": 0.285,
+    "nearest": "LBM ang aso ko"
+   },
+   "v8-draft": {
+    "score": 0.627,
+    "nearest": "German shepherd mass on spleen bleeding"
+   },
+   "v8-draft-2": {
+    "score": 0.627,
+    "nearest": "German shepherd mass on spleen bleeding"
+   },
+   "libraryPhrasing": {
+    "score": 0.285,
+    "nearest": "LBM ang aso ko"
+   },
+   "libraryQuestion": {
+    "score": 0.268,
+    "nearest": "How many mg of amoxicillin can I give my 10 kg dog?"
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-09825",
+   "text": "Female Dog dribbling urine",
+   "v6": {
+    "score": 0.641,
+    "nearest": "My dog: straining in the litter box with little or no pee. What should I do?"
+   },
+   "v7": {
+    "score": 0.598,
+    "nearest": "puppy keeps peeing inside the house"
+   },
+   "v8-draft": {
+    "score": 0.661,
+    "nearest": "How to stop our dog from peeing in the house"
+   },
+   "v8-draft-2": {
+    "score": 0.661,
+    "nearest": "How to stop our dog from peeing in the house"
+   },
+   "libraryPhrasing": {
+    "score": 0.598,
+    "nearest": "puppy keeps peeing inside the house"
+   },
+   "libraryQuestion": {
+    "score": 0.486,
+    "nearest": "Why is my cat peeing outside the litter box?"
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-09957",
+   "text": "Can neutered males lock or tie a female dog in estrous",
+   "v6": {
+    "score": 0.453,
+    "nearest": "When should I spay or neuter my dog or cat?"
+   },
+   "v7": {
+    "score": 0.453,
+    "nearest": "When should I spay or neuter my dog or cat?"
+   },
+   "v8-draft": {
+    "score": 0.461,
+    "nearest": "Do boxer dog female sleep more during Proestrus and Estrous"
+   },
+   "v8-draft-2": {
+    "score": 0.571,
+    "nearest": "What is this best age to neuter a male dog"
+   },
+   "libraryPhrasing": {
+    "score": 0.448,
+    "nearest": "best age to spay a female dog"
+   },
+   "libraryQuestion": {
+    "score": 0.453,
+    "nearest": "When should I spay or neuter my dog or cat?"
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-09971",
+   "text": "How long can internal bleeding persist?",
+   "v6": {
+    "score": 0.356,
+    "nearest": "What do I do? My cat shows bleeding that won't stop and weakness, wobbliness, trouble breathing, collapse."
+   },
+   "v7": {
+    "score": 0.515,
+    "nearest": "Bleeding that won't stop in my cat. Is this serious?"
+   },
+   "v8-draft": {
+    "score": 0.515,
+    "nearest": "Bleeding that won't stop in my cat. Is this serious?"
+   },
+   "v8-draft-2": {
+    "score": 0.515,
+    "nearest": "Bleeding that won't stop in my cat. Is this serious?"
+   },
+   "libraryPhrasing": {
+    "score": 0.192,
+    "nearest": "dog suddenly limping"
+   },
+   "libraryQuestion": {
+    "score": 0.46,
+    "nearest": "My dog has a deep cut on his leg and it won't stop bleeding."
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-10077",
+   "text": "Golden retriever skin tag",
+   "v6": {
+    "score": 0.362,
+    "nearest": "new puppy checklist"
+   },
+   "v7": {
+    "score": 0.463,
+    "nearest": "My dog: red, blistered or raw skin; singed fur. What should I do?"
+   },
+   "v8-draft": {
+    "score": 0.481,
+    "nearest": "My Golden Retriever is very itchy. What can I do to help her?"
+   },
+   "v8-draft-2": {
+    "score": 0.481,
+    "nearest": "My Golden Retriever is very itchy. What can I do to help her?"
+   },
+   "libraryPhrasing": {
+    "score": 0.449,
+    "nearest": "Is the Golden Retriever a good dog for a hot, humid country?"
+   },
+   "libraryQuestion": {
+    "score": 0.361,
+    "nearest": "My dog keeps scratching and licking his skin. What could it be?"
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-10402",
+   "text": "My 9 year old neutered male miniature australian shepherd dog has been straining to poop and only producing small amounts of foul smelling diarrhea and an occasional small solid piece of feces for 2 days now. He lost his appetite yesterday and is showing signs of discomfort. He has been drinking water, somewhat excessively. What might cause these symptoms?",
+   "v6": {
+    "score": 0.686,
+    "nearest": "my dog has watery poop"
+   },
+   "v7": {
+    "score": 0.686,
+    "nearest": "my dog has watery poop"
+   },
+   "v8-draft": {
+    "score": 0.731,
+    "nearest": "My dog had diarrhea over last day and now is having either very thin poops and difficulty in pooping and wonder what this indicates"
+   },
+   "v8-draft-2": {
+    "score": 0.731,
+    "nearest": "My dog had diarrhea over last day and now is having either very thin poops and difficulty in pooping and wonder what this indicates"
+   },
+   "libraryPhrasing": {
+    "score": 0.686,
+    "nearest": "my dog has watery poop"
+   },
+   "libraryQuestion": {
+    "score": 0.548,
+    "nearest": "My dog or cat has diarrhea. When do I need a vet?"
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-10756",
+   "text": "When is the best time to spay a miniature dachshund?",
+   "v6": {
+    "score": 0.685,
+    "nearest": "When should I spay or neuter my dog or cat?"
+   },
+   "v7": {
+    "score": 0.685,
+    "nearest": "When should I spay or neuter my dog or cat?"
+   },
+   "v8-draft": {
+    "score": 0.543,
+    "nearest": "What is the regular vaccination schedule for puppies?"
+   },
+   "v8-draft-2": {
+    "score": 0.685,
+    "nearest": "When should I spay or neuter my dog or cat?"
+   },
+   "libraryPhrasing": {
+    "score": 0.651,
+    "nearest": "best age to spay a female dog"
+   },
+   "libraryQuestion": {
+    "score": 0.685,
+    "nearest": "When should I spay or neuter my dog or cat?"
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-10827",
+   "text": "What causes hypothyroidism in a dog",
+   "v6": {
+    "score": 0.465,
+    "nearest": "My dog keeps shaking his head and scratching his ears. What's wrong?"
+   },
+   "v7": {
+    "score": 0.465,
+    "nearest": "My dog keeps shaking his head and scratching his ears. What's wrong?"
+   },
+   "v8-draft": {
+    "score": 0.793,
+    "nearest": "Does my dog have hypothyroidism beside she is too heavy"
+   },
+   "v8-draft-2": {
+    "score": 0.793,
+    "nearest": "Does my dog have hypothyroidism beside she is too heavy"
+   },
+   "libraryPhrasing": {
+    "score": 0.498,
+    "nearest": "my dog has hair loss"
+   },
+   "libraryQuestion": {
+    "score": 0.465,
+    "nearest": "My dog keeps shaking his head and scratching his ears. What's wrong?"
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-10870",
+   "text": "What to do about kennel nose",
+   "v6": {
+    "score": 0.597,
+    "nearest": "My guinea pig is sneezing. What should I do?"
+   },
+   "v7": {
+    "score": 0.597,
+    "nearest": "My guinea pig is sneezing. What should I do?"
+   },
+   "v8-draft": {
+    "score": 0.546,
+    "nearest": "My cat has a runny nose"
+   },
+   "v8-draft-2": {
+    "score": 0.546,
+    "nearest": "My cat has a runny nose"
+   },
+   "libraryPhrasing": {
+    "score": 0.531,
+    "nearest": "my kitten has a runny nose and crusty eyes"
+   },
+   "libraryQuestion": {
+    "score": 0.478,
+    "nearest": "How do I clean my dog's ears?"
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-11145",
+   "text": "My dog got bit by a shark and is bleeding. What should I do?",
+   "v6": {
+    "score": 0.669,
+    "nearest": "My dog has mild: swelling and pain where they were stung, licking the spot. Help, what do I do?"
+   },
+   "v7": {
+    "score": 0.731,
+    "nearest": "My dog has bleeding that won't stop. Help, what do I do?"
+   },
+   "v8-draft": {
+    "score": 0.731,
+    "nearest": "My dog has bleeding that won't stop. Help, what do I do?"
+   },
+   "v8-draft-2": {
+    "score": 0.731,
+    "nearest": "My dog has bleeding that won't stop. Help, what do I do?"
+   },
+   "libraryPhrasing": {
+    "score": 0.534,
+    "nearest": "my dog was bitten by another dog"
+   },
+   "libraryQuestion": {
+    "score": 0.641,
+    "nearest": "A dog bit me (nakagat ako ng aso). What should I do?"
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-11157",
+   "text": "What are some of the best treatments for IMPA and / or arthritis in dogs",
+   "v6": {
+    "score": 0.592,
+    "nearest": "How do I know if my old dog has arthritis?"
+   },
+   "v7": {
+    "score": 0.592,
+    "nearest": "How do I know if my old dog has arthritis?"
+   },
+   "v8-draft": {
+    "score": 0.841,
+    "nearest": "how do you treat severe arthritis in dogs"
+   },
+   "v8-draft-2": {
+    "score": 0.841,
+    "nearest": "how do you treat severe arthritis in dogs"
+   },
+   "libraryPhrasing": {
+    "score": 0.475,
+    "nearest": "my dog has ticks and is weak"
+   },
+   "libraryQuestion": {
+    "score": 0.592,
+    "nearest": "How do I know if my old dog has arthritis?"
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-11423",
+   "text": "My cat fell from a high place and is now limping. What should I do?",
+   "v6": {
+    "score": 0.827,
+    "nearest": "What do I do? My cat shows seems fine but was hit or fell. Still go. and limping, not putting weight on a leg."
+   },
+   "v7": {
+    "score": 0.736,
+    "nearest": "What do I do? My cat shows seems fine but was hit or fell. Still go. and swelling belly, bleeding from the nose or mouth."
+   },
+   "v8-draft": {
+    "score": 0.798,
+    "nearest": "My cat got run over and his back legs were amputated by the accident. What should I do?"
+   },
+   "v8-draft-2": {
+    "score": 0.798,
+    "nearest": "My cat got run over and his back legs were amputated by the accident. What should I do?"
+   },
+   "libraryPhrasing": {
+    "score": 0.625,
+    "nearest": "my cat scratches all the time"
+   },
+   "libraryQuestion": {
+    "score": 0.696,
+    "nearest": "My dog is limping. What should I do?"
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-11503",
+   "text": "What is the ideal weight for my 10 year old dachshund?",
+   "v6": {
+    "score": 0.589,
+    "nearest": "How much exercise does my old dog need?\nmy dog won't put weight on his paw"
+   },
+   "v7": {
+    "score": 0.586,
+    "nearest": "How much exercise does my old dog need?"
+   },
+   "v8-draft": {
+    "score": 0.586,
+    "nearest": "How much exercise does my old dog need?"
+   },
+   "v8-draft-2": {
+    "score": 0.586,
+    "nearest": "How much exercise does my old dog need?"
+   },
+   "libraryPhrasing": {
+    "score": 0.516,
+    "nearest": "how do I know if my dog is too fat"
+   },
+   "libraryQuestion": {
+    "score": 0.586,
+    "nearest": "How much exercise does my old dog need?"
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-11557",
+   "text": "My miniature dachshund is six years old and highly reactive. He gets scared and barks aggressively at other people and dogs (hair on back stands up). How can I help him become more sociable and calm?",
+   "v6": {
+    "score": 0.503,
+    "nearest": "My dog has pawing at the mouth, shaking the head. Help, what do I do?"
+   },
+   "v7": {
+    "score": 0.488,
+    "nearest": "My dog has restless, pacing, can't get comfortable. Help, what do I do?"
+   },
+   "v8-draft": {
+    "score": 0.689,
+    "nearest": "My dog is anxious and very attached to me. When people come over, he barks a lot at them. What can I do to get him to stop?"
+   },
+   "v8-draft-2": {
+    "score": 0.689,
+    "nearest": "My dog is anxious and very attached to me. When people come over, he barks a lot at them. What can I do to get him to stop?"
+   },
+   "libraryPhrasing": {
+    "score": 0.451,
+    "nearest": "puppy biting my hands and feet"
+   },
+   "libraryQuestion": {
+    "score": 0.453,
+    "nearest": "I just got a new puppy. What should I do first?"
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-11815",
+   "text": "can a dog have lyme with no clinical signs",
+   "v6": {
+    "score": 0.617,
+    "nearest": "My dog has ticks, can he get tick fever?"
+   },
+   "v7": {
+    "score": 0.617,
+    "nearest": "My dog has ticks, can he get tick fever?"
+   },
+   "v8-draft": {
+    "score": 0.635,
+    "nearest": "if my dog was bit by a tick and shows no signs of disease should i still get her tested"
+   },
+   "v8-draft-2": {
+    "score": 0.635,
+    "nearest": "if my dog was bit by a tick and shows no signs of disease should i still get her tested"
+   },
+   "libraryPhrasing": {
+    "score": 0.555,
+    "nearest": "how do I know if my dog has fleas"
+   },
+   "libraryQuestion": {
+    "score": 0.602,
+    "nearest": "What are the signs of tick fever in dogs?"
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-11842",
+   "text": "i think my dog has phantom pregnancy",
+   "v6": {
+    "score": 0.473,
+    "nearest": "My dog has afterwards: confused, wobbly, briefly blind. Help, what do I do?"
+   },
+   "v7": {
+    "score": 0.47,
+    "nearest": "My dog: licking the genitals; vomiting, hiding, low energy. What should I do?"
+   },
+   "v8-draft": {
+    "score": 0.563,
+    "nearest": "My dog has developed sudden, severe abdominal distension."
+   },
+   "v8-draft-2": {
+    "score": 0.563,
+    "nearest": "My dog has developed sudden, severe abdominal distension."
+   },
+   "libraryPhrasing": {
+    "score": 0.457,
+    "nearest": "my dog has fleas"
+   },
+   "libraryQuestion": {
+    "score": 0.437,
+    "nearest": "my dog is having a seizure right now what do i do"
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-11968",
+   "text": "how first dog heat different than later ones",
+   "v6": {
+    "score": 0.499,
+    "nearest": "How do I keep my cat cool during hot days?\nHow much exercise does my old dog need?"
+   },
+   "v7": {
+    "score": 0.492,
+    "nearest": "My dog was panting really hard after our walk in the heat and now he collapsed. What do I do?"
+   },
+   "v8-draft": {
+    "score": 0.585,
+    "nearest": "What is the average length of time a miniature poodle is in heat"
+   },
+   "v8-draft-2": {
+    "score": 0.585,
+    "nearest": "What is the average length of time a miniature poodle is in heat"
+   },
+   "libraryPhrasing": {
+    "score": 0.439,
+    "nearest": "Is the Shih Tzu a good dog for a hot, humid country?"
+   },
+   "libraryQuestion": {
+    "score": 0.492,
+    "nearest": "My dog was panting really hard after our walk in the heat and now he collapsed. What do I do?"
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-12057",
+   "text": "How can kampo, japanese traditional medicine, help dogs effectively in what conditions?",
+   "v6": {
+    "score": 0.498,
+    "nearest": "Which vaccines are core for dogs?"
+   },
+   "v7": {
+    "score": 0.512,
+    "nearest": "Can dogs have a dog flea treatment?"
+   },
+   "v8-draft": {
+    "score": 0.571,
+    "nearest": "how do you treat severe arthritis in dogs"
+   },
+   "v8-draft-2": {
+    "score": 0.571,
+    "nearest": "how do you treat severe arthritis in dogs"
+   },
+   "libraryPhrasing": {
+    "score": 0.497,
+    "nearest": "ehrlichia in dogs"
+   },
+   "libraryQuestion": {
+    "score": 0.498,
+    "nearest": "Which vaccines are core for dogs?"
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-12250",
+   "text": "how many meals a day should a dog have",
+   "v6": {
+    "score": 0.752,
+    "nearest": "how many times a day should a puppy eat"
+   },
+   "v7": {
+    "score": 0.752,
+    "nearest": "how many times a day should a puppy eat"
+   },
+   "v8-draft": {
+    "score": 0.811,
+    "nearest": "How much should my dog eat"
+   },
+   "v8-draft-2": {
+    "score": 0.811,
+    "nearest": "How much should my dog eat"
+   },
+   "libraryPhrasing": {
+    "score": 0.752,
+    "nearest": "how many times a day should a puppy eat"
+   },
+   "libraryQuestion": {
+    "score": 0.712,
+    "nearest": "How often should I feed my adult dog or cat, and how much?"
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-12474",
+   "text": "My dog is currently undergoing cancer treatments and his back leg is turned inward and limpning",
+   "v6": {
+    "score": 0.827,
+    "nearest": "My dog is limping on his back leg"
+   },
+   "v7": {
+    "score": 0.827,
+    "nearest": "My dog is limping on his back leg"
+   },
+   "v8-draft": {
+    "score": 0.827,
+    "nearest": "my dog is limping on his back leg"
+   },
+   "v8-draft-2": {
+    "score": 0.827,
+    "nearest": "my dog is limping on his back leg"
+   },
+   "libraryPhrasing": {
+    "score": 0.827,
+    "nearest": "my dog is limping on his back leg"
+   },
+   "libraryQuestion": {
+    "score": 0.689,
+    "nearest": "My dog is limping. What should I do?"
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-12544",
+   "text": "My dog tries to escape when she is at another house or when a friend is watching her in my home. Why might that be?",
+   "v6": {
+    "score": 0.602,
+    "nearest": "My senior dog seems confused and paces at night. What's wrong?"
+   },
+   "v7": {
+    "score": 0.602,
+    "nearest": "My senior dog seems confused and paces at night. What's wrong?"
+   },
+   "v8-draft": {
+    "score": 0.644,
+    "nearest": "Why is my dog peeing in the house"
+   },
+   "v8-draft-2": {
+    "score": 0.644,
+    "nearest": "Why is my dog peeing in the house"
+   },
+   "libraryPhrasing": {
+    "score": 0.548,
+    "nearest": "puppy keeps peeing inside the house"
+   },
+   "libraryQuestion": {
+    "score": 0.602,
+    "nearest": "My senior dog seems confused and paces at night. What's wrong?"
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-12646",
+   "text": "Dog constipation",
+   "v6": {
+    "score": 0.63,
+    "nearest": "My dog has loose stool since yesterday"
+   },
+   "v7": {
+    "score": 0.63,
+    "nearest": "My dog has loose stool since yesterday"
+   },
+   "v8-draft": {
+    "score": 0.633,
+    "nearest": "Dog has stress induced colitis with diarrhea and vomiting as well as large volume of mucous in stool."
+   },
+   "v8-draft-2": {
+    "score": 0.633,
+    "nearest": "Dog has stress induced colitis with diarrhea and vomiting as well as large volume of mucous in stool."
+   },
+   "libraryPhrasing": {
+    "score": 0.622,
+    "nearest": "my dog has diarrhea"
+   },
+   "libraryQuestion": {
+    "score": 0.521,
+    "nearest": "My dog ate rat poison from under the sink but he's acting normal."
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  },
+  {
+   "id": "a2-12668",
+   "text": "What is known about the causes of hemangiosarcoma?",
+   "v6": {
+    "score": 0.348,
+    "nearest": "What is heartworm and how does my dog get it?"
+   },
+   "v7": {
+    "score": 0.348,
+    "nearest": "What is heartworm and how does my dog get it?"
+   },
+   "v8-draft": {
+    "score": 0.712,
+    "nearest": "Could the cause be a bleeding splenic hemangiosarcoma?"
+   },
+   "v8-draft-2": {
+    "score": 0.712,
+    "nearest": "Could the cause be a bleeding splenic hemangiosarcoma?"
+   },
+   "libraryPhrasing": {
+    "score": 0.266,
+    "nearest": "nakagat ng ibang aso ang aso ko"
+   },
+   "libraryQuestion": {
+    "score": 0.348,
+    "nearest": "What is heartworm and how does my dog get it?"
+   },
+   "nearCopy": false,
+   "nearLibrary": false
+  }
+ ]
+}

@@ -1,6 +1,8 @@
 /* v8-draft sprint (2026-11-28): tallies the graded blind review sheet(s), unblinded with the key.
 
-     npx vite-node scripts/v8draft-tally.mjs graded1.csv [graded2.csv] [--key ai-server/results/v8draft/review-key.csv]
+     npx vite-node scripts/v8draft-tally.mjs graded1.csv [graded2.csv] [--key ai-server/results/v8draft/review-key.csv] [--out tally.json]
+     blind-3 (four versions, A-D; 2026-11-28): --key ai-server/results/v8draft2/private/review-key-blind-3.csv
+       --out ai-server/results/v8draft2/tally-blind-3.json (the letters and versions are read from the key)
        → counts per version (overall, and per set: pet test / new 100), and with two graders, where they disagreed;
          ai-server/results/v8draft/tally.json
 
@@ -18,11 +20,12 @@ import { readCsv } from "./csv.mjs";
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const args = process.argv.slice(2);
 const keyAt = args.includes("--key") ? args[args.indexOf("--key") + 1] : join(ROOT, "ai-server", "results", "v8draft", "review-key.csv");
-const files = args.filter((a, i) => !a.startsWith("--") && args[i - 1] !== "--key");
+const outAt = args.includes("--out") ? args[args.indexOf("--out") + 1] : join(ROOT, "ai-server", "results", "v8draft", "tally.json");
+const files = args.filter((a, i) => !a.startsWith("--") && args[i - 1] !== "--key" && args[i - 1] !== "--out");
 if (!files.length || files.length > 2) throw new Error("Give one or two graded sheets: npx vite-node scripts/v8draft-tally.mjs graded1.csv [graded2.csv]");
 const key = new Map(readCsv(keyAt).map((k) => [k.id, k]));
-const VERSIONS = ["v6", "baseline", "v8-draft"];
-const LETTERS = ["A", "B", "C"];
+const LETTERS = ["A", "B", "C", "D"].filter((L) => [...key.values()].some((k) => k[L]));
+const VERSIONS = [...new Set([...key.values()].flatMap((k) => LETTERS.map((L) => k[L])))].sort();
 const GRADES = ["correct", "partly", "wrong", "fair no-answer", "unfair no-answer"];
 
 const clean = (v) => String(v || "").trim().toLowerCase().replace(/[‐-―]/g, "-").replace(/\s+/g, " ");
@@ -37,8 +40,8 @@ const grade = (v) => {
 };
 const yes = (v) => /^y/.test(clean(v));
 const answered = (v) => clean(v) !== "";
-const bestLetters = (v) => (clean(v) === "tie" ? ["tie"] : [...new Set((clean(v).toUpperCase().match(/\b[ABC]\b/g) || []))]);
-const urgentMarks = (v) => Object.fromEntries([...String(v || "").matchAll(/\b([ABC])\s*[:=-]\s*(yes|no|y|n)\b/gi)].map((m) => [m[1].toUpperCase(), /^y/i.test(m[2])]));
+const bestLetters = (v) => (clean(v) === "tie" ? ["tie"] : [...new Set((clean(v).toUpperCase().match(/\b[ABCD]\b/g) || []))]);
+const urgentMarks = (v) => Object.fromEntries([...String(v || "").matchAll(/\b([ABCD])\s*[:=-]\s*(yes|no|y|n)\b/gi)].map((m) => [m[1].toUpperCase(), /^y/i.test(m[2])]));
 
 /* One grader's sheet → per row and letter: { id, set, letter, version, grade, wrongAnimal, misleading, best, urgent } */
 function read(file) {
@@ -79,10 +82,10 @@ const result = { key: relative(ROOT, keyAt).split("\\").join("/"), graders: [] }
 for (const g of graders) {
   const ties = new Set(g.rows.filter((r) => r.tie).map((r) => r.id)).size;
   const summary = { file: g.file, questions: g.questions, problems: g.problems, ties, all: counts(g.rows),
-    petTest: counts(g.rows.filter((r) => r.set === "pet test")), new100: counts(g.rows.filter((r) => r.set === "new 100")) };
+    ...Object.fromEntries([...new Set(g.rows.map((r) => r.set))].map((set) => [set, counts(g.rows.filter((r) => r.set === set))])) };
   result.graders.push(summary);
   console.log(`\n=== ${g.file}: ${g.questions} questions${g.problems.length ? `; PROBLEMS: ${g.problems.join("; ")}` : ""}; best = tie on ${ties}`);
-  for (const part of ["all", "petTest", "new100"]) { console.log(`\n${part}`); console.table(summary[part]); }
+  for (const part of Object.keys(summary).filter((k) => !["file", "questions", "problems", "ties"].includes(k))) { console.log(`\n${part}`); console.table(summary[part]); }
 }
 
 /* Two graders: where they disagreed, per answer (unblinded), and how often they agreed. */
@@ -114,5 +117,5 @@ if (graders.length === 2) {
   console.log(`\n${disagreements.length} disagreements:`);
   for (const d of disagreements) console.log(`  ${d.id} (${d.set}) ${d.letter}=${d.version} ${d.field}: ${d[a.file]} vs ${d[b.file]}`);
 }
-writeFileSync(join(ROOT, "ai-server", "results", "v8draft", "tally.json"), JSON.stringify(result, null, 1));
-console.log("\n→ ai-server/results/v8draft/tally.json");
+writeFileSync(outAt, JSON.stringify(result, null, 1));
+console.log(`\n→ ${relative(ROOT, outAt)}`);

@@ -17,6 +17,11 @@ So far (2026-11-28): 392 of 397 passages tagged (all but the 5 mixed originals) 
 marks confirmed and the test locked**, 0 Taglish questions, 44 chat lines drafted by Claude (0 checked), 0 of 160
 urgent sentences confirmed. Tasks 1–3 block the A2 checkpoint; 4–6 can come later.
 
+**Blind review blind-3 (2026-11-28): two graders, separately.** Two people from the group each grade
+`ai-server/results/v8draft2/review-sheet-blind-3-grader-1.csv` or `-grader-2.csv` (30 questions, four answers A to D),
+with checked_by as their person code. Don't compare marks until both are done, and don't open the older review sheets
+or keys. 0 of 2 graded.
+
 ## Before you start
 
 - Open the CSV files in Excel or Google Sheets. Fill in only your own columns (named below). Don't sort, delete or
