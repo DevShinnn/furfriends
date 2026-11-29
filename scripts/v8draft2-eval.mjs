@@ -16,6 +16,7 @@
    Wrong animal uses today's tags for every version (v6 included).
 
      npx vite-node scripts/v8draft2-eval.mjs --strict   → eval-v6-strict.json (v6 only)
+     npx vite-node scripts/v8draft2-eval.mjs --strict --v8draft3 → eval-v8draft3.json (v6 with the check, all versions)
    v6 with the live strict check (src/lib/strictCheck.js variant 2, live since main ef33a7b, 2026-11-28): an answer the
    check blocks (ai-server/results/v6check/strict-check.json, variant2.blocked) counts as not shown, as the owner gets
    the app's checked answer instead; its pet-test pass, copy share, credits and animal no longer count as v6's. */
@@ -139,14 +140,17 @@ function counts(rows, kind) {
 }
 
 const versions = { v6: v6Rows() };
-for (const [v, f] of STRICT ? [] : [["baseline", "baseline"], ["v8-draft", "v8draft"], ["v8-draft-2", "v8draft2"]]) {
+// --v8draft3 (redefense day 2, Decisions 33): also v8-draft-3 (answers-v8draft3.jsonl, mapped back from shuffled numbers);
+// with --strict, v6 is counted with the live check. Written to eval-v8draft3.json; eval.json stays as recorded.
+const V3 = process.argv.includes("--v8draft3");
+for (const [v, f] of STRICT && !V3 ? [] : [["baseline", "baseline"], ["v8-draft", "v8draft"], ["v8-draft-2", "v8draft2"], ...(V3 ? [["v8-draft-3", "v8draft3"]] : [])]) {
   const file = `ai-server/results/v8draft2/answers-${f}.jsonl`;
   if (!existsSync(join(ROOT, file))) throw new Error(`Missing ${file}`);
   versions[v] = builtRows(file);
 }
 const result = {};
 for (const [v, rows] of Object.entries(versions)) result[v] = Object.fromEntries(Object.keys(subsets).map((k) => [k, counts(rows, k)]));
-writeFileSync(join(OUT, STRICT ? "eval-v6-strict.json" : "eval.json"), JSON.stringify({ made: new Date().toISOString(), ...(STRICT ? { strictCheck: "variant 2 (live)", blocked: [...blocked] } : {}), tags: { team: team.size }, test100: "data/a2/test_real_100.jsonl (locked)", result }, null, 1));
+writeFileSync(join(OUT, V3 ? "eval-v8draft3.json" : STRICT ? "eval-v6-strict.json" : "eval.json"), JSON.stringify({ made: new Date().toISOString(), ...(STRICT ? { strictCheck: "variant 2 (live)", blocked: [...blocked] } : {}), tags: { team: team.size }, test100: "data/a2/test_real_100.jsonl (locked)", result }, null, 1));
 for (const kind of Object.keys(subsets)) for (const sub of Object.keys(subsets[kind])) {
   console.log(`\n${kind} / ${sub}`);
   console.table(Object.fromEntries(Object.entries(result).map(([v, r]) => [v, r[kind][sub]])));
