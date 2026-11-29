@@ -1,0 +1,700 @@
+﻿row,risk,passage_ids,line,would_tag,kind,why_not
+s001,1 number not on the page,qbd12ee,"Call your vet or the nearest 24-hour clinic now and take her in, even if she seems fine.",yes,see or call your vet,
+s002,1 number not on the page,qd2d323,"The implementing rules of RA 9482 also mark March as Rabies Awareness Month, and September 28 as World Rabies Day.",no,,not an instruction
+s003,1 number not on the page,qb3053f,Electrocution of dogs is banned under RA 9482.,no,,not an instruction
+s004,1 number not on the page,q210342,"Executive Order No. 84 (1999) also calls for mass dog vaccination with free vaccines every March, Rabies Awareness Month.",no,,not an instruction
+s005,1 number not on the page,q6c078c,Dogs not claimed within 3 days (72 hours) may be put up for adoption or otherwise disposed of,no,,not an instruction
+s006,1 number not on the page,qb07598,"The implementing rules (Joint Administrative Order No. 1, s. 2008) say registration must be renewed every year.",no,,not an instruction
+s007,1 number not on the page,qb527eb,"LGUs are also required to enforce the anti-cruelty rules of RA 8485 (RA 9482, Section 7).",no,,not an instruction
+s008,1 number not on the page,q2a02a7; q2a02a7-1; q2a02a7-2; q2a02a7-3; q2a02a7-4; q2a02a7-5,Studies show fewer than 1 in 4 dogs vomit after eating grass.,no,,not an instruction
+s009,1 number not on the page,q23bc8b,Go to your vet or the nearest 24-hour veterinary clinic now.,yes,go now,
+s010,1 number not on the page,q5faf86,"Go to your vet or the nearest 24-hour clinic now if the seizure lasts more than about 3 minutes, if he has more than one in a row, or if he might have eaten something poisonous.",no,,states a fact or number
+s011,1 number not on the page,q34bc2a,"Rabies: some vaccines last 1 year and some 3 years, but in the Philippines the rules of the Anti-Rabies Act (RA 9482) require a yearly anti-rabies shot.",no,,not an instruction
+s012,1 number not on the page,qa6acf7,"As a rough guide, many dogs reach this stage at around 7 to 8 years.",no,,not an instruction
+s013,1 number not on the page,qa6acf7,Ask about blood and urine tests every 6 to 12 months to catch problems early,no,,states a fact or number
+s014,1 number not on the page,qf058e5,"If your pet gets oil on the skin or fur, or seems wobbly, dull, weak or vomits, call your vet or the nearest 24-hour clinic now and go in.",yes,see or call your vet,
+s015,1 number not on the page,q83b3c0,"Rinse his mouth, then go to your vet or the nearest 24-hour clinic now.",yes,go now,
+s016,1 number not on the page,q83b3c0,Rinse his mouth with running water for 5 to 10 minutes.,no,,states a fact or number
+s017,1 number not on the page,qda6068,Signs often start within 1 to 2 hours but can take several hours.,no,,not an instruction
+s018,1 number not on the page,qda6068,"With hospital care, tremors usually settle in 1 to 3 days.",no,,not an instruction
+s019,1 number not on the page,qb9e0e6; qb9e0e6-1; qb9e0e6-2; qb9e0e6-3; qb9e0e6-4; qb9e0e6-5,Vaccines: the core kitten shots start at about 6 to 8 weeks and are repeated every 3 to 4 weeks until 16 to 20 weeks old.,no,,not an instruction
+s020,1 number not on the page,qab5df5; qab5df5-1; qab5df5-2; qab5df5-3,Signs may show 1 to 3 weeks after a bite:,no,,not an instruction
+s021,1 number not on the page,q16da13; q16da13-1; q16da13-2; q16da13-3; q16da13-4; q16da13-5,Keep treats under 10% of daily calories.,no,,states a fact or number
+s022,1 number not on the page,q4dd1f5,Go to your vet or the nearest 24-hour clinic now.,yes,go now,
+s023,1 number not on the page,q4e6b63,"Your vet's number, the nearest 24-hour clinic, and your pet's health records",no,,not an instruction
+s024,1 number not on the page,q5b3974,"Go to your vet or the nearest 24-hour clinic now if the swelling is large or spreading, if he has any trouble breathing, or if he was stung inside the mouth or on the tongue.",no,,a person found it on the page (keeps the page's credit)
+s025,1 number not on the page,q68e395,Call your vet or the nearest 24-hour clinic and leave right away.,no,,a person found it on the page (keeps the page's credit)
+s026,1 number not on the page,q83170a,Go to your vet or the nearest 24-hour veterinary clinic now.,yes,go now,
+s027,1 number not on the page,qddf033,"Head to your vet or the nearest 24-hour clinic now, and control the bleeding on the way.",no,,not an instruction
+s028,1 number not on the page,qfae433,"To be safe, go to your vet or the nearest 24-hour clinic now.",no,,not an instruction
+s029,1 number not on the page,qe2eb74,Kidney failure can follow within about 1.5 to 3 days in dogs and 12 to 24 hours in cats.,no,,not an instruction
+s030,1 number not on the page,q246485,Call your vet or the nearest 24-hour veterinary clinic now and go in.,yes,see or call your vet,
+s031,1 number not on the page,qab6eae,Go to your vet or the nearest 24-hour clinic now.,yes,go now,
+s032,1 number not on the page,q2028dc,"Go to your vet or the nearest 24-hour clinic now, even though he seems fine.",no,,a person found it on the page (keeps the page's credit)
+s033,1 number not on the page,q17559d,"For kittens, the series begins at 6 to 8 weeks and is repeated every 2 to 4 weeks until about 16 weeks.",no,,not an instruction
+s034,1 number not on the page,q8ca789,Feline leukemia (FeLV) vaccine is advised for kittens under 1 year.,no,,not an instruction
+s035,1 number not on the page,q8ca789,Good news for indoor cats: global guidelines say low-risk indoor adults usually need core boosters only every 3 years or longer.,no,,not an instruction
+s036,1 number not on the page,qf8b878; qf8b878-1; qf8b878-2; qf8b878-3; qf8b878-4; qf8b878-5; qf8b878-6,"Go now if they haven't eaten or drunk anything for 24 hours, or are very weak.",yes,go now,
+s037,1 number not on the page,qce12f1; qce12f1-1; qce12f1-2; qce12f1-3; qce12f1-4; qce12f1-5,See your vet within 24 hours if the sneezing doesn't stop.,yes,see or call your vet,
+s038,1 number not on the page,qce12f1; qce12f1-1; qce12f1-2; qce12f1-3; qce12f1-4; qce12f1-5,Hasn't eaten properly for 24 hours,no,,not an instruction
+s039,1 number not on the page,qbf64f4,Studies show more than 60% have it in at least one joint.,no,,not an instruction
+s040,1 number not on the page,q0e1e08; q0e1e08-1; q0e1e08-2; q0e1e08-3; q0e1e08-4; q0e1e08-5,See your vet within 24 hours if the limp lasts more than a day or is getting worse.,yes,see or call your vet,
+s041,1 number not on the page,q93caf4,"The Anti-Rabies Act (RA 9482) mainly talks about dogs, but DOH offices urge owners to vaccinate both dogs and cats against rabies regularly and not let them roam freely.",no,,not an instruction
+s042,1 number not on the page,qec8780,"In the Philippines, the DOH said 45% of rabies cases in 2024 came from the saliva of household pets.",no,,not an instruction
+s043,2 safety line,q2d422a,"Act right away, even if the dog looks healthy.",no,,not an instruction
+s044,2 safety line,q2d422a,"Don't put garlic or other home remedies on it, and don't rely on ""tandok"" or ""tambal"" healers",yes,don't give or do,
+s045,2 safety line,q2d422a,Go to the nearest Animal Bite Treatment Center (ABTC) or Animal Bite Center promptly for post-exposure prophylaxis (PEP),yes,go now,
+s046,2 safety line,q2d422a,Don't wait for symptoms.,yes,go now,
+s047,2 safety line,q4eaffb,Go to the nearest Animal Bite Treatment Center (ABTC) promptly so a health worker can decide if you need post-exposure prophylaxis,yes,go now,
+s048,2 safety line,q4eaffb,Don't wait to see if the cat gets sick first.,yes,go now,
+s049,2 safety line,q799bb8,Still go to an Animal Bite Treatment Center (ABTC) promptly after washing the wound.,yes,go now,
+s050,2 safety line,q799bb8,Don't skip the visit or wait for the dog to finish its 14-day observation first.,no,,states a fact or number
+s051,2 safety line,q8ebfd7; q8ebfd7-1; q8ebfd7-2; q8ebfd7-3,"Ask your vet for a product that suits your pet's weight and age, and which worms are common where you live.",yes,see or call your vet,
+s052,2 safety line,qe0efd4,"Ask your vet for a product that suits your kitten's weight and age, and use only products made for cats.",yes,see or call your vet,
+s053,2 safety line,qbd12ee,"This can be life-threatening, so treat it as an emergency.",no,,not an instruction
+s054,2 safety line,qd5dbc6,Take your dog to a vet right away and tell them about the bite.,yes,go now,
+s055,2 safety line,q29fd1d,Help the bite victim right away and pay for their medical costs,no,,not an instruction
+s056,2 safety line,q3776b6,"Help the person who was bitten right away, and pay for their medical and related expenses",no,,not an instruction
+s057,2 safety line,q3776b6,Tell the person to wash the wound and go to an Animal Bite Treatment Center promptly.,no,,a person chose a source fix for it (docs/a3/a3-todo.md)
+s058,2 safety line,q4b1991,Never skip treatment because of cost.,yes,don't give or do,
+s059,2 safety line,q6c078c,Go to your city or municipal pound or veterinary office as soon as possible.,yes,go now,
+s060,2 safety line,q091bf2,"If your pet shows these signs, keep away from its saliva, keep it confined, and call your vet or city or municipal veterinary office right away.",yes,see or call your vet,
+s061,2 safety line,q091bf2,"If it bit or scratched anyone, they should go to an Animal Bite Treatment Center.",no,,instruction of another kind
+s062,2 safety line,q05288f; q05288f-1; q05288f-2; q05288f-3; q05288f-4; q05288f-5,"Skipped meals but otherwise acting normal: see your vet today, within 24 hours.",yes,see or call your vet,
+s063,2 safety line,q05288f; q05288f-1; q05288f-2; q05288f-3; q05288f-4; q05288f-5,"Go now if he hasn't eaten or drunk anything for 24 hours, or if he is also vomiting, very weak or in a lot of pain.",yes,go now,
+s064,2 safety line,q05288f; q05288f-1; q05288f-2; q05288f-3; q05288f-4; q05288f-5,"If he has diabetes and refuses even one meal, call your vet right away.",yes,see or call your vet,
+s065,2 safety line,q394ce7; q394ce7-1; q394ce7-2; q394ce7-3; q394ce7-4; q394ce7-5; q394ce7-6; q394ce7-7; q394ce7-8,"Ask your vet about a short rest for the stomach, or small meals of a bland or gut-friendly diet.",yes,see or call your vet,
+s066,2 safety line,q394ce7; q394ce7-1; q394ce7-2; q394ce7-3; q394ce7-4; q394ce7-5; q394ce7-6; q394ce7-7; q394ce7-8,See your vet if it lasts more than 24 hours.,yes,see or call your vet,
+s067,2 safety line,qfbd68c; qfbd68c-1; qfbd68c-2; qfbd68c-3; qfbd68c-4; qfbd68c-5,See your vet within 24 hours.,yes,see or call your vet,
+s068,2 safety line,qfbd68c; qfbd68c-1; qfbd68c-2; qfbd68c-3; qfbd68c-4; qfbd68c-5,Go now if he is in severe pain.,yes,go now,
+s069,2 safety line,qcf4aff; qcf4aff-1; qcf4aff-2; qcf4aff-3; qcf4aff-4; qcf4aff-5,"Go right away if her gums, ears, skin or the whites of her eyes look yellow, or if she is very weak.",yes,go now,
+s070,2 safety line,qcf4aff; qcf4aff-1; qcf4aff-2; qcf4aff-3; qcf4aff-4; qcf4aff-5,"Fatty liver needs prompt treatment, so don't wait to see if she starts eating again.",no,,not an instruction
+s071,2 safety line,q881818; q881818-1; q881818-2; q881818-3; q881818-4; q881818-5,A chance he swallowed something toxic or an object,no,,not an instruction
+s072,2 safety line,q881818; q881818-1; q881818-2; q881818-3; q881818-4; q881818-5,Don't give human medicines unless your vet tells you to.,yes,don't give or do,
+s073,2 safety line,q2a02a7; q2a02a7-1; q2a02a7-2; q2a02a7-3; q2a02a7-4; q2a02a7-5,Ask your vet about regular deworming.,yes,see or call your vet,
+s074,2 safety line,q5faf86,"Otherwise, call your vet soon after.",yes,see or call your vet,
+s075,2 safety line,qc6c64c; qc6c64c-1; qc6c64c-2; qc6c64c-3; qc6c64c-4; qc6c64c-5,Ask your vet to score your pet and plan safe weight loss.,yes,see or call your vet,
+s076,2 safety line,q915c6d,Go to a vet now if you see:,yes,go now,
+s077,2 safety line,q915c6d,Call your vet if mild signs do not improve or you are unsure.,yes,see or call your vet,
+s078,2 safety line,qec4e0c,Ask your vet when it is safe to walk your puppy normally.,yes,see or call your vet,
+s079,2 safety line,q75621c,"At home, brush your pet's teeth with pet toothpaste, never human toothpaste.",no,,not an instruction
+s080,2 safety line,q75621c,See a vet soon if your pet stops eating or has a lump in the mouth.,yes,see or call your vet,
+s081,2 safety line,qa2555e,"See a vet sooner if the lump grows quickly, bleeds or bothers your dog.",yes,see or call your vet,
+s082,2 safety line,qb22048,"Pain, vision loss and other illnesses can cause similar changes, so see your vet for a full check.",no,,not an instruction
+s083,2 safety line,qf65362,Ask your vet to check your pet's weight and muscle and suggest a diet that suits its health.,yes,see or call your vet,
+s084,2 safety line,q83b3c0,"Right away, if he is awake and alert:",no,,not an instruction
+s085,2 safety line,q1c9ea3,Call your vet or the nearest 24-hour clinic now and take him in.,yes,see or call your vet,
+s086,2 safety line,q1c9ea3,"Don't give coffee or anything else to ""sober him up"".",yes,don't give or do,
+s087,2 safety line,qde51b0,"Call your vet or the nearest 24-hour clinic now and take her in, especially if she ate a fair amount or you're not sure how much.",yes,see or call your vet,
+s088,2 safety line,q285fc9; q285fc9-1; q285fc9-2; q285fc9-3; q285fc9-4; q285fc9-5,Never punish your cat.,yes,don't give or do,
+s089,2 safety line,qd0b9a8; qd0b9a8-1; qd0b9a8-2; qd0b9a8-3; qd0b9a8-4; qd0b9a8-5,"Never hit, slap or shake your puppy.",yes,don't give or do,
+s090,2 safety line,qda6068,Go to your vet or the nearest 24-hour clinic now.,yes,go now,
+s091,2 safety line,qda6068,"Don't make him vomit, especially now that he's trembling, because he could inhale it or have a seizure.",no,,states a fact or number
+s092,2 safety line,qdb0ae2; qdb0ae2-1; qdb0ae2-2; qdb0ae2-3; qdb0ae2-4,"Call your vet today, even if your dog is vaccinated.",yes,see or call your vet,
+s093,2 safety line,qdb0ae2; qdb0ae2-1; qdb0ae2-2; qdb0ae2-3; qdb0ae2-4,"For people: if you or a family member is bitten or scratched, wash the wound right away with soap and water and see a doctor urgently.",no,,a person found it on the page (keeps the page's credit)
+s094,2 safety line,q0ca850,"Don't use bare hands, matches, heat, nail polish or petroleum jelly",yes,don't give or do,
+s095,2 safety line,q0ca850,"See your vet if it gets red or swollen, if your dog has many ticks, or if he seems unwell in the weeks after.",no,,a person chose a source fix for it (docs/a3/a3-todo.md)
+s096,2 safety line,q9e32f9,Don't wait for signs to appear.,yes,go now,
+s097,2 safety line,qdce40b,"Yes, treat this as an emergency.",no,,not an instruction
+s098,2 safety line,qdce40b,Go to your vet or the nearest 24-hour clinic now.,no,,a person found it on the page (keeps the page's credit)
+s099,2 safety line,q406d00,"Take him to your vet or the nearest 24-hour clinic now, even if he looks fine.",no,,a person found it on the page (keeps the page's credit)
+s100,2 safety line,q8f7ea5,"Sudden trouble breathing, collapse or dark brown urine is an emergency.",no,,not an instruction
+s101,2 safety line,q8f7ea5,See a vet now.,yes,see or call your vet,
+s102,2 safety line,q8f7ea5,Ask your vet for a preventive that suits your dog's weight and age.,no,,a person found it on the page (keeps the page's credit)
+s103,2 safety line,qe146ea,See a vet now if your cat has trouble breathing or collapses.,yes,see or call your vet,
+s104,2 safety line,qca693b; qca693b-1; qca693b-2; qca693b-3; qca693b-4; qca693b-5,"The best age depends on your pet, so ask your vet.",no,,not an instruction
+s105,2 safety line,q3a26e3,Ask your vet for a product that suits your cat's weight and age.,yes,see or call your vet,
+s106,2 safety line,qafc899,"On the way, keep him calm, don't give food or a lot of water, and call the clinic ahead so they can prepare.",yes,see or call your vet,
+s107,2 safety line,qbf4a31,See a vet now if your puppy has vomiting or bloody diarrhea.,yes,see or call your vet,
+s108,2 safety line,qab5df5; qab5df5-1; qab5df5-2; qab5df5-3,"See a vet today if you notice bleeding, bruising, pale gums or weakness.",yes,see or call your vet,
+s109,2 safety line,q0c19b6; q0c19b6-1; q0c19b6-2; q0c19b6-3; q0c19b6-4; q0c19b6-5,Ask your vet how much to cut back.,no,,a person chose a source fix for it (docs/a3/a3-todo.md)
+s110,2 safety line,q163a45; q163a45-1; q163a45-2; q163a45-3; q163a45-4; q163a45-5; q163a45-6; q163a45-7; q163a45-8,Please don't give human allergy pills or leftover steroids.,no,,not an instruction
+s111,2 safety line,q4dd1f5,"For other eye injuries, also see a vet right away.",yes,see or call your vet,
+s112,2 safety line,q4dd1f5,"Flush chemicals out with lots of water first, and never pull out an object stuck in the eye.",no,,not an instruction
+s113,2 safety line,qdb2bc6,Ask your vet which diseases your pet's vaccine card covers.,yes,see or call your vet,
+s114,2 safety line,qe4c922,Go to your vet or the nearest 24-hour veterinary clinic now.,yes,go now,
+s115,2 safety line,q4e6b63,"A basic kit helps in the first minutes, but it never replaces a vet.",no,,not an instruction
+s116,2 safety line,q518ff4,Ate something poisonous,no,,not an instruction
+s117,2 safety line,qa1d4d7,"Please take him to a vet now, even if he looks fine.",no,,not an instruction
+s118,2 safety line,q5b3974,Don't give him any human allergy medicine unless your vet tells you to.,yes,don't give or do,
+s119,2 safety line,q6d8cf2,"She may be choking, so treat this as an emergency and call or go to a vet right away.",no,,not an instruction
+s120,2 safety line,q83170a,"This sounds like heatstroke, which is an emergency.",no,,not an instruction
+s121,2 safety line,qddf033,Heavy bleeding is an emergency.,no,,not an instruction
+s122,2 safety line,qfae433,Don't put creams or home remedies on it unless the vet says so.,yes,don't give or do,
+s123,2 safety line,qe2eb74,Go to your vet or the nearest 24-hour clinic immediately.,yes,go now,
+s124,2 safety line,qe2eb74,"Dogs may seem better after about 12 hours, but the poison is still working.",no,,not an instruction
+s125,2 safety line,q03cef8,"Most dogs get better within 1 to 3 days, but call your vet or the nearest 24-hour clinic now and take him in.",no,,not an instruction
+s126,2 safety line,qa6febf,Please don't wait for signs.,no,,not an instruction
+s127,2 safety line,qa6febf,Call your vet or the nearest 24-hour clinic now and take him in.,yes,see or call your vet,
+s128,2 safety line,q246485,Home remedies like salt water can also poison pets.,no,,not an instruction
+s129,2 safety line,q246485,Move your pet away from the poison.,no,,instruction of another kind
+s130,2 safety line,q246485,"Some poisons cause delayed signs, so go even if your pet seems fine.",no,,not an instruction
+s131,2 safety line,q3056da,Call your vet or the nearest 24-hour clinic now and go in.,yes,see or call your vet,
+s132,2 safety line,q3056da,Don't make your pet vomit.,no,,a person found it on the page (keeps the page's credit)
+s133,2 safety line,qab6eae,"This could be insecticide poisoning, which can get serious fast.",no,,not an instruction
+s134,2 safety line,qab6eae,"If he's struggling to breathe, skip the bath and go straight away.",no,,not an instruction
+s135,2 safety line,q6166c6,"Blood in vomit can come from bleeding in the stomach or gut, ulcers caused by human pain relievers, rat poison, or swallowed chemicals.",no,,not an instruction
+s136,2 safety line,q6166c6,"Call your vet or the nearest 24-hour veterinary clinic now and go in, especially if your dog keeps vomiting, is weak, has pale gums or a painful belly.",yes,see or call your vet,
+s137,2 safety line,q6166c6,Don't give any human medicine.,yes,don't give or do,
+s138,2 safety line,q6166c6,"Bring any packaging of medicine, poison or chemical he might have gotten into.",no,,states a fact or number
+s139,2 safety line,q7dce56; qdf59fd,Go to your vet or the nearest 24-hour clinic now.,yes,go now,
+s140,2 safety line,q7dce56,"Bring the bottle and count how many tablets are missing, so the vet can judge the risk.",yes,bring the label or pack,
+s141,2 safety line,qdf59fd,Bring the medicine pack and note when it happened and how many tablets may be missing.,no,,states a fact or number
+s142,2 safety line,qdf59fd,"Only make her vomit if a vet tells you to, and don't give milk, food or any other medicine.",no,,not an instruction
+s143,2 safety line,q2028dc,"Many rat poisons stop the blood from clotting, and bleeding may not show right away.",no,,not an instruction
+s144,2 safety line,q2028dc,Rat poisons work in different ways and need different treatment.,no,,not an instruction
+s145,2 safety line,q5784bd,Don't wait to see if signs appear.,yes,go now,
+s146,2 safety line,q5784bd,Never try to catch a live snake.,yes,don't give or do,
+s147,2 safety line,q9885b7,"Go to a vet today if she stops eating, vomits repeatedly or seems very weak.",yes,go now,
+s148,2 safety line,q17559d,Your vet will decide how many doses your adult cat needs.,no,,not an instruction
+s149,2 safety line,q8d9eb1,"See a vet today if you notice black, tarry poop, pale gums or weakness.",yes,see or call your vet,
+s150,2 safety line,qd0cb5b,"See your vet, since flea allergy and other problems can look similar",no,,states a fact or number
+s151,2 safety line,qecf1bf; qecf1bf-1; qecf1bf-2; qecf1bf-3; qecf1bf-4; qecf1bf-5,See your vet soon if she:,yes,see or call your vet,
+s152,2 safety line,qecf1bf; qecf1bf-1; qecf1bf-2; qecf1bf-3; qecf1bf-4; qecf1bf-5,"Go now if she keeps retching or vomiting with nothing coming up, refuses food for more than a day, or is very weak.",yes,go now,
+s153,2 safety line,qecf1bf; qecf1bf-1; qecf1bf-2; qecf1bf-3; qecf1bf-4; qecf1bf-5,Don't give laxatives or hairball products unless your vet says so.,yes,don't give or do,
+s154,2 safety line,qbf64f4,Never give your cat human pain medicine unless your vet says so.,yes,don't give or do,
+s155,2 safety line,q028111,See your vet for a proper diagnosis and pain plan.,yes,see or call your vet,
+s156,2 safety line,q028111,"Don't give any pain medicine, including human medicine, without your vet's advice.",yes,don't give or do,
+s157,2 safety line,qb7b0e9,Ask your vet for a check and an exercise plan.,yes,see or call your vet,
+s158,2 safety line,q0e1e08; q0e1e08-1; q0e1e08-2; q0e1e08-3; q0e1e08-4; q0e1e08-5,Don't give human pain medicines unless your vet tells you to.,yes,don't give or do,
+s159,2 safety line,q8559cb; q8559cb-1; q8559cb-2; q8559cb-3; q8559cb-4,Never put a house or yard product directly on a pet,yes,don't give or do,
+s160,2 safety line,q748039,So don't wait to see if you feel sick.,no,,not an instruction
+s161,2 safety line,q93caf4,"Ask your vet about your cat's yearly anti-rabies shot, and treat any cat bite or scratch seriously.",no,,a person chose a source fix for it (docs/a3/a3-todo.md)
+s162,3 other,q2d422a,Wash the wound with soap and running water for about 15 minutes,no,,states a fact or number
+s163,3 other,q2d422a,Finish the full vaccine schedule the health workers give you,no,,not an instruction
+s164,3 other,q2d422a,"Once rabies symptoms appear, it is almost always fatal.",no,,not an instruction
+s165,3 other,q2d422a,"If the dog has an owner, they should report the bite and have the dog observed for 14 days.",no,,states a fact or number
+s166,3 other,q4eaffb,"Yes, it's safest to get checked.",no,,not an instruction
+s167,3 other,q4eaffb,"Rabies can spread through scratches as well as bites, and cats can carry rabies.",no,,not an instruction
+s168,3 other,q4eaffb,Wash the scratch with soap and running water for about 15 minutes,no,,states a fact or number
+s169,3 other,q4eaffb,The WHO counts even minor scratches without bleeding as an exposure that may need vaccination.,no,,not an instruction
+s170,3 other,q799bb8,The health workers there will look at the bite and the dog's vaccination record and decide what treatment you need.,no,,not an instruction
+s171,3 other,q799bb8,"DOH offices urge immediate consultation after any bite or scratch, because rabies is almost always fatal once symptoms appear.",no,,not an instruction
+s172,3 other,q799bb8,Bring the dog's vaccination card or a photo of it if you can.,no,,instruction of another kind
+s173,3 other,q8ebfd7; q8ebfd7-1; q8ebfd7-2; q8ebfd7-3,Parasite experts (CAPC) recommend year-round protection for adult pets.,no,,not an instruction
+s174,3 other,q8ebfd7; q8ebfd7-1; q8ebfd7-2; q8ebfd7-3,"Many monthly preventives cover worms together with heartworm, fleas or ticks.",no,,not an instruction
+s175,3 other,q8ebfd7; q8ebfd7-1; q8ebfd7-2; q8ebfd7-3,If your pet isn't on a year-round preventive:,no,,not an instruction
+s176,3 other,q8ebfd7; q8ebfd7-1; q8ebfd7-2; q8ebfd7-3,Deworm about four times a year,no,,not an instruction
+s177,3 other,q8ebfd7; q8ebfd7-1; q8ebfd7-2; q8ebfd7-3,Have a stool (fecal) test 2 to 4 times a year,no,,not an instruction
+s178,3 other,q8ebfd7; q8ebfd7-1; q8ebfd7-2; q8ebfd7-3,"Even on prevention, healthy adults should have their poop checked at least twice a year.",no,,instruction of another kind
+s179,3 other,q8ebfd7; q8ebfd7-1; q8ebfd7-2; q8ebfd7-3,"Pets that hunt, roam, travel or mix with many animals may need it more often.",no,,not an instruction
+s180,3 other,qe0efd4,"Kittens often get roundworms from their mother's milk, so deworming starts early.",no,,not an instruction
+s181,3 other,qe0efd4,Parasite experts (CAPC) advise:,no,,not an instruction
+s182,3 other,qe0efd4,Start at 2 weeks old,no,,not an instruction
+s183,3 other,qe0efd4,Repeat every 2 weeks until your kitten starts a monthly year-round parasite preventive,no,,not an instruction
+s184,3 other,qe0efd4,"If a monthly preventive isn't used: every 2 weeks until 2 months old, then monthly until 6 months, then every 3 months",no,,not an instruction
+s185,3 other,qe0efd4,Have the kitten's poop checked by the vet several times in the first year,no,,not an instruction
+s186,3 other,qbd12ee,"Signs include drooling, restlessness, twitching or trembling, wobbliness, vomiting and seizures.",no,,not an instruction
+s187,3 other,qbd12ee,Bring the product box.,yes,bring the label or pack,
+s188,3 other,qbd12ee,Ask the vet on the phone whether to wash the spot first.,yes,see or call your vet,
+s189,3 other,qbd12ee,"They may tell you to use mild dish soap and plenty of water, then dry her well.",no,,not an instruction
+s190,3 other,qbd12ee,Stop her from licking the area.,no,,instruction of another kind
+s191,3 other,qbd12ee,"On the way, keep her calm in her carrier.",no,,instruction of another kind
+s192,3 other,q3c5192,The implementing rules of RA 9482 set a 14-day observation period.,no,,not an instruction
+s193,3 other,q3c5192,During those 14 days the dog must not be killed or put to sleep.,no,,not an instruction
+s194,3 other,q3c5192,Keep the dog confined and have it checked by a government or private vet (Section 5 of RA 9482),no,,states a fact or number
+s195,3 other,q3c5192,The person who was bitten should not wait for the observation to finish before getting care.,yes,go now,
+s196,3 other,qd5dbc6,"Wear gloves if you need to handle wounds, and avoid contact with your dog's saliva.",yes,don't give or do,
+s197,3 other,qd5dbc6,Your city or municipal veterinary office can guide you.,no,,not an instruction
+s198,3 other,qd2d323,"Many LGUs hold free vaccination and pet registration activities in March, so it's a good time to update your pet's shots.",no,,not an instruction
+s199,3 other,qb3053f,Only for reasons the Animal Welfare Act allows.,no,,not an instruction
+s200,3 other,qb3053f,"Section 6 of RA 8485 permits killing a pet when, for example:",no,,not an instruction
+s201,3 other,qb3053f,It is needed to prevent immediate danger to human life or limb,no,,not an instruction
+s202,3 other,qb3053f,Talk to your vet if you're facing this decision.,no,,not an instruction
+s203,3 other,qd72a58,A BAI permit is required to transport animals.,no,,not an instruction
+s204,3 other,qd72a58,"For pets, apply for a BAI local shipping permit before your trip, and prepare a vet health certificate and rabies vaccination certificate.",no,,not an instruction
+s205,3 other,q0f7a59,LGUs must enforce this ban (Section 7).,no,,not an instruction
+s206,3 other,q0f7a59,The same penalty applies to using electrocution to put dogs to sleep.,no,,not an instruction
+s207,3 other,q0f7a59,"Killing dogs for food is also not among the allowed reasons for killing animals under the Animal Welfare Act (RA 8485, Section 6).",no,,not an instruction
+s208,3 other,q210342,LGUs must fund vaccines and run registration and vaccination (Section 7).,no,,not an instruction
+s209,3 other,q210342,"Schedules differ by place, so watch for announcements from your barangay or ask your city or municipal veterinary office about the next free vaccination drive.",no,,not an instruction
+s210,3 other,q29fd1d,Breaking these rules can lead to fines under Section 11.,no,,not an instruction
+s211,3 other,q3739a7; q3739a7-1; q3739a7-2; q3739a7-3; q3739a7-4,"The implementing rules make it clearer: a properly immunized dog is one vaccinated yearly, and LGUs register and vaccinate dogs annually.",no,,not an instruction
+s212,3 other,q3739a7; q3739a7-1; q3739a7-2; q3739a7-3; q3739a7-4,"The shot must be given by a licensed veterinarian, or by a trained vaccinator under a vet's direct supervision during government mass vaccination drives.",no,,not an instruction
+s213,3 other,q3776b6,"Local amounts may differ, so check with your city or municipal veterinary office.",no,,not an instruction
+s214,3 other,q41a64b,LGUs must also make sure dogs are leashed or kept inside the owner's property (Section 7).,no,,not an instruction
+s215,3 other,q41a64b,The implementing rules add:,no,,not an instruction
+s216,3 other,q41a64b,The leash should be no longer than 1.5 meters,no,,states a fact or number
+s217,3 other,q41a64b,The dog tag should be on the collar or harness,no,,instruction of another kind
+s218,3 other,q41a64b,Aggressive dogs should wear a muzzle in public,no,,instruction of another kind
+s219,3 other,q41a64b; q4b0475; q6c078c,These amounts are as written in the 2007 law.,no,,not an instruction
+s220,3 other,q41a64b; q4b0475; q6c078c,"Your city or municipality may have its own ordinance, so check with your city or municipal veterinary office.",no,,not an instruction
+s221,3 other,q4b0475,"Claiming your dog from the pound: P500 to P1,000",no,,not an instruction
+s222,3 other,q4b0475,"Refusing observation and not paying the bite victim's medical costs: P25,000",no,,not an instruction
+s223,3 other,q4b1991,Free routine shots are also given to schoolchildren aged 5 to 14 in high-risk areas (Section 4).,no,,not an instruction
+s224,3 other,q4b1991,"Costs can still differ between government and private Animal Bite Treatment Centers, so ask your local health center or ABTC.",no,,not an instruction
+s225,3 other,q4b1991,"And if a dog bit you, its owner is required by law to pay your medical expenses (Section 5).",no,,not an instruction
+s226,3 other,q6c078c,Bring proof of ownership and vaccination if you have it.,no,,instruction of another kind
+s227,3 other,qb07598,The LGU gives each registered and vaccinated dog a dog tag (Section 7).,no,,not an instruction
+s228,3 other,qb07598,Ask your city or municipal veterinary office or barangay where and when they register dogs.,no,,instruction of another kind
+s229,3 other,qb07598,Spayed or neutered dogs get a discounted registration fee under Section 10.,no,,not an instruction
+s230,3 other,qd5bc9c,"The implementing rules say the card should show the registration number, the dog's description, and vaccination details.",no,,instruction of another kind
+s231,3 other,qd5bc9c,Keep it safe because you may need it:,no,,states a fact or number
+s232,3 other,qd5bc9c,To show your dog is registered and vaccinated if asked by the LGU,no,,not an instruction
+s233,3 other,qd5bc9c,To get a BAI shipping permit when travelling with your pet,no,,not an instruction
+s234,3 other,qd5bc9c,If your dog bites someone and its rabies status is checked,no,,not an instruction
+s235,3 other,qd5bc9c,Taking a photo of the card is a handy backup.,no,,not an instruction
+s236,3 other,q28d471,"Neglect to give an animal enough care, food or shelter, or otherwise maltreat it",no,,not an instruction
+s237,3 other,q95e6e7,"RA 10631, which amended the Animal Welfare Act, added a rule against abandoning animals.",no,,not an instruction
+s238,3 other,q95e6e7,"Leaving your pet, for good or even for a while, without a good reason and without arranging for its care counts as maltreatment",no,,not an instruction
+s239,3 other,q95e6e7,"If you can no longer care for your pet, look for a new home or ask a rescue group or shelter for help instead of leaving it on the street.",no,,not an instruction
+s240,3 other,qb527eb,"You can report to the police, your LGU, or an animal welfare group.",no,,not an instruction
+s241,3 other,qb527eb,Take photos or videos and note the date and place to help your report.,no,,instruction of another kind
+s242,3 other,q091bf2,The DOH lists these signs of rabies in animals:,no,,not an instruction
+s243,3 other,q091bf2,Change in behavior,no,,not an instruction
+s244,3 other,q091bf2,Aggressive behavior,no,,not an instruction
+s245,3 other,q091bf2,Excessive drooling,no,,not an instruction
+s246,3 other,q091bf2,Paralysis,no,,not an instruction
+s247,3 other,q091bf2,Fear of water,no,,not an instruction
+s248,3 other,q091bf2,You can't confirm rabies just by looking at an animal; only a lab test can.,no,,not an instruction
+s249,3 other,q05288f; q05288f-1; q05288f-2; q05288f-3; q05288f-4; q05288f-5,"That points to pain in the mouth, teeth or jaw.",no,,not an instruction
+s250,3 other,q05288f; q05288f-1; q05288f-2; q05288f-3; q05288f-4; q05288f-5,"Has anything changed lately, like a move, a new food or a new medicine?",no,,not an instruction
+s251,3 other,q05288f; q05288f-1; q05288f-2; q05288f-3; q05288f-4; q05288f-5,"Are there other signs, like vomiting, diarrhea, pain or low energy?",no,,not an instruction
+s252,3 other,q474c6e; q474c6e-1; q474c6e-2; q474c6e-3; q474c6e-4; q474c6e-5,"Start with the big back teeth and the long fang teeth, where plaque builds up fastest.",no,,not an instruction
+s253,3 other,q474c6e; q474c6e-1; q474c6e-2; q474c6e-3; q474c6e-4; q474c6e-5,"Keep sessions short and calm, and praise your pet.",no,,instruction of another kind
+s254,3 other,q394ce7; q394ce7-1; q394ce7-2; q394ce7-3; q394ce7-4; q394ce7-5; q394ce7-6; q394ce7-7; q394ce7-8,Always keep fresh water out.,no,,not an instruction
+s255,3 other,q394ce7; q394ce7-1; q394ce7-2; q394ce7-3; q394ce7-4; q394ce7-5; q394ce7-6; q394ce7-7; q394ce7-8,"When the stool firms up, switch back to the usual food slowly over about a week.",no,,not an instruction
+s256,3 other,q394ce7; q394ce7-1; q394ce7-2; q394ce7-3; q394ce7-4; q394ce7-5; q394ce7-6; q394ce7-7; q394ce7-8,"Blood in the stool, or black, tarry stool",no,,not an instruction
+s257,3 other,q394ce7; q394ce7-1; q394ce7-2; q394ce7-3; q394ce7-4; q394ce7-5; q394ce7-6; q394ce7-7; q394ce7-8,"It can be an early sign of parvo, which can be deadly.",no,,not an instruction
+s258,3 other,q394ce7; q394ce7-1; q394ce7-2; q394ce7-3; q394ce7-4; q394ce7-5; q394ce7-6; q394ce7-7; q394ce7-8,Straining with nothing coming out,no,,not an instruction
+s259,3 other,qfbd68c; qfbd68c-1; qfbd68c-2; qfbd68c-3; qfbd68c-4; qfbd68c-5,Go today if the ear flap suddenly swells up.,yes,go now,
+s260,3 other,q95d19a; q95d19a-1; q95d19a-2; q95d19a-3; q95d19a-4; q95d19a-5,Go slowly and keep it positive with treats and praise.,no,,instruction of another kind
+s261,3 other,q95d19a; q95d19a-1; q95d19a-2; q95d19a-3; q95d19a-4; q95d19a-5,For many dogs this is about monthly.,no,,not an instruction
+s262,3 other,q95d19a; q95d19a-1; q95d19a-2; q95d19a-3; q95d19a-4; q95d19a-5,Cut small bits at a time.,no,,not an instruction
+s263,3 other,q95d19a; q95d19a-1; q95d19a-2; q95d19a-3; q95d19a-4; q95d19a-5,"On light nails, stop a little short of the pink quick.",no,,not an instruction
+s264,3 other,q95d19a; q95d19a-1; q95d19a-2; q95d19a-3; q95d19a-4; q95d19a-5,Gently press the toe pad so the claw comes out.,no,,not an instruction
+s265,3 other,q95d19a; q95d19a-1; q95d19a-2; q95d19a-3; q95d19a-4; q95d19a-5,Snip only the sharp white tip.,no,,not an instruction
+s266,3 other,q95d19a; q95d19a-1; q95d19a-2; q95d19a-3; q95d19a-4; q95d19a-5,"Avoid the pink part, which has nerves and blood vessels.",yes,don't give or do,
+s267,3 other,q95d19a; q95d19a-1; q95d19a-2; q95d19a-3; q95d19a-4; q95d19a-5,Trim every 2 to 3 weeks.,no,,not an instruction
+s268,3 other,q95d19a; q95d19a-1; q95d19a-2; q95d19a-3; q95d19a-4; q95d19a-5,"At first, do just one or two claws per session.",no,,not an instruction
+s269,3 other,q95d19a; q95d19a-1; q95d19a-2; q95d19a-3; q95d19a-4; q95d19a-5,"If your pet fights or gets upset, stop.",no,,instruction of another kind
+s270,3 other,qcf4aff; qcf4aff-1; qcf4aff-2; qcf4aff-3; qcf4aff-4; qcf4aff-5,It can be fatal if not treated quickly.,no,,not an instruction
+s271,3 other,qcf4aff; qcf4aff-1; qcf4aff-2; qcf4aff-3; qcf4aff-4; qcf4aff-5,Overweight cats are at higher risk.,no,,not an instruction
+s272,3 other,qcf4aff; qcf4aff-1; qcf4aff-2; qcf4aff-3; qcf4aff-4; qcf4aff-5,Tell the vet when she last ate and if anything changed at home.,no,,instruction of another kind
+s273,3 other,q881818; q881818-1; q881818-2; q881818-3; q881818-4; q881818-5,"Low energy, no appetite or signs of dehydration",no,,not an instruction
+s274,3 other,q881818; q881818-1; q881818-2; q881818-3; q881818-4; q881818-5,Keep fresh water available.,no,,instruction of another kind
+s275,3 other,q2a02a7; q2a02a7-1; q2a02a7-2; q2a02a7-3; q2a02a7-4; q2a02a7-5,Keep him off treated lawns.,no,,instruction of another kind
+s276,3 other,q2a02a7; q2a02a7-1; q2a02a7-2; q2a02a7-3; q2a02a7-4; q2a02a7-5,Grass can carry worm eggs from other animals' poop.,no,,not an instruction
+s277,3 other,q2a02a7; q2a02a7-1; q2a02a7-2; q2a02a7-3; q2a02a7-4; q2a02a7-5,"If he seems bored or lonely, spend more time playing with him.",no,,not an instruction
+s278,3 other,q2a02a7; q2a02a7-1; q2a02a7-2; q2a02a7-3; q2a02a7-4; q2a02a7-5,That can point to a stomach or gut problem that needs checking.,no,,not an instruction
+s279,3 other,q23bc8b,"Other signs include blood in the urine, peeing outside the box, frequent trips to the box, and becoming more and more distressed.",no,,not an instruction
+s280,3 other,q23bc8b,Place him gently in a carrier and don't squeeze his belly.,no,,not an instruction
+s281,3 other,q23bc8b,Keep him calm and quiet.,no,,instruction of another kind
+s282,3 other,q23bc8b,"Tell the clinic it's a male cat who can't pee, so they can be ready.",yes,call ahead,
+s283,3 other,q5faf86,Stay calm and focus on keeping him safe.,no,,not an instruction
+s284,3 other,q5faf86,Move furniture and hard objects away.,no,,instruction of another kind
+s285,3 other,q5faf86,"Only move him if he's near stairs, water or another danger.",no,,not an instruction
+s286,3 other,q5faf86,Keep your hands away from his mouth.,yes,don't give or do,
+s287,3 other,q5faf86,He can't control his jaws and may bite without meaning to.,no,,not an instruction
+s288,3 other,q5faf86,Afterward he may pace or seem confused.,no,,not an instruction
+s289,3 other,q5faf86,"On the way to the vet, keep him calm, quiet and away from edges.",no,,instruction of another kind
+s290,3 other,qc6c64c; qc6c64c-1; qc6c64c-2; qc6c64c-3; qc6c64c-4; qc6c64c-5,Vets use a 9-point body condition score (BCS) from WSAVA.,no,,not an instruction
+s291,3 other,qc6c64c; qc6c64c-1; qc6c64c-2; qc6c64c-3; qc6c64c-4; qc6c64c-5,You can do a quick check at home:,no,,not an instruction
+s292,3 other,qc6c64c; qc6c64c-1; qc6c64c-2; qc6c64c-3; qc6c64c-4; qc6c64c-5,Ribs: Run your hands along the sides.,no,,not an instruction
+s293,3 other,qc6c64c; qc6c64c-1; qc6c64c-2; qc6c64c-3; qc6c64c-4; qc6c64c-5,"If you can't feel them without pressing, there is too much fat.",no,,not an instruction
+s294,3 other,qc6c64c; qc6c64c-1; qc6c64c-2; qc6c64c-3; qc6c64c-4; qc6c64c-5,A cat at a healthy weight has only a small fat pad on the belly.,no,,not an instruction
+s295,3 other,qc6c64c; qc6c64c-1; qc6c64c-2; qc6c64c-3; qc6c64c-4; qc6c64c-5,"Signs of overweight are ribs that are hard to feel, no waist, a rounded belly, and fat over the lower back (and in dogs, the base of the tail).",no,,not an instruction
+s296,3 other,qc6c64c; qc6c64c-1; qc6c64c-2; qc6c64c-3; qc6c64c-4; qc6c64c-5,Ideal is 4 to 5 out of 9 for dogs and 5 out of 9 for cats.,no,,not an instruction
+s297,3 other,q047e48,Your vet will set the exact schedule for your puppy.,no,,not an instruction
+s298,3 other,q34bc2a,Global guidelines advise boosting no more often than every 3 years.,no,,not an instruction
+s299,3 other,q34bc2a,"Your vet will make a booster plan based on your dog's age, health, lifestyle and the products used.",no,,not an instruction
+s300,3 other,q38bf3f; q38bf3f-1; q38bf3f-2,Adenovirus (infectious hepatitis),no,,not an instruction
+s301,3 other,q38bf3f; q38bf3f-1; q38bf3f-2,"Your vet suggests them based on your dog's lifestyle, such as boarding or contact with many dogs.",no,,not an instruction
+s302,3 other,q915c6d,Mild reactions are common and should be short-lived:,no,,instruction of another kind
+s303,3 other,q915c6d,Soreness or a small swelling where the shot was given,no,,not an instruction
+s304,3 other,q915c6d,Tiredness or less appetite,no,,not an instruction
+s305,3 other,q915c6d,"Severe ones usually start within minutes to an hour, but other reactions can appear hours later.",no,,not an instruction
+s306,3 other,q915c6d,"Swelling of the face, lips or eyes",no,,not an instruction
+s307,3 other,q915c6d,Hives (raised bumps on the skin),no,,not an instruction
+s308,3 other,q915c6d,Repeated vomiting or diarrhea,no,,not an instruction
+s309,3 other,q915c6d,Always tell your vet about any past reaction before the next vaccine.,no,,not an instruction
+s310,3 other,qa20b57,Dogs and rats can carry it and pass it out in their urine.,no,,not an instruction
+s311,3 other,qa20b57,"The germs can survive for weeks to months in water and soil, and the risk goes up after floods and heavy rain.",no,,not an instruction
+s312,3 other,qa20b57,"After that, a booster is usually needed every year",no,,not an instruction
+s313,3 other,qa20b57,Keep your dog out of floodwater and puddles when you can.,no,,instruction of another kind
+s314,3 other,qec4e0c,Until your vet says your puppy is fully protected:,no,,not an instruction
+s315,3 other,qec4e0c,"Avoid places where unknown dogs pee and poop, like parks, sidewalks and pet store floors",yes,don't give or do,
+s316,3 other,qec4e0c,"Carry him if you want him to see new sights, sounds and people",no,,not an instruction
+s317,3 other,qec4e0c,"Use a clean, safe place for supervised puppy play",no,,not an instruction
+s318,3 other,qec4e0c,"Parvovirus can survive for a long time in places where infected dogs have been, so stay away from those spots.",no,,not an instruction
+s319,3 other,qa09579,"Older cats are good at hiding illness, so regular checks matter.",no,,not an instruction
+s320,3 other,qa09579,"Many vets suggest a visit every 6 months, with blood tests, a urine test and a blood pressure check at least once a year.",no,,not an instruction
+s321,3 other,qa09579,Cats with health problems may need visits more often.,no,,not an instruction
+s322,3 other,qa09579,"Common problems in older cats include kidney disease, an overactive thyroid, high blood pressure, diabetes, arthritis and dental disease.",no,,not an instruction
+s323,3 other,qa09579,"Tell your vet if you notice weight loss, drinking or peeing more, changes in eating, litter box accidents, hiding, or crying at night.",no,,instruction of another kind
+s324,3 other,qa6acf7,"There's no single age, because dogs age at different rates depending on breed and size.",no,,not an instruction
+s325,3 other,qa6acf7,See the vet at least twice a year,yes,see or call your vet,
+s326,3 other,qa6acf7,Have blood pressure and thyroid checked yearly,no,,not an instruction
+s327,3 other,qa6acf7,"Watch for changes at home, like slowing down, drinking more, weight change or confusion, and tell your vet.",no,,not an instruction
+s328,3 other,qa6acf7,Old age is not a disease.,no,,not an instruction
+s329,3 other,qa6acf7,Many changes can be treated.,no,,not an instruction
+s330,3 other,q75621c,Bad breath that doesn't go away,no,,not an instruction
+s331,3 other,q75621c,Red or swollen gums,no,,not an instruction
+s332,3 other,q75621c,Bad breath can also point to other illness.,no,,not an instruction
+s333,3 other,q75621c,"A sweet smell may mean diabetes, and a urine-like smell may mean kidney disease.",no,,not an instruction
+s334,3 other,q75621c,Proper cleaning below the gumline needs anesthesia.,no,,not an instruction
+s335,3 other,q75621c,"Vets check older pets carefully first, and treating mouth pain often makes them much happier.",no,,not an instruction
+s336,3 other,qa2555e,Lumps are more common as pets age.,no,,not an instruction
+s337,3 other,qa2555e,"Many are harmless fatty lumps, but some are cancers that look and feel exactly the same.",no,,not an instruction
+s338,3 other,qa2555e,Senior care guidelines warn that simply waiting and watching can be risky.,no,,not an instruction
+s339,3 other,qa2555e,Book a vet visit soon,no,,not an instruction
+s340,3 other,qa2555e,Your vet may take a small needle sample to see what the lump is made of,no,,not an instruction
+s341,3 other,qa2555e,Note its size and take a photo so changes can be tracked,no,,not an instruction
+s342,3 other,qa2555e,"Also check the mouth, eyes and toes, since growths there can be missed.",no,,states a fact or number
+s343,3 other,qa2555e,Finding a problem early usually means more treatment options.,no,,not an instruction
+s344,3 other,qb22048,"This can be a sign of cognitive dysfunction, a condition like dementia in people.",no,,not an instruction
+s345,3 other,qb22048,It affects about 14 to 22% of dogs over 8 years old.,no,,not an instruction
+s346,3 other,qb22048,Getting lost or stuck in corners at home,no,,not an instruction
+s347,3 other,qb22048,Sleeping more in the day and restless at night,no,,not an instruction
+s348,3 other,qb22048,Less interest in family members,no,,not an instruction
+s349,3 other,qb22048,Toilet accidents in the house,no,,not an instruction
+s350,3 other,qb22048,"Pacing, anxiety or barking for no clear reason",no,,not an instruction
+s351,3 other,qb22048,"Cats can get it too, and often meow more.",no,,not an instruction
+s352,3 other,qb22048,Treatment works best when started early.,no,,not an instruction
+s353,3 other,qb22048,"Gentle exercise, new toys and simple games can help keep your pet's mind active.",no,,not an instruction
+s354,3 other,qf65362,Older dogs and cats have different needs:,no,,not an instruction
+s355,3 other,qf65362,"Usually need fewer calories, and gain weight easily",no,,not an instruction
+s356,3 other,qf65362,May benefit from more fiber and good-quality protein to protect muscle,no,,not an instruction
+s357,3 other,qf65362,"May need tasty, easy-to-digest, higher-protein food in smaller, more frequent meals",no,,not an instruction
+s358,3 other,qf65362,"For both, aim for a healthy body shape, not too thin and not too heavy.",no,,not an instruction
+s359,3 other,qf65362,"Extra weight strains joints, while weight loss can be a sign of illness such as kidney disease.",no,,not an instruction
+s360,3 other,qf65362,Change foods slowly over several days.,no,,not an instruction
+s361,3 other,qf058e5,"Liquid potpourri is also risky, especially for cats, who lick it off their fur.",no,,not an instruction
+s362,3 other,qf058e5,"Move your pet to fresh air, bring the bottle, and only make your pet vomit if a vet tells you to.",yes,bring the label or pack,
+s363,3 other,q83b3c0,"The big cane toad, now found on most Philippine islands, makes a venom that can affect the heart and nerves.",no,,not an instruction
+s364,3 other,q83b3c0,"Aim the water from the back of the mouth toward the front, with his head tilted down so it runs out.",no,,not an instruction
+s365,3 other,q83b3c0,Only make him vomit if a vet tells you to.,no,,not an instruction
+s366,3 other,q83b3c0,"Serious signs can appear within 30 minutes to a few hours: vomiting, trembling, an irregular heartbeat, trouble breathing, bluish gums and seizures.",no,,not an instruction
+s367,3 other,q83b3c0,"On the way, keep him calm, and take a photo of the toad if you can.",no,,instruction of another kind
+s368,3 other,q1c9ea3,"Signs include vomiting, diarrhea, wobbling, sleepiness, trouble breathing and tremors, and in severe cases coma or death.",no,,not an instruction
+s369,3 other,q1c9ea3,Tell the vet what drink it was and roughly how much he had.,no,,instruction of another kind
+s370,3 other,q1c9ea3,Only make him vomit if a vet tells you to.,no,,not an instruction
+s371,3 other,q1c9ea3,"On the way, keep him calm and watch his breathing.",no,,instruction of another kind
+s372,3 other,qde51b0,"Cats are more sensitive to them than dogs, so dishes cooked with them are risky for cats.",no,,not an instruction
+s373,3 other,qde51b0,"Watch for vomiting, drooling, low energy, weakness and pale gums.",no,,not an instruction
+s374,3 other,qde51b0,Tell the vet what dish it was and roughly how much she ate.,no,,instruction of another kind
+s375,3 other,qde51b0,Only make her vomit if a vet tells you to.,no,,not an instruction
+s376,3 other,qde51b0,"On the way, keep her calm in her carrier.",no,,instruction of another kind
+s377,3 other,q285fc9; q285fc9-1; q285fc9-2; q285fc9-3; q285fc9-4; q285fc9-5,Peeing outside the box can be a sign of a bladder problem.,no,,not an instruction
+s378,3 other,q285fc9; q285fc9-1; q285fc9-2; q285fc9-3; q285fc9-4; q285fc9-5,"A blocked bladder can kill, and male cats are most at risk.",no,,not an instruction
+s379,3 other,qd0b9a8; qd0b9a8-1; qd0b9a8-2; qd0b9a8-3; qd0b9a8-4; qd0b9a8-5,"If that doesn't work, ignore them for 10 to 20 seconds or walk away, then play again calmly.",no,,not an instruction
+s380,3 other,qd0b9a8; qd0b9a8-1; qd0b9a8-2; qd0b9a8-3; qd0b9a8-4; qd0b9a8-5,Keep a chew toy or tug toy handy and offer it when they go for your hands or feet.,no,,instruction of another kind
+s381,3 other,qd0b9a8; qd0b9a8-1; qd0b9a8-2; qd0b9a8-3; qd0b9a8-4; qd0b9a8-5,It can make biting worse and cause fear.,no,,not an instruction
+s382,3 other,qa9bf28; qa9bf28-1; qa9bf28-2; qa9bf28-3; qa9bf28-4; qa9bf28-5,Cats: Most cats keep themselves clean.,no,,not an instruction
+s383,3 other,qa9bf28; qa9bf28-1; qa9bf28-2; qa9bf28-3; qa9bf28-4; qa9bf28-5,They only need a bath if they get very dirty or into something sticky or smelly.,no,,not an instruction
+s384,3 other,qa9bf28; qa9bf28-1; qa9bf28-2; qa9bf28-3; qa9bf28-4; qa9bf28-5,Wipe the face with a damp cloth.,no,,not an instruction
+s385,3 other,qa9bf28; qa9bf28-1; qa9bf28-2; qa9bf28-3; qa9bf28-4; qa9bf28-5,"Rinse well and dry fully, including any skin folds.",no,,instruction of another kind
+s386,3 other,qa9bf28; qa9bf28-1; qa9bf28-2; qa9bf28-3; qa9bf28-4; qa9bf28-5,"For cats, trim the claws first and use a rubber mat so they don't slip.",no,,not an instruction
+s387,3 other,qda6068,"Mouldy food, garbage and compost can contain mould toxins that cause tremors and seizures.",no,,not an instruction
+s388,3 other,qda6068,"They include vomiting, shaking, wobbliness, a fast heartbeat, overreacting to touch or noise, and seizures.",no,,not an instruction
+s389,3 other,qda6068,"Keep him in a quiet, safe spot away from stairs and edges.",no,,instruction of another kind
+s390,3 other,qda6068,"Tell the vet what he got into, such as old bread, dairy or compost.",no,,instruction of another kind
+s391,3 other,qda6068,Use bins with secure lids and keep compost fenced off.,no,,not an instruction
+s392,3 other,qcdb3e5,"Under the BAI Citizen's Charter, dogs and cats need:",no,,not an instruction
+s393,3 other,qcdb3e5,The pet should be about 3 to 4 months old or older,no,,states a fact or number
+s394,3 other,qcdb3e5,The permit is free; processing takes up to 3 working days.,no,,not an instruction
+s395,3 other,qcdb3e5,"Rules may change, so confirm with BAI before your trip.",no,,not an instruction
+s396,3 other,q986077,"Yes, some can spread to people:",no,,not an instruction
+s397,3 other,q986077,"Roundworm eggs in soil or poop can be swallowed, mostly by children, and the larvae can harm the eyes or organs",no,,not an instruction
+s398,3 other,q986077,"Hookworm larvae in soil can go into bare skin and cause an itchy, winding rash",no,,not an instruction
+s399,3 other,q986077,Some tapeworms can infect people too,no,,not an instruction
+s400,3 other,q986077,Scoop the litter box every day,no,,not an instruction
+s401,3 other,q986077,Cover sandboxes and wear gloves when gardening,no,,not an instruction
+s402,3 other,q986077,Keep your pets on the deworming plan your vet recommends,no,,instruction of another kind
+s403,3 other,q986077,"If a family member is unwell, talk to a doctor.",no,,not an instruction
+s404,3 other,gov-2,Backyard Poultry Birds Cats Dogs Farm Animals Fish Ferrets Horses Reptiles and Amphibians Small Mammals Wildlife,no,,not an instruction
+s405,3 other,qdb0ae2; qdb0ae2-1; qdb0ae2-2; qdb0ae2-3; qdb0ae2-4,"Once signs appear, it is almost always fatal, so act quickly.",no,,not an instruction
+s406,3 other,qdb0ae2; qdb0ae2-1; qdb0ae2-2; qdb0ae2-3; qdb0ae2-4,Wear gloves and wash the wound with soap and water,yes,don't give or do,
+s407,3 other,qdb0ae2; qdb0ae2-1; qdb0ae2-2; qdb0ae2-3; qdb0ae2-4,Your vet will check the wound and advise what to do next,no,,not an instruction
+s408,3 other,qdb0ae2; qdb0ae2-1; qdb0ae2-2; qdb0ae2-3; qdb0ae2-4,Treatment after exposure works very well when started early.,no,,not an instruction
+s409,3 other,q0ca850,"Pull straight out with slow, steady pressure.",no,,not an instruction
+s410,3 other,q0ca850,Watch the spot for a few days.,no,,not an instruction
+s411,3 other,q9e32f9,"Rich brownies are also fatty, which can trigger pancreatitis.",no,,not an instruction
+s412,3 other,q9e32f9,"Signs can start within a few hours: vomiting, diarrhea, restlessness, panting, drinking and peeing more, a racing heart, tremors and seizures.",no,,not an instruction
+s413,3 other,q9e32f9,"If the brownies were sugar-free, tell the vet, since xylitol is also dangerous.",no,,states a fact or number
+s414,3 other,q9e32f9,Only make him vomit if a vet tells you to.,no,,not an instruction
+s415,3 other,q9e32f9,"On the way, keep him calm and watch for shaking.",no,,instruction of another kind
+s416,3 other,qdce40b,Early treatment makes a big difference.,no,,not an instruction
+s417,3 other,qdce40b,Waiting 18 hours or more often leads to kidney damage that can't be reversed.,no,,not an instruction
+s418,3 other,qdce40b,Wipe the pollen off her fur with a damp cloth so she can't lick more.,no,,not an instruction
+s419,3 other,qdce40b,Bring the flower or a photo so the vet can identify it.,yes,bring the label or pack,
+s420,3 other,qdce40b,Only make her vomit if a vet tells you to.,no,,not an instruction
+s421,3 other,qdce40b,She may look fine at first.,no,,not an instruction
+s422,3 other,q406d00,"It can also harm the liver a day or two later, so he may need to stay for monitoring.",no,,not an instruction
+s423,3 other,q406d00,"Watch for vomiting, weakness, wobbling, collapse and seizures.",no,,not an instruction
+s424,3 other,q406d00,Bring the pack so the vet can check the ingredients.,yes,bring the label or pack,
+s425,3 other,q406d00,Only make him vomit if a vet tells you to.,no,,not an instruction
+s426,3 other,q406d00,"On the way, keep him close, watch for weakness or shaking, and call the clinic ahead.",yes,see or call your vet,
+s427,3 other,q8f7ea5,Later signs include:,no,,not an instruction
+s428,3 other,q8f7ea5,A mild cough that won't go away,no,,not an instruction
+s429,3 other,q8f7ea5,Tiring easily or not wanting to exercise,no,,not an instruction
+s430,3 other,qe146ea,Signs can be mild or sudden:,no,,not an instruction
+s431,3 other,qe146ea,That makes prevention the only real protection.,no,,not an instruction
+s432,3 other,qca693b; qca693b-1; qca693b-2; qca693b-3; qca693b-4; qca693b-5,Some vets do it around 6 months.,no,,not an instruction
+s433,3 other,qca693b; qca693b-1; qca693b-2; qca693b-3; qca693b-4; qca693b-5,"Dogs: The traditional age is about 6 to 9 months, and some groups advise before 5 months.",no,,not an instruction
+s434,3 other,qca693b; qca693b-1; qca693b-2; qca693b-3; qca693b-4; qca693b-5,No heat cycles and no unplanned litters,no,,not an instruction
+s435,3 other,qca693b; qca693b-1; qca693b-2; qca693b-3; qca693b-4; qca693b-5,Lower risk of womb infections and breast tumors in females,no,,not an instruction
+s436,3 other,qca693b; qca693b-1; qca693b-2; qca693b-3; qca693b-4; qca693b-5,"No testicular cancer in males, and less roaming and urine marking",no,,not an instruction
+s437,3 other,q0e0a11; q0e0a11-1; q0e0a11-2; q0e0a11-3; q0e0a11-4; q0e0a11-5,"Patience, a routine and rewards work best.",no,,not an instruction
+s438,3 other,qb9e0e6; qb9e0e6-1; qb9e0e6-2; qb9e0e6-3; qb9e0e6-4; qb9e0e6-5,"Ask where you got her about any vaccines, deworming and food she has had.",no,,instruction of another kind
+s439,3 other,qb9e0e6; qb9e0e6-1; qb9e0e6-2; qb9e0e6-3; qb9e0e6-4; qb9e0e6-5,Testing: a kitten with an unknown history should be tested for FeLV and FIV.,no,,instruction of another kind
+s440,3 other,qb9e0e6; qb9e0e6-1; qb9e0e6-2; qb9e0e6-3; qb9e0e6-4; qb9e0e6-5,Keep her apart from your other cats until the vet has checked her.,no,,instruction of another kind
+s441,3 other,qb9e0e6; qb9e0e6-1; qb9e0e6-2; qb9e0e6-3; qb9e0e6-4; qb9e0e6-5,"Litter box: one per cat, plus one extra, kept clean.",no,,not an instruction
+s442,3 other,q1d0b4f; q1d0b4f-1; q1d0b4f-2; q1d0b4f-3; q1d0b4f-4; q1d0b4f-5; q1d0b4f-6; q1d0b4f-7; q1d0b4f-8,"Look through the coat for fleas or flea dirt, and at the skin for redness, scabs or bald patches",no,,not an instruction
+s443,3 other,q1d0b4f; q1d0b4f-1; q1d0b4f-2; q1d0b4f-3; q1d0b4f-4; q1d0b4f-5; q1d0b4f-6; q1d0b4f-7; q1d0b4f-8,"Note whether she scratches, bites or licks one area or all over",no,,not an instruction
+s444,3 other,q1d0b4f; q1d0b4f-1; q1d0b4f-2; q1d0b4f-3; q1d0b4f-4; q1d0b4f-5; q1d0b4f-6; q1d0b4f-7; q1d0b4f-8,"During a diet trial, give only the prescribed food and no treats.",no,,not an instruction
+s445,3 other,q3a26e3,"Other ear problems look similar, so let your vet confirm the cause and show you how to clean the ears.",no,,not an instruction
+s446,3 other,qafc899,Quick treatment greatly improves the chance of survival.,no,,not an instruction
+s447,3 other,qafc899,Restlessness and seeming uncomfortable,no,,not an instruction
+s448,3 other,qafc899,Retching again and again with nothing coming up,no,,not an instruction
+s449,3 other,qafc899,"A swollen, painful belly",no,,not an instruction
+s450,3 other,qafc899,"Fast breathing, pale gums, weakness",no,,not an instruction
+s451,3 other,qafc899,"Large, deep-chested breeds like German Shepherds, Great Danes and Dobermans are at higher risk, especially when a big meal is followed by exercise.",no,,not an instruction
+s452,3 other,qbf4a31,"It spreads through infected poop and anything it touches, and it can survive in the environment for months or longer.",no,,not an instruction
+s453,3 other,qbf4a31,Signs usually start 5 to 7 days after exposure:,no,,not an instruction
+s454,3 other,qbf4a31,"Dullness, fever and not eating",no,,not an instruction
+s455,3 other,qbf4a31,Call ahead so the clinic can protect other patients.,yes,call ahead,
+s456,3 other,qbf4a31,Keep sick dogs away from others.,no,,instruction of another kind
+s457,3 other,qab5df5; qab5df5-1; qab5df5-2; qab5df5-3,"""Tick fever"" usually means germs like Ehrlichia, Anaplasma or Babesia spread by ticks.",no,,not an instruction
+s458,3 other,qab5df5; qab5df5-1; qab5df5-2; qab5df5-3,"In the Philippines, the warm climate suits the brown dog tick, which can live in homes and kennels.",no,,not an instruction
+s459,3 other,qab5df5; qab5df5-1; qab5df5-2; qab5df5-3,"Swollen glands, stiffness or limping",no,,not an instruction
+s460,3 other,q0c19b6; q0c19b6-1; q0c19b6-2; q0c19b6-3; q0c19b6-4; q0c19b6-5,"The ASPCA suggests two meals, about 8 to 12 hours apart.",no,,not an instruction
+s461,3 other,q0c19b6; q0c19b6-1; q0c19b6-2; q0c19b6-3; q0c19b6-4; q0c19b6-5,Adult cats (from about 1 year old): once or twice a day suits most cats.,no,,not an instruction
+s462,3 other,q0c19b6; q0c19b6-1; q0c19b6-2; q0c19b6-3; q0c19b6-4; q0c19b6-5,"Leaving food out all day works for some cats, but makes others overeat and gain weight.",no,,not an instruction
+s463,3 other,q0c19b6; q0c19b6-1; q0c19b6-2; q0c19b6-3; q0c19b6-4; q0c19b6-5,Replace any food left out with fresh food daily.,no,,not an instruction
+s464,3 other,q0c19b6; q0c19b6-1; q0c19b6-2; q0c19b6-3; q0c19b6-4; q0c19b6-5,The amount on the label is based on an average pet.,no,,not an instruction
+s465,3 other,q0c19b6; q0c19b6-1; q0c19b6-2; q0c19b6-3; q0c19b6-4; q0c19b6-5,A less active pet may need less.,no,,not an instruction
+s466,3 other,q0c19b6; q0c19b6-1; q0c19b6-2; q0c19b6-3; q0c19b6-4; q0c19b6-5,Check your pet's body.,no,,instruction of another kind
+s467,3 other,q0c19b6; q0c19b6-1; q0c19b6-2; q0c19b6-3; q0c19b6-4; q0c19b6-5,"You should be able to feel the ribs without pressing hard, and see a waist behind the ribs from above.",no,,instruction of another kind
+s468,3 other,q0c19b6; q0c19b6-1; q0c19b6-2; q0c19b6-3; q0c19b6-4; q0c19b6-5,"If you can't feel the ribs without pressing, there is too much fat.",no,,not an instruction
+s469,3 other,q0c19b6; q0c19b6-1; q0c19b6-2; q0c19b6-3; q0c19b6-4; q0c19b6-5,"Always keep fresh, clean water out.",no,,not an instruction
+s470,3 other,q16da13; q16da13-1; q16da13-2; q16da13-3; q16da13-4; q16da13-5,"Adjust the amount based on how your puppy grows, and have your vet check weight and body condition at each visit.",no,,not an instruction
+s471,3 other,q16da13; q16da13-1; q16da13-2; q16da13-3; q16da13-4; q16da13-5,Large and giant breeds need careful portions to protect their bones and joints.,no,,not an instruction
+s472,3 other,q33e3e7; q33e3e7-1; q33e3e7-2; q33e3e7-3; q33e3e7-4; q33e3e7-5,Book a vet visit soon.,no,,not an instruction
+s473,3 other,q33e3e7; q33e3e7-1; q33e3e7-2; q33e3e7-3; q33e3e7-4; q33e3e7-5,Your puppy will need a series of shots and deworming.,no,,not an instruction
+s474,3 other,q33e3e7; q33e3e7-1; q33e3e7-2; q33e3e7-3; q33e3e7-4; q33e3e7-5,Your vet will set the exact schedule.,no,,not an instruction
+s475,3 other,q33e3e7; q33e3e7-1; q33e3e7-2; q33e3e7-3; q33e3e7-4; q33e3e7-5,"Socializing: let them meet people and other animals gently, especially at 2 to 4 months old.",no,,not an instruction
+s476,3 other,q17e7fd; q17e7fd-1; q17e7fd-2; q17e7fd-3; q17e7fd-4; q17e7fd-5; q17e7fd-6; q17e7fd-7; q17e7fd-8,It thins the coat evenly and leaves no bald spots.,no,,not an instruction
+s477,3 other,q17e7fd; q17e7fd-1; q17e7fd-2; q17e7fd-3; q17e7fd-4; q17e7fd-5; q17e7fd-6; q17e7fd-7; q17e7fd-8,A collar that fits badly can wear away hair on the neck.,no,,not an instruction
+s478,3 other,q17e7fd; q17e7fd-1; q17e7fd-2; q17e7fd-3; q17e7fd-4; q17e7fd-5; q17e7fd-6; q17e7fd-7; q17e7fd-8,"Hair can also thin for a while after pregnancy, nursing or a serious illness.",no,,not an instruction
+s479,3 other,q17e7fd; q17e7fd-1; q17e7fd-2; q17e7fd-3; q17e7fd-4; q17e7fd-5; q17e7fd-6; q17e7fd-7; q17e7fd-8,"Bald or thin patches, or red, scaly, smelly or crusty skin",no,,not an instruction
+s480,3 other,q17e7fd; q17e7fd-1; q17e7fd-2; q17e7fd-3; q17e7fd-4; q17e7fd-5; q17e7fd-6; q17e7fd-7; q17e7fd-8,"Heavy scratching, licking or chewing",no,,not an instruction
+s481,3 other,q17e7fd; q17e7fd-1; q17e7fd-2; q17e7fd-3; q17e7fd-4; q17e7fd-5; q17e7fd-6; q17e7fd-7; q17e7fd-8,"Treatment depends on the cause, so avoid home remedies until the skin has been checked.",no,,not an instruction
+s482,3 other,q163a45; q163a45-1; q163a45-2; q163a45-3; q163a45-4; q163a45-5; q163a45-6; q163a45-7; q163a45-8,"Look through the coat for fleas or flea dirt, and at the skin for redness, scabs or hair loss",no,,not an instruction
+s483,3 other,qe8d979,Dogs get two main types:,no,,not an instruction
+s484,3 other,qe8d979,"Very contagious to other dogs, and can cause itchy skin in people",no,,not an instruction
+s485,3 other,qe8d979,Demodectic mange (demodex):,no,,not an instruction
+s486,3 other,qe8d979,"Bald, red, scaly patches, often with little itching",no,,not an instruction
+s487,3 other,qe8d979,Common in young dogs; mild cases may clear on their own,no,,not an instruction
+s488,3 other,qe8d979,The widespread form needs vet treatment,no,,not an instruction
+s489,3 other,qe8d979,"Treat all pets that have contact with each other at the same time, and clean bedding and grooming tools.",no,,not an instruction
+s490,3 other,q4dd1f5,"The longer the eye stays exposed, the more it dries out and gets damaged, which lowers the chance of saving his sight.",no,,not an instruction
+s491,3 other,q4dd1f5,Flat-faced breeds like Shih Tzus and Pugs are more prone to this.,no,,not an instruction
+s492,3 other,q4dd1f5,Don't try to push the eye back in.,yes,don't give or do,
+s493,3 other,q4dd1f5,"Keep it moist if you can, for example with a clean cloth dampened with saline.",no,,instruction of another kind
+s494,3 other,q4dd1f5,Ask the clinic how when you call.,yes,see or call your vet,
+s495,3 other,q4dd1f5,Stop him from pawing or rubbing at it.,no,,instruction of another kind
+s496,3 other,q4dd1f5,Keep him calm and still.,no,,instruction of another kind
+s497,3 other,qdb2bc6,The number tells you how many diseases one shot protects against.,no,,not an instruction
+s498,3 other,qdb2bc6,Combining them means fewer injections.,no,,not an instruction
+s499,3 other,qdb2bc6,"Labels often use letters, for example:",no,,not an instruction
+s500,3 other,qdb2bc6,A2 = adenovirus type 2 (protects against hepatitis),no,,not an instruction
+s501,3 other,qdb2bc6,"So ""DA2PP"" covers four diseases, and adding L gives ""DA2LPP"".",no,,not an instruction
+s502,3 other,qdb2bc6,"Products differ in what they add, such as extra lepto strains or other germs, so the number alone doesn't tell you the exact mix.",no,,not an instruction
+s503,3 other,qdb2bc6,"For cats, the common combo is FVRCP: feline viral rhinotracheitis (herpesvirus), calicivirus and panleukopenia.",no,,not an instruction
+s504,3 other,qe4c922,"Fast or hard breathing, sitting or crouching in a stiff upright position, and bluish gums are also warning signs.",no,,not an instruction
+s505,3 other,qe4c922,Keep her as calm and still as possible.,no,,instruction of another kind
+s506,3 other,qe4c922,"Put her in a carrier or box with good air holes, and cover it lightly with a cloth to help her feel safe.",no,,not an instruction
+s507,3 other,qe4c922,Don't hold her tightly or press on her chest.,yes,don't give or do,
+s508,3 other,qe4c922,Call the clinic ahead so the team can get ready for her.,yes,see or call your vet,
+s509,3 other,q4e6b63,Saline solution for rinsing wounds and eyes,no,,not an instruction
+s510,3 other,q4e6b63,"A muzzle for dogs, and a towel for wrapping or carrying",no,,not an instruction
+s511,3 other,q4e6b63,"Keep it in a box with a secure lid you can grab fast, and check expiry dates every year.",no,,instruction of another kind
+s512,3 other,q518ff4,They can tell you whether to come in.,no,,not an instruction
+s513,3 other,q518ff4,"Has trouble breathing, breathes with the mouth open (cats), or has blue or very pale gums",no,,not an instruction
+s514,3 other,q518ff4,"Collapses, is unresponsive, or has a seizure",no,,not an instruction
+s515,3 other,q518ff4,"Was hit by a vehicle or fell, even if they seem fine",no,,not an instruction
+s516,3 other,q518ff4,Is straining to pee with nothing coming out (especially male cats),no,,not an instruction
+s517,3 other,q518ff4,Has a swollen belly and keeps retching (dogs),no,,not an instruction
+s518,3 other,q518ff4,Suddenly acts very differently from normal,no,,not an instruction
+s519,3 other,qa1d4d7,"Some injuries don't show their full effects for a day or two, and pale gums, fast breathing or weakness can be signs of shock or internal bleeding.",no,,not an instruction
+s520,3 other,qa1d4d7,"Be careful, because a hurt dog may bite.",no,,not an instruction
+s521,3 other,qa1d4d7,Use a cloth muzzle only if he is breathing normally and has no chest injury.,no,,not an instruction
+s522,3 other,qa1d4d7,"If he can't walk well, slide him onto a firm, flat surface like a board or folded blanket, and keep his head, neck and back as still as possible.",no,,instruction of another kind
+s523,3 other,qa1d4d7,"Keep him calm and quiet, and have someone else drive.",no,,instruction of another kind
+s524,3 other,q5b3974,"Swelling of the face, head or neck after a sting can become serious because it can block breathing.",no,,not an instruction
+s525,3 other,q5b3974,While you get ready to go:,no,,not an instruction
+s526,3 other,q5b3974,Hold a cold pack wrapped in a cloth on the swollen spot.,no,,not an instruction
+s527,3 other,q5b3974,"On the way, watch his breathing closely.",no,,not an instruction
+s528,3 other,q68e395,Breathing: watch whether the chest rises and falls.,no,,not an instruction
+s529,3 other,q68e395,"Lay him on a firm, flat surface and keep his head level and neck straight.",no,,not an instruction
+s530,3 other,q68e395,"Be careful when he wakes up, since a confused dog may bite.",no,,not an instruction
+s531,3 other,q6d8cf2,Don't reach into her mouth with your fingers.,yes,don't give or do,
+s532,3 other,q6d8cf2,A frightened cat can bite hard.,no,,not an instruction
+s533,3 other,q6d8cf2,"If she can't breathe, give a few firm pats between the shoulder blades, or a few quick squeezes on both sides of the ribcage at the same time.",no,,not an instruction
+s534,3 other,q6d8cf2,"Even if the object comes out, still have a vet check her.",no,,not an instruction
+s535,3 other,q6d8cf2,Wrap her loosely in a towel and keep her calm.,no,,not an instruction
+s536,3 other,q6d8cf2,"If she stops breathing, call the clinic so they can guide you while you travel.",yes,see or call your vet,
+s537,3 other,q83170a,Before you leave and on the way:,no,,not an instruction
+s538,3 other,q83170a,Move him out of the sun into shade or an air-conditioned space.,no,,instruction of another kind
+s539,3 other,q83170a,Don't dunk him in a tub of cold water.,yes,don't give or do,
+s540,3 other,q83170a,Offer small sips of water only once he is alert and starting to cool.,no,,not an instruction
+s541,3 other,q83170a,"Keep cooling him on the drive, and let the vet check him even if he seems to improve.",no,,instruction of another kind
+s542,3 other,qcdb506,"Keep the head, neck and spine as still as possible.",no,,instruction of another kind
+s543,3 other,qcdb506,"If something is stuck in the body, don't pull it out.",yes,don't give or do,
+s544,3 other,qcdb506,Move slowly and avoid sudden jerks.,no,,instruction of another kind
+s545,3 other,qcdb506,"On the way, have one person drive while another watches the pet.",no,,not an instruction
+s546,3 other,qddf033,"If blood soaks through, don't pull the cloth off.",yes,don't give or do,
+s547,3 other,qddf033,Add more layers on top and keep pressing.,no,,not an instruction
+s548,3 other,qddf033,Tape the outer layer so it stays in place while you travel.,no,,not an instruction
+s549,3 other,qddf033,Pain can make even a gentle dog bite.,no,,not an instruction
+s550,3 other,qddf033,"A soft cloth muzzle can protect you, but only if he is breathing normally.",no,,not an instruction
+s551,3 other,qddf033,Have someone else drive so you can keep pressure on the wound.,no,,not an instruction
+s552,3 other,qddf033,"Pale gums, weakness or fast breathing can mean shock, so tell the clinic when you call.",no,,not an instruction
+s553,3 other,qfae433,"Cover it loosely with a clean, non-stick dressing.",no,,not an instruction
+s554,3 other,qfae433,Wrap her in a towel and put her in a carrier to keep her calm.,no,,not an instruction
+s555,3 other,qfae433,"If a chemical caused the burn, rinse with lots of water and bring the product label to the vet.",no,,a person found it on the page (keeps the page's credit)
+s556,3 other,qe2eb74,"Treatment works best in the first few hours, before the kidneys are damaged.",no,,not an instruction
+s557,3 other,qe2eb74,Bring the coolant bottle if you have it.,no,,instruction of another kind
+s558,3 other,qe2eb74,Only make him vomit if a vet tells you to.,no,,not an instruction
+s559,3 other,qe2eb74,"On the way, keep him calm.",no,,instruction of another kind
+s560,3 other,qe2eb74,"Later, clean up the spill and cover it with cat litter or sand.",no,,not an instruction
+s561,3 other,q03cef8,"Cookies and nut mixes can also contain chocolate or raisins, which are more dangerous, so tell the vet everything that was in the tin.",no,,not an instruction
+s562,3 other,q03cef8,Bring the packaging and estimate how much he ate.,yes,bring the label or pack,
+s563,3 other,q03cef8; qa6febf,Only make him vomit if a vet tells you to.,no,,not an instruction
+s564,3 other,q03cef8,"On the way, keep him calm and comfortable, and note any vomiting or shaking.",no,,instruction of another kind
+s565,3 other,qa6febf,Bring the bread or packaging so the vet can estimate how many raisins he ate.,no,,instruction of another kind
+s566,3 other,qa6febf,"On the way, keep him calm and note any vomiting or diarrhea to tell the vet.",no,,instruction of another kind
+s567,3 other,q246485,Making a pet vomit can do more harm than good.,no,,not an instruction
+s568,3 other,q246485,"It's dangerous with burning chemicals like drain cleaner or bleach, with batteries, if your pet is drowsy, trembling or having seizures, or if a few hours have passed.",no,,not an instruction
+s569,3 other,q246485,"Bring the package, label or a photo, and note what was eaten, how much and when.",yes,bring the label or pack,
+s570,3 other,q246485,"If it's on the skin or fur, wash with mild soap and water.",no,,instruction of another kind
+s571,3 other,q246485,"On the way, keep your pet calm and watch the breathing.",no,,instruction of another kind
+s572,3 other,q3056da,"Strong cleaners can burn the mouth, throat, skin and eyes.",no,,not an instruction
+s573,3 other,q3056da,Burns from drain cleaners may not hurt at first and can show up hours later.,no,,not an instruction
+s574,3 other,q3056da,Cats often lick chemicals off their paws.,no,,not an instruction
+s575,3 other,q3056da,Ask the vet before giving anything to drink.,yes,see or call your vet,
+s576,3 other,q3056da,They may tell you to offer water or milk.,no,,not an instruction
+s577,3 other,q3056da,"Rinse skin and paws with lots of water, then wash with mild shampoo.",no,,instruction of another kind
+s578,3 other,qab6eae,"Signs from many bug sprays, such as organophosphates and carbamates, include heavy drooling, tiny pupils, vomiting, diarrhea, peeing a lot, trembling, weakness, trouble breathing and seizures.",no,,not an instruction
+s579,3 other,qab6eae,"If he's breathing well and it won't delay you, wear gloves and gently wash his paws and coat with mild dish soap and lots of water.",yes,don't give or do,
+s580,3 other,qab6eae,"Bring the product label, or ask the neighbor what was used.",yes,bring the label or pack,
+s581,3 other,qab6eae,"Only make him vomit if a vet tells you to, and don't rub oil on him.",no,,not an instruction
+s582,3 other,qab6eae,Keep pets off sprayed areas until they are dry.,no,,instruction of another kind
+s583,3 other,q6166c6,Don't try to make him vomit.,yes,don't give or do,
+s584,3 other,q6166c6,Take a photo of the vomit to show the vet.,no,,instruction of another kind
+s585,3 other,q6166c6,"On the way, keep him calm and watch his gums and breathing.",no,,instruction of another kind
+s586,3 other,q7dce56,Only make your dog vomit if a vet tells you to.,no,,not an instruction
+s587,3 other,q7dce56,"On the way, keep him calm and watch for vomiting or weakness.",no,,instruction of another kind
+s588,3 other,qdf59fd,Brown or muddy-coloured gums,no,,not an instruction
+s589,3 other,qdf59fd,Swelling of the face or paws,no,,not an instruction
+s590,3 other,qdf59fd,"Vomiting, or yellow eyes and gums",no,,not an instruction
+s591,3 other,qdf59fd,"On the way, keep her calm in a carrier with good airflow.",no,,instruction of another kind
+s592,3 other,q2028dc,Early treatment gives the best chance of recovery.,no,,not an instruction
+s593,3 other,q2028dc,"Signs to watch for: low energy, not eating, weakness, pale gums, fast breathing, nosebleeds, and blood in the urine, stool or eyes.",no,,not an instruction
+s594,3 other,q2028dc,Bring the package or a photo of the label.,yes,bring the label or pack,
+s595,3 other,q2028dc,Only make him vomit if a vet tells you to.,no,,not an instruction
+s596,3 other,q2028dc,Check whether other pets could have eaten some.,no,,instruction of another kind
+s597,3 other,q2028dc,"On the way, handle him gently and keep him calm.",no,,not an instruction
+s598,3 other,q5784bd,"Some venoms, like cobra venom, cause little swelling but can affect breathing.",no,,not an instruction
+s599,3 other,q5784bd,Treatment works best when started early.,no,,not an instruction
+s600,3 other,q5784bd,Keep your dog calm and limit his movement.,no,,instruction of another kind
+s601,3 other,q5784bd,"Don't cut the bite, try to suck out the venom, or tie a tourniquet.",yes,don't give or do,
+s602,3 other,q5784bd,Call the clinic ahead so they can prepare.,yes,see or call your vet,
+s603,3 other,q1eee29; q1eee29-1; q1eee29-2; q1eee29-3; q1eee29-4; q1eee29-5; q1eee29-6; q1eee29-7; q1eee29-8,"Bald or thin patches, or red, scabby or sore skin",no,,not an instruction
+s604,3 other,q1eee29; q1eee29-1; q1eee29-2; q1eee29-3; q1eee29-4; q1eee29-5; q1eee29-6; q1eee29-7; q1eee29-8,Your cat licking or scratching the same spot a lot,no,,not an instruction
+s605,3 other,q1eee29; q1eee29-1; q1eee29-2; q1eee29-3; q1eee29-4; q1eee29-5; q1eee29-6; q1eee29-7; q1eee29-8,"Hair loss together with weight loss, low energy or a change in eating or drinking",no,,not an instruction
+s606,3 other,q1eee29; q1eee29-1; q1eee29-2; q1eee29-3; q1eee29-4; q1eee29-5; q1eee29-6; q1eee29-7; q1eee29-8,"Treatment depends on the cause, so skip home remedies and leftover medicine until your vet has seen the skin.",no,,not an instruction
+s607,3 other,q9a9005; q9a9005-1; q9a9005-2; q9a9005-3; q9a9005-4; q9a9005-5,A healthy pet's breath should not smell bad.,yes,don't give or do,
+s608,3 other,q9a9005; q9a9005-1; q9a9005-2; q9a9005-3; q9a9005-4; q9a9005-5,"Plaque and tartar build up on the teeth and inflame the gums, and the bacteria make the smell.",no,,not an instruction
+s609,3 other,q9a9005; q9a9005-1; q9a9005-2; q9a9005-3; q9a9005-4; q9a9005-5,A proper cleaning is done under anesthesia.,no,,not an instruction
+s610,3 other,q9a9005; q9a9005-1; q9a9005-2; q9a9005-3; q9a9005-4; q9a9005-5,"Go sooner if you also see red or swollen gums, more drinking and peeing, weight loss, or poor appetite.",no,,instruction of another kind
+s611,3 other,q9a9005; q9a9005-1; q9a9005-2; q9a9005-3; q9a9005-4; q9a9005-5,"At home, brush the teeth with pet toothpaste, ideally daily.",no,,not an instruction
+s612,3 other,q9885b7,Low energy and a messy coat,no,,not an instruction
+s613,3 other,q9885b7,"The same signs can also come from diabetes or an overactive thyroid, so blood and urine tests are needed to find the cause.",no,,not an instruction
+s614,3 other,q9885b7,"Book a vet visit soon, and don't limit her water.",no,,not an instruction
+s615,3 other,q17559d,"That usually means starting a fresh set of core vaccines, much like a kitten's first series.",no,,not an instruction
+s616,3 other,q17559d,Core vaccines (FVRCP and rabies),no,,not an instruction
+s617,3 other,q17559d,Deworming and flea control,no,,not an instruction
+s618,3 other,q17559d,Book a vet visit within the first week after adoption.,no,,not an instruction
+s619,3 other,q8ca789,(these three come together as FVRCP),no,,not an instruction
+s620,3 other,q8ca789,"Rabies, where the disease is present or the law requires it",no,,not an instruction
+s621,3 other,q8ca789,"For adults it depends on risk, such as going outdoors or living with cats that do.",no,,not an instruction
+s622,3 other,q8d9eb1,They look like grains of rice or sesame seeds and may be stuck to the fur near the tail or in the poop.,no,,not an instruction
+s623,3 other,q8d9eb1,Other worm signs include:,no,,not an instruction
+s624,3 other,q8d9eb1,"A dull coat or potbelly, mostly in kittens",no,,not an instruction
+s625,3 other,q8d9eb1,Bring a fresh stool sample to your vet.,no,,instruction of another kind
+s626,3 other,qf8b878; qf8b878-1; qf8b878-2; qf8b878-3; qf8b878-4; qf8b878-5; qf8b878-6,"Keep fresh, clean water out at all times, in places your pet can easily reach.",no,,instruction of another kind
+s627,3 other,qf8b878; qf8b878-1; qf8b878-2; qf8b878-3; qf8b878-4; qf8b878-5; qf8b878-6,Dry or sticky gums,no,,not an instruction
+s628,3 other,qf8b878; qf8b878-1; qf8b878-2; qf8b878-3; qf8b878-4; qf8b878-5; qf8b878-6,"Skin that stays ""tented"" when you gently lift it at the back of the neck, instead of snapping back",no,,not an instruction
+s629,3 other,qf8b878; qf8b878-1; qf8b878-2; qf8b878-3; qf8b878-4; qf8b878-5; qf8b878-6,"Sunken eyes, weakness, low energy or poor appetite",no,,not an instruction
+s630,3 other,qf8b878; qf8b878-1; qf8b878-2; qf8b878-3; qf8b878-4; qf8b878-5; qf8b878-6,Drinking much more than usual also needs a vet visit within a day.,no,,not an instruction
+s631,3 other,qf8b878; qf8b878-1; qf8b878-2; qf8b878-3; qf8b878-4; qf8b878-5; qf8b878-6,"It can be a sign of kidney disease, diabetes or other illness.",no,,not an instruction
+s632,3 other,qce12f1; qce12f1-1; qce12f1-2; qce12f1-3; qce12f1-4; qce12f1-5,"Signs include sneezing, runny eyes or nose, mouth sores, tiredness and poor appetite.",no,,not an instruction
+s633,3 other,qce12f1; qce12f1-1; qce12f1-2; qce12f1-3; qce12f1-4; qce12f1-5,Gently wipe her nose clean.,no,,not an instruction
+s634,3 other,qce12f1; qce12f1-1; qce12f1-2; qce12f1-3; qce12f1-4; qce12f1-5,"A blocked nose can stop her smelling food, so she may eat less.",no,,not an instruction
+s635,3 other,qce12f1; qce12f1-1; qce12f1-2; qce12f1-3; qce12f1-4; qce12f1-5,Make sure she keeps eating and drinking.,no,,not an instruction
+s636,3 other,qce12f1; qce12f1-1; qce12f1-2; qce12f1-3; qce12f1-4; qce12f1-5,"Has trouble breathing, or her gums look bluish",no,,not an instruction
+s637,3 other,qce12f1; qce12f1-1; qce12f1-2; qce12f1-3; qce12f1-4; qce12f1-5,Young cats are more likely to get seriously ill.,no,,not an instruction
+s638,3 other,qce12f1; qce12f1-1; qce12f1-2; qce12f1-3; qce12f1-4; qce12f1-5,Vaccines can make these infections milder.,no,,not an instruction
+s639,3 other,qd0cb5b,Round patches of hair loss,no,,not an instruction
+s640,3 other,qd0cb5b,"Scaly, crusty or red skin",no,,not an instruction
+s641,3 other,qd0cb5b,Dandruff or extra grooming,no,,not an instruction
+s642,3 other,qd0cb5b,Its spores can stay in a home for many months.,no,,not an instruction
+s643,3 other,qd0cb5b,Keep the cat in one easy-to-clean room during treatment,no,,instruction of another kind
+s644,3 other,qd0cb5b,Wash hands after handling her,no,,instruction of another kind
+s645,3 other,qd0cb5b,Clean and disinfect the home well,no,,not an instruction
+s646,3 other,qecf1bf; qecf1bf-1; qecf1bf-2; qecf1bf-3; qecf1bf-4; qecf1bf-5,"A hairball is a wet, tube-shaped wad of swallowed hair.",no,,not an instruction
+s647,3 other,qecf1bf; qecf1bf-1; qecf1bf-2; qecf1bf-3; qecf1bf-4; qecf1bf-5,"Seems tired or weak, or eats less",no,,not an instruction
+s648,3 other,qecf1bf; qecf1bf-1; qecf1bf-2; qecf1bf-3; qecf1bf-4; qecf1bf-5,"Drinks or pees more or less than usual, or also has diarrhea",no,,not an instruction
+s649,3 other,qecf1bf; qecf1bf-1; qecf1bf-2; qecf1bf-3; qecf1bf-4; qecf1bf-5,"A hairball or a swallowed object like string can block the gut, and that can be fatal without surgery.",no,,not an instruction
+s650,3 other,qecf1bf; qecf1bf-1; qecf1bf-2; qecf1bf-3; qecf1bf-4; qecf1bf-5,"To help prevent hairballs, comb her coat daily, especially when she sheds.",no,,not an instruction
+s651,3 other,qbf64f4,"Not jumping up as high, or hesitating before jumping",no,,not an instruction
+s652,3 other,qbf64f4,"Trouble getting in and out of the litter box, or going outside it",no,,not an instruction
+s653,3 other,qbf64f4,"Grooming less, so the coat looks messy",no,,not an instruction
+s654,3 other,qbf64f4,Sleeping more and being less active,no,,not an instruction
+s655,3 other,qbf64f4,Ways to help at home:,no,,not an instruction
+s656,3 other,qbf64f4,Use a litter box with a low side,no,,not an instruction
+s657,3 other,qbf64f4,Add steps or ramps to favorite spots,no,,not an instruction
+s658,3 other,qbf64f4,Keep her at a healthy weight,no,,instruction of another kind
+s659,3 other,q028111,"Stiffness, especially after resting",no,,not an instruction
+s660,3 other,q028111,Limping or a changed way of walking,no,,not an instruction
+s661,3 other,q028111,"Trouble with stairs, jumping into the car or onto the sofa, or getting up",no,,not an instruction
+s662,3 other,q028111,Less interest in walks or play,no,,not an instruction
+s663,3 other,q028111,Thinner leg muscles,no,,not an instruction
+s664,3 other,q028111,Grumpiness or snapping when touched,no,,not an instruction
+s665,3 other,q028111,Keep your dog at a healthy weight,no,,instruction of another kind
+s666,3 other,q028111,"Gentle, regular exercise like leash walks",no,,not an instruction
+s667,3 other,qb7b0e9,"Older dogs still need daily activity to keep their muscles, joints, weight and mind healthy.",no,,not an instruction
+s668,3 other,qb7b0e9,The type matters more than the amount:,no,,not an instruction
+s669,3 other,qb7b0e9,"Choose gentle, low-impact exercise like shorter, more frequent leash walks or swimming",no,,not an instruction
+s670,3 other,qb7b0e9,Avoid lots of hard jumping and rough play,yes,don't give or do,
+s671,3 other,qb7b0e9,"Add brain games, new toys and simple training to keep the mind sharp",no,,not an instruction
+s672,3 other,qb7b0e9,Make home easier:,no,,not an instruction
+s673,3 other,qb7b0e9,Non-slip rugs or yoga mats on smooth floors,no,,not an instruction
+s674,3 other,qb7b0e9,Block stairs or pools if eyesight or hearing is poor,no,,not an instruction
+s675,3 other,qb7b0e9,"If your dog limps, stops often or is stiff after walks, he may be in pain.",no,,not an instruction
+s676,3 other,q0e1e08; q0e1e08-1; q0e1e08-2; q0e1e08-3; q0e1e08-4; q0e1e08-5,First aid at home:,no,,not an instruction
+s677,3 other,q0e1e08; q0e1e08-1; q0e1e08-2; q0e1e08-3; q0e1e08-4; q0e1e08-5,Keep him calm and limit his activity.,no,,instruction of another kind
+s678,3 other,q0e1e08; q0e1e08-1; q0e1e08-2; q0e1e08-3; q0e1e08-4; q0e1e08-5,"Gently check the paw for cuts, a broken nail, or something stuck between the toes.",no,,not an instruction
+s679,3 other,q0e1e08; q0e1e08-1; q0e1e08-2; q0e1e08-3; q0e1e08-4; q0e1e08-5,Stop if he shows pain.,no,,instruction of another kind
+s680,3 other,q0e1e08; q0e1e08-1; q0e1e08-2; q0e1e08-3; q0e1e08-4; q0e1e08-5,"Dogs in pain may bite, even their owners.",no,,not an instruction
+s681,3 other,q0e1e08; q0e1e08-1; q0e1e08-2; q0e1e08-3; q0e1e08-4; q0e1e08-5,"Won't put any weight on the leg, or the leg looks bent or swollen",no,,not an instruction
+s682,3 other,q0e1e08; q0e1e08-1; q0e1e08-2; q0e1e08-3; q0e1e08-4; q0e1e08-5,Can't stand or walk without help,no,,not an instruction
+s683,3 other,q0e1e08; q0e1e08-1; q0e1e08-2; q0e1e08-3; q0e1e08-4; q0e1e08-5,Was hit by a vehicle or attacked by another animal,no,,not an instruction
+s684,3 other,q0e1e08; q0e1e08-1; q0e1e08-2; q0e1e08-3; q0e1e08-4; q0e1e08-5,"Is in severe pain, or the limp came on suddenly and badly",no,,not an instruction
+s685,3 other,q0e1e08; q0e1e08-1; q0e1e08-2; q0e1e08-3; q0e1e08-4; q0e1e08-5,A short video of him walking at home helps the vet.,no,,not an instruction
+s686,3 other,q440e51; q440e51-1; q440e51-2; q440e51-3; q440e51-4,"Scratching, biting or licking the skin a lot",no,,not an instruction
+s687,3 other,q440e51; q440e51-1; q440e51-2; q440e51-3; q440e51-4,Hair loss or red skin near the tail and between or behind the legs,no,,not an instruction
+s688,3 other,q440e51; q440e51-1; q440e51-2; q440e51-3; q440e51-4,"Seeing adult fleas or ""flea dirt"" (tiny black specks of flea poop) in the fur",no,,not an instruction
+s689,3 other,q440e51; q440e51-1; q440e51-2; q440e51-3; q440e51-4,A heavy flea load can cause blood loss (anemia).,no,,not an instruction
+s690,3 other,q440e51; q440e51-1; q440e51-2; q440e51-3; q440e51-4,"Itching can have other causes too, like mites or allergies, so have your vet check your dog.",no,,not an instruction
+s691,3 other,q8559cb; q8559cb-1; q8559cb-2; q8559cb-3; q8559cb-4,"Treat every dog and cat in the home, not just the itchy one, using products your vet recommends",no,,not an instruction
+s692,3 other,q8559cb; q8559cb-1; q8559cb-2; q8559cb-3; q8559cb-4,"If you use a home spray, keep pets out of the room and follow the label",no,,instruction of another kind
+s693,3 other,q8559cb; q8559cb-1; q8559cb-2; q8559cb-3; q8559cb-4,It can take weeks to months of steady treatment to fully clear an infestation.,no,,not an instruction
+s694,3 other,q748039,That's why acting before symptoms appear is so important.,no,,not an instruction
+s695,3 other,q748039,Vaccinate your dogs and cats every year,no,,not an instruction
+s696,3 other,q748039,"In people, symptoms can appear about one week to one year after exposure, usually after 2 to 3 months.",no,,not an instruction
+s697,3 other,q93caf4,"The national campaign theme is ""Rabies-free na pusa't aso, kaligtasan ng pamilyang Pilipino.""",no,,not an instruction
+s698,3 other,qec8780,"Saliva getting into open wounds, eyes, nose or mouth",no,,not an instruction
+s699,3 other,qec8780,"Still, wash the area with soap and water.",no,,instruction of another kind

@@ -88,3 +88,28 @@ improvement in 2 days; the line says 24 hours.
 Choices for the user: the credit's name and wording; whether the 24-hour rule replaces a source's longer time
 (s066: 2 days) or the line says both; and whether gap halves such as s112 "never pull out an object stuck in the eye"
 take this credit.
+
+## User's decisions on this list (2026-11-29)
+
+- **Safety credit:** named "Safety advice: FurFriends team (our own cautious guidance, not from the source and not
+  vet-reviewed)". Stricter timings stay, under this credit. It covers only cautious instructions (go now, see your
+  vet, don't give or do something), never facts or numbers. Draft rules for tagging: `docs/a3/safety-credit-rules.md`.
+- **s003:** reword to say electrocution is banned as a way of putting dogs down (RA 9482).
+- **s095:** credit PDSA; "many ticks" goes under the safety credit.
+- **s161:** "yearly" → "regular".
+- **s021:** remove from the puppy passage unless a puppy source is found. None was found on 2026-11-29: WSAVA's treat
+  handout and UC Davis give 10% for dogs in general, and WSAVA's table assumes an adult dog.
+- **All the edits are drafted** in `docs/a3/passage-edits-draft.csv`: 44 rows, one per change, every row "needs
+  check". Nothing is applied to the library.
+
+## Credit fixes from the risk-3 calibration sample (4)
+
+From `docs/a3/calibration-risk-3.csv` (T1's decisions, checked_by "T1 (AI-assisted)"). These are not yet in the edits
+draft.
+
+| Row | Passage(s) | Line | Credited now | Proposed source | What the source says | Status |
+|---|---|---|---|---|---|---|
+| s207 | q0f7a59 | Killing dogs for food is also not among the allowed reasons for killing animals under the Animal Welfare Act (RA 8485, Section 6) … | RA 9482, lawphil | **RA 8485**, https://lawphil.net/statutes/repacts/ra1998/ra_8485_1998.html (Section 6, amended by RA 10631) | Section 6: killing "is likewise hereby declared unlawful except in the following instances:" (1) religious rituals, (2) incurable communicable disease, (3) ending misery, (4) imminent danger to a person, (5) population control, (6) after authorized research, (7) "any other ground analogous". Food is not among them | seen; in library |
+| s271 | qcf4aff (6) | Overweight cats are at higher risk. | VCA, Recognizing Signs of Illness in Cats | **VCA, Fatty Liver Syndrome in Cats**, https://vcahospitals.com/know-your-pet/fatty-liver-syndrome-in-cats | "The chances of hepatic lipidosis occurring are greater if the cat was overweight or obese before the anorexia began." | seen (fetched 2026-11-29); **new source** |
+| s463 | q0c19b6 (6) | Replace any food left out with fresh food daily. | Merck, Puppy Care | **Cornell Feline Health Center, "How often should you feed your cat?"** (the held q0c19b6 fix, `docs/animal-tags/credit-check.md` on ai-evidence-check) | "A ny food left our for grazing, for example, should be replenished with new food every day." (the page's typos, as quoted in credit-check.md) | seen 2026-11-28 by an AI fetch tool (credit-check.md); it's a cats' page; do it with the rest of the q0c19b6 fix |
+| s678 | q0e1e08 (6) | Gently check the paw for cuts, a broken nail, or something stuck between the toes. | Cornell Riney, Limping Dog | **ASPCA, Dog Grooming Tips**, https://www.aspca.org/pet-care/dog-care/dog-grooming-tips | "It's important to check your pet's feet regularly to make sure they're free of wounds, infections or foreign objects that can become lodged." | seen; in library. It's about regular checks, not a limp: close, not the same |

@@ -1610,3 +1610,25 @@ credit for the LoTTE questions and the screening definition: `ai-server/data/a2/
         teacher said "not supported" for 91 of those 135 (67%), against 225 of the other 521 (43%). Of the 138 risk 1-2
         lines it doubted, T1 kept 115 (83%). So a "not supported" from the teacher means "look at the page", not
         "wrong"; the risk-3 calibration sample (20 rows) is to measure this before its risk-3 verdicts are used.
+      - **The user's decisions on the to-do (2026-11-29):** the safety credit is named "Safety advice: FurFriends team
+        (our own cautious guidance, not from the source and not vet-reviewed)". Stricter timings stay under it, and it
+        covers only cautious instructions, never facts or numbers. s003 reworded (banned as a way of putting dogs
+        down), s095 credited to PDSA with "many ticks" under the safety credit, s161 "yearly" → "regular", s021
+        removed (no puppy source found). **All edits drafted, not applied:** `docs/a3/passage-edits-draft.csv`
+        (`python ai-server/a3_edit_drafts.py`), 44 rows, one per change, each "needs check": 10 credit fixes, 5
+        rewordings with a credit fix, 6 rewordings, 2 removals, 2 new lines and 19 existing lines under the safety
+        credit. Every credit fix credits one line, so the passage keeps its credit for the other lines; for s112 and
+        s135 the check found no other line on the current page, so those passages' own credits need a look too. The
+        library holds one credit per passage, so line credits and the safety credit need a data and display change in
+        the app before any of this can be applied.
+      - **The teacher's accuracy on a sample of 20 (T1's calibration, 2026-11-29; checked_by "T1 (AI-assisted)"):**
+        on 20 random risk-3 lines it marked "not supported" (`docs/a3/calibration-risk-3.csv`, seed 20261129), **it
+        was right on 10 and wrong on 10**. Of the 10 right, 6 are cautious instructions (the safety credit) and 4 are
+        credit fixes; of the wrong ones, the page did say it (several where the teacher saw only references). The
+        sample is small and rough: **the teacher's verdict alone doesn't decide anything.**
+      - **Plan for the other risk-3 lines (user's decision): no one-by-one review.** (1) A draft rule list for
+        tagging cautious instructions with the safety credit, for the user to check once: `docs/a3/safety-credit-rules.md`,
+        applied by `ai-server/a3_safety_rules.py` → `docs/a3/safety-rule-preview.csv`. It tags 23 of the 24 lines T1
+        put under the safety credit (the miss: s038, a list item under a "go now if:" heading), and 117 of the 699
+        flagged lines (risk 1: 11, risk 2: 70, risk 3: 36). (2) The remaining risk-3 lines go to the A3 line-by-line
+        rewrite. The 4 credit fixes from the calibration (s207, s271, s463, s678) are added to `docs/a3/a3-todo.md`.

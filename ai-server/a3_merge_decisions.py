@@ -9,7 +9,7 @@ import csv
 import sys
 
 sheet, decisions, who = sys.argv[1], sys.argv[2], sys.argv[3]
-ALLOWED = {"keep", "fix credit", "reword to match source", "remove"}
+ALLOWED = {"keep", "keep (safety credit)", "fix credit", "reword to match source", "remove"}
 rows = list(csv.DictReader(open(sheet, encoding="utf-8-sig")))
 fields = list(rows[0].keys())
 dec = {}
