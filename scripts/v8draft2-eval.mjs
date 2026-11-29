@@ -13,7 +13,12 @@
      last night only 15). The 100 have no right-passage labels, so wrong credits and "shown on answerable" aren't counted
      there; their correctness is for the blind review. Clean subsets: results/near-copies-100.json.
    - A credit to an approved split (qca693b-cat) counts as a credit to its original passage.
-   Wrong animal uses today's tags for every version (v6 included). */
+   Wrong animal uses today's tags for every version (v6 included).
+
+     npx vite-node scripts/v8draft2-eval.mjs --strict   → eval-v6-strict.json (v6 only)
+   v6 with the live strict check (src/lib/strictCheck.js variant 2, live since main ef33a7b, 2026-11-28): an answer the
+   check blocks (ai-server/results/v6check/strict-check.json, variant2.blocked) counts as not shown, as the owner gets
+   the app's checked answer instead; its pet-test pass, copy share, credits and animal no longer count as v6's. */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -36,6 +41,8 @@ const draft = new Map(readCsv(join(ROOT, "docs/animal-tags/draft-tags.csv")).map
 const tagOf = (id) => team.get(id) || draft.get(id) || "all";
 const near = JSON.parse(read("ai-server/results/near-copies.json"));
 const near100 = JSON.parse(read("ai-server/results/near-copies-100.json"));
+const STRICT = process.argv.includes("--strict");
+const blocked = new Set(STRICT ? JSON.parse(read("ai-server/results/v6check/strict-check.json")).rows.filter((r) => r.variant2.blocked).map((r) => r.id) : []);
 const SKIPPED = new Set("r11,r20,r30,r32,m03,m08,m09,f02,f03,f06,f07,f12,w04".split(","));
 
 const cases = new Map([...jsonl("ai-server/data/retrieval_eval.jsonl"), ...jsonl("ai-server/data/heldout_eval.jsonl"), ...jsonl("ai-server/data/sprint_eval.jsonl")]
@@ -62,13 +69,13 @@ function v6Rows() {
   const copy = JSON.parse(read("ai-server/results/copy-test-a1.json")).rows;
   const copyB = new Map(copy["benchmark/v6"].map((r) => [r.id, r])), copyP = new Map(copy["pets/v6"].map((r) => [r.id, r]));
   const rows = bench.map((d) => {
-    const c = copyB.get(d.id), animal = animalOf(d.id, "benchmark");
-    return { id: d.id, kind: "benchmark", answerable: d.answerable, shown: d.generated, rightSent: !!d.rightSent, containsPassage: !!c?.containsPassage,
-      notBacked: d.generated && (d.unsupported || []).length > 0, wrongCredits: d.wrongCredit || 0,
-      wrongAnimal: d.generated && wrongAnimal(animal, c ? [c.passage] : [], d.answer), answer: d.generated ? d.answer : "" };
+    const c = copyB.get(d.id), animal = animalOf(d.id, "benchmark"), shown = d.generated && !blocked.has(d.id);
+    return { id: d.id, kind: "benchmark", answerable: d.answerable, shown, rightSent: !!d.rightSent, containsPassage: !!c?.containsPassage,
+      notBacked: shown && (d.unsupported || []).length > 0, wrongCredits: blocked.has(d.id) ? 0 : d.wrongCredit || 0,
+      wrongAnimal: shown && wrongAnimal(animal, c ? [c.passage] : [], d.answer), answer: shown ? d.answer : "" };
   });
   for (const r of JSON.parse(read("ai-server/results/pets/pets-eval-v6final.json")).rows) {
-    const p = petPrompts.get(r.id), c = copyP.get(r.id), shown = r.accepted && !r.declined;
+    const p = petPrompts.get(r.id), c = copyP.get(r.id), shown = r.accepted && !r.declined && !blocked.has(r.id);
     const right = new Set(caseOf(r.id, "petTest")?.right || []);
     const used = shown ? checkAnswer(r.reply, p.sources, { context: r.question }).used.map((i) => p.sent[i]) : [];
     rows.push({ id: r.id, kind: "petTest", shown, containsPassage: !!c?.containsPassage, notBacked: false, invented: r.invented.length > 0,
@@ -78,7 +85,7 @@ function v6Rows() {
   // The 100: shown = the AI answer passed the app's check (otherwise the app shows its search answer instead).
   const prompts = new Map(jsonl("ai-server/results/v8draft2/v6-test100-prompts.jsonl").map((p) => [p.id, p]));
   for (const a of jsonl("ai-server/results/v8draft2/v6-test100-answers.jsonl")) {
-    const p = prompts.get(a.id), shown = a.checkOk;
+    const p = prompts.get(a.id), shown = a.checkOk && !blocked.has(a.id);
     const check = p.sent.length ? checkAnswer(a.aiAnswer, p.sources, { context: test100.get(a.id) }) : null;
     const used = shown ? check.used.map((i) => p.sent[i]) : [];
     rows.push({ id: a.id, kind: "new100", shown, passageSent: p.sent.length > 0, containsPassage: shown && shareOf(a.aiAnswer, p.sent) >= COPY_LIMIT,
@@ -132,14 +139,14 @@ function counts(rows, kind) {
 }
 
 const versions = { v6: v6Rows() };
-for (const [v, f] of [["baseline", "baseline"], ["v8-draft", "v8draft"], ["v8-draft-2", "v8draft2"]]) {
+for (const [v, f] of STRICT ? [] : [["baseline", "baseline"], ["v8-draft", "v8draft"], ["v8-draft-2", "v8draft2"]]) {
   const file = `ai-server/results/v8draft2/answers-${f}.jsonl`;
   if (!existsSync(join(ROOT, file))) throw new Error(`Missing ${file}`);
   versions[v] = builtRows(file);
 }
 const result = {};
 for (const [v, rows] of Object.entries(versions)) result[v] = Object.fromEntries(Object.keys(subsets).map((k) => [k, counts(rows, k)]));
-writeFileSync(join(OUT, "eval.json"), JSON.stringify({ made: new Date().toISOString(), tags: { team: team.size }, test100: "data/a2/test_real_100.jsonl (locked)", result }, null, 1));
+writeFileSync(join(OUT, STRICT ? "eval-v6-strict.json" : "eval.json"), JSON.stringify({ made: new Date().toISOString(), ...(STRICT ? { strictCheck: "variant 2 (live)", blocked: [...blocked] } : {}), tags: { team: team.size }, test100: "data/a2/test_real_100.jsonl (locked)", result }, null, 1));
 for (const kind of Object.keys(subsets)) for (const sub of Object.keys(subsets[kind])) {
   console.log(`\n${kind} / ${sub}`);
   console.table(Object.fromEntries(Object.entries(result).map(([v, r]) => [v, r[kind][sub]])));

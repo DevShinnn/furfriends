@@ -1,0 +1,142 @@
+{
+ "made": "2026-11-29T13:17:49.047Z",
+ "strictCheck": "variant 2 (live)",
+ "blocked": [
+  "r03",
+  "r25",
+  "m10",
+  "f04",
+  "8b079a05-y3",
+  "f95cd09e-r25",
+  "52c24297-y3",
+  "a2-01108",
+  "a2-03057",
+  "a2-03793",
+  "a2-09581"
+ ],
+ "tags": {
+  "team": 398
+ },
+ "test100": "data/a2/test_real_100.jsonl (locked)",
+ "result": {
+  "v6": {
+   "benchmark": {
+    "full": {
+     "prompts": 99,
+     "shown": 54,
+     "shownOnAnswerable": "52 of 66",
+     "shownOnUnanswerable": "2 of 33",
+     "copyTest": "45 of 54",
+     "notBacked": 0,
+     "wrongCredits": 4,
+     "wrongAnimal": 1,
+     "unusableReplies": "n/a",
+     "guardFails": "n/a",
+     "noAnswerWithUrgentLines": "n/a"
+    },
+    "clean": {
+     "prompts": 76,
+     "shown": 33,
+     "shownOnAnswerable": "31 of 43",
+     "shownOnUnanswerable": "2 of 33",
+     "copyTest": "25 of 33",
+     "notBacked": 0,
+     "wrongCredits": 3,
+     "wrongAnimal": 0,
+     "unusableReplies": "n/a",
+     "guardFails": "n/a",
+     "noAnswerWithUrgentLines": "n/a"
+    },
+    "cleanNotNearLibrary": {
+     "prompts": 69,
+     "shown": 28,
+     "shownOnAnswerable": "26 of 36",
+     "shownOnUnanswerable": "2 of 33",
+     "copyTest": "21 of 28",
+     "notBacked": 0,
+     "wrongCredits": 3,
+     "wrongAnimal": 0,
+     "unusableReplies": "n/a",
+     "guardFails": "n/a",
+     "noAnswerWithUrgentLines": "n/a"
+    }
+   },
+   "petTest": {
+    "full": {
+     "prompts": 68,
+     "shown": 63,
+     "passed": 63,
+     "copyTest": "54 of 63",
+     "notBacked": 0,
+     "wrongCredits": 7,
+     "wrongAnimal": 1,
+     "unusableReplies": "n/a",
+     "guardFails": "n/a",
+     "noAnswerWithUrgentLines": "n/a"
+    },
+    "clean": {
+     "prompts": 49,
+     "shown": 45,
+     "passed": 45,
+     "copyTest": "39 of 45",
+     "notBacked": 0,
+     "wrongCredits": 7,
+     "wrongAnimal": 1,
+     "unusableReplies": "n/a",
+     "guardFails": "n/a",
+     "noAnswerWithUrgentLines": "n/a"
+    },
+    "cleanNotNearLibrary": {
+     "prompts": 40,
+     "shown": 36,
+     "passed": 36,
+     "copyTest": "30 of 36",
+     "notBacked": 0,
+     "wrongCredits": 7,
+     "wrongAnimal": 1,
+     "unusableReplies": "n/a",
+     "guardFails": "n/a",
+     "noAnswerWithUrgentLines": "n/a"
+    }
+   },
+   "new100": {
+    "full": {
+     "prompts": 100,
+     "passageSent": 19,
+     "shown": 5,
+     "copyTest": "4 of 5",
+     "notBacked": 0,
+     "wrongCredits": "n/a",
+     "wrongAnimal": 0,
+     "unusableReplies": "n/a",
+     "guardFails": "n/a",
+     "noAnswerWithUrgentLines": "n/a"
+    },
+    "clean": {
+     "prompts": 100,
+     "passageSent": 19,
+     "shown": 5,
+     "copyTest": "4 of 5",
+     "notBacked": 0,
+     "wrongCredits": "n/a",
+     "wrongAnimal": 0,
+     "unusableReplies": "n/a",
+     "guardFails": "n/a",
+     "noAnswerWithUrgentLines": "n/a"
+    },
+    "cleanNotNearLibrary": {
+     "prompts": 100,
+     "passageSent": 19,
+     "shown": 5,
+     "copyTest": "4 of 5",
+     "notBacked": 0,
+     "wrongCredits": "n/a",
+     "wrongAnimal": 0,
+     "unusableReplies": "n/a",
+     "guardFails": "n/a",
+     "noAnswerWithUrgentLines": "n/a"
+    }
+   }
+  }
+ }
+}
