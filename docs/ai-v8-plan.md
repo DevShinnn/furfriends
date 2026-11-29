@@ -1593,3 +1593,20 @@ credit for the LoTTE questions and the screening definition: `ai-server/data/a2/
         before its risk-3 verdicts are used for anything. Columns: row, risk, passage ids, the line, credited source and
         page, the page text the teacher saw, its verdict and reason, and empty `decision` (keep / fix credit / reword to
         match source / remove), `checked_by` and `note`. No passage changed.
+      - **T1's review of the risk 1-2 sheet (2026-11-29; checked_by "T1 (AI-assisted)", merged by
+        `ai-server/a3_merge_decisions.py`; the decisions as given: `results/a3/review/decisions-risk-1-2-T1.csv`):**
+        of 138 lines the teacher doubted, **keep 115, fix credit 16, reword to match source 6, remove 1**. No passage
+        changed. The to-do list, with the proposed source and its wording for each, and the proposal for a
+        **"FurFriends safety advice"** credit (18 kept lines are the app's own safety rules, such as "go to your vet or
+        the nearest 24-hour clinic now" and "see your vet within 24 hours", now credited to pages that don't say them):
+        `docs/a3/a3-todo.md`. Of the 16 credit fixes, 10 point to pages the check saw saying it (2 of them new sources:
+        WSAVA's treat handout, PDSA "Ticks on dogs"), 1 to the held q0c19b6 fix (ASPCA), 3 wait for the DOH Bicol and
+        Inquirer pages to be saved by hand, and 2 (s112, s161) are only partly covered by any page found.
+      - **The teacher's "not supported" isn't reliable on its own (user's finding, recorded 2026-11-29).** The teacher
+        often saw only page menus, footers or reference lists instead of the page's advice: it got just the closest
+        excerpts (up to 4), and on menu-heavy pages those were navigation or citations (T1's notes on s076, s077:
+        "teacher saw only references"; s116: "only the header"). A rough count (a text pattern for menus, footers and
+        references, not a person's reading): **135 of the 656 inputs (21%) had at least one such excerpt**, and the
+        teacher said "not supported" for 91 of those 135 (67%), against 225 of the other 521 (43%). Of the 138 risk 1-2
+        lines it doubted, T1 kept 115 (83%). So a "not supported" from the teacher means "look at the page", not
+        "wrong"; the risk-3 calibration sample (20 rows) is to measure this before its risk-3 verdicts are used.

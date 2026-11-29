@@ -1,0 +1,139 @@
+row,decision,note
+s001,keep,"app safety wording; page says prompt treatment is needed"
+s002,fix credit,"EO 84 has no IRR or World Rabies Day; credit the IRR of RA 9482 if it says this, otherwise drop the World Rabies Day part"
+s003,fix credit,"electrocution ban is in RA 9482 Section 11, not RA 8485"
+s004,fix credit,"this is in EO 84, not RA 9482"
+s005,keep,"3 days = 72 hours"
+s006,fix credit,"renewal rule is in the IRR, not RA 9482"
+s007,fix credit,"RA 9482 Section 7 (5), not RA 10631"
+s008,keep,"verify the 1-in-4 figure on the full VCA page"
+s009,keep,"app safety wording"
+s011,fix credit,"add RA 9482 IRR for the yearly shot; WSAVA covers the 1- or 3-year part"
+s012,remove,"source defines senior as the last 25% of lifespan, not an age"
+s013,keep,"verify in the page's test-frequency table"
+s014,keep,"app safety wording; signs match"
+s015,keep,"app safety wording; rinsing matches"
+s017,keep,"verify onset time on the full page"
+s018,keep,"24-72 hours = 1 to 3 days"
+s019,reword to match source,"Merck says start at 2-3 months; follow it or credit a page that says 6-8 weeks"
+s020,reword to match source,"drop '1 to 3 weeks' or credit a page that gives it"
+s021,fix credit,"treat rule isn't on the puppy page; credit a nutrition guideline or remove"
+s022,keep,"app safety wording; proptosis is an emergency"
+s023,keep,"verify on the full first-aid-kit page"
+s024,keep,"matches the page"
+s025,keep,"matches 'take your pet to the vet right away'"
+s026,keep,
+s027,keep,
+s028,keep,
+s029,keep,"36-72 hours = 1.5 to 3 days"
+s030,keep,"app safety wording"
+s031,keep,"app safety wording"
+s032,keep,"page: early care gives the best chance"
+s033,keep,"minor: 'every 2 to 4 weeks' isn't on this page"
+s034,keep,"under 1 year matches"
+s035,fix credit,"3-year booster rule is from WSAVA, not Cornell"
+s036,keep,"app safety rule (24 hours)"
+s037,keep,"app safety rule (24 hours)"
+s038,keep,"app safety rule (24 hours)"
+s039,reword to match source,"use the study figure the page gives"
+s040,keep,"app safety rule (24 hours)"
+s041,fix credit,"DOH advice, not WHO"
+s042,fix credit,"DOH figure, not WHO; credit DOH or Inquirer"
+s053,keep,
+s054,keep,
+s055,keep,
+s056,keep,
+s057,fix credit,"DOH advice, not in RA 9482"
+s058,keep,"app wording"
+s059,keep,"app wording; fits the 3-day rule"
+s062,keep,"app safety rule"
+s063,keep,"app safety rule"
+s064,keep,"verify the diabetes line on the full page"
+s065,keep,
+s066,keep,"page says vet if no better in 2 days; 24 hours is stricter"
+s067,keep,"app safety rule"
+s068,keep,
+s069,keep,
+s070,keep,
+s071,keep,
+s072,keep,
+s073,keep,
+s074,keep,
+s075,keep,
+s076,keep,"teacher saw only references"
+s077,keep,"teacher saw only references"
+s078,keep,
+s079,keep,"true; the tooth-brushing passage covers it"
+s080,keep,
+s081,keep,
+s082,keep,
+s083,keep,
+s084,keep,"matches 'as long as your pet is conscious'"
+s085,keep,
+s086,keep,
+s087,keep,
+s090,keep,
+s091,keep,"page warns vomiting risks aspiration in a trembling pet"
+s092,keep,
+s093,keep,"matches the CDC page"
+s095,fix credit,"the CDC page is about people; credit a dog tick source"
+s096,keep,
+s097,keep,
+s098,keep,"page: get quick veterinary treatment"
+s099,keep,"page says this almost word for word"
+s100,reword to match source,"page says dark bloody or coffee-colored urine"
+s102,reword to match source,"page: dose is based on weight, not age"
+s103,keep,
+s104,keep,
+s105,keep,
+s106,keep,
+s108,keep,
+s109,fix credit,"part of the held q0c19b6 credit fix"
+s110,keep,"page: antihistamines not supported; steroids wrong for infections"
+s111,keep,"general safety; the eye guide covers it"
+s112,fix credit,"not on the proptosis page; credit a first-aid page that says it"
+s113,keep,
+s114,keep,
+s116,keep,"teacher saw only the header; verify"
+s117,keep,
+s118,keep,
+s119,keep,
+s122,keep,
+s123,keep,
+s125,reword to match source,"page gives 12 to 48 hours; check which food it refers to"
+s126,keep,
+s127,keep,
+s128,keep,
+s129,keep,
+s130,keep,
+s131,keep,
+s132,keep,"page: don't induce vomiting for corrosives like bleach"
+s133,keep,
+s134,keep,
+s135,fix credit,"rat poison is on the rodenticide page; add it"
+s136,keep,
+s137,keep,
+s138,keep,
+s139,keep,
+s140,keep,
+s141,keep,
+s142,keep,
+s143,keep,"page: signs show before bleeding"
+s144,keep,
+s145,keep,
+s146,keep,
+s147,keep,
+s148,keep,"page: unknown status means the full kitten series"
+s149,keep,
+s150,keep,
+s151,keep,
+s152,keep,
+s153,keep,
+s154,keep,
+s155,keep,
+s156,keep,
+s157,keep,
+s158,keep,
+s159,keep,
+s160,keep,"WHO: anyone exposed should seek post-exposure care"
+s161,fix credit,"yearly cat rabies shot isn't on the WHO page; credit DOH or a vet source"
