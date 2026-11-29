@@ -3,6 +3,8 @@
      npx vite-node scripts/v8draft-replies.mjs baseline            → ai-server/results/v8draft/answers-baseline.jsonl
      npx vite-node scripts/v8draft-replies.mjs v8draft <numbers>   → answers-v8draft.jsonl, from v8-draft's replies
                                                                      ({ id, reply } per line, ai-server/v8draft_answer.py)
+     V8_SET=v8draft2 ... v8draft3 <numbers>                        → answers-v8draft3.jsonl: v8-draft-3's replies to the
+                                                                     shuffled test prompts, mapped back to passage order
      npx vite-node scripts/v8draft-replies.mjs tune <labels>       → the baseline's limits that agree most with the
                                                                      teacher on the TRAINING prompts (never the tests)
 
@@ -107,7 +109,7 @@ const f1 = (got, want) => (!got.length && !want.length ? 1 : !got.length || !wan
 
 /* ---------------------------------------------------------------- run */
 const [mode, file] = process.argv.slice(2);
-if (["baseline", "v8draft", "v8draft2", "tune", "scores"].includes(mode)) {
+if (["baseline", "v8draft", "v8draft2", "v8draft3", "tune", "scores"].includes(mode)) {
   mkdirSync(RESULTS, { recursive: true });
   const tests = jsonl(join(D, "test_prompts.jsonl"));
   if (mode === "baseline" || mode === "tune" || mode === "scores") embed = await pipeline("feature-extraction", EMBED_MODEL, { dtype: "q8" });
@@ -144,11 +146,16 @@ if (["baseline", "v8draft", "v8draft2", "tune", "scores"].includes(mode)) {
     var LIMITS_LOCKED = mode === "baseline" ? JSON.parse(readFileSync(LOCK, "utf8")).limits : null;
     const out = [];
     const numbersFrom = mode.startsWith("v8draft") ? new Map(jsonl(file).map((r) => [r.id, r.reply])) : null;
+    const shownMaps = mode === "v8draft3" ? JSON.parse(readFileSync(join(D, "test_number_maps_v8draft3.json"), "utf8")) : null;
+    const back = (id, shown) => Number(Object.entries(shownMaps[id]).find(([, v]) => v === shown)[0]);
     for (const t of tests) {
       const map = maps.get(t.id);
       let raw, numbers;
       if (mode === "baseline") { const s = await groupScores(map); numbers = pick(s, LIMITS_LOCKED); raw = numbers.join(",") || "0"; }
       else { raw = numbersFrom.get(t.id) ?? ""; numbers = parseNumbers(raw, map.groups.length); }
+      // v8-draft-3 saw each prompt's groups under shuffled numbers (ai-server/v8draft3_test_prompts.py): its numbers
+      // are mapped back to passage order here, before the answer is built. `raw` stays what the model wrote.
+      if (mode === "v8draft3" && numbers) numbers = numbers.map((n) => back(t.id, n)).sort((a, b) => a - b);
       const r = replyFor(map, numbers || []);
       out.push({ id: t.id, kind: t.kind, raw, numbers, usable: numbers !== null, sent: map.passages, ...r });
     }

@@ -1,0 +1,16 @@
+{
+ "made": "2026-11-29T19:51:48.700Z",
+ "v8draft2": {
+  "repliesPickingGroups": 133,
+  "numbers": {
+   "firstInARow": 78,
+   "exactly1234": 63
+  },
+  "position": {
+   "firstInARow": 78,
+   "exactly1to4": 63,
+   "includeFirstGroup": 92
+  }
+ },
+ "v8draft3": "not run yet (needs v8-draft-3-adapter.zip)"
+}
