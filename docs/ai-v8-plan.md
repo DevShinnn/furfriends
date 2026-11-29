@@ -1418,8 +1418,8 @@ credit for the LoTTE questions and the screening definition: `ai-server/data/a2/
       - **v6's test numbers** in Decisions 19 and 22 were measured without this check; re-run them with it.
 
 24. **Stopping v6 from writing bad text in the first place: a decoding guard** (user's decision, 2026-11-28/29; branch
-    `v6-constrained` from main ef33a7b, commits 55120f2 and 8c1f44b, **local only: not pushed, not deployed**, as the
-    user asked to see the results first).
+    `v6-constrained` from main ef33a7b, commits 55120f2 and 8c1f44b; **set aside, not deployed**: pushed 2026-11-29 as a
+    record only; see the decision at the end of this entry).
     - **The guard** (`ai-server/guard_decoding.py`, used by `onnx_chat.py stream(guard=...)` and `api/ask.py`, switch
       `FURFRIENDS_GUARD=off`). At each step v6's candidates are tried best first (top 64) and the first that passes is
       taken: a word-piece with letters or digits must come from the passages sent, the pet's details, the owner's
@@ -1468,5 +1468,10 @@ credit for the LoTTE questions and the screening definition: `ai-server/data/a2/
       pass both checks, where today they were blocked. It rarely stops early (2 of 162), so blocked answers don't come
       back faster (median 10.8 → 10.9 s); answers overall take about 5% longer. **Not ready to deploy as it is.**
       Limits: one computer's CPU, one run each, no forced re-ask, no person read every answer.
-    - **Waiting on the user:** whether to go on with the guard (for example stopping instead of steering when v6's top
-      choice isn't allowed, which would return blocked answers fast and not invent claims) or keep only the live check.
+    - **Decision (user's, 2026-11-29): set the guard aside; keep only the live check** (the strict check from
+      Decisions 23, on main since ef33a7b). Steering v6's words made it build fluent made-up claims from allowed words:
+      6 answers with made-up claims would pass both checks, where today's check blocks or never shows them. So the
+      guard was **not deployed and not merged**. "Stop instead of steer" (end the answer as soon as v6's own top choice
+      isn't allowed) was considered but **not built**: it would only speed up answers the live check already blocks.
+      `v6-constrained` (8c1f44b) is pushed as a record only: no merge, no deploy. Its push builds a Vercel preview
+      (behind Vercel Authentication); production is unchanged.
