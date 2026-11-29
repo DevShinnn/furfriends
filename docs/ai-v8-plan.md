@@ -1717,3 +1717,26 @@ credit for the LoTTE questions and the screening definition: `ai-server/data/a2/
       - **Possible follow-up, not changed:** qe146ea's "a heartworm preventive made for cats that suits your cat's
         weight and age" may have the same issue as s102 (the American Heartworm Society bases the dose on weight, not
         age). It wasn't flagged in the risk 1–2 review, so it's for the A3 rewrite.
+
+30. **Go-live rule for the redefense** (user's decision, 2026-11-30, recorded before any new results). There are
+    3 days; everything freezes after day 3.
+    - **The baseline replaces live v6 only if**, compared with live v6 with its strict check (Decisions 25), all four
+      hold:
+      1. pet test passed **≥ 63 of 68**;
+      2. answers shown **≥ 50 of the 66 answerable** benchmark questions;
+      3. **no more wrong or misleading answers than v6 in the new blind grading, by either grader**;
+      4. the Vercel preview works end to end.
+    - **v8-draft-3 goes live only if** it beats the baseline on the same rule and can be connected to the app in
+      time.
+    - **What was already known when this was set:** the baseline's offline numbers (Decisions 22,
+      `ai-server/results/v8draft2/eval.json`, measured on the library before the A3 text edits):
+      - pet test passed 66 of 68;
+      - answers shown on 51 of 66 answerable (and on 1 of 33 unanswerable);
+      - copy test 5 of 54;
+      - wrong credits 16 on the benchmark and 30 on the pet test (v6: 4 and 9);
+      - in blind-3 (one grader, T1), wrong 5 and misleading 7, against v6's 3 and 7.
+      So conditions 1 and 2 were known to pass offline when the rule was set, and blind-3 already had the baseline
+      above v6 on wrong answers. Condition 3 is for the new blind grading.
+    - The other two parts of the 3-day plan: connect the baseline to the app on a new branch with a preview (not
+      merged), and a v8-draft-3 Colab notebook (group numbering shuffled with a fixed seed, labels remapped, same
+      training settings as v8-draft-2).
