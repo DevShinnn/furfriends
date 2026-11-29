@@ -1599,9 +1599,9 @@ credit for the LoTTE questions and the screening definition: `ai-server/data/a2/
         changed. The to-do list, with the proposed source and its wording for each, and the proposal for a
         **"FurFriends safety advice"** credit (18 kept lines are the app's own safety rules, such as "go to your vet or
         the nearest 24-hour clinic now" and "see your vet within 24 hours", now credited to pages that don't say them):
-        `docs/a3/a3-todo.md`. Of the 16 credit fixes, 10 point to pages the check saw saying it (2 of them new sources:
-        WSAVA's treat handout, PDSA "Ticks on dogs"), 1 to the held q0c19b6 fix (ASPCA), 3 wait for the DOH Bicol and
-        Inquirer pages to be saved by hand, and 2 (s112, s161) are only partly covered by any page found.
+        `docs/a3/a3-todo.md`. Of the 16 credit fixes, 9 point to pages seen saying the whole line (1 a new source: WSAVA's
+        treat handout), 1 to the held q0c19b6 fix (ASPCA), 3 wait for the DOH Bicol and Inquirer pages to be saved by
+        hand, and 3 are only partly covered by any page found (s095 by a new source, PDSA "Ticks on dogs"; s112; s161).
       - **The teacher's "not supported" isn't reliable on its own (user's finding, recorded 2026-11-29).** The teacher
         often saw only page menus, footers or reference lists instead of the page's advice: it got just the closest
         excerpts (up to 4), and on menu-heavy pages those were navigation or citations (T1's notes on s076, s077:
