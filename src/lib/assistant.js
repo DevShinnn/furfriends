@@ -2,6 +2,7 @@ import { supabase } from "./supabase";
 import { breedFor } from "./breeds";
 import { chatReply, decodeIndex, queryText, safetyReply, search, speciesOf, withAppetiteAdvice, withEnglish, withVetAdvice } from "./knowledge";
 import { animalFilter, baselineAnswer } from "./companion/baseline";
+import { chatLine } from "./companion/chatLines";
 import { MODEL_HISTORY, basicPet, chatMessages, conversation, describePet, knowsProfiles, petContext, sourcesFor } from "./prompt";
 import { EVIDENCE, forcedAnswerOk, planAnswer, reviewAnswer, strongEvidence, withEmergency } from "./evidence";
 import { noteQuery, petNotes, stripPetNotes, withPetNotes } from "./petNotes";
@@ -169,16 +170,28 @@ async function askKnowledge({ messages, pet, signal, onStatus, onText }) {
   // in a dog's chat is about a cat), otherwise the chosen pet's. The owner's own words: the pet's name counts as neither.
   const kind = speciesAsked(asked) || species;
   const tidy = (text, partial = false) => tidyAnswer(text, { species: kind, partial });
-  const checked = { reply: sexed(withEmergency(last, withAppetiteAdvice(q, personal(tidy(fallback.reply)), species, owner))), model: index.version, match: fallback.match, related: fallback.related };
+  const checkedFrom = (fb) => ({ reply: sexed(withEmergency(last, withAppetiteAdvice(q, personal(tidy(fb.reply)), species, owner))), model: index.version, match: fb.match, related: fb.related });
+  const checked = checkedFrom(fallback);
   // Nothing checked is about the question: the model isn't asked, so it can't fill the gap with a guess.
   if (!evidence.length && ANSWERER !== "baseline") return checked;
   if (ANSWERER === "baseline") {
+    const started = performance.now();
+    // A question that names the other animal than the selected pet's ("my cat" in Bori's chat): no passage for that
+    // animal is shown here (reply rule 2) and no note from this pet's records; a chat line asks the owner to ask in
+    // that animal's chat (2026-11-30 hand test). An emergency still gets the app's own go-now advice (withEmergency).
+    const named = speciesAsked(asked);
+    if ((species === "dog" || species === "cat") && named && named !== species) {
+      console.info(`FurFriends baseline: the question is about a ${named} in a ${species}'s chat, chat line shown (${Math.round(performance.now() - started)} ms)`);
+      return { reply: withEmergency(last, chatLine("otherAnimal", { animal: named, turn: messages.length })), model: `baseline (${index.version})`, match: null, related: [] };
+    }
     // The same steps as the measured offline baseline: the search's 12 best, the animal filter (the pet's animal, or
     // with no pet the animal the question names), the 3 best of those, the evidence check, then the picker.
-    const started = performance.now();
     const filter = species || speciesOf(withEnglish(searched.filter((m) => m.role === "user").map((m) => m.content).join(" "))) || "";
     const top = animalFilter(search(index, await embed(q, onStatus), q, { species, limit: 12 }), filter).slice(0, 3);
-    const entries = animalFilter(planAnswer(index, top, q, last).evidence, filter);
+    const plan = planAnswer(index, top, q, last);
+    const entries = animalFilter(plan.evidence, filter);
+    // The fallback comes from the same filtered passages, so it never shows a passage for the other animal either.
+    const checked = checkedFrom(plan.fallback);
     if (signal?.aborted) throw new Error("Cancelled");
     if (!entries.length) {
       console.info(`FurFriends baseline: nothing found for this pet's animal, checked answer shown (${Math.round(performance.now() - started)} ms)`);
@@ -196,7 +209,7 @@ async function askKnowledge({ messages, pet, signal, onStatus, onText }) {
       console.info(`FurFriends baseline: groups ${b.numbers.join(",")} of ${b.scores.length}, ${b.credited.length} passage(s), answered in ${ms} ms`);
       const sources = b.credited.map(pickSource);
       const uncertain = b.credited.every((e) => e.kind !== "guide" && (e.score ?? 0) < EVIDENCE.strong);
-      return { reply: sexed(withEmergency(last, withAppetiteAdvice(q, personal(withVetAdvice(q, tidy(b.reply))), species, owner))),
+      return { reply: sexed(withEmergency(last, withAppetiteAdvice(q, personal(withVetAdvice(q, tidy(b.display))), species, owner))),
         model: `baseline (${index.version})`, match: sources[0], sources, related: fallback.related, picked: true, uncertain, ms,
         petNotes: petNotes(about, ctx).map((x) => x.topic) };
     } catch (e) {

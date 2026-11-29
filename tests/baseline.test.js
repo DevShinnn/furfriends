@@ -113,6 +113,18 @@ describe("Baseline: what the owner sees (askAssistant end to end, VITE_ANSWERER=
     expect(texts).toContain(firstLine);
   });
 
+  it("[FR10.3] a cat question in a dog's chat gets the other-animal chat line: no cat passage, no note from the dog's records", async () => {
+    serverCalls = [];
+    groupVector = () => fixture.queries.r01.vector;
+    const { demoPets } = await import("../src/lib/demoData");
+    const bori = demoPets("t").find((p) => p.name === "Bori");
+    const r = await askAssistant({ messages: [{ role: "user", content: "How do I stop my cat from scratching the sofa?" }], pet: bori });
+    expect(serverCalls).toEqual([]);
+    expect(r.reply).toMatch(/\bcat's chat\b/);
+    expect(r.reply).not.toMatch(/Bori's records|scratching post/);
+    expect(r.match).toBeNull();
+  });
+
   it("[FR10.3] when no group scores high enough, the owner gets the checked answer (the fallback)", async () => {
     serverCalls = [];
     groupVector = () => new Array(fixture.queries.r01.vector.length).fill(0);   // every group scores 0
@@ -121,5 +133,39 @@ describe("Baseline: what the owner sees (askAssistant end to end, VITE_ANSWERER=
     expect(r.picked).toBeFalsy();
     expect(r.reply.length).toBeGreaterThan(0);
     expect(r.match).toBeTruthy();
+  });
+});
+
+describe("Baseline: what the owner sees, fixes from the 2026-11-30 hand test", () => {
+  it("[FR10.3] lists show as lists: a list in its own block with its header, a guide's Signs as the guide's list, a lone step without its number", async () => {
+    const { displayBlocks } = await import("../src/lib/companion/baseline");
+    const guide = byId("guide-poisoning");
+    const lines = ["What to do now:", "3. Call your vet or the nearest 24-hour clinic now and tell them you're on your way.", "Go to a vet now."];
+    expect(displayBlocks(lines, guide)).toEqual(["What to do now:\n- Call your vet or the nearest 24-hour clinic now and tell them you're on your way.", "Go to a vet now."]);
+    const signs = fullSource(guide).text.split("\n").find((l) => l.startsWith("Signs: "));
+    const [block] = displayBlocks([signs], guide);
+    expect(block.split("\n")[0]).toBe("Signs:");
+    expect(block.split("\n").slice(1).every((l) => l.startsWith("- "))).toBe(true);
+    expect(block).not.toContain(";");
+    // Steps 1, 2 keep their numbers; plain sentences stay one paragraph; no word is changed.
+    const qa = { kind: "qa", id: "x" };
+    expect(displayBlocks(["Intro one.", "Intro two.", "Steps:", "1. A", "2. B", "After."], qa)).toEqual(["Intro one.\nIntro two.", "Steps:\n1. A\n2. B", "After."]);
+    expect(displayBlocks(["Header line.", "- a", "- b"], qa)).toEqual(["Header line.\n- a\n- b"]);
+  });
+
+  it("[FR10.3] a question about scratching the sofa doesn't bring the pet's allergy note; itchy skin still does", async () => {
+    const { noteTopics } = await import("../src/lib/petNotes");
+    expect(noteTopics("How do I stop my cat from scratching the sofa?")).not.toContain("skin");
+    expect(noteTopics("My cat uses the scratching post")).not.toContain("skin");
+    expect(noteTopics("My dog keeps scratching his ears")).toContain("skin");
+    expect(noteTopics("Bori keeps scratching his skin")).toContain("skin");
+  });
+
+  it("[FR10.3] the other-animal chat line names the animal and has no pet name", async () => {
+    const { chatLine, NO_NAME_TYPES } = await import("../src/lib/companion/chatLines");
+    expect(NO_NAME_TYPES).toContain("otherAnimal");
+    const line = chatLine("otherAnimal", { animal: "cat", name: "Bori" });
+    expect(line).toMatch(/\bcat\b/);
+    expect(line).not.toMatch(/Bori|\{/);
   });
 });

@@ -15,13 +15,19 @@
    4. Reply: the picked groups' sentences and every urgent sentence of those passages, each with what it needs
       (reply.js passageLines), in passage order, one line each. Credits: the passages a line came from (rule 9).
    5. Live guard (guard.js): every line must be a whole sentence of a passage sent, with its context. Otherwise the
-      app shows its checked answer instead (the fallback). */
+      app shows its checked answer instead (the fallback).
+   6. Display (displayBlocks, after the guard; 2026-11-30 hand test): the owner sees the same lines in blocks, so the chat
+      shows lists as lists (Assistant.jsx Reply): each passage apart, a list with its header, other sentences as a
+      paragraph. Two layout changes only, no word changed: a first-aid guide's "Signs: a; b; c" line (written that way
+      for the model's input, prompt.js sourceOf) is shown as the guide's own list (emergency.js), and numbered steps
+      that aren't 1, 2, 3... (only step 3 picked) lose their number, which no longer counts anything. */
 import TAGS from "./animalTags.json";
 import { SOURCE_WORDS } from "../prompt";
 import { fullSource, isUrgent } from "./send";
 import { passageBody, passageUnits } from "./sentences";
 import { passageLines } from "./reply";
 import { guardReply } from "./guard";
+import { GUIDES } from "../emergency";
 
 export const LIMITS = Object.freeze({ min: 0.45, near: 0.12, max: 3 });   // locked 2026-11-27 (baseline-limits.json)
 
@@ -76,25 +82,59 @@ export function groupsFor(entries) {
 export const pickGroups = (scores, l = LIMITS) =>
   (scores[0]?.score >= l.min ? scores.filter((s, i) => i < l.max && s.score >= scores[0].score - l.near).map((s) => s.n) : []);
 
-/* The reply for the picked group numbers: the picked sentences and every urgent sentence of those passages. */
+const ITEM = /^\s*([-*•]|\d+[.)])\s+/;
+const NUMBER = /^\s*(\d+)[.)]\s+/;
+/* One passage's reply lines as the owner sees them: blocks of text, each a paragraph or a list (with the line before
+   the items as its header), the layout Assistant.jsx Reply shows as a list. */
+export function displayBlocks(lines, entry) {
+  const g = entry.kind === "guide" ? GUIDES.find((x) => `guide-${x.slug}` === (entry.of || entry.id)) : null;
+  const lists = g ? [["Signs", g.signs], ...(g.lists || []).map((l) => [l.title, l.items])] : [];
+  const expanded = lines.flatMap((l) => {
+    const list = lists.find(([title, items]) => l === `${title}: ${items.join("; ")}`);
+    return list ? [`${list[0]}:`, ...list[1].map((x) => `- ${x}`)] : [l];
+  });
+  const blocks = [];
+  for (const l of expanded) {
+    const cur = blocks.at(-1);
+    if (ITEM.test(l)) {
+      if (cur?.list) cur.lines.push(l);
+      else {
+        const head = cur?.lines.pop();   // the line before the items is their header
+        if (cur && !cur.lines.length) blocks.pop();
+        blocks.push({ list: true, lines: head === undefined ? [l] : [head, l] });
+      }
+    } else if (cur && !cur.list) cur.lines.push(l);
+    else blocks.push({ list: false, lines: [l] });
+  }
+  for (const b of blocks.filter((x) => x.list)) {
+    const nums = b.lines.filter((l) => ITEM.test(l)).map((l) => l.match(NUMBER)?.[1]);
+    if (nums.some(Boolean) && !nums.every((n, k) => Number(n) === k + 1)) b.lines = b.lines.map((l) => l.replace(NUMBER, "- "));
+  }
+  return blocks.map((b) => b.lines.join("\n"));
+}
+
+/* The reply for the picked group numbers: the picked sentences and every urgent sentence of those passages.
+   reply: one line each, as the guard checks it; display: the same lines in blocks (displayBlocks). */
 export function replyFor(entries, { groups, urgent }, numbers) {
   const picked = groups.filter((g) => numbers.includes(g.n));
-  const lines = [], credited = [];
+  const lines = [], credited = [], blocks = [];
   for (const e of entries) {
     const id = e.of || e.id;
     const units = passageUnits(passageBody(fullSource(e).text));
     const picks = picked.filter((g) => g.passage === id).flatMap((g) => g.units);
     const urg = urgent.find((u) => u.passage === id)?.units || [];
     if (!picks.length && !urg.length) continue;
-    lines.push(...passageLines(units, [...picks, ...urg]));
+    const mine = passageLines(units, [...picks, ...urg]);
+    lines.push(...mine);
+    blocks.push(...displayBlocks(mine, e));
     credited.push(e);
   }
-  return { reply: lines.join("\n"), credited, shown: picked.length > 0 };
+  return { reply: lines.join("\n"), display: blocks.join("\n\n"), credited, shown: picked.length > 0 };
 }
 
 const dot = (a, b) => a.reduce((s, x, i) => s + x * b[i], 0);
 /* The whole baseline for one question. `embed(text)` gives the sentence model's normalized vector.
-   → { reply, credited, shown, ok, numbers, scores, guard }. `ok` is false when the app should show its checked answer:
+   → { reply, display, credited, shown, ok, numbers, scores, guard }. `ok` is false when the app should show its checked answer:
    no group picked, or the guard failed. */
 export async function baselineAnswer({ question, entries, embed, limits = LIMITS }) {
   const g = groupsFor(entries);

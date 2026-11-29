@@ -23,10 +23,14 @@ const TOPICS = {
   checkup: /\b(check-?ups?|wellness|vet visits?|annual exam|see (a|the) vet|how often\b.*\bvet)\b/i,
 };
 
+/* Scratching furniture or a scratching post is behaviour, not skin: "How do I stop my cat from scratching the sofa?"
+   isn't about an allergy (2026-11-30 hand test: Bori's chicken-allergy note came with it). */
+const NOT_SKIN = /\bscratch\w*\s+(?:at\s+|on\s+|up\s+)?(?:the\s+|my\s+|our\s+|your\s+|a\s+)?(?:sofa|couch|furniture|chairs?|doors?|carpets?|rugs?|curtains?|walls?|beds?|tables?|mattress\w*|floors?|posts?)\b|\bscratchers?\b/gi;
+
 /* What a question is about, as far as the pet's records go: ["food", "symptom", ...]. */
 export function noteTopics(question) {
   const q = `${question}\n${withEnglish(question)}`;
-  const t = Object.keys(TOPICS).filter((k) => TOPICS[k].test(q));
+  const t = Object.keys(TOPICS).filter((k) => TOPICS[k].test(k === "skin" ? q.replace(NOT_SKIN, " ") : q));
   if (SYMPTOM.test(q)) t.push("symptom");
   return t;
 }
