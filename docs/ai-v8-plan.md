@@ -1696,3 +1696,12 @@ credit for the LoTTE questions and the screening definition: `ai-server/data/a2/
     - **Blind-3's simulated sheet relabelled** (user's decision, same day): moved to
       `docs/simulated/SIMULATED-blind-3-grader.csv` with checked_by "SIM (AI-simulated grader, not a person)", and
       `tally-blind-3.json` re-run on T1's sheet alone (no agreement field); see Decisions 22.
+
+29. **A3 text edits merged into main** (user's OK, 2026-11-29, after checking the preview).
+    - **The user's preview check:** all 6 test questions showed the corrected text and none of the old wording
+      (macadamia nuts, senior dog, new kitten, heartworm, tick fever, puppy feeding). **AI answers took up to about 20
+      seconds each.** That is now limitation 10 in `docs/thesis-limitations-and-recommendations.md`, with recommendation
+      15: the baseline or a v8 model should be much faster. That isn't timed yet, and a figure needs measuring first.
+    - **Merged:** `a3-text-edits` (ae7b576) into main with `--no-ff`, **merge commit 2bc263b** (main was at ef33a7b),
+      pushed. All 270 tests passed on main before the push. Vercel's production deploy follows the push. To revert:
+      `git revert -m 1 2bc263b` on main, then push. The branch `a3-text-edits` is kept.

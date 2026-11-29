@@ -135,7 +135,18 @@ a health-tracking chat companion that explains checked information about the own
   its own credited source (qb27a0e has no outside source). The project has no vet to say which applies.
 - Recorded in: plan, Decisions 28; `docs/a3/text-edits-for-check.csv` (t04, T1's note).
 
-### 10. Other limits found
+### 10. AI answers are slow
+
+- On the preview of 2026-11-29, AI answers took **up to about 20 seconds each** (the user's check of 6 questions,
+  timed by eye).
+- On one computer's CPU, v6 took a median 8.6 s (mean 8.2 s) on 162 saved prompts. Answers v6 ended up not showing
+  took a median 10.8 s.
+- Since the live check, owners see only the typing dots until v6 has written its whole answer (up to 260 tokens)
+  and the check has finished. Nothing appears while it writes.
+- Recorded in: plan, Decisions 24 (timings), Decisions 23 (no text before the check) and Decisions 29 (the preview
+  timing).
+
+### 11. Other limits found
 
 - **No replacement model meets the go-live bar yet.** v8-draft-2 shows answers on 47 of 66 answerable questions,
   passes 58 of 68 on the pet test and has 10 wrong credits. Recorded in: plan, Decisions 22.
@@ -162,3 +173,4 @@ a health-tracking chat companion that explains checked information about the own
 | 12 | **Don't pursue steering v6's words (the decoding guard)**; a later model should be trained to answer from the passages instead | 6 fluent made-up claims would pass both checks; blocked answers no faster (median 10.8 → 10.9 s) | plan, Decisions 24 |
 | 13 | **A birthday field** on pet records, so ages stay current | Ages shown as typed | plan, "Known limits and later improvements" |
 | 14 | **Settle conflicting sources with a vet** (first: when kitten vaccines start), and until then show both ages and say they differ | Merck 2 to 3 months (qb9e0e6) against Cornell 6 to 8 weeks (q17559d) and a team Q&A (qb27a0e) | plan, Decisions 28 |
+| 15 | **Use the baseline or a v8 model for faster answers**: the baseline picks the passage's own sentences without generating text, and v8 writes only group numbers (labels capped at 12 tokens, against v6's 260), so both should answer much faster than v6. **Not yet timed in the app; measure before claiming a figure** | v6: up to about 20 s on the preview; median 8.6 s on a CPU (162 prompts) | plan, Decisions 24 and 29 |
