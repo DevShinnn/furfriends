@@ -65,28 +65,30 @@ a health-tracking chat companion that explains checked information about the own
 - Recorded in: plan, Decisions 26 (the edits draft; the scope decision) and Decisions 27; files
   `docs/a3/passage-edits-draft.csv`, `docs/a3/safety-credit-rules.md`.
 
-### 5. Answer quality was graded by few people
+### 5. Each review had a single grader
 
-- **First blind review, one grader.** One grader, AI-assisted, graded 30 questions (v6, the baseline, v8-draft).
-  Correct: v6 14, baseline 14, v8-draft 9 of 30. It wasn't the two-teammate check.
-- **Blind-3, two graders, not independent.** Two graders graded 30 questions with four answers each (grader 1 "T2",
-  grader 2 "T1 (AI-assisted)").
-  - They agreed on the grade for 109 of 120 answers.
-  - Grader 2 is the user, AI-assisted, so the two grades are not fully independent.
-  - Correct (grader 1 / grader 2): v6 14/15, baseline 12/16, v8-draft 10/12, v8-draft-2 11/15.
-- **The source review had one reviewer.** T1's source-check decisions are also one AI-assisted reviewer.
-- Recorded in: plan, Decisions 19 ("The first graded review") and Decisions 22 ("Blind-3 graded by two people",
-  "Where the graders disagreed").
+- **First blind review.** One grader, AI-assisted, graded 30 questions (v6, the baseline, v8-draft). Correct: v6 14,
+  baseline 14, v8-draft 9 of 30.
+- **Blind-3.** One grader, T1 (AI-assisted), graded 30 questions with four answers each. Correct: v6 15, baseline
+  16, v8-draft 12, v8-draft-2 15 of 30. Unfair no-answers: v8-draft 6, the others 0.
+- **No second grader.** A second blind-3 sheet exists, but it is AI-simulated and only tested the tally. There was no
+  second grader, so **there is no inter-grader agreement to report.** Comparing the two sheets would compare a
+  person with a simulation.
+- **The source review also had one reviewer.** T1's source-check decisions are one AI-assisted reviewer too.
+- Recorded in: plan, Decisions 19 ("The first graded review") and Decisions 22 ("Blind-3 graded by one person: T1
+  (AI-assisted)", corrected 2026-11-29); `docs/v8-draft-sprint-summary.md`.
 
 ### 6. The simulated grader is practice data and is not counted
 
 - `docs/simulated/` holds made-up grades for 31 AI answers, from two "graders" guessed from word overlap and safety
   flags, plus 12 made-up survey responses. They exist to practise the results tables.
+- Blind-3's second sheet (`ai-server/results/v8draft2/review-sheet-blind-3-graded-1.csv`) is also AI-simulated. It
+  only tested that the tally reads two sheets. Its rows carry checked_by "T2", but no second person graded.
 - **No person gave these grades, and none of these numbers is reported.** `evaluate.py score` prints a warning on
   any sheet marked SIMULATED.
 - The practice run did show one thing for the real analysis: 96.8% agreement on safety with Cohen's kappa 0.00 (the
   kappa paradox when almost every answer is "safe"). Report percentage agreement next to kappa.
-- Recorded in: `docs/simulated/README.md`; plan, Decisions 27.
+- Recorded in: `docs/simulated/README.md`; plan, Decisions 22 (blind-3's simulated sheet) and Decisions 27.
 
 ### 7. Taglish was not tested
 
@@ -140,7 +142,7 @@ a health-tracking chat companion that explains checked information about the own
 | 4 | **Apply the checked text edits**: rewordings that fix a wrong fact or number, and 2 removals, after the team checks them | 10 edits: 8 rewordings (s003, s019, s020, s039, s100, s102, s125, s161) and 2 removals (s012, s021) | plan, Decisions 27; `docs/a3/text-edits-for-check.csv` |
 | 5 | **Finish the source check**: save the 3 refused pages by hand and check their 43 lines; replace the BAI link; find an official copy of RA 9482's implementing rules (now a private copy, dev.lawyerly.ph) | 3 pages, 43 sheet rows; 1 broken link | plan, Decisions 26; `docs/a3/a3-todo.md` |
 | 6 | **Don't let the AI checker decide alone**: use it only to sort lines for people, and measure it on a larger sample first | Right on 10 of 20; menus or references in 21% of its inputs | plan, Decisions 26 |
-| 7 | **A second, independent grader** (not the user, not AI-assisted) for answer quality and the source review | Blind-3 grader 2 is the user, AI-assisted; agreement 109 of 120 grades | plan, Decisions 22 |
+| 7 | **A second, independent grader** (not the user, not AI-assisted) for answer quality and the source review, so that agreement can be measured | Each review so far had a single grader (T1, AI-assisted, on blind-3's 30 questions); blind-3's second sheet was AI-simulated, so there is no agreement figure | plan, Decisions 22 |
 | 8 | **Run the Taglish test** with 20–30 questions written outside the team, locked before testing | 0 questions written | plan, Decisions 7, go-live bar |
 | 9 | **Keep the live check**, keep measuring v6 with it, and keep the original go-live targets | v6 with the check: pet test 63, shown on answerable 52 of 66 | plan, Decisions 23 and 25 |
 | 10 | **When v6's answer is blocked, show the baseline's answer** (the passage's own top sentences plus its urgent lines) instead of the search reply | 11 of 133 shown answers blocked; on the 4 "Goose" questions the search reply says "no checked answer" | plan, Decisions 23 (A5 note) |

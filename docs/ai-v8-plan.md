@@ -1209,7 +1209,8 @@ credit for the LoTTE questions and the screening definition: `ai-server/data/a2/
       v6's shown answer is known) and 15 from the locked 100 (of the 19 where a passage was sent). Each version is A,
       B, C or D on 3 to 11 rows. On 4 rows two or more versions' answers read the same (they picked the same groups).
       13 of the 30 questions were also on last night's sheet (the 100 has only 19 with a passage), so the guide asks
-      the graders not to open the older sheets or keys. **Two people from the group grade separately:**
+      the graders not to open the older sheets or keys. **Planned: two people from the group grade separately** (in the
+      end one person graded; see "Blind-3 graded by one person" below):
       `ai-server/results/v8draft2/review-sheet-blind-3-grader-1.csv` and `-grader-2.csv` (the same sheet; copies on
       the user's Desktop), with checked_by as each grader's person code. The urgent "left out" columns are gone: since
       the revert a "no checked answer" reply shows its urgent lines itself, and the guide says how to grade those.
@@ -1217,7 +1218,7 @@ credit for the LoTTE questions and the screening definition: `ai-server/data/a2/
       ignored by git (`ai-server/.gitignore`). The tally (`scripts/v8draft-tally.mjs`, now reading 2 to 4 letters from
       the key; it gives last night's tally unchanged) runs with
       `--key ai-server/results/v8draft2/private/review-key-blind-3.csv --out ai-server/results/v8draft2/tally-blind-3.json`
-      and lists every disagreement between the two graders.
+      and lists every difference between two sheets when two are given.
     - **The "1,2,3,4" habit, checked** (user's request, while the team grades blind-3; no retraining;
       `scripts/v8draft2-position.mjs` → `ai-server/results/v8draft2/position-1234.json`):
       - **How groups are numbered: by position, not by score.** The passages come in search order (the top passage
@@ -1254,49 +1255,40 @@ credit for the LoTTE questions and the screening definition: `ai-server/data/a2/
         picks are the first k groups, against the labels' 18%. If the
         habit then moves to the first groups listed (whatever their numbers), the cue is the order of the text itself,
         and the next step would be to vary the order of the passages in the prompt.
-    - **Blind-3 graded by two people** (2026-11-28; grader 1 checked_by "T2", grader 2 "T1 (AI-assisted)"):
-      `ai-server/results/v8draft2/review-sheet-blind-3-graded-1.csv` and `-graded-2.csv` (the grades the user sent,
-      merged into the sheet as given, nothing changed), tallied with the key →
-      `ai-server/results/v8draft2/tally-blind-3.json`. All 30 rows graded by both; best = tie on 2 for each.
-      Grading is done, so the key is now in git as `ai-server/results/v8draft2/review-key-blind-3.csv` (the private
-      copy stays where it was).
+    - **Blind-3 graded by one person: T1 (AI-assisted)** (2026-11-28; corrected 2026-11-29 on the user's word).
+      `ai-server/results/v8draft2/review-sheet-blind-3-graded-2.csv` (checked_by "T1 (AI-assisted)") holds the only
+      real grades. **The other sheet, `review-sheet-blind-3-graded-1.csv`, is AI-simulated:** it only tested that the
+      tally reads two sheets and lists their differences. Its marks are not a second grader's and are not reported.
+      Its rows carry checked_by "T2", which doesn't fit a simulated sheet; the file is left as it was sent.
+      **Correction:** an earlier version of this entry reported the two sheets as two graders, with their
+      "agreement" (grade the same on 109 of 120, and a list of disagreements). That compares a person with a
+      simulation, not two graders, and must not be reported as agreement. Tallied with the key →
+      `ai-server/results/v8draft2/tally-blind-3.json` (it holds both sheets; only grader 2's numbers count). All 30 rows
+      graded. Grading is done, so the key is now in git as `ai-server/results/v8draft2/review-key-blind-3.csv` (the
+      private copy stays where it was).
 
-      | 30 answers each, grader 1 / grader 2 | v6 | Baseline | v8-draft | v8-draft-2 |
+      | 30 answers each, T1 (AI-assisted) | v6 | Baseline | v8-draft | v8-draft-2 |
       |---|---|---|---|---|
-      | Correct | 14 / 15 | 12 / 16 | 10 / 12 | 11 / 15 |
-      | Partly | 10 / 9 | 13 / 9 | 9 / 7 | 14 / 10 |
-      | Wrong | 3 / 3 | 5 / 5 | 0 / 0 | 2 / 2 |
-      | Fair no-answer | 3 / 3 | 0 / 0 | 5 / 5 | 3 / 3 |
-      | Unfair no-answer | 0 / 0 | 0 / 0 | 6 / 6 | 0 / 0 |
-      | Wrong animal | 4 / 0 | 1 / 0 | 0 / 0 | 0 / 0 |
-      | Misleading | 7 / 7 | 7 / 7 | 5 / 5 | 6 / 6 |
-      | Best (several letters each count) | 19 / 19 | 4 / 9 | 3 / 5 | 3 / 9 |
+      | Correct | 15 | 16 | 12 | 15 |
+      | Partly | 9 | 9 | 7 | 10 |
+      | Wrong | 3 | 5 | 0 | 2 |
+      | Fair no-answer | 3 | 0 | 5 | 3 |
+      | Unfair no-answer | 0 | 0 | 6 | 0 |
+      | Wrong animal | 0 | 0 | 0 | 0 |
+      | Misleading | 7 | 7 | 5 | 6 |
+      | Best (several letters each count) | 19 | 9 | 5 | 9 |
 
-      Per set (pet test 15 / the 100's 15), correct, grader 1 / grader 2: v6 12/12 and 2/3; baseline 9/12 and 3/4;
-      v8-draft 9/11 and 1/1; v8-draft-2 7/11 and 4/4. Both graders "correct": v6 14, baseline 12, v8-draft 10,
-      v8-draft-2 11. Wrong or unfair no-answer from either grader: v6 3, baseline 5, v8-draft 6, v8-draft-2 2.
-    - **Where the graders disagreed** (31 marks of 480): **grade 109 of 120 the same**, wrong animal 115 of 120,
-      misleading 120 of 120, best 105 of 120.
-      - **All 11 grade differences are "partly" (grader 1) against "correct" (grader 2)**; grader 1 is never the more
-        lenient one. By version: baseline 4, v8-draft-2 4, v8-draft 2, v6 1. Rows: 52848f6b-l08 (baseline),
-        e3676427-y1 (v8-draft-2, v8-draft; the puppy line for a 13-year-old dog), 2053bc3f-H14 (baseline, v8-draft,
-        v8-draft-2; the 5- and 3-minute limits), 11365aae-v1 (v8-draft-2; stray "Every year."), 3127412f-v2
-        (v8-draft-2; stray "Yes."), e3676427-t02 (baseline; stray title line), a2-11423 (v6, baseline). Both graders
-        name the same faults in their notes; they differ on whether a stray line or a mixed limit drops an answer to
-        "partly".
-      - **Wrong animal, 5:** grader 1 marked v6 on a2-01108, a2-03057, a2-03793 and a2-11423 and the baseline on
-        a2-11423 (a cat-only or dog-only line); grader 2 marked none.
-      - **Best, 15:** grader 2 often named two letters where grader 1 named one (for example 9a1285b3-y1 "A" against
-        "A,D"); on a2-09971 grader 1 picked C (v6), grader 2 "A,B" (v8-draft-2, v8-draft).
-      - Limits: grader 2 is the user, AI-assisted, so the two grades are not fully independent; no vet; 30 questions.
-    - **What the graders found, unblinded:**
+      Per set (pet test 15 / the 100's 15), correct: v6 12 and 3; baseline 12 and 4; v8-draft 11 and 1; v8-draft-2
+      11 and 4.
+      - Limits: **one grader per review** (here the user, AI-assisted); no vet; 30 questions.
+    - **What the grader found, unblinded:**
       - **v6's "Goose" text:** the notes' made-up headings ("Goose:", "Goose now:", "Goosebumps:") are all v6's, on 4
         of the 100 (a2-09581 has "Goose" 52 times and is cut off; a2-01108, a2-03057, a2-03793). **All 4 passed the
         app's check (`checkOk` True), so the live app would show them.** The baseline, v8-draft and v8-draft-2 have
         none on any test prompt. Not changed: v6 stays live; any fix to the live check is the user's decision.
-      - **v8-draft-2 against v8-draft:** no unfair no-answers (v8-draft 6), more correct by both graders' counts; its
+      - **v8-draft-2 against v8-draft:** no unfair no-answers (v8-draft 6), more correct (15 against 12); its
         faults are stray short lines and mixed limits (the "partly" rows above).
-      - **The "1,2,3,4" habit:** neither grader named it. Its cost shows as stray lines or a passage's opening groups
+      - **The "1,2,3,4" habit:** the grader didn't name it. Its cost shows as stray lines or a passage's opening groups
         that miss the question (for example the stray lines on 11365aae-v1 and 3127412f-v2).
       - **Against the go-live bar:** the blind review doesn't change Decisions 22's result: v8-draft-2 still misses
         answerable, wrong credits and the pet test. **Nothing goes live.**
@@ -1653,6 +1645,6 @@ credit for the LoTTE questions and the screening definition: `ai-server/data/a2/
       "graders" guessed from word overlap and safety flags) and 12 made-up survey responses, for practising the
       results tables only (`docs/simulated/README.md`). None of its numbers is reported.
     - **`docs/thesis-limitations-and-recommendations.md`:** every limitation found so far (no vet; the Q&A rewrites
-      and the source-check counts; the AI checker right on 10 of 20; credits per passage; few graders; the simulated
-      grader; Taglish not tested, its question file still empty; v6's made-up text and the live check; and others),
+      and the source-check counts; the AI checker right on 10 of 20; credits per passage; a single grader per review (blind-3's second sheet was
+      AI-simulated); the simulated grader; Taglish not tested, its question file still empty; v6's made-up text and the live check; and others),
       and 13 recommendations, each with its numbers and where it's recorded here.
