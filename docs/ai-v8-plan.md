@@ -1705,3 +1705,15 @@ credit for the LoTTE questions and the screening definition: `ai-server/data/a2/
     - **Merged:** `a3-text-edits` (ae7b576) into main with `--no-ff`, **merge commit 2bc263b** (main was at ef33a7b),
       pushed. All 270 tests passed on main before the push. Vercel's production deploy follows the push. To revert:
       `git revert -m 1 2bc263b` on main, then push. The branch `a3-text-edits` is kept.
+    - **Live check after the production deploy** (Vercel status "success" for 2bc263b):
+      - furfriends-black.vercel.app/knowledge/index.json is byte-for-byte main's (served `public, max-age=0,
+        must-revalidate`), with 610 entries.
+      - All 9 new phrases are in it. None of the old ones is, except "weight and age.", which stays in 3 unedited
+        passages: qe146ea (cat heartworm), q3a26e3 (ear mites) and q440e51 with 4 copies (fleas). q8f7ea5 now ends
+        "the dose is based on your dog's weight, not age."
+      - **Installed apps:** the live `sw.js` precaches `knowledge/index.json` with revision 6bd13ab0… (the MD5 of the
+        new file; it was 36540fc7… before the merge), so the next time the app is opened the new service worker
+        fetches the new library (`autoUpdate`, Decisions 23).
+      - **Possible follow-up, not changed:** qe146ea's "a heartworm preventive made for cats that suits your cat's
+        weight and age" may have the same issue as s102 (the American Heartworm Society bases the dose on weight, not
+        age). It wasn't flagged in the risk 1–2 review, so it's for the A3 rewrite.
