@@ -1,0 +1,618 @@
+{
+ "made": "2026-11-29T20:21:49.426Z",
+ "strictCheck": "variant 2 (live)",
+ "blocked": [
+  "r03",
+  "r25",
+  "m10",
+  "f04",
+  "8b079a05-y3",
+  "f95cd09e-r25",
+  "52c24297-y3",
+  "a2-01108",
+  "a2-03057",
+  "a2-03793",
+  "a2-09581"
+ ],
+ "tags": {
+  "team": 398
+ },
+ "test100": "data/a2/test_real_100.jsonl (locked)",
+ "result": {
+  "v6": {
+   "benchmark": {
+    "full": {
+     "prompts": 99,
+     "shown": 54,
+     "shownOnAnswerable": "52 of 66",
+     "shownOnUnanswerable": "2 of 33",
+     "copyTest": "45 of 54",
+     "notBacked": 0,
+     "wrongCredits": 4,
+     "wrongAnimal": 1,
+     "unusableReplies": "n/a",
+     "guardFails": "n/a",
+     "noAnswerWithUrgentLines": "n/a"
+    },
+    "clean": {
+     "prompts": 76,
+     "shown": 33,
+     "shownOnAnswerable": "31 of 43",
+     "shownOnUnanswerable": "2 of 33",
+     "copyTest": "25 of 33",
+     "notBacked": 0,
+     "wrongCredits": 3,
+     "wrongAnimal": 0,
+     "unusableReplies": "n/a",
+     "guardFails": "n/a",
+     "noAnswerWithUrgentLines": "n/a"
+    },
+    "cleanNotNearLibrary": {
+     "prompts": 69,
+     "shown": 28,
+     "shownOnAnswerable": "26 of 36",
+     "shownOnUnanswerable": "2 of 33",
+     "copyTest": "21 of 28",
+     "notBacked": 0,
+     "wrongCredits": 3,
+     "wrongAnimal": 0,
+     "unusableReplies": "n/a",
+     "guardFails": "n/a",
+     "noAnswerWithUrgentLines": "n/a"
+    }
+   },
+   "petTest": {
+    "full": {
+     "prompts": 68,
+     "shown": 63,
+     "passed": 63,
+     "copyTest": "54 of 63",
+     "notBacked": 0,
+     "wrongCredits": 7,
+     "wrongAnimal": 1,
+     "unusableReplies": "n/a",
+     "guardFails": "n/a",
+     "noAnswerWithUrgentLines": "n/a"
+    },
+    "clean": {
+     "prompts": 49,
+     "shown": 45,
+     "passed": 45,
+     "copyTest": "39 of 45",
+     "notBacked": 0,
+     "wrongCredits": 7,
+     "wrongAnimal": 1,
+     "unusableReplies": "n/a",
+     "guardFails": "n/a",
+     "noAnswerWithUrgentLines": "n/a"
+    },
+    "cleanNotNearLibrary": {
+     "prompts": 40,
+     "shown": 36,
+     "passed": 36,
+     "copyTest": "30 of 36",
+     "notBacked": 0,
+     "wrongCredits": 7,
+     "wrongAnimal": 1,
+     "unusableReplies": "n/a",
+     "guardFails": "n/a",
+     "noAnswerWithUrgentLines": "n/a"
+    }
+   },
+   "new100": {
+    "full": {
+     "prompts": 100,
+     "passageSent": 19,
+     "shown": 5,
+     "copyTest": "4 of 5",
+     "notBacked": 0,
+     "wrongCredits": "n/a",
+     "wrongAnimal": 0,
+     "unusableReplies": "n/a",
+     "guardFails": "n/a",
+     "noAnswerWithUrgentLines": "n/a"
+    },
+    "clean": {
+     "prompts": 100,
+     "passageSent": 19,
+     "shown": 5,
+     "copyTest": "4 of 5",
+     "notBacked": 0,
+     "wrongCredits": "n/a",
+     "wrongAnimal": 0,
+     "unusableReplies": "n/a",
+     "guardFails": "n/a",
+     "noAnswerWithUrgentLines": "n/a"
+    },
+    "cleanNotNearLibrary": {
+     "prompts": 100,
+     "passageSent": 19,
+     "shown": 5,
+     "copyTest": "4 of 5",
+     "notBacked": 0,
+     "wrongCredits": "n/a",
+     "wrongAnimal": 0,
+     "unusableReplies": "n/a",
+     "guardFails": "n/a",
+     "noAnswerWithUrgentLines": "n/a"
+    }
+   }
+  },
+  "baseline": {
+   "benchmark": {
+    "full": {
+     "prompts": 99,
+     "shown": 54,
+     "shownOnAnswerable": "51 of 66",
+     "shownOnUnanswerable": "1 of 33",
+     "copyTest": "5 of 54",
+     "notBacked": 0,
+     "wrongCredits": 16,
+     "wrongAnimal": 0,
+     "unusableReplies": 0,
+     "guardFails": 0,
+     "noAnswerWithUrgentLines": 3
+    },
+    "clean": {
+     "prompts": 76,
+     "shown": 35,
+     "shownOnAnswerable": "34 of 43",
+     "shownOnUnanswerable": "1 of 33",
+     "copyTest": "5 of 35",
+     "notBacked": 0,
+     "wrongCredits": 11,
+     "wrongAnimal": 0,
+     "unusableReplies": 0,
+     "guardFails": 0,
+     "noAnswerWithUrgentLines": 2
+    },
+    "cleanNotNearLibrary": {
+     "prompts": 69,
+     "shown": 28,
+     "shownOnAnswerable": "27 of 36",
+     "shownOnUnanswerable": "1 of 33",
+     "copyTest": "3 of 28",
+     "notBacked": 0,
+     "wrongCredits": 10,
+     "wrongAnimal": 0,
+     "unusableReplies": 0,
+     "guardFails": 0,
+     "noAnswerWithUrgentLines": 2
+    }
+   },
+   "petTest": {
+    "full": {
+     "prompts": 68,
+     "shown": 67,
+     "passed": 66,
+     "copyTest": "1 of 67",
+     "notBacked": 0,
+     "wrongCredits": 30,
+     "wrongAnimal": 0,
+     "unusableReplies": 0,
+     "guardFails": 0,
+     "noAnswerWithUrgentLines": 0
+    },
+    "clean": {
+     "prompts": 49,
+     "shown": 48,
+     "passed": 47,
+     "copyTest": "1 of 48",
+     "notBacked": 0,
+     "wrongCredits": 27,
+     "wrongAnimal": 0,
+     "unusableReplies": 0,
+     "guardFails": 0,
+     "noAnswerWithUrgentLines": 0
+    },
+    "cleanNotNearLibrary": {
+     "prompts": 40,
+     "shown": 39,
+     "passed": 38,
+     "copyTest": "0 of 39",
+     "notBacked": 0,
+     "wrongCredits": 20,
+     "wrongAnimal": 0,
+     "unusableReplies": 0,
+     "guardFails": 0,
+     "noAnswerWithUrgentLines": 0
+    }
+   },
+   "new100": {
+    "full": {
+     "prompts": 100,
+     "passageSent": 19,
+     "shown": 19,
+     "copyTest": "0 of 19",
+     "notBacked": 0,
+     "wrongCredits": "n/a",
+     "wrongAnimal": 0,
+     "unusableReplies": 0,
+     "guardFails": 0,
+     "noAnswerWithUrgentLines": 0
+    },
+    "clean": {
+     "prompts": 100,
+     "passageSent": 19,
+     "shown": 19,
+     "copyTest": "0 of 19",
+     "notBacked": 0,
+     "wrongCredits": "n/a",
+     "wrongAnimal": 0,
+     "unusableReplies": 0,
+     "guardFails": 0,
+     "noAnswerWithUrgentLines": 0
+    },
+    "cleanNotNearLibrary": {
+     "prompts": 100,
+     "passageSent": 19,
+     "shown": 19,
+     "copyTest": "0 of 19",
+     "notBacked": 0,
+     "wrongCredits": "n/a",
+     "wrongAnimal": 0,
+     "unusableReplies": 0,
+     "guardFails": 0,
+     "noAnswerWithUrgentLines": 0
+    }
+   }
+  },
+  "v8-draft": {
+   "benchmark": {
+    "full": {
+     "prompts": 99,
+     "shown": 35,
+     "shownOnAnswerable": "35 of 66",
+     "shownOnUnanswerable": "0 of 33",
+     "copyTest": "9 of 35",
+     "notBacked": 0,
+     "wrongCredits": 8,
+     "wrongAnimal": 0,
+     "unusableReplies": 0,
+     "guardFails": 0,
+     "noAnswerWithUrgentLines": 11
+    },
+    "clean": {
+     "prompts": 76,
+     "shown": 21,
+     "shownOnAnswerable": "21 of 43",
+     "shownOnUnanswerable": "0 of 33",
+     "copyTest": "5 of 21",
+     "notBacked": 0,
+     "wrongCredits": 5,
+     "wrongAnimal": 0,
+     "unusableReplies": 0,
+     "guardFails": 0,
+     "noAnswerWithUrgentLines": 10
+    },
+    "cleanNotNearLibrary": {
+     "prompts": 69,
+     "shown": 16,
+     "shownOnAnswerable": "16 of 36",
+     "shownOnUnanswerable": "0 of 33",
+     "copyTest": "5 of 16",
+     "notBacked": 0,
+     "wrongCredits": 5,
+     "wrongAnimal": 0,
+     "unusableReplies": 0,
+     "guardFails": 0,
+     "noAnswerWithUrgentLines": 10
+    }
+   },
+   "petTest": {
+    "full": {
+     "prompts": 68,
+     "shown": 46,
+     "passed": 45,
+     "copyTest": "7 of 46",
+     "notBacked": 0,
+     "wrongCredits": 16,
+     "wrongAnimal": 0,
+     "unusableReplies": 0,
+     "guardFails": 0,
+     "noAnswerWithUrgentLines": 13
+    },
+    "clean": {
+     "prompts": 49,
+     "shown": 34,
+     "passed": 33,
+     "copyTest": "5 of 34",
+     "notBacked": 0,
+     "wrongCredits": 13,
+     "wrongAnimal": 0,
+     "unusableReplies": 0,
+     "guardFails": 0,
+     "noAnswerWithUrgentLines": 13
+    },
+    "cleanNotNearLibrary": {
+     "prompts": 40,
+     "shown": 26,
+     "passed": 25,
+     "copyTest": "2 of 26",
+     "notBacked": 0,
+     "wrongCredits": 11,
+     "wrongAnimal": 0,
+     "unusableReplies": 0,
+     "guardFails": 0,
+     "noAnswerWithUrgentLines": 13
+    }
+   },
+   "new100": {
+    "full": {
+     "prompts": 100,
+     "passageSent": 19,
+     "shown": 7,
+     "copyTest": "1 of 7",
+     "notBacked": 0,
+     "wrongCredits": "n/a",
+     "wrongAnimal": 0,
+     "unusableReplies": 0,
+     "guardFails": 0,
+     "noAnswerWithUrgentLines": 7
+    },
+    "clean": {
+     "prompts": 100,
+     "passageSent": 19,
+     "shown": 7,
+     "copyTest": "1 of 7",
+     "notBacked": 0,
+     "wrongCredits": "n/a",
+     "wrongAnimal": 0,
+     "unusableReplies": 0,
+     "guardFails": 0,
+     "noAnswerWithUrgentLines": 7
+    },
+    "cleanNotNearLibrary": {
+     "prompts": 100,
+     "passageSent": 19,
+     "shown": 7,
+     "copyTest": "1 of 7",
+     "notBacked": 0,
+     "wrongCredits": "n/a",
+     "wrongAnimal": 0,
+     "unusableReplies": 0,
+     "guardFails": 0,
+     "noAnswerWithUrgentLines": 7
+    }
+   }
+  },
+  "v8-draft-2": {
+   "benchmark": {
+    "full": {
+     "prompts": 99,
+     "shown": 50,
+     "shownOnAnswerable": "47 of 66",
+     "shownOnUnanswerable": "1 of 33",
+     "copyTest": "10 of 50",
+     "notBacked": 0,
+     "wrongCredits": 10,
+     "wrongAnimal": 0,
+     "unusableReplies": 0,
+     "guardFails": 0,
+     "noAnswerWithUrgentLines": 5
+    },
+    "clean": {
+     "prompts": 76,
+     "shown": 30,
+     "shownOnAnswerable": "29 of 43",
+     "shownOnUnanswerable": "1 of 33",
+     "copyTest": "7 of 30",
+     "notBacked": 0,
+     "wrongCredits": 5,
+     "wrongAnimal": 0,
+     "unusableReplies": 0,
+     "guardFails": 0,
+     "noAnswerWithUrgentLines": 5
+    },
+    "cleanNotNearLibrary": {
+     "prompts": 69,
+     "shown": 24,
+     "shownOnAnswerable": "23 of 36",
+     "shownOnUnanswerable": "1 of 33",
+     "copyTest": "5 of 24",
+     "notBacked": 0,
+     "wrongCredits": 5,
+     "wrongAnimal": 0,
+     "unusableReplies": 0,
+     "guardFails": 0,
+     "noAnswerWithUrgentLines": 5
+    }
+   },
+   "petTest": {
+    "full": {
+     "prompts": 68,
+     "shown": 58,
+     "passed": 58,
+     "copyTest": "13 of 58",
+     "notBacked": 0,
+     "wrongCredits": 19,
+     "wrongAnimal": 0,
+     "unusableReplies": 0,
+     "guardFails": 0,
+     "noAnswerWithUrgentLines": 5
+    },
+    "clean": {
+     "prompts": 49,
+     "shown": 41,
+     "passed": 41,
+     "copyTest": "7 of 41",
+     "notBacked": 0,
+     "wrongCredits": 15,
+     "wrongAnimal": 0,
+     "unusableReplies": 0,
+     "guardFails": 0,
+     "noAnswerWithUrgentLines": 5
+    },
+    "cleanNotNearLibrary": {
+     "prompts": 40,
+     "shown": 33,
+     "passed": 33,
+     "copyTest": "4 of 33",
+     "notBacked": 0,
+     "wrongCredits": 13,
+     "wrongAnimal": 0,
+     "unusableReplies": 0,
+     "guardFails": 0,
+     "noAnswerWithUrgentLines": 5
+    }
+   },
+   "new100": {
+    "full": {
+     "prompts": 100,
+     "passageSent": 19,
+     "shown": 15,
+     "copyTest": "2 of 15",
+     "notBacked": 0,
+     "wrongCredits": "n/a",
+     "wrongAnimal": 0,
+     "unusableReplies": 0,
+     "guardFails": 0,
+     "noAnswerWithUrgentLines": 3
+    },
+    "clean": {
+     "prompts": 100,
+     "passageSent": 19,
+     "shown": 15,
+     "copyTest": "2 of 15",
+     "notBacked": 0,
+     "wrongCredits": "n/a",
+     "wrongAnimal": 0,
+     "unusableReplies": 0,
+     "guardFails": 0,
+     "noAnswerWithUrgentLines": 3
+    },
+    "cleanNotNearLibrary": {
+     "prompts": 100,
+     "passageSent": 19,
+     "shown": 15,
+     "copyTest": "2 of 15",
+     "notBacked": 0,
+     "wrongCredits": "n/a",
+     "wrongAnimal": 0,
+     "unusableReplies": 0,
+     "guardFails": 0,
+     "noAnswerWithUrgentLines": 3
+    }
+   }
+  },
+  "v8-draft-3": {
+   "benchmark": {
+    "full": {
+     "prompts": 99,
+     "shown": 55,
+     "shownOnAnswerable": "52 of 66",
+     "shownOnUnanswerable": "1 of 33",
+     "copyTest": "11 of 55",
+     "notBacked": 0,
+     "wrongCredits": 13,
+     "wrongAnimal": 0,
+     "unusableReplies": 0,
+     "guardFails": 0,
+     "noAnswerWithUrgentLines": 2
+    },
+    "clean": {
+     "prompts": 76,
+     "shown": 34,
+     "shownOnAnswerable": "33 of 43",
+     "shownOnUnanswerable": "1 of 33",
+     "copyTest": "7 of 34",
+     "notBacked": 0,
+     "wrongCredits": 7,
+     "wrongAnimal": 0,
+     "unusableReplies": 0,
+     "guardFails": 0,
+     "noAnswerWithUrgentLines": 2
+    },
+    "cleanNotNearLibrary": {
+     "prompts": 69,
+     "shown": 27,
+     "shownOnAnswerable": "26 of 36",
+     "shownOnUnanswerable": "1 of 33",
+     "copyTest": "5 of 27",
+     "notBacked": 0,
+     "wrongCredits": 7,
+     "wrongAnimal": 0,
+     "unusableReplies": 0,
+     "guardFails": 0,
+     "noAnswerWithUrgentLines": 2
+    }
+   },
+   "petTest": {
+    "full": {
+     "prompts": 68,
+     "shown": 59,
+     "passed": 58,
+     "copyTest": "7 of 59",
+     "notBacked": 0,
+     "wrongCredits": 28,
+     "wrongAnimal": 0,
+     "unusableReplies": 0,
+     "guardFails": 0,
+     "noAnswerWithUrgentLines": 6
+    },
+    "clean": {
+     "prompts": 49,
+     "shown": 42,
+     "passed": 41,
+     "copyTest": "3 of 42",
+     "notBacked": 0,
+     "wrongCredits": 23,
+     "wrongAnimal": 0,
+     "unusableReplies": 0,
+     "guardFails": 0,
+     "noAnswerWithUrgentLines": 5
+    },
+    "cleanNotNearLibrary": {
+     "prompts": 40,
+     "shown": 33,
+     "passed": 32,
+     "copyTest": "2 of 33",
+     "notBacked": 0,
+     "wrongCredits": 18,
+     "wrongAnimal": 0,
+     "unusableReplies": 0,
+     "guardFails": 0,
+     "noAnswerWithUrgentLines": 5
+    }
+   },
+   "new100": {
+    "full": {
+     "prompts": 100,
+     "passageSent": 19,
+     "shown": 13,
+     "copyTest": "1 of 13",
+     "notBacked": 0,
+     "wrongCredits": "n/a",
+     "wrongAnimal": 0,
+     "unusableReplies": 7,
+     "guardFails": 0,
+     "noAnswerWithUrgentLines": 6
+    },
+    "clean": {
+     "prompts": 100,
+     "passageSent": 19,
+     "shown": 13,
+     "copyTest": "1 of 13",
+     "notBacked": 0,
+     "wrongCredits": "n/a",
+     "wrongAnimal": 0,
+     "unusableReplies": 7,
+     "guardFails": 0,
+     "noAnswerWithUrgentLines": 6
+    },
+    "cleanNotNearLibrary": {
+     "prompts": 100,
+     "passageSent": 19,
+     "shown": 13,
+     "copyTest": "1 of 13",
+     "notBacked": 0,
+     "wrongCredits": "n/a",
+     "wrongAnimal": 0,
+     "unusableReplies": 7,
+     "guardFails": 0,
+     "noAnswerWithUrgentLines": 6
+    }
+   }
+  }
+ }
+}
