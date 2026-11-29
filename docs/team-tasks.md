@@ -17,11 +17,12 @@ So far (2026-11-28): 392 of 397 passages tagged (all but the 5 mixed originals) 
 marks confirmed and the test locked**, 0 Taglish questions, 44 chat lines drafted by Claude (0 checked), 0 of 160
 urgent sentences confirmed. Tasks 1–3 block the A2 checkpoint; 4–6 can come later.
 
-**Blind review blind-3 (2026-11-28): two graders, separately.** Two people from the group each grade
+**Blind review blind-3 (2026-11-28): planned as two graders, separately; graded by one (T1).** Two people from the group each grade
 `ai-server/results/v8draft2/review-sheet-blind-3-grader-1.csv` or `-grader-2.csv` (30 questions, four answers A to D),
 with checked_by as their person code. Don't compare marks until both are done, and don't open the older review sheets
-or keys. **2 of 2 graded** (T2 and T1, `-graded-1.csv` and `-graded-2.csv`); tally in
-`ai-server/results/v8draft2/tally-blind-3.json`, plan Decisions 22.
+or keys. **Graded by one person, T1 (AI-assisted)** (`-graded-2.csv`). The other sheet was AI-simulated and only tested
+the tally (now `docs/simulated/SIMULATED-blind-3-grader.csv`); there is no second grader. Tally (T1's sheet alone) in
+`ai-server/results/v8draft2/tally-blind-3.json`, plan Decisions 22. **A second, real grader is still needed.**
 
 ## Before you start
 

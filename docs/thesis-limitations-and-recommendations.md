@@ -82,8 +82,8 @@ a health-tracking chat companion that explains checked information about the own
 
 - `docs/simulated/` holds made-up grades for 31 AI answers, from two "graders" guessed from word overlap and safety
   flags, plus 12 made-up survey responses. They exist to practise the results tables.
-- Blind-3's second sheet (`ai-server/results/v8draft2/review-sheet-blind-3-graded-1.csv`) is also AI-simulated. It
-  only tested that the tally reads two sheets. Its rows carry checked_by "T2", but no second person graded.
+- Blind-3's second sheet is also AI-simulated (`docs/simulated/SIMULATED-blind-3-grader.csv`, checked_by "SIM (AI-simulated grader, not a
+  person)"). It only tested that the tally reads two sheets; no second person graded.
 - **No person gave these grades, and none of these numbers is reported.** `evaluate.py score` prints a warning on
   any sheet marked SIMULATED.
 - The practice run did show one thing for the real analysis: 96.8% agreement on safety with Cohen's kappa 0.00 (the

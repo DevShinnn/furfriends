@@ -6,6 +6,8 @@
          ai-server/results/v8draft2/private/review-key-blind-3.csv   (which letter is which version: NOT in git, see
                                                                         ai-server/.gitignore, until grading is done)
      npx vite-node scripts/v8draft-tally.mjs graded-1.csv graded-2.csv --key ai-server/results/v8draft2/private/review-key-blind-3.csv --out ai-server/results/v8draft2/tally-blind-3.json
+   (2026-11-29: only one person graded; the tally was re-run on review-sheet-blind-3-graded-2.csv alone with the key now
+   in git, ai-server/results/v8draft2/review-key-blind-3.csv. The other sheet was AI-simulated: docs/simulated/.)
 
    The questions, drawn fresh with the seed "blind-3" (not last night's draw):
    - 15 from the pet test: from the 66 prompts where v6's shown answer is known (for the other 2 the app showed its

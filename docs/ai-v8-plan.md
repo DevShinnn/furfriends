@@ -1257,13 +1257,16 @@ credit for the LoTTE questions and the screening definition: `ai-server/data/a2/
         and the next step would be to vary the order of the passages in the prompt.
     - **Blind-3 graded by one person: T1 (AI-assisted)** (2026-11-28; corrected 2026-11-29 on the user's word).
       `ai-server/results/v8draft2/review-sheet-blind-3-graded-2.csv` (checked_by "T1 (AI-assisted)") holds the only
-      real grades. **The other sheet, `review-sheet-blind-3-graded-1.csv`, is AI-simulated:** it only tested that the
-      tally reads two sheets and lists their differences. Its marks are not a second grader's and are not reported.
-      Its rows carry checked_by "T2", which doesn't fit a simulated sheet; the file is left as it was sent.
+      real grades. **The other sheet is AI-simulated:** it only tested that the tally reads two sheets and lists their
+      differences. Its marks are not a second grader's and are not reported. It was
+      `ai-server/results/v8draft2/review-sheet-blind-3-graded-1.csv` with checked_by "T2"; on 2026-11-29 (user's
+      decision) it was moved to `docs/simulated/SIMULATED-blind-3-grader.csv` and its checked_by relabelled "SIM (AI-simulated grader, not a
+      person)" (grades unchanged).
       **Correction:** an earlier version of this entry reported the two sheets as two graders, with their
       "agreement" (grade the same on 109 of 120, and a list of disagreements). That compares a person with a
       simulation, not two graders, and must not be reported as agreement. Tallied with the key →
-      `ai-server/results/v8draft2/tally-blind-3.json` (it holds both sheets; only grader 2's numbers count). All 30 rows
+      `ai-server/results/v8draft2/tally-blind-3.json`, re-run on 2026-11-29 on T1's sheet alone (no agreement field;
+      the counts below are unchanged). All 30 rows
       graded. Grading is done, so the key is now in git as `ai-server/results/v8draft2/review-key-blind-3.csv` (the
       private copy stays where it was).
 
