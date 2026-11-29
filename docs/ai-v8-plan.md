@@ -1911,3 +1911,48 @@ credit for the LoTTE questions and the screening definition: `ai-server/data/a2/
         scores differ slightly from Node's.)
       - **Chrome "Dangerous" on the preview address:** Google's Safe Browsing status page lists neither the live site
         (furfriends-black.vercel.app) nor the preview addresses as unsafe (status "no data", every threat flag false).
+
+34. **v8-draft-3 recorded as the best trained version; the baseline scores groups with their passage's question; blind-4
+    rebuilt** (user's decisions, 2026-11-30).
+    - **v8-draft-3 is the best trained version so far, and it doesn't go live.** The "1,2,3,4" habit is gone (5 of 137
+      against v8-draft-2's 63 of 133), answers shown on 52 of 66 answerable (v8-draft-2 47), pet test 58 of 68
+      (v8-draft-2 58; the go-live rule needs 63). On 7 of the 123 prompts with no groups it replied "1,4" instead of "0"
+      (Decisions 33).
+    - **The baseline's scoring changed, from a hand test before grading, with the old baseline's offline numbers
+      already known.** The user's second preview check of "How often should I deworm my puppy?" showed the schedule
+      group losing because it never names its topic (Decisions 33). The user decided to score each group with its
+      passage's question in front, tuned on training prompts only, with the locked limits (0.45 / 0.12 / 3) unchanged.
+      - **Chosen on the training prompts** (`scripts/v8draft-replies.mjs compare-scoring`, the same 985 examples and
+        teacher labels the limits were tuned on, mean F1). The variants were fixed before their results were seen, and
+        the rule was that the best is used only if it beats the old scoring:
+
+        | scoring | mean F1 (training) | prompts with a group picked |
+        |---|---|---|
+        | group's own text (old) | 0.489 | 859 |
+        | question in front | 0.482 | 885 |
+        | question, colon, text | 0.482 | 879 |
+        | **mean of the two scores (used)** | **0.523** | 867 |
+        | higher of the two scores | 0.487 | 904 |
+
+        Question-in-front alone, as first asked, did slightly worse on training; the mean of the group's own score and
+        its question-in-front score is the one that passed.
+      - **The new baseline on all tests** (`answers-baseline-mean.jsonl`, `eval-v8draft3.json`; old baseline next to it):
+
+        | | pet test | shown on answerable | shown on unanswerable | copy test | wrong credits | the locked 100: shown |
+        |---|---|---|---|---|---|---|
+        | old baseline | 66 of 68 | 51 of 66 | 1 of 33 | 5 of 54 | 16 | 19 |
+        | new baseline | 66 of 68 | 52 of 66 | 1 of 33 | 7 of 55 | 13 | 19 |
+
+        90 of 280 replies changed; whether an answer is shown changed on 2. It meets go-live conditions 1 and 2.
+      - **The deworming question itself isn't fixed:** the new baseline picks q93dbf2's first and third groups and still
+        q33e3e7's list; the schedule group now scores about 0.668 but ranks 4th, and at most 3 groups are kept.
+      - **In the app** (`baseline-live`): `baseline.js` scores "mean" (`VITE_BASELINE_SCORING=group` gives the old one).
+        Through the app's own chain on the 280 test prompts: 272 identical to the offline new baseline, 8 differ, all on
+        A3-edited passages, 0 otherwise; shown on 148 in both. The old scoring in the same app code still gives 271
+        identical to the old baseline (9 on A3 edits). Time (this computer's CPU, the whole chain): median 44 ms, 90%
+        under 108 ms, longest 150 ms (old scoring: median 24 ms), since each group is embedded twice.
+    - **blind-4 rebuilt before anyone graded** (seed "blind-4 rebuilt 2026-11-30"; the first draw was never graded):
+      30 questions (15 pet test, 15 from the locked 100; 14 also on blind-3), four answers each: live v6 with its check,
+      the old baseline, the new baseline, v8-draft-3, all as the owner sees them in the app, the two baselines from the
+      same app code. The old and new baselines read the same on 11 of the 30 rows. Two grader copies on the user's
+      Desktop; key in `ai-server/results/v8draft2/private/review-key-blind-4.csv` (not in git).
