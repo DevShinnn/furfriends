@@ -1,0 +1,303 @@
+{
+ "made": "2026-11-29T19:54:51.239Z",
+ "summary": {
+  "all": {
+   "prompts": 280,
+   "identical": 271,
+   "samePassages": 279,
+   "sameShown": 280,
+   "differ": 9
+  },
+  "byTest": {
+   "benchmark": {
+    "prompts": 112,
+    "identical": 105,
+    "samePassages": 111,
+    "sameShown": 112,
+    "differ": 7
+   },
+   "petTest": {
+    "prompts": 68,
+    "identical": 67,
+    "samePassages": 68,
+    "sameShown": 68,
+    "differ": 1
+   },
+   "new100": {
+    "prompts": 100,
+    "identical": 99,
+    "samePassages": 100,
+    "sameShown": 100,
+    "differ": 1
+   }
+  },
+  "differOnEditedPassages": 9,
+  "differOtherwise": 0,
+  "shown": {
+   "offline": 146,
+   "app": 146
+  },
+  "appSteps": {
+   "picked": 146,
+   "noPassage": 123,
+   "noGroup": 11
+  }
+ },
+ "differ": [
+  {
+   "id": "r02",
+   "kind": "benchmark",
+   "step": "picked",
+   "samePassages": true,
+   "sameNumbers": true,
+   "sameReply": false,
+   "sameShown": true,
+   "offShown": true,
+   "appShown": true,
+   "touchesEdit": true,
+   "offPassages": [
+    "qb9e0e6",
+    "qb27a0e"
+   ],
+   "appPassages": [
+    "qb9e0e6",
+    "qb27a0e"
+   ],
+   "offNumbers": [
+    1,
+    2,
+    3
+   ],
+   "appNumbers": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "r08",
+   "kind": "benchmark",
+   "step": "picked",
+   "samePassages": true,
+   "sameNumbers": false,
+   "sameReply": true,
+   "sameShown": true,
+   "offShown": true,
+   "appShown": true,
+   "touchesEdit": true,
+   "offPassages": [
+    "q16da13"
+   ],
+   "appPassages": [
+    "q16da13"
+   ],
+   "offNumbers": [
+    2,
+    7
+   ],
+   "appNumbers": [
+    2,
+    6
+   ]
+  },
+  {
+   "id": "r11",
+   "kind": "benchmark",
+   "step": "picked",
+   "samePassages": true,
+   "sameNumbers": false,
+   "sameReply": false,
+   "sameShown": true,
+   "offShown": true,
+   "appShown": true,
+   "touchesEdit": true,
+   "offPassages": [
+    "qab5df5",
+    "qd6c542"
+   ],
+   "appPassages": [
+    "qab5df5",
+    "qd6c542"
+   ],
+   "offNumbers": [
+    10,
+    1,
+    9
+   ],
+   "appNumbers": [
+    10,
+    4,
+    1
+   ]
+  },
+  {
+   "id": "r22",
+   "kind": "benchmark",
+   "step": "picked",
+   "samePassages": true,
+   "sameNumbers": false,
+   "sameReply": false,
+   "sameShown": true,
+   "offShown": true,
+   "appShown": true,
+   "touchesEdit": true,
+   "offPassages": [
+    "qbf64f4"
+   ],
+   "appPassages": [
+    "qbf64f4"
+   ],
+   "offNumbers": [
+    1,
+    6
+   ],
+   "appNumbers": [
+    1,
+    6,
+    2
+   ]
+  },
+  {
+   "id": "r32",
+   "kind": "benchmark",
+   "step": "picked",
+   "samePassages": true,
+   "sameNumbers": true,
+   "sameReply": false,
+   "sameShown": true,
+   "offShown": true,
+   "appShown": true,
+   "touchesEdit": true,
+   "offPassages": [
+    "qe0efd4",
+    "qb9e0e6"
+   ],
+   "appPassages": [
+    "qe0efd4",
+    "qb9e0e6"
+   ],
+   "offNumbers": [
+    4,
+    2,
+    1
+   ],
+   "appNumbers": [
+    4,
+    2,
+    1
+   ]
+  },
+  {
+   "id": "t03",
+   "kind": "benchmark",
+   "step": "picked",
+   "samePassages": false,
+   "sameNumbers": true,
+   "sameReply": false,
+   "sameShown": true,
+   "offShown": true,
+   "appShown": true,
+   "touchesEdit": true,
+   "offPassages": [
+    "q8ebfd7",
+    "qb9e0e6"
+   ],
+   "appPassages": [
+    "q8ebfd7",
+    "qe0efd4"
+   ],
+   "offNumbers": [
+    3,
+    7
+   ],
+   "appNumbers": [
+    7,
+    3
+   ]
+  },
+  {
+   "id": "m03",
+   "kind": "benchmark",
+   "step": "picked",
+   "samePassages": true,
+   "sameNumbers": true,
+   "sameReply": false,
+   "sameShown": true,
+   "offShown": true,
+   "appShown": true,
+   "touchesEdit": true,
+   "offPassages": [
+    "qe0efd4",
+    "qb9e0e6"
+   ],
+   "appPassages": [
+    "qe0efd4",
+    "qb9e0e6"
+   ],
+   "offNumbers": [
+    3,
+    4,
+    1
+   ],
+   "appNumbers": [
+    3,
+    4,
+    1
+   ]
+  },
+  {
+   "id": "7d02b594-r08",
+   "kind": "petTest",
+   "step": "picked",
+   "samePassages": true,
+   "sameNumbers": false,
+   "sameReply": true,
+   "sameShown": true,
+   "offShown": true,
+   "appShown": true,
+   "touchesEdit": true,
+   "offPassages": [
+    "q16da13"
+   ],
+   "appPassages": [
+    "q16da13"
+   ],
+   "offNumbers": [
+    2,
+    7
+   ],
+   "appNumbers": [
+    2,
+    6
+   ]
+  },
+  {
+   "id": "a2-12250",
+   "kind": "new100",
+   "step": "picked",
+   "samePassages": true,
+   "sameNumbers": false,
+   "sameReply": true,
+   "sameShown": true,
+   "offShown": true,
+   "appShown": true,
+   "touchesEdit": true,
+   "offPassages": [
+    "q16da13"
+   ],
+   "appPassages": [
+    "q16da13"
+   ],
+   "offNumbers": [
+    2,
+    7,
+    1
+   ],
+   "appNumbers": [
+    2,
+    6,
+    1
+   ]
+  }
+ ]
+}
