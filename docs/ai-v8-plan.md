@@ -1575,3 +1575,21 @@ credit for the LoTTE questions and the screening definition: `ai-server/data/a2/
         or "not supported" with a reason of up to 15 words to `a3_judge_output.csv`. Greedy decoding, saved as it goes.
         Smoke-tested here on 4 rows with the 0.5B model (format only). **The teacher's verdicts are AI output, not a
         review**: `review_decision` and `checked_by` stay for people.
+      - **The teacher's reading (AI output, not a review; 2026-11-29):** the user ran `a3_judge.ipynb` on Colab;
+        `ai-server/results/a3/a3_judge_output.csv` (656 lines, every row matched to its input line):
+
+        | Teacher's verdict | Risk 1, number (42) | Risk 2, safety (107) | Risk 3, other (507) | All (656) |
+        |---|---|---|---|---|
+        | Supported | 2 | 9 | 84 | 95 |
+        | Partly | 17 | 27 | 201 | 245 |
+        | Not supported | 23 | 71 | 222 | 316 |
+
+        (Risk 2 has 107 rows here, not 119: 12 safety rows are on the 3 unfetched pages and weren't sent.) No person has
+        checked these verdicts, and none is a decision about a passage.
+      - **Review sheets** (`python ai-server/a3_review_sheets.py`; copies on the user's Desktop):
+        `docs/a3/review-risk-1-2.csv`, **138 rows**: every risk 1 and risk 2 line the teacher marked "partly" or "not
+        supported" (number 40, safety 98). `docs/a3/calibration-risk-3.csv`, **20 rows**: risk-3 lines the teacher
+        marked "not supported", drawn at random (seed 20261129, from 222), to measure how often the teacher is right
+        before its risk-3 verdicts are used for anything. Columns: row, risk, passage ids, the line, credited source and
+        page, the page text the teacher saw, its verdict and reason, and empty `decision` (keep / fix credit / reword to
+        match source / remove), `checked_by` and `note`. No passage changed.
