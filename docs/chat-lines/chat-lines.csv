@@ -43,3 +43,6 @@ otherPets,"If you'd like to ask anything about {others}, I'm here.",yes,Claude d
 otherPets,"Whenever you're ready, I can help with {others} too.",yes,Claude draft,,
 otherPets,"I'm also here for {others}, any time you need.",yes,Claude draft,,
 otherPets,"If there's anything you'd like to know about {others}, just ask.",yes,Claude draft,,
+otherAnimal,"This chat is about another pet. For your {animal}, please open your {animal}'s chat and ask there.",yes,Claude draft,,
+otherAnimal,"To get answers for a {animal}, please switch to your {animal}'s chat.",yes,Claude draft,,
+otherAnimal,"I can help with your {animal} in your {animal}'s chat. Please ask there.",yes,Claude draft,,
