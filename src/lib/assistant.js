@@ -182,7 +182,8 @@ async function askKnowledge({ messages, pet, signal, onStatus, onText }) {
     const named = speciesAsked(asked);
     if ((species === "dog" || species === "cat") && named && named !== species) {
       console.info(`FurFriends baseline: the question is about a ${named} in a ${species}'s chat, chat line shown (${Math.round(performance.now() - started)} ms)`);
-      return { reply: withEmergency(last, chatLine("otherAnimal", { animal: named, turn: messages.length })), model: `baseline (${index.version})`, match: null, related: [] };
+      return { reply: withEmergency(last, chatLine("otherAnimal", { animal: named, turn: messages.length })), model: `baseline (${index.version})`, match: null, related: [],
+        trace: { step: "otherAnimal", passages: [] } };
     }
     // The same steps as the measured offline baseline: the search's 12 best, the animal filter (the pet's animal, or
     // with no pet the animal the question names), the 3 best of those, the evidence check, then the picker.
@@ -191,11 +192,13 @@ async function askKnowledge({ messages, pet, signal, onStatus, onText }) {
     const plan = planAnswer(index, top, q, last);
     const entries = animalFilter(plan.evidence, filter);
     // The fallback comes from the same filtered passages, so it never shows a passage for the other animal either.
-    const checked = checkedFrom(plan.fallback);
+    // trace: what the baseline used, for scripts/harness/app-ask.run.js (the chat page doesn't keep it).
+    const ids = entries.map((e) => e.of || e.id);
+    const checked = (step, b) => ({ ...checkedFrom(plan.fallback), trace: { step, passages: ids, numbers: b?.numbers || [], picked: b?.reply ?? "" } });
     if (signal?.aborted) throw new Error("Cancelled");
     if (!entries.length) {
       console.info(`FurFriends baseline: nothing found for this pet's animal, checked answer shown (${Math.round(performance.now() - started)} ms)`);
-      return checked;
+      return checked("noPassage");
     }
     try {
       const b = await baselineAnswer({ question: withEnglish(asked), entries, embed: (t) => embed(t, onStatus) });
@@ -204,18 +207,18 @@ async function askKnowledge({ messages, pet, signal, onStatus, onText }) {
       if (!b.ok) {
         console.info(`FurFriends baseline: ${b.shown ? "the guard stopped the reply" : "no group scored high enough"}, checked answer shown (${ms} ms)`,
           b.shown ? [...b.guard.unknown, ...b.guard.missingContext.map((m) => m.text), ...b.guard.danglingHeaders] : b.scores.slice(0, 3));
-        return checked;
+        return checked(b.shown ? "guardFailed" : "noGroup", b);
       }
       console.info(`FurFriends baseline: groups ${b.numbers.join(",")} of ${b.scores.length}, ${b.credited.length} passage(s), answered in ${ms} ms`);
       const sources = b.credited.map(pickSource);
       const uncertain = b.credited.every((e) => e.kind !== "guide" && (e.score ?? 0) < EVIDENCE.strong);
       return { reply: sexed(withEmergency(last, withAppetiteAdvice(q, personal(withVetAdvice(q, tidy(b.display))), species, owner))),
         model: `baseline (${index.version})`, match: sources[0], sources, related: fallback.related, picked: true, uncertain, ms,
-        petNotes: petNotes(about, ctx).map((x) => x.topic) };
+        petNotes: petNotes(about, ctx).map((x) => x.topic), trace: { step: "picked", passages: ids, numbers: b.numbers, picked: b.reply } };
     } catch (e) {
       if (e.message === "Cancelled") throw e;
       console.warn("FurFriends baseline failed, using the checked answer instead:", e);
-      return checked;
+      return checked("error");
     }
   }
   // FurFriends' trained model writes the answer from the evidence: on the server, or on this device if the

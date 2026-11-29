@@ -6,8 +6,10 @@
      HARNESS_IN=<questions.json> HARNESS_OUT=<answers.json> [HARNESS_ANSWERER=baseline|v6] \
        npx vitest run --config vitest.harness.config.js
 
-   questions.json: [{ id, turns: ["first message", ...], pet: "Bori" | null }] (pet: a demo pet's name, demoData.js).
-   answers.json:   [{ id, reply, picked, model, sources: [id], match, ms, logs: [console lines], serverCalls }]. */
+   questions.json: [{ id, turns: ["first message", ...], pet: "Bori" | {pet record} | null }] (a name: a demo pet,
+                   demoData.js; or a pet object as the app has it, e.g. from scripts/baseline-app-inputs.mjs).
+   answers.json:   [{ id, reply, picked, model, sources: [id], match, ms, logs: [console lines], serverCalls, trace }]
+                   (trace: the baseline's step, passages, picked group numbers and guarded reply). */
 import { readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { afterAll, beforeAll, it, vi } from "vitest";
@@ -58,10 +60,10 @@ it("answers every question with the app's own code", async () => {
   for (const q of JSON.parse(readFileSync(IN, "utf8"))) {
     logs.length = 0; serverCalls = 0;
     const t0 = performance.now();
-    const r = await askAssistant({ messages: q.turns.map((content) => ({ role: "user", content })), pet: q.pet ? pets[q.pet] : null });
+    const r = await askAssistant({ messages: q.turns.map((content) => ({ role: "user", content })), pet: typeof q.pet === "string" ? pets[q.pet] : q.pet || null });
     out.push({ id: q.id, reply: r.reply, picked: !!r.picked, model: r.model, sources: (r.sources || []).map((s) => s.id),
       match: r.match ? { id: r.match.id, q: r.match.q, source: r.match.source } : null, petNotes: r.petNotes || [],
-      ms: Math.round(performance.now() - t0), logs: [...logs], serverCalls });
+      ms: Math.round(performance.now() - t0), logs: [...logs], serverCalls, trace: r.trace || null });
   }
   writeFileSync(OUT, JSON.stringify(out, null, 1));
 });
