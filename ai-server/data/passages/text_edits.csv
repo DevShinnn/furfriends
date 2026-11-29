@@ -1,0 +1,152 @@
+﻿passage_ids,edits,why,source,before,after,checked_by,checked_on,review
+qb3053f,t01,"fact: RA 9482 bans electrocution as a way of putting dogs down (euthanasia), not electrocution in general",Republic Act No. 9482,"Only for reasons the Animal Welfare Act allows. Section 6 of RA 8485 permits killing a pet when, for example:
+
+- A licensed vet certifies it has an incurable communicable disease
+- A licensed vet certifies it is needed to end the animal's suffering
+- It is needed to prevent immediate danger to human life or limb
+
+It must be done humanely, using methods approved by the Committee on Animal Welfare. Electrocution of dogs is banned under RA 9482. Talk to your vet if you're facing this decision.","Only for reasons the Animal Welfare Act allows. Section 6 of RA 8485 permits killing a pet when, for example:
+
+- A licensed vet certifies it has an incurable communicable disease
+- A licensed vet certifies it is needed to end the animal's suffering
+- It is needed to prevent immediate danger to human life or limb
+
+It must be done humanely, using methods approved by the Committee on Animal Welfare. RA 9482 bans electrocution as a way of putting dogs down. Talk to your vet if you're facing this decision.",T1 (AI-assisted),2026-11-29,t01: approve
+q16da13; q16da13-1; q16da13-2; q16da13-3; q16da13-4; q16da13-5,t02,source: the 10% treat rule is for adult dogs; no puppy source was found,Merck Veterinary Manual (Dog Owners),"Puppies do best with small meals more often while young, then fewer meals as they grow. A common schedule:
+- 6 to 12 weeks old: 4 meals a day of puppy food
+- 3 to 6 months: 3 meals a day
+- 6 to 12 months: 2 meals a day
+- Over 12 months: 1 or 2 meals a day of adult food
+
+Use a food made for growing puppies or for all life stages. Adjust the amount based on how your puppy grows, and have your vet check weight and body condition at each visit. Large and giant breeds need careful portions to protect their bones and joints. Keep treats under 10% of daily calories.
+
+Feeding at the same times each day also helps potty training, since puppies often need to go soon after eating.","Puppies do best with small meals more often while young, then fewer meals as they grow. A common schedule:
+- 6 to 12 weeks old: 4 meals a day of puppy food
+- 3 to 6 months: 3 meals a day
+- 6 to 12 months: 2 meals a day
+- Over 12 months: 1 or 2 meals a day of adult food
+
+Use a food made for growing puppies or for all life stages. Adjust the amount based on how your puppy grows, and have your vet check weight and body condition at each visit. Large and giant breeds need careful portions to protect their bones and joints.
+
+Feeding at the same times each day also helps potty training, since puppies often need to go soon after eating.",T1 (AI-assisted),2026-11-29,t02: approve
+q93caf4,t03,fact: no source found says 'yearly' for cats (user's decision: 'regular'),WSAVA 2024 Guidelines for the Vaccination of Dogs and Cats,"Cats can get rabies and pass it to people through bites and scratches. Rabies can infect all mammals.
+
+The Anti-Rabies Act (RA 9482) mainly talks about dogs, but DOH offices urge owners to vaccinate both dogs and cats against rabies regularly and not let them roam freely. The national campaign theme is ""Rabies-free na pusa't aso, kaligtasan ng pamilyang Pilipino.""
+
+Ask your vet about your cat's yearly anti-rabies shot, and treat any cat bite or scratch seriously.","Cats can get rabies and pass it to people through bites and scratches. Rabies can infect all mammals.
+
+The Anti-Rabies Act (RA 9482) mainly talks about dogs, but DOH offices urge owners to vaccinate both dogs and cats against rabies regularly and not let them roam freely. The national campaign theme is ""Rabies-free na pusa't aso, kaligtasan ng pamilyang Pilipino.""
+
+Ask your vet about your cat's regular anti-rabies shots, and treat any cat bite or scratch seriously.",T1 (AI-assisted),2026-11-29,t03: approve
+qb9e0e6; qb9e0e6-1; qb9e0e6-2; qb9e0e6-3; qb9e0e6-4; qb9e0e6-5,t04,numbers: the page gives 2 to 3 months to start and vet visits every 3 to 4 weeks until about 6 months; '6 to 8 weeks' and '16 to 20 weeks' aren't on it,Merck Veterinary Manual (Cat Owners),"Take your kitten to a vet as soon as you can. Ask where you got her about any vaccines, deworming and food she has had.
+
+- Vet visits: kittens usually see the vet every 3 to 4 weeks until about 6 months old, for shots and parasite treatment.
+- Vaccines: the core kitten shots start at about 6 to 8 weeks and are repeated every 3 to 4 weeks until 16 to 20 weeks old.
+- Deworming: worms are very common in kittens, so many vets deworm them routinely.
+- Testing: a kitten with an unknown history should be tested for FeLV and FIV. Keep her apart from your other cats until the vet has checked her.
+- Feeding: use kitten food, given several times a day.
+- Litter box: one per cat, plus one extra, kept clean.","Take your kitten to a vet as soon as you can. Ask where you got her about any vaccines, deworming and food she has had.
+
+- Vet visits: kittens usually see the vet every 3 to 4 weeks until about 6 months old, for shots and parasite treatment.
+- Vaccines: kitten shots start at 2 to 3 months old.
+- Deworming: worms are very common in kittens, so many vets deworm them routinely.
+- Testing: a kitten with an unknown history should be tested for FeLV and FIV. Keep her apart from your other cats until the vet has checked her.
+- Feeding: use kitten food, given several times a day.
+- Litter box: one per cat, plus one extra, kept clean.",T1 (AI-assisted),2026-11-29,"t04: approve with change (make the line just 'Vaccines: kitten shots start at 2 to 3 months old.' (the rest repeats the Vet visits bullet); other kitten passages say 6 to 8 weeks (Cornell), so add the conflict to the limitations)"
+qab5df5; qab5df5-1; qab5df5-2; qab5df5-3,t05,number: '1 to 3 weeks after a bite' isn't on the page,Merck Veterinary Manual (Dog Owners),"""Tick fever"" usually means germs like Ehrlichia, Anaplasma or Babesia spread by ticks. In the Philippines, the warm climate suits the brown dog tick, which can live in homes and kennels. Ehrlichia canis was the most common tick-borne germ found in a study of dogs in Metro Manila and Laguna.
+
+Signs may show 1 to 3 weeks after a bite:
+- Fever, low energy, poor appetite
+- Swollen glands, stiffness or limping
+- Nosebleeds, bruises on the skin or gums, or blood in urine or poop
+
+See a vet today if you notice bleeding, bruising, pale gums or weakness. A blood test is needed to confirm it.
+
+Prevent it with year-round tick control your vet recommends and daily tick checks.","""Tick fever"" usually means germs like Ehrlichia, Anaplasma or Babesia spread by ticks. In the Philippines, the warm climate suits the brown dog tick, which can live in homes and kennels. Ehrlichia canis was the most common tick-borne germ found in a study of dogs in Metro Manila and Laguna.
+
+Common signs include:
+- Fever, low energy, poor appetite
+- Swollen glands, stiffness or limping
+- Nosebleeds, bruises on the skin or gums, or blood in urine or poop
+
+See a vet today if you notice bleeding, bruising, pale gums or weakness. A blood test is needed to confirm it.
+
+Prevent it with year-round tick control your vet recommends and daily tick checks.",T1 (AI-assisted),2026-11-29,t05: approve with change (use 'Common signs include:' (bleeding signs aren't early-stage))
+qbf64f4,t06,"number: the page gives 90 percent of cats over 12 (one study), not 'more than 60%'",Cornell Feline Health Center,"Cats hide pain well, but arthritis is very common in older cats. Studies show more than 60% have it in at least one joint. Signs are often subtle:
+- Not jumping up as high, or hesitating before jumping
+- Avoiding stairs
+- Trouble getting in and out of the litter box, or going outside it
+- Grooming less, so the coat looks messy
+- Sleeping more and being less active
+
+Ways to help at home:
+- Use a litter box with a low side
+- Add steps or ramps to favorite spots
+- Keep her at a healthy weight
+
+Ask your vet for a check. Never give your cat human pain medicine unless your vet says so.","Cats hide pain well, but arthritis is very common in older cats. In one study, X-rays showed signs of joint disease (DJD) in 90 percent of cats over the age of 12. Signs are often subtle:
+- Not jumping up as high, or hesitating before jumping
+- Avoiding stairs
+- Trouble getting in and out of the litter box, or going outside it
+- Grooming less, so the coat looks messy
+- Sleeping more and being less active
+
+Ways to help at home:
+- Use a litter box with a low side
+- Add steps or ramps to favorite spots
+- Keep her at a healthy weight
+
+Ask your vet for a check. Never give your cat human pain medicine unless your vet says so.",T1 (AI-assisted),2026-11-29,t06: approve
+q8f7ea5,t07; t08,"fact: the page says dark bloody or coffee-colored urine (and pale gums), not dark brown / fact: the dose is based on weight, not age",American Heartworm Society,"Heartworms are long worms that live in the heart and lung blood vessels. Dogs get them from mosquito bites, which pass on tiny larvae that grow into adult worms over about 6 months. Indoor pets are at risk too, because mosquitoes come inside.
+
+Many dogs show no signs at first. Later signs include:
+- A mild cough that won't go away
+- Tiring easily or not wanting to exercise
+- Weight loss and poor appetite
+- A swollen belly
+
+Sudden trouble breathing, collapse or dark brown urine is an emergency. See a vet now.
+
+Experts advise prevention every month of the year and a heartworm test every year. Ask your vet for a preventive that suits your dog's weight and age.","Heartworms are long worms that live in the heart and lung blood vessels. Dogs get them from mosquito bites, which pass on tiny larvae that grow into adult worms over about 6 months. Indoor pets are at risk too, because mosquitoes come inside.
+
+Many dogs show no signs at first. Later signs include:
+- A mild cough that won't go away
+- Tiring easily or not wanting to exercise
+- Weight loss and poor appetite
+- A swollen belly
+
+Sudden trouble breathing, pale gums, collapse, or dark, bloody or coffee-colored urine is an emergency. See a vet now.
+
+Experts advise prevention every month of the year and a heartworm test every year. Ask your vet for a preventive; the dose is based on your dog's weight, not age.",T1 (AI-assisted),2026-11-29,"t07: approve with change ('Sudden trouble breathing, pale gums, collapse, or dark, bloody or coffee-colored urine is an emergency.') / t08: approve (same passage as t07; apply both)"
+q03cef8,t09,"number: signs resolve within 12 to 48 hours, not 1 to 3 days",Merck Veterinary Manual (pet owner),"Macadamia nuts can make dogs sick, usually within 12 hours. Signs include weakness, vomiting, wobbling, tremors, fever and low energy. Most dogs get better within 1 to 3 days, but call your vet or the nearest 24-hour clinic now and take him in.
+
+Cookies and nut mixes can also contain chocolate or raisins, which are more dangerous, so tell the vet everything that was in the tin.
+
+Before you go:
+- Bring the packaging and estimate how much he ate.
+- Only make him vomit if a vet tells you to.
+
+On the way, keep him calm and comfortable, and note any vomiting or shaking.","Macadamia nuts can make dogs sick, usually within 12 hours. Signs include weakness, vomiting, wobbling, tremors, fever and low energy. Signs usually clear within 12 to 48 hours. Still, call your vet or the nearest 24-hour clinic now and take him in.
+
+Cookies and nut mixes can also contain chocolate or raisins, which are more dangerous, so tell the vet everything that was in the tin.
+
+Before you go:
+- Bring the packaging and estimate how much he ate.
+- Only make him vomit if a vet tells you to.
+
+On the way, keep him calm and comfortable, and note any vomiting or shaking.",T1 (AI-assisted),2026-11-29,t09: approve
+qa6acf7,t10,"fact: AAHA defines senior as the last 25% of lifespan, not an age (7 to 8 years)",2023 AAHA Senior Care Guidelines,"There's no single age, because dogs age at different rates depending on breed and size. Vets often call a dog senior when it is in the last quarter of its expected lifespan. As a rough guide, many dogs reach this stage at around 7 to 8 years.
+
+From that age:
+- See the vet at least twice a year
+- Ask about blood and urine tests every 6 to 12 months to catch problems early
+- Have blood pressure and thyroid checked yearly
+
+Watch for changes at home, like slowing down, drinking more, weight change or confusion, and tell your vet. Old age is not a disease. Many changes can be treated.","There's no single age, because dogs age at different rates depending on breed and size. Vets often call a dog senior when it is in the last quarter of its expected lifespan.
+
+From that stage:
+- See the vet at least twice a year
+- Ask about blood and urine tests every 6 to 12 months to catch problems early
+- Have blood pressure and thyroid checked yearly
+
+Watch for changes at home, like slowing down, drinking more, weight change or confusion, and tell your vet. Old age is not a disease. Many changes can be treated.",T1 (AI-assisted),2026-11-29,t10: approve with change (change 'From that age:' to 'From that stage:')
