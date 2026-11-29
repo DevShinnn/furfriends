@@ -1632,3 +1632,27 @@ credit for the LoTTE questions and the screening definition: `ai-server/data/a2/
         put under the safety credit (the miss: s038, a list item under a "go now if:" heading), and 117 of the 699
         flagged lines (risk 1: 11, risk 2: 70, risk 3: 36). (2) The remaining risk-3 lines go to the A3 line-by-line
         rewrite. The 4 credit fixes from the calibration (s207, s271, s463, s678) are added to `docs/a3/a3-todo.md`.
+
+27. **Scope: a thesis project with no vet; text edits only; limitations and recommendations** (user's decisions,
+    2026-11-29). No passage was changed.
+    - **Not built:** per-line credits and the "Safety advice: FurFriends team (our own cautious guidance, not from the
+      source and not vet-reviewed)" credit. Both would need a change in the library's data and the app's display. They
+      are **recommendations** (`docs/thesis-limitations-and-recommendations.md`, recommendations 2 and 3). The credit
+      fixes (16 from the risk 1-2 review, 4 from the calibration) and the safety tags (21 in the edits draft, 117
+      lines in the rule preview) stay documented in `docs/a3/passage-edits-draft.csv`, `docs/a3/a3-todo.md` and
+      `docs/a3/safety-credit-rules.md`, not applied.
+    - **Text edits for the user to check:** `docs/a3/text-edits-for-check.csv` (`python ai-server/a3_text_edits.py`;
+      copy on the user's Desktop): **10 edits**, every rewording from the draft that fixes a wrong fact or number
+      (s003, s019, s020, s039, s100, s102, s125, s161) and the 2 removals (s012, s021). Each row shows the whole passage
+      before and after, the source and its words, and empty `decision`, `checked_by` and `note` columns; copies of a
+      passage (e.g. qb9e0e6-1 ... -5) have the same text and get the same edit. Left out on purpose, since they only
+      move text for a credit or a safety tag: s006 (the IRR's name), the s095 and s112 splits, and the s125 safety tag.
+      Applying the edits is a separate step after the check ("Nothing enters the library unless a teammate has checked
+      it").
+    - **The simulated grader isn't counted:** `docs/simulated/` holds made-up grades for 31 AI answers (two
+      "graders" guessed from word overlap and safety flags) and 12 made-up survey responses, for practising the
+      results tables only (`docs/simulated/README.md`). None of its numbers is reported.
+    - **`docs/thesis-limitations-and-recommendations.md`:** every limitation found so far (no vet; the Q&A rewrites
+      and the source-check counts; the AI checker right on 10 of 20; credits per passage; few graders; the simulated
+      grader; Taglish not tested, its question file still empty; v6's made-up text and the live check; and others),
+      and 13 recommendations, each with its numbers and where it's recorded here.
