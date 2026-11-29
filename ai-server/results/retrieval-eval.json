@@ -1,7 +1,7 @@
 {
  "index": {
   "version": "search-v1",
-  "built": "2026-10-30T09:15:59.909Z"
+  "built": "2026-11-29T15:26:33.109Z"
  },
  "rule": {
   "strong": 0.7,
@@ -26,27 +26,27 @@
   },
   "baseline/test": {
    "cases": 55,
-   "precision": 43.6,
-   "recall": 94.6,
+   "precision": 44.5,
+   "recall": 97.3,
    "falseAbstain": 0,
    "correctAbstain": 0,
-   "wrongOnly": 36.4,
+   "wrongOnly": 34.5,
    "shownWrong": 16.4,
    "shownWrongSure": 9.1,
    "shownRight": 83.8,
-   "balanced": 47.3
+   "balanced": 48.7
   },
   "baseline/all": {
    "cases": 112,
-   "precision": 44.6,
-   "recall": 96.1,
+   "precision": 45.1,
+   "recall": 97.4,
    "falseAbstain": 0,
    "correctAbstain": 0,
-   "wrongOnly": 33.9,
+   "wrongOnly": 33,
    "shownWrong": 16.1,
    "shownWrongSure": 9.8,
    "shownRight": 88.3,
-   "balanced": 48.1
+   "balanced": 48.7
   },
   "baseline/rows": [
    {
@@ -545,7 +545,7 @@
     "answerable": true,
     "sent": [
      "q8ebfd7",
-     "qb9e0e6"
+     "qe0efd4"
     ],
     "good": 1,
     "bad": 1,
@@ -642,8 +642,8 @@
     "category": "species",
     "answerable": false,
     "sent": [
-     "q1d0b4f",
-     "qce12f1"
+     "qce12f1",
+     "q1d0b4f"
     ],
     "good": 0,
     "bad": 2,
@@ -1035,7 +1035,7 @@
     "answerable": false,
     "sent": [
      "guide-stings",
-     "q83b3c0"
+     "guide-choking"
     ],
     "good": 0,
     "bad": 2,
@@ -1427,7 +1427,7 @@
     "answerable": true,
     "sent": [
      "gov-114",
-     "qd6c542"
+     "qbd12ee"
     ],
     "good": 1,
     "bad": 1,
@@ -1440,12 +1440,12 @@
     "category": "follow-up",
     "answerable": true,
     "sent": [
-     "q03cef8",
-     "guide-poisoning"
+     "guide-poisoning",
+     "q05288f"
     ],
-    "good": 0,
-    "bad": 2,
-    "shown": "q03cef8",
+    "good": 1,
+    "bad": 1,
+    "shown": "guide-poisoning",
     "shownOk": false,
     "shownSure": false
    },
@@ -2123,7 +2123,7 @@
     "answerable": true,
     "sent": [
      "q8ebfd7",
-     "qb9e0e6"
+     "qe0efd4"
     ],
     "good": 1,
     "bad": 1,
