@@ -24,3 +24,4 @@ ai-server/data/a2/raw/
 
 # A3 source check: downloaded credited pages (python ai-server/source_check.py fetch), not kept
 ai-server/results/a3/cache/
+ai-server/results/a3/manual/

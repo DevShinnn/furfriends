@@ -14,11 +14,11 @@
   "bytes": 5608
  },
  "https://catvets.com/resource/permethrin-poisoning-and-cats-endorsement/": {
-  "ok": false,
-  "status": 500,
+  "ok": true,
+  "status": 200,
   "final": "https://catvets.com/resource/permethrin-poisoning-and-cats-endorsement/",
   "type": "text/html; charset=UTF-8",
-  "bytes": 0
+  "bytes": 112109
  },
  "https://dev.lawyerly.ph/laws/56761": {
   "ok": true,
@@ -231,11 +231,12 @@
   "bytes": 64916
  },
  "https://www.bai.gov.ph/cc/citizens%20charter%20(nvqsd": {
-  "ok": false,
-  "status": 404,
-  "final": "https://www.bai.gov.ph/cc/citizens%20charter%20(nvqsd",
-  "type": "",
-  "bytes": 0
+  "ok": true,
+  "status": 200,
+  "final": "https://www.bai.gov.ph/cc/citizens%20charter%20(nvqsd).pdf",
+  "type": "application/pdf",
+  "bytes": 574705,
+  "fetched_from": "https://www.bai.gov.ph/cc/citizens%20charter%20(nvqsd).pdf"
  },
  "https://www.cdc.gov/healthy-pets/about/cats.html": {
   "ok": true,

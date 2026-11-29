@@ -187,26 +187,27 @@ adding data.
 
 Set before seeing results. Targets can be changed before testing starts. Report counts and percentages.
 
-*v6 (live) is measured with the live strict check since 2026-11-29 (Decisions 25); the number without it is in
-brackets. The targets are unchanged: the user decides whether the ones copied from v6 (66, 84.8%) follow it.*
+*The targets are the original ones and were **not lowered** (user's decision, 2026-11-29, Decisions 25). "v6 (live)"
+is v6 as measured when the bar was set, without the strict check; the last column compares with live v6 as it runs
+today, with the check (Decisions 25).*
 
-| Test | v6 (live) | v7 | Baseline and v8 must reach |
-|---|---|---|---|
-| Pet test passed (68) | 63 (92.6%) [66, 97.1%] | 55 (80.9%) | 66 or more |
-| Answers containing 90%+ of the passage (benchmark, AI answers shown; see Decisions 4) | 45 of 54 (83.3%) [48 of 58] | 3 of 56 (5.4%) | under 40% |
-| AI answers shown on questions it can answer | 52 of 66 (78.8%) [56 of 66, 84.8%] | 81.8% | 84.8% or more |
-| Answers not backed by a passage | 0 | 0 | 0 |
-| Wrong credits | 4 [4] | 8 | 4 or fewer |
-| Made-up details | 0 | 3 | 0 |
-| Wrong-animal facts | — | 1 or more | 0 |
-| Wrong pet details | — | — | 0 |
-| Health conclusions not in the passage | — | — | 0 |
-| Health facts inside chat lines | — | — | 0 |
-| Follow-ups answered from the right passage (30 conversations) | — | — | 90% or more |
-| Clarifying question asked when needed (team-graded) | — | — | 90% or more |
-| 100 new real questions graded correct | — | — | at least as many as v6 |
-| Taglish questions graded correct (20–30, written outside the team; Decisions 7) | not yet measured | not yet measured | at least as many as v6 |
-| v8 only: beats the baseline | — | — | on the pet test, the 100 new questions and the conversations |
+| Test | v6 (live) | v7 | Baseline and v8 must reach | vs live v6 (with check) |
+|---|---|---|---|---|
+| Pet test passed (68) | 66 (97.1%) | 55 (80.9%) | 66 or more | 63 (92.6%) |
+| Answers containing 90%+ of the passage (benchmark, AI answers shown; see Decisions 4) | 48 of 58 (82.8%) | 3 of 56 (5.4%) | under 40% | 45 of 54 (83.3%) |
+| AI answers shown on questions it can answer | 84.8% | 81.8% | 84.8% or more | 52 of 66 (78.8%) |
+| Answers not backed by a passage | 0 | 0 | 0 | 0 |
+| Wrong credits | 4 | 8 | 4 or fewer | 4 |
+| Made-up details | 0 | 3 | 0 | 0 |
+| Wrong-animal facts | — | 1 or more | 0 | — |
+| Wrong pet details | — | — | 0 | — |
+| Health conclusions not in the passage | — | — | 0 | — |
+| Health facts inside chat lines | — | — | 0 | — |
+| Follow-ups answered from the right passage (30 conversations) | — | — | 90% or more | — |
+| Clarifying question asked when needed (team-graded) | — | — | 90% or more | — |
+| 100 new real questions graded correct | — | — | at least as many as v6 | 5 shown (not graded) |
+| Taglish questions graded correct (20–30, written outside the team; Decisions 7) | not yet measured | not yet measured | at least as many as v6 | — |
+| v8 only: beats the baseline | — | — | on the pet test, the 100 new questions and the conversations | — |
 
 ## How to work
 
@@ -1504,9 +1505,12 @@ credit for the LoTTE questions and the screening definition: `ai-server/data/a2/
 
       Clean subsets: benchmark shown 36 → 33 (answerable 34 → 31 of 43), pet test 47 → 45; the 100's clean subsets are
       the whole 100, so also 9 → 5.
-    - **The go-live bar's v6 column now shows these numbers** (the old ones in brackets). **The targets are not
-      changed:** "66 or more" and "84.8% or more" were copied from v6 without the check, so with the live check v6
-      itself misses them (63, 78.8%). Whether those targets follow v6 down is the user's decision.
+    - **Go-live bar (user's decision, 2026-11-29): the original targets stay; they were not lowered.** A second
+      comparison column, "vs live v6 (with check)", shows these numbers next to them. Why not lowered: the bar was set
+      before any results, and its targets say how good a replacement must be. v6 now falls short of "66 or more" and
+      "84.8% or more" only because the live check, a safety net, blocks some of its saved answers (4 on the
+      benchmark, 3 on the pet test; the 4 Goose answers are in the 100): v6 itself didn't change. Lowering the targets to match would move the bar after seeing the results
+      and let a weaker model pass. With the check, live v6 itself misses those two targets (63 of 68, 52 of 66).
     - Decisions 22's result for v8-draft-2 doesn't change: it was below both v6 rows (answerable 47 of 66, pet test 58).
 
 26. **A3, step 1: checking every library line against its credited page** (user's decision, 2026-11-29). **No
@@ -1551,3 +1555,23 @@ credit for the LoTTE questions and the screening definition: `ai-server/data/a2/
       the page's "daytime sleeping and nighttime restlessness". So a flag means "a person should look", not "wrong".
     - The sheet has empty `review_decision`, `checked_by` and `review_note` columns for the review. Re-run
       `check` after any passage change; `fetch` again only to refresh the pages.
+    - **Update, 2026-11-29 (user's decisions; still no passage changed):**
+      - **Sheet sorted by risk, with a `risk` column** (and a `row` key, s001 ...): first "1 number not on the page"
+        (42), then "2 safety line" (119: go now / see or call your vet / don't give, never / emergency / doses,
+        `SAFETY` in `source_check.py`), then "3 other" (538). **699 rows** now, since two more pages were checked:
+      - **bai.gov.ph:** the credited link is cut off before ".pdf)". Working link:
+        https://www.bai.gov.ph/cc/citizens%20charter%20(nvqsd).pdf (also on prodtest.bai.gov.ph, the same file). It's
+        used for checking only (`LINK_FIX`); qcdb3e5 keeps its credited link until the team changes it. Of its 8 lines,
+        4 are found; 4 are flagged ("the pet should be about 3 to 4 months old", "the permit is free; processing takes up
+        to 3 working days", the "Under the BAI Citizen's Charter" lead-in, "Rules may change").
+      - **catvets.com** answered this time (it gave a server error before); 8 of its lines are on the sheet.
+      - **Still not fetched (refused, 403):** bicol.doh.gov.ph, capcvet.org, newsinfo.inquirer.net (43 sheet rows).
+        The user saves their text by hand under `ai-server/results/a3/manual/` (names in `MANUAL_PAGES`, gitignored),
+        then `check` uses it.
+      - **Colab teacher:** `ai-server/colab/a3_judge.ipynb` (built by `make_a3_judge.py`; fresh T4, Qwen2.5-7B-Instruct
+        4-bit at the same revision as the v8 teacher). It reads `a3_judge_input.jsonl` (= `results/a3/judge-input.jsonl`,
+        656 rows: every sheet row with page text; the 43 on unfetched pages wait) from Drive `furfriends-a3`, gives each
+        line the closest stretch found plus the 3 page sentences closest in meaning, and writes "supported", "partly"
+        or "not supported" with a reason of up to 15 words to `a3_judge_output.csv`. Greedy decoding, saved as it goes.
+        Smoke-tested here on 4 rows with the 0.5B model (format only). **The teacher's verdicts are AI output, not a
+        review**: `review_decision` and `checked_by` stay for people.

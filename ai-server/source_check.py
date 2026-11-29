@@ -32,6 +32,36 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "ai-server" / "results" / "a3"
 CACHE = OUT / "cache"
 SHEET = ROOT / "docs" / "a3" / "source-check-flagged.csv"
+JUDGE_IN = OUT / "judge-input.jsonl"   # for the Colab teacher (a3_judge.ipynb)
+# Pages the script couldn't fetch: the user opens them in a browser, selects all the article text and saves it as
+# plain text (UTF-8) under this name in results/a3/manual/ (gitignored, like the cache). `check` then uses it.
+MANUAL = OUT / "manual"
+MANUAL_PAGES = {
+    "https://bicol.doh.gov.ph/news-releases/doh-bicol-chd-urges-immediate-treatment-after-animal-bites-scratches-responsible-pet-ownership-key-to-rabies-prevention/": "doh-bicol-animal-bites.txt",
+    "https://capcvet.org/guidelines/general-guidelines/": "capc-general-guidelines.txt",
+    "https://catvets.com/resource/permethrin-poisoning-and-cats-endorsement/": "catvets-permethrin.txt",
+    "https://newsinfo.inquirer.net/2044154/rabies-cases-in-ph-almost-doubled-between-2020-and-2024": "inquirer-rabies-cases.txt",
+    "https://www.bai.gov.ph/cc/citizens%20charter%20(nvqsd": "bai-nvqsd-citizens-charter.txt",
+}
+# Credited links that are broken, and a working link to the same page, used only for checking: the passage keeps
+# its credited link until the team changes it.
+LINK_FIX = {
+    # the credited link is cut off before ").pdf"; found 2026-11-29 (same 574,705-byte PDF on prodtest.bai.gov.ph)
+    "https://www.bai.gov.ph/cc/citizens%20charter%20(nvqsd": "https://www.bai.gov.ph/cc/citizens%20charter%20(nvqsd).pdf",
+}
+# Risk order on the sheet: a wrong number or a wrong safety instruction can hurt a pet; the rest is checked after.
+SAFETY = re.compile(r"\b(go (now|straight|right|to (a|your|the) (vet|clinic|nearest|animal))|vet now|clinic now|right away|"
+                    r"immediately|straight away|promptly|as soon as possible|asap|go to (your|the|a|an)|take (him|her|them|your \w+) (in|to)|urgent|emergency|24-hour|life-threatening|"
+                    r"call (your|a|the) vet|see (your|a) vet|ask your vet|(don'?t|do not|never|avoid) (give|use|put|make|let|feed|apply|wait|skip|rely)|"
+                    r"never|poison\w*|toxic|dose\w*|dosage|mg|ml|milligram\w*|tablet\w*|per kg|kg)\b", re.I)
+
+
+def risk_of(r):
+    if r.get("reason", "").startswith("numbers"):
+        return "1 number not on the page"
+    if SAFETY.search(r["line"]):
+        return "2 safety line"
+    return "3 other"
 CLOSE = 90          # character match (rapidfuzz partial_ratio) for "close"
 WORDS = 0.75        # share of a line's key words found together on the page for "reworded"
 WINDOW = 40         # "together": within this many page words (or 3 times the line's length)
@@ -73,10 +103,11 @@ def fetch():
         rec = {"ok": False}
         for agent in AGENTS:
             try:
-                r = requests.get(url, headers={"User-Agent": agent, "Accept-Language": "en"}, timeout=40)
+                r = requests.get(LINK_FIX.get(url, url), headers={"User-Agent": agent, "Accept-Language": "en"}, timeout=40)
                 last[host] = time.time()
                 rec = {"ok": r.status_code == 200 and len(r.content) > 0, "status": r.status_code, "final": r.url,
-                       "type": r.headers.get("content-type", ""), "bytes": len(r.content)}
+                       "type": r.headers.get("content-type", ""), "bytes": len(r.content),
+                       **({"fetched_from": LINK_FIX[url]} if url in LINK_FIX else {})}
                 if rec["ok"]:
                     (CACHE / key(url)).write_bytes(r.content)
                     break
@@ -200,6 +231,9 @@ def meaning_step(rows, pages, lib):
         score, at = best(v, r["url"])
         r["meaning"] = round(score, 3)
         r["meaning_match"] = sent[r["url"]][at] if at >= 0 else ""
+        if vec[r["url"]] is not None:
+            order = (vec[r["url"]] @ v).argsort()[::-1][:3]
+            r["context"] = [sent[r["url"]][int(j)] for j in order]
         control.append(best(v, other[r["url"]])[0])
     control.sort()
     cut = round(control[min(len(control) - 1, int(len(control) * (1 - FALSE_MATCH)))], 3) if control else 1.0
@@ -219,13 +253,18 @@ def check():
     import bisect
     log = json.loads((OUT / "fetch.json").read_text("utf8"))
     lib = library()
-    pages = {}
+    pages, manual_used = {}, []
     for url in {e["url"] for e in lib if outside(e)}:
         rec = log.get(url, {})
-        if not rec.get("ok"):
+        manual = MANUAL / MANUAL_PAGES.get(url, "-")
+        if manual.is_file():
+            text = manual.read_text("utf8", errors="replace")
+            manual_used.append(url)
+        elif not rec.get("ok"):
             pages[url] = None
             continue
-        text = page_text(url, rec)
+        else:
+            text = page_text(url, rec)
         toks = words(text)
         if not toks:
             pages[url] = None
@@ -291,7 +330,7 @@ def check():
     summary = {
         "passages_checked": len({r["id"] for r in rows}),
         "pages": len(pages), "pages_fetched": sum(1 for p in pages.values() if p),
-        "pages_not_fetched": sorted(u for u, p in pages.items() if not p),
+        "pages_not_fetched": sorted(u for u, p in pages.items() if not p), "pages_saved_by_hand": sorted(manual_used),
         "lines": len(rows), "exact": sum(r["result"] == "exact" for r in rows),
         "close": sum(r["result"] == "close" for r in rows), "reworded": sum(r["result"] == "reworded" for r in rows),
         "same_meaning": sum(r["result"] == "same_meaning" for r in rows), "short_not_judged": sum(r["result"] == "short" for r in rows), "flagged": len(flagged),
@@ -310,16 +349,30 @@ def check():
     SHEET.parent.mkdir(parents=True, exist_ok=True)
     with SHEET.open("w", newline="", encoding="utf-8-sig") as f:
         w = csv.writer(f)
-        w.writerow(["passage_ids", "kind", "line_no", "line", "credited_source", "credited_page", "reason",
+        w.writerow(["row", "risk", "passage_ids", "kind", "line_no", "line", "credited_source", "credited_page", "reason",
                     "key_words_found", "meaning_score", "closest_match_on_page", "review_decision", "checked_by", "review_note"])
         groups = {}
-        for r in sorted(flagged, key=lambda r: (r["url"], r["id"].split("-")[0], r["line_no"], r["id"])):
+        for r in sorted(flagged, key=lambda r: (risk_of(r), r["url"], r["id"].split("-")[0], r["line_no"], r["id"])):
             groups.setdefault((r["url"], r["line"]), []).append(r)
-        for same in groups.values():
-            r = same[0]
+        judge = []
+        for n, same in enumerate(groups.values(), 1):
+            r, row = same[0], f"s{n:03d}"
             ids = "; ".join(dict.fromkeys(x["id"] for x in same))
-            w.writerow([ids, r["kind"], r["line_no"], r["line"], r["src"], r["url"], r["reason"],
+            w.writerow([row, risk_of(r), ids, r["kind"], r["line_no"], r["line"], r["src"], r["url"], r["reason"],
                         "" if r["words_found"] is None else f"{round(r['words_found'] * 100)}%", r.get("meaning", ""), r["closest"], "", "", ""])
+            # The page text the teacher sees: the closest stretch found, and the 3 sentences closest in meaning.
+            ctx = list(dict.fromkeys(x for x in [r["closest"], *r.get("context", [])] if x))
+            if ctx:
+                judge.append({"row": row, "risk": risk_of(r), "passage_ids": ids, "line": r["line"], "source": r["src"],
+                              "page": r["url"], "page_text": ctx})
+    with JUDGE_IN.open("w", encoding="utf8", newline="\n") as f:
+        for j in judge:
+            f.write(json.dumps(j, ensure_ascii=False) + "\n")
+    summary["risk"] = {k: sum(1 for same in groups.values() if risk_of(same[0]) == k) for k in
+                       ("1 number not on the page", "2 safety line", "3 other")}
+    summary["judge_input_rows"] = len(judge)
+    (OUT / "source-check.json").write_text(json.dumps({"made": time.strftime("%Y-%m-%d %H:%M"), "summary": summary,
+                                                      "rows": rows}, indent=1, ensure_ascii=False), "utf8")
     print(json.dumps(summary, indent=1, ensure_ascii=False))
 
 
