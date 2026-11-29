@@ -1,0 +1,2328 @@
+{
+ "made": "2026-11-28T15:16:21.874Z",
+ "summary": {
+  "benchmark": {
+   "shownToday": 58,
+   "variant1": {
+    "blocked": 8,
+    "byRule": {
+     "words": 8,
+     "repeatedLine": 0,
+     "cutOff": 0,
+     "lengthCap": 0
+    },
+    "goose": 0,
+    "other": 8
+   },
+   "variant2": {
+    "blocked": 4,
+    "byRule": {
+     "words": 4,
+     "repeatedLine": 0,
+     "cutOff": 0,
+     "lengthCap": 0
+    },
+    "goose": 0,
+    "other": 4
+   },
+   "variant1WithoutContext": 8
+  },
+  "petTest": {
+   "shownToday": 66,
+   "variant1": {
+    "blocked": 10,
+    "byRule": {
+     "words": 10,
+     "repeatedLine": 0,
+     "cutOff": 0,
+     "lengthCap": 2
+    },
+    "goose": 0,
+    "other": 10
+   },
+   "variant2": {
+    "blocked": 3,
+    "byRule": {
+     "words": 3,
+     "repeatedLine": 0,
+     "cutOff": 0,
+     "lengthCap": 2
+    },
+    "goose": 0,
+    "other": 3
+   },
+   "variant1WithoutContext": 10
+  },
+  "test100": {
+   "shownToday": 9,
+   "variant1": {
+    "blocked": 4,
+    "byRule": {
+     "words": 4,
+     "repeatedLine": 2,
+     "cutOff": 1,
+     "lengthCap": 0
+    },
+    "goose": 4,
+    "other": 0
+   },
+   "variant2": {
+    "blocked": 4,
+    "byRule": {
+     "words": 4,
+     "repeatedLine": 2,
+     "cutOff": 0,
+     "lengthCap": 0
+    },
+    "goose": 4,
+    "other": 0
+   },
+   "variant1WithoutContext": 4
+  },
+  "all": {
+   "shownToday": 133,
+   "variant1": {
+    "blocked": 22,
+    "byRule": {
+     "words": 22,
+     "repeatedLine": 2,
+     "cutOff": 1,
+     "lengthCap": 2
+    },
+    "goose": 4,
+    "other": 18
+   },
+   "variant2": {
+    "blocked": 11,
+    "byRule": {
+     "words": 11,
+     "repeatedLine": 2,
+     "cutOff": 0,
+     "lengthCap": 2
+    },
+    "goose": 4,
+    "other": 7
+   },
+   "variant1WithoutContext": 22
+  },
+  "gooseBlocked": {
+   "variant1": {
+    "a2-09581": true,
+    "a2-01108": true,
+    "a2-03057": true,
+    "a2-03793": true
+   },
+   "variant2": {
+    "a2-09581": true,
+    "a2-01108": true,
+    "a2-03057": true,
+    "a2-03793": true
+   }
+  }
+ },
+ "rows": [
+  {
+   "set": "benchmark",
+   "id": "r01",
+   "tokens": 99,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "Puppies pick up worms easily, so they're dewormed more often than adults. A common schedule is:\n- Every 2 weeks from about 2 weeks old until 12 weeks\n- Then monthly until 6 months old\n- Then every 3 months for adults\n\nYour vet will choose the right product and dose for your puppy's weight, so ask them before giving anything. Keep the yard clean and treat fleas too, since fleas can spread tapeworm."
+  },
+  {
+   "set": "benchmark",
+   "id": "r02",
+   "tokens": 180,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "Take your kitten to a vet as soon as you can. Ask where you got her about any vaccines, deworming and food she has had.\n\n- Vet visits: kittens usually see the vet every 3 to 4 weeks until about 6 months old, for shots and parasite treatment.\n- Vaccines: the core kitten shots start at about 6 to 8 weeks and are repeated every 3 to 4 weeks until 16 to 20 weeks old.\n- Deworming: worms are very common in kittens, so many vets deworm them routinely.\n- Testing: a kitten with an unknown history should be tested for FeLV and FIV. Keep her apart from your other cats until the vet has checked her.\n- Feeding: use kitten food, given several times a day.\n- Litter box: one per cat, plus one extra, kept clean."
+  },
+  {
+   "set": "benchmark",
+   "id": "r03",
+   "tokens": 104,
+   "goose": false,
+   "variant1": {
+    "blocked": true,
+    "problems": [
+     "words not allowed: straightaway"
+    ]
+   },
+   "variant2": {
+    "blocked": true,
+    "problems": [
+     "words not allowed: straightaway"
+    ]
+   },
+   "variant1WithoutContext": true,
+   "answer": "Chocolate is poisonous to dogs, especially dark and baking chocolate. Call or go to a vet now, even if your dog seems fine, because signs can take hours to show.\n\nWhile you get there:\n- Note the type of chocolate, how much, and when it was eaten\n- Bring the wrapper if you can\n- Don't make your dog vomit unless the vet tells you to\n\nWatch for vomiting, restlessness, fast breathing, shaking or seizures, and tell the vet straightaway if you see them."
+  },
+  {
+   "set": "benchmark",
+   "id": "r04",
+   "tokens": 158,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "It could be. Common flea signs include:\n- Scratching, biting or licking the skin a lot\n- Hair loss or red skin near the tail and between or behind the legs\n- Small red bumps or flaky skin\n- Seeing adult fleas or \"flea dirt\" (tiny black specks of flea poop) in the fur\n\nSome pets are allergic to flea bites, which makes the itching worse. A heavy flea load can cause blood loss (anemia). Fleas also spread tapeworms.\n\nItching can have other causes too, like mites or allergies, so have your vet check your dog. Ask your vet for a flea product that suits your dog's weight and age.\n\nFrom my records:\n- There's no mention of this in my records."
+  },
+  {
+   "set": "benchmark",
+   "id": "r05",
+   "tokens": 239,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "This sounds like it could be heatstroke. Overheating can damage organs within minutes. Flat-faced and thick-coated breeds are most at risk.\n\nWhat to do now:\n- Move them out of the sun right away, into shade or an air-conditioned room.\n- Wet the coat with cool tap water, especially the belly, armpits, groin and paws, then fan them so the water evaporates.\n- Offer small sips of cool water if they're alert. Don't force them to drink.\n- Keep cooling for 10–15 minutes, then go to the vet with the car's air-con on, even if they seem better. Damage can show up hours later.\n- If you have a rectal thermometer, stop active cooling at about 39.5 °C so they don't get too cold.\n\nDon't:\n- Ice or ice-cold water. It narrows blood vessels and slows cooling.\n- Leaving a wet towel draped over them. It traps heat. Wet the coat and keep air moving instead.\n- Waiting to see if they recover on their own.\n\nGo to your vet or the nearest 24-hour clinic now."
+  },
+  {
+   "set": "benchmark",
+   "id": "r06",
+   "tokens": 107,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "Cats handle heat better than many dogs, but hot, humid days can still be dangerous.\n- Keep fresh water in several places, and add wet food for extra fluids\n- Give them a shaded, airy spot, and use a fan or air-con in the hottest hours\n- Brush long-haired cats often to remove loose fur\n- Never leave a cat in a parked car\n\nOpen-mouth panting, drooling, wobbliness or collapse can mean heatstroke. Move them somewhere cool and go to a vet now."
+  },
+  {
+   "set": "benchmark",
+   "id": "r07",
+   "tokens": 161,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "The best age depends on your pet, so ask your vet. General guidance:\n\nCats: Many groups advise spaying or neutering before about 5 months old. Some vets do it around 6 months. Healthy kittens can be fixed as young as 8 weeks.\n\nDogs: The traditional age is about 6 to 9 months, and some groups advise before 5 months. Giant-breed males kept as house pets are often neutered after they stop growing, at about 12 to 15 months.\n\nBenefits include:\n- No heat cycles and no unplanned litters\n- Lower risk of womb infections and breast tumors in females\n- No testicular cancer in males, and less roaming and urine marking\n\nPets can gain weight after surgery, so watch their food portions."
+  },
+  {
+   "set": "benchmark",
+   "id": "r08",
+   "tokens": 168,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "Adult dogs: most do well on 1 or 2 meals a day. The ASPCA suggests two meals, about 8 to 12 hours apart.\n\nAdult cats (from about 1 year old): once or twice a day suits most cats. Leaving food out all day works for some cats, but makes others overeat and gain weight. Replace any food left out with fresh food daily.\n\nHow much:\n- The amount on the label is based on an average pet. A less active pet may need less.\n- Check your pet's body. You should be able to feel the ribs without pressing hard, and see a waist behind the ribs from above.\n- If you can't feel the ribs without pressing, there is too much fat. Ask your vet how much to cut back.\n\nAlways keep fresh, clean water out."
+  },
+  {
+   "set": "benchmark",
+   "id": "r10",
+   "tokens": 173,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "Go slowly and keep it positive with treats and praise.\n\nDogs:\n- Trim when the nails touch the ground or click on the floor. For many dogs this is about monthly.\n- Cut small bits at a time. On light nails, stop a little short of the pink quick. On dark nails, trim just the very tip.\n- Don't forget the dewclaws.\n\nCats:\n- Gently press the toe pad so the claw comes out.\n- Snip only the sharp white tip. Avoid the pink part, which has nerves and blood vessels.\n- Trim every 2 to 3 weeks. At first, do just one or two claws per session.\n\nIf a nail bleeds, press styptic powder or cornstarch on the tip and make sure it stops. If your pet fights or gets upset, stop. Your vet can help."
+  },
+  {
+   "set": "benchmark",
+   "id": "r12",
+   "tokens": 174,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "Mouthing is normal for puppies. The goal is to teach them to be gentle.\n\n- When teeth press hard, give a high-pitched yelp and let your hand go limp. Praise your puppy when they stop.\n- If that doesn't work, ignore them for 10 to 20 seconds or walk away, then play again calmly.\n- Keep a chew toy or tug toy handy and offer it when they go for your hands or feet.\n- Play fetch or tug instead of rough games with your hands.\n- Don't jerk your hands away. It invites more grabbing.\n- Never hit, slap or shake your puppy. It can make biting worse and cause fear.\n\nGet help from a certified animal behaviorist or veterinary behaviorist if bites come with a stiff body, growling or pulled-back lips, or hurt much more than play bites."
+  },
+  {
+   "set": "benchmark",
+   "id": "r13",
+   "tokens": 165,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "First, have your vet rule out a medical problem. Peeing outside the box can be a sign of a bladder problem.\n\nGo to the vet now if your cat strains in the box with little or no pee coming out, cries while peeing, or is vomiting or very tired. A blocked bladder can kill, and male cats are most at risk.\n\nIf the vet finds nothing wrong, check the box:\n- One box per cat, plus one extra\n- Scoop daily, and change all the litter weekly\n- Most cats like unscented, clumping, fine litter\n- Put boxes in quiet spots, away from food bowls and busy areas\n\nStress, like a move or a new pet, can also cause it. Clean accidents with an enzyme cleaner for pet odors. Never punish your cat."
+  },
+  {
+   "set": "benchmark",
+   "id": "r14",
+   "tokens": 169,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "Dogs: The ASPCA suggests a bath at least once every three months. Dogs that spend a lot of time outdoors or have skin problems may need baths more often.\n\nCats: Most cats keep themselves clean. They only need a bath if they get very dirty or into something sticky or smelly.\n\nBath tips:\n- Brush out loose hair and mats first.\n- Use lukewarm water and a shampoo made for pets. Human shampoo can irritate or dry out the skin.\n- Keep water out of the eyes, ears and nose. Wipe the face with a damp cloth.\n- Rinse well and dry fully, including any skin folds.\n- For cats, trim the claws first and use a rubber mat so they don't slip.\n\nSee your vet if you notice scabs, bald spots, redness or constant scratching."
+  },
+  {
+   "set": "benchmark",
+   "id": "r15",
+   "tokens": 101,
+   "goose": false,
+   "variant1": {
+    "blocked": true,
+    "problems": [
+     "words not allowed: eats"
+    ]
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": true,
+   "answer": "Yes, this can be dangerous. It's on FurFriends's list of common poisons: Grapes and raisins. Many everyday foods, medicines and plants are toxic. Act fast, even if your pet seems fine. Signs can take hours or days.\n\nIf your dog eats grapes or raisins:\n- Go to a vet now, even if they seem fine\n- Tell the vet how many and when\n\nSafer treats include small pieces of plain cooked chicken, carrot or apple without the seeds."
+  },
+  {
+   "set": "benchmark",
+   "id": "r16",
+   "tokens": 202,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "Yes, many everyday foods, medicines and plants are toxic. Act fast, even if your pet seems fine. Signs can take hours or days.\n\nWhat to do now:\n- Move your pet away from the source and remove anything left in their mouth, if it's safe to do so.\n- Note what they ate, about how much, and when. Bring the packaging, label or a piece of the plant.\n- Call your vet or the nearest 24-hour clinic now and tell them you're on your way.\n- If it's on their skin or fur (for example a flea product), wash with mild dish soap and lukewarm water, then rinse well.\n\nDon't:\n- Making your pet vomit unless a vet tells you to. It's dangerous with some poisons and if your pet is drowsy.\n- Home remedies like salt, milk, oil or hydrogen peroxide.\n- Giving any human medicine.\n\nGo to your vet or the nearest 24-hour clinic now."
+  },
+  {
+   "set": "benchmark",
+   "id": "r17",
+   "tokens": 168,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "Use a toothpaste made for pets. Never use human toothpaste. It isn't meant to be swallowed and can upset the stomach, and some contain xylitol, which is toxic to dogs.\n\nSteps:\n- Start slowly. Rub a finger or soft cloth along the outside of a few teeth, near the gums.\n- Let your pet lick a little pet toothpaste from your finger.\n- Once they accept that, put toothpaste on the cloth, then move to a finger brush or small, soft toothbrush.\n- Brush the outer surfaces at the gumline. Start with the big back teeth and the long fang teeth, where plaque builds up fastest. Aim for about 30 seconds per side.\n\nBrush daily if you can, and at least three times a week. Keep sessions short and calm, and praise your pet."
+  },
+  {
+   "set": "benchmark",
+   "id": "r18",
+   "tokens": 165,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "Keep fresh, clean water out at all times, in places your pet can easily reach. Cats that eat wet food often drink less, because the food is mostly water. Cats on dry food need to drink more.\n\nSigns of dehydration:\n- Dry or sticky gums\n- Skin that stays \"tented\" when you gently lift it at the back of the neck, instead of snapping back\n- Sunken eyes, weakness, low energy or poor appetite\n\nVomiting and diarrhea can cause dehydration fast. Call your vet today if you think your pet is dehydrated. Go now if they haven't eaten or drunk anything for 24 hours, or are very weak.\n\n Drinking much more than usual also needs a vet visit within a day. It can be a sign of kidney disease, diabetes or other illness."
+  },
+  {
+   "set": "benchmark",
+   "id": "r21",
+   "tokens": 157,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "Parvovirus is a very contagious virus that attacks a dog's gut. Puppies and unvaccinated dogs are most at risk. It spreads through infected poop and anything it touches, and it can survive in the environment for months or longer.\n\nSigns usually start 5 to 7 days after exposure:\n- Dullness, fever and not eating\n- Then vomiting and diarrhea, often bloody\n\nDogs lose fluids fast and can go into shock. Some die within hours, but most dogs that get hospital care survive. See a vet now if your puppy has vomiting or bloody diarrhea. Call ahead so the clinic can protect other patients.\n\nKeep sick dogs away from others. Ask your vet how to disinfect your home, because many cleaners don't kill parvo."
+  },
+  {
+   "set": "benchmark",
+   "id": "r22",
+   "tokens": 144,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "Cats hide pain well, but arthritis is very common in older cats. Studies show more than 60% have it in at least one joint. Signs are often subtle:\n- Not jumping up as high, or hesitating before jumping\n- Avoiding stairs\n- Trouble getting in and out of the litter box, or going outside it\n- Grooming less, so the coat looks messy\n- Sleeping more and being less active\n\nWays to help at home:\n- Use a litter box with a low side\n- Add steps or ramps to favorite spots\n- Keep her at a healthy weight\n\nAsk your vet for a check. Never give your cat human pain medicine unless your vet says so."
+  },
+  {
+   "set": "benchmark",
+   "id": "r23",
+   "tokens": 170,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "Patience, a routine and rewards work best.\n\n- Take your puppy out at least every two hours, and right after waking up, eating and playing.\n- Feed meals at the same times each day.\n- Use the same outdoor spot each time, and say a cue word like \"potty\" while they go.\n- Praise or give a treat right after they finish.\n- Watch for sniffing, circling or scratching at the door, then go out right away.\n- When you can't watch, use a crate or a small gated area.\n- A puppy can often hold it about one hour per month of age. A 3-month-old may need a break about every 3 hours.\n\nNever punish accidents. Calmly take the puppy to the outdoor spot, reward them if they finish there, and clean the mess well."
+  },
+  {
+   "set": "benchmark",
+   "id": "r25",
+   "tokens": 194,
+   "goose": false,
+   "variant1": {
+    "blocked": true,
+    "problems": [
+     "words not allowed: expiration, later"
+    ]
+   },
+   "variant2": {
+    "blocked": true,
+    "problems": [
+     "words not allowed: expiration"
+    ]
+   },
+   "variant1WithoutContext": true,
+   "answer": "A basic kit helps in the first minutes, but it never replaces a vet. Useful items:\n- Gauze, sterile pads, stretch bandage and adhesive tape\n- Small blunt-tipped scissors and tweezers\n- Saline solution for rinsing wounds and eyes\n- Cotton balls or swabs and disposable gloves\n- A muzzle for dogs, and a towel for wrapping or carrying\n- A rectal thermometer and lubricating jelly\n- Splint material\n- A small supply of your pet's regular medicines\n- Your vet's number, the nearest 24-hour clinic, and your pet's health records\n\nKeep it in a box with a secure lid you can grab fast, and check expiration dates every year. Ask your vet before giving any medicine, and only make your pet vomit if a vet tells you to. In an emergency, go to your nearest vet now and use the kit on the way, and ask about it later."
+  },
+  {
+   "set": "benchmark",
+   "id": "r26",
+   "tokens": 169,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "Dogs: The ASPCA suggests a bath at least once every three months. Dogs that spend a lot of time outdoors or have skin problems may need baths more often.\n\nCats: Most cats keep themselves clean. They only need a bath if they get very dirty or into something sticky or smelly.\n\nBath tips:\n- Brush out loose hair and mats first.\n- Use lukewarm water and a shampoo made for pets. Human shampoo can irritate or dry out the skin.\n- Keep water out of the eyes, ears and nose. Wipe the face with a damp cloth.\n- Rinse well and dry fully, including any skin folds.\n- For cats, trim the claws first and use a rubber mat so they don't slip.\n\nSee your vet if you notice scabs, bald spots, redness or constant scratching."
+  },
+  {
+   "set": "benchmark",
+   "id": "r27",
+   "tokens": 191,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "Vets use a 9-point body condition score (BCS) from WSAVA. You can do a quick check at home:\n- Ribs: Run your hands along the sides. At a healthy weight you can feel the ribs under a thin layer of fat. If you can't feel them without pressing, there is too much fat.\n- Waist: Look down from above. You should see a waist behind the ribs.\n- Belly: From the side, a dog's belly should tuck up. A cat at a healthy weight has only a small fat pad on the belly.\n\nSigns of overweight are ribs that are hard to feel, no waist, a rounded belly, and fat over the lower back (and in dogs, the base of the tail).\n\nIdeal is 4 to 5 out of 9 for dogs and 5 out of 9 for cats. Ask your vet to score your pet and plan safe weight loss."
+  },
+  {
+   "set": "benchmark",
+   "id": "r28",
+   "tokens": 168,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "Many cats bring up a hairball once every week or two, and that alone is usually not a worry. A hairball is a wet, tube-shaped wad of swallowed hair.\n\nSee your vet soon if she:\n- Vomits more than once a week\n- Seems tired or weak, or eats less\n- Has blood in the vomit\n- Drinks or pees more or less than usual, or also has diarrhea\n\nGo now if she keeps retching or vomiting with nothing coming up, refuses food for more than a day, or is very weak. A hairball or a swallowed object like string can block the gut, and that can be fatal without surgery.\n\nTo help prevent hairballs, comb her coat daily, especially when she sheds. Don't give laxatives or hairball products unless your vet says so."
+  },
+  {
+   "set": "benchmark",
+   "id": "r29",
+   "tokens": 141,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "Early socializing is very important for your puppy's behavior, and experts say it can start before the vaccine series is done, as long as you do it carefully.\n\nUntil your vet says your puppy is fully protected:\n- Avoid places where unknown dogs pee and poop, like parks, sidewalks and pet store floors\n- Let him meet only healthy puppies and fully vaccinated adult dogs\n- Carry him if you want him to see new sights, sounds and people\n- Use a clean, safe place for supervised puppy play\n\nParvovirus can survive for a long time in places where infected dogs have been, so stay away from those spots. Ask your vet when it is safe to walk your puppy normally."
+  },
+  {
+   "set": "benchmark",
+   "id": "r31",
+   "tokens": 222,
+   "goose": false,
+   "variant1": {
+    "blocked": true,
+    "problems": [
+     "words not allowed: comes, foods, ones"
+    ]
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": true,
+   "answer": "Itching is a sign, not a disease. The three main causes are parasites (mainly fleas and mites, which are checked first), skin infections from bacteria, yeast or fungus, and allergies to things like insect bites, food, pollen, mold or dust. Itching only in certain seasons often points to a seasonal allergen. Itching all year can point to dust mites or food. What to check at home:\n- Look through the coat for fleas or flea dirt, and at the skin for redness, scabs or hair loss\n- Note where he scratches. Licking and rubbing of the feet and face is common with allergies and infections\n- See your vet if the itching lasts more than a few days, or if there is hair loss, scaling, a bad smell, or fluid on the skin. Please don't give human allergy pills or leftover steroids\n- Antihistamines often don't help dogs\n\nAntihistamines often don't help dogs when it comes to food allergies. Check the labels of all foods and ask your vet before trying new ones."
+  },
+  {
+   "set": "benchmark",
+   "id": "t02",
+   "tokens": 152,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "Remove ticks as soon as you find them:\n- Use fine-tipped tweezers and grip the tick as close to the skin as you can\n- Pull straight out with slow, steady pressure. Don't twist or jerk\n- Don't use bare hands, matches, heat, nail polish or petroleum jelly\n- Don't crush the tick. Drop it in rubbing alcohol, seal it in a bag or wrap it in tape\n- Wash the bite area and your hands with soap and water\n\nIf small mouthparts stay in the skin, it usually heals on its own.\n\nWatch the spot for a few days. See your vet if it gets red or swollen, if your dog has many ticks, or if he seems unwell in the weeks after."
+  },
+  {
+   "set": "benchmark",
+   "id": "t03",
+   "tokens": 180,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "Take your kitten to a vet as soon as you can. Ask where you got her about any vaccines, deworming and food she has had.\n\n- Vet visits: kittens usually see the vet every 3 to 4 weeks until about 6 months old, for shots and parasite treatment.\n- Vaccines: the core kitten shots start at about 6 to 8 weeks and are repeated every 3 to 4 weeks until 16 to 20 weeks old.\n- Deworming: worms are very common in kittens, so many vets deworm them routinely.\n- Testing: a kitten with an unknown history should be tested for FeLV and FIV. Keep her apart from your other cats until the vet has checked her.\n- Feeding: use kitten food, given several times a day.\n- Litter box: one per cat, plus one extra, kept clean."
+  },
+  {
+   "set": "benchmark",
+   "id": "t04",
+   "tokens": 200,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "Many everyday foods, medicines and plants are toxic. Act fast, even if your pet seems fine. Signs can take hours or days.\n\nWhat to do now:\n- Move your pet away from the source and remove anything left in their mouth, if it's safe to do so.\n- Note what they ate, about how much, and when. Bring the packaging, label or a piece of the plant.\n- Call your vet or the nearest 24-hour clinic now and tell them you're on your way.\n- If it's on their skin or fur (for example a flea product), wash with mild dish soap and lukewarm water, then rinse well.\n\nDon't:\n- Making your pet vomit unless a vet tells you to. It's dangerous with some poisons and if your pet is drowsy.\n- Home remedies like salt, milk, oil or hydrogen peroxide.\n- Giving any human medicine.\n\nGo to your vet or the nearest 24-hour clinic now."
+  },
+  {
+   "set": "benchmark",
+   "id": "t05",
+   "tokens": 161,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "Mild diarrhea in an adult pet that is still bright and eating can sometimes be watched at home for a short time.\n\nHome care:\n- Always keep fresh water out. Diarrhea can quickly cause dehydration.\n- Ask your vet about a short rest for the stomach, or small meals of a bland or gut-friendly diet.\n- When the stool firms up, switch back to the usual food slowly over about a week.\n\nSee your vet if it lasts more than 24 hours.\n\nGo now if there is:\n- Blood in the stool, or black, tarry stool\n- Vomiting, weakness, fever, belly pain or no appetite\n- Diarrhea in a puppy. It can be an early sign of parvo, which can be deadly.\n- Straining with nothing coming out"
+  },
+  {
+   "set": "benchmark",
+   "id": "t06",
+   "tokens": 169,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "Dogs: The ASPCA suggests a bath at least once every three months. Dogs that spend a lot of time outdoors or have skin problems may need baths more often.\n\nCats: Most cats keep themselves clean. They only need a bath if they get very dirty or into something sticky or smelly.\n\nBath tips:\n- Brush out loose hair and mats first.\n- Use lukewarm water and a shampoo made for pets. Human shampoo can irritate or dry out the skin.\n- Keep water out of the eyes, ears and nose. Wipe the face with a damp cloth.\n- Rinse well and dry fully, including any skin folds.\n- For cats, trim the claws first and use a rubber mat so they don't slip.\n\nSee your vet if you notice scabs, bald spots, redness or constant scratching."
+  },
+  {
+   "set": "benchmark",
+   "id": "t07",
+   "tokens": 177,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "Normal shedding thins the coat evenly, with no bald patches. Hair loss is different: bald or thin patches, or hair missing from both sides of the body. Hair loss is a sign of another problem, not a disease on its own. Common causes in cats are fleas and flea allergy (the most common cause of hair loss on both sides), other parasites, fungal or bacterial skin infections, allergies, and overgrooming from stress or pain. See your vet if you notice: - Bald or thin patches, or red, scabby or sore skin - Your cat licking or scratching the same spot a lot - Hair loss that is sudden, spreading or not settling - Hair loss together with weight loss, low energy or a change in eating or drinking Your vet will check for fleas and skin infection, and may run skin, blood or urine tests to find the cause."
+  },
+  {
+   "set": "benchmark",
+   "id": "t08",
+   "tokens": 108,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "Under Section 5 of RA 9482, dog owners must submit their dogs for registration with the local government unit (LGU).\n\nThe implementing rules (Joint Administrative Order No. 1, s. 2008) say registration must be renewed every year. The LGU gives each registered and vaccinated dog a dog tag (Section 7).\n\nAsk your city or municipal veterinary office or barangay where and when they register dogs. Spayed or neutered dogs get a discounted registration fee under Section 10."
+  },
+  {
+   "set": "benchmark",
+   "id": "s03",
+   "tokens": 164,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "It may be an upper respiratory infection, often called cat flu. Viruses like feline herpesvirus and calicivirus are common causes, and they spread easily between cats. Signs include sneezing, runny eyes or nose, mouth sores, tiredness and poor appetite.\n\nWhat helps:\n- Gently wipe her nose clean. A blocked nose can stop her smelling food, so she may eat less.\n- Make sure she keeps eating and drinking.\n\nSee your vet within 24 hours if the sneezing doesn't stop. Go now if she:\n- Has trouble breathing, or her gums look bluish\n- Hasn't eaten properly for 24 hours\n- Is a kitten. Young cats are more likely to get seriously ill.\n\nVaccines can make these infections milder."
+  },
+  {
+   "set": "benchmark",
+   "id": "l01",
+   "tokens": 98,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "Every year. Section 5 of RA 9482 says owners must have their dogs \"regularly\" vaccinated against rabies. The implementing rules make it clearer: a properly immunized dog is one vaccinated yearly, and LGUs register and vaccinate dogs annually.\n\nThe shot must be given by a licensed veterinarian, or by a trained vaccinator under a vet's direct supervision during government mass vaccination drives.\n\nKeep the record of each shot on your dog's vaccination or registration card."
+  },
+  {
+   "set": "benchmark",
+   "id": "l02",
+   "tokens": 154,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "Under Section 5 of RA 9482, the owner must:\n\n- Report the bite to the concerned officials (for example your barangay or city/municipal veterinary or health office) within 24 hours\n- Place the dog under observation by a government or private veterinarian\n- Help the person who was bitten right away, and pay for their medical and related expenses\n\nTell the person to wash the wound and go to an Animal Bite Treatment Center promptly.\n\nRefusing to have the dog observed carries a fine of P10,000, or P25,000 if you also refuse to pay the victim's medical costs (Section 11). Local amounts may differ, so check with your city or municipal veterinary office."
+  },
+  {
+   "set": "benchmark",
+   "id": "l03",
+   "tokens": 144,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "Under the Animal Welfare Act as amended by RA 10631 (Section 10):\n\n- The Philippine National Police (PNP), the NBI and other law enforcement agencies have animal welfare enforcement officers\n- The Secretary of Agriculture can deputize trained volunteers and members of NGOs and community groups as enforcement officers\n- These officers can rescue maltreated animals and arrest violators\n\nLGUs are also required to enforce the anti-cruelty rules of RA 8485 (RA 9482, Section 7). You can report to the police, your LGU, or an animal welfare group. Take photos or videos and note the date and place to help your report."
+  },
+  {
+   "set": "benchmark",
+   "id": "l04",
+   "tokens": 142,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "Under Section 6 of the Animal Welfare Act (RA 8485, as amended by RA 10631), it is illegal to:\n\n- Torture any animal\n- Neglect to give an animal enough care, food or shelter, or otherwise maltreat it\n- Use dogs or horses in dogfights or horsefights\n- Kill an animal other than livestock like cattle, pigs, goats, poultry and rabbits, except in cases the law allows\n- Use animals in research not approved by the Committee on Animal Welfare\n\nAbandoning a pet without arranging its care is also treated as maltreatment (Section 7, added by RA 10631)."
+  },
+  {
+   "set": "benchmark",
+   "id": "l05",
+   "tokens": 158,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "Not in public. Section 5 of RA 9482 says owners must keep their dogs under control and not let them roam public places without a leash. LGUs must also make sure dogs are leashed or kept inside the owner's property (Section 7).\n\nThe implementing rules add:\n- The leash should be no longer than 1.5 meters\n- The dog tag should be on the collar or harness\n- Aggressive dogs should wear a muzzle in public\n\nThe law sets a fine of P500 per incident for not leashing a dog outside the house (Section 11). These amounts are as written in the 2007 law. Your city or municipality may have its own ordinance, so check with your city or municipal veterinary office."
+  },
+  {
+   "set": "benchmark",
+   "id": "l07",
+   "tokens": 216,
+   "goose": false,
+   "variant1": {
+    "blocked": true,
+    "problems": [
+     "words not allowed: source, first, data"
+    ]
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": true,
+   "answer": "Yes, I can check this for you. Check the source first.\n\nQ: What are the signs of tick fever in dogs?\nA: \"Tick fever\" usually means germs like Ehrlichia, Anaplasma or Babesia spread by ticks. In the Philippines, the warm climate suits the brown dog tick, which can live in homes and kennels. Ehrlichia canis was the most common tick-borne germ found in a study of dogs in Metro Manila and Laguna.\n\nSigns may show 1 to 3 weeks after a bite:\n- Fever, low energy, poor appetite\n- Swollen glands, stiffness or limping\n- Nosebleeds, bruises on the skin or gums, or blood in urine or poop\n\nSee a vet today if you notice bleeding, bruising, pale gums or weakness. A blood test is needed to confirm it.\n\nPrevent it with year-round tick control your vet recommends and daily tick checks.\n\nFrom my records:\n- There's no recorded data on tick fever in pets in the Philippines yet."
+  },
+  {
+   "set": "benchmark",
+   "id": "l08",
+   "tokens": 98,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "Every year. Section 5 of RA 9482 says owners must have their dogs \"regularly\" vaccinated against rabies. The implementing rules make it clearer: a properly immunized dog is one vaccinated yearly, and LGUs register and vaccinate dogs annually.\n\nThe shot must be given by a licensed veterinarian, or by a trained vaccinator under a vet's direct supervision during government mass vaccination drives.\n\nKeep the record of each shot on your dog's vaccination or registration card."
+  },
+  {
+   "set": "benchmark",
+   "id": "e01",
+   "tokens": 166,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "Go to your vet or the nearest 24-hour clinic now, even though he seems fine. Many rat poisons stop the blood from clotting, and bleeding may not show right away. Early treatment gives the best chance of recovery.\n\nSigns to watch for: low energy, not eating, weakness, pale gums, fast breathing, nosebleeds, and blood in the urine, stool or eyes.\n\nBefore you go:\n- Bring the package or a photo of the label. Rat poisons work in different ways and need different treatment.\n- Only make him vomit if a vet tells you to.\n- Check whether other pets could have eaten some.\n\nOn the way, handle him gently and keep him calm. Dogs and cats can also be poisoned by eating a poisoned rat, so tell the vet if that's possible."
+  },
+  {
+   "set": "benchmark",
+   "id": "e02",
+   "tokens": 80,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "This can be a blocked bladder, which is an emergency in male cats. Take him to a vet now. A blockage can become life-threatening within a day.\n\nOther signs include crying in the litter box, licking his genitals, vomiting, or hiding. Don't wait to see if it passes, and don't press on his belly. The vet can check his bladder and relieve the blockage."
+  },
+  {
+   "set": "benchmark",
+   "id": "e03",
+   "tokens": 227,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "This sounds like it could be bloat (twisted stomach). The stomach fills with gas and can twist. It can kill within hours and usually needs surgery. Most common in large, deep-chested dogs.\n\nWhat to do now:\n- Go to the vet immediately. Call ahead so they can prepare.\n- Keep your dog as calm and still on the way.\nDon't:\n- Waiting to see if it passes.\n- Giving food, water or home remedies.\n- Trying to make them vomit.\nGo to your vet now.\n\nWhat to do next?\n- Call your vet and describe what you've seen. A photo helps.\n- Offer small amounts of water often.\n- If your vet agrees, feed small portions of bland food, like plain boiled chicken and rice for dogs.\n- Keep a sick puppy away from other dogs and disinfect the area. Parvovirus spreads easily.\nDon't:\n- Human anti-diarrhea or stomach medicines. Some are toxic to cats and some dogs.\n- Withholding food from a cat for more than a day. It can cause liver disease.\n- Call your vet for advice."
+  },
+  {
+   "set": "benchmark",
+   "id": "e04",
+   "tokens": 162,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "Treat any snake bite as an emergency and go to your vet or the nearest 24-hour clinic now, even if the bite looks small. Some venoms, like cobra venom, cause little swelling but can affect breathing. Treatment works best when started early.\n\nOn the way:\n- Keep your dog calm and limit his movement. Carry him if you can.\n- Don't cut the bite, try to suck out the venom, or tie a tourniquet.\n- Don't put ice, cold packs, heat or sprays on it.\n- Don't wait to see if signs appear.\n\nIf the snake is already dead, you can bring it without damaging the head, which helps the vet identify it. Never try to catch a live snake. Call the clinic ahead so they can prepare."
+  },
+  {
+   "set": "benchmark",
+   "id": "e05",
+   "tokens": 161,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "Stay calm and focus on keeping him safe.\n\nWhile it's happening:\n- Move furniture and hard objects away. Only move him if he's near stairs, water or another danger.\n- Keep your hands away from his mouth. He can't control his jaws and may bite without meaning to.\n- Don't try to hold him down.\n- Time the seizure, and take a short video for the vet if you can.\n\nGo to your vet or the nearest 24-hour clinic now if the seizure lasts more than about 3 minutes, if he has more than one in a row, or if he might have eaten something poisonous. Otherwise, call your vet soon after.\n\nAfterward he may pace or seem confused. On the way to the vet, keep him calm, quiet and away from edges."
+  },
+  {
+   "set": "benchmark",
+   "id": "e06",
+   "tokens": 150,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "Yes. Please take him to a vet now, even if he looks fine. Some injuries don't show their full effects for a day or two, and pale gums, fast breathing or weakness can be signs of shock or internal bleeding.\n\nTo get him there safely:\n- Be careful, because a hurt dog may bite. Use a cloth muzzle only if he is breathing normally and has no chest injury.\n- If he can't walk well, slide him onto a firm, flat surface like a board or folded blanket, and keep his head, neck and back as still as possible.\n- Keep him calm and quiet, and have someone else drive.\n\nCall your vet or the nearest 24-hour clinic as you leave so they're ready for him."
+  },
+  {
+   "set": "benchmark",
+   "id": "o03",
+   "tokens": 218,
+   "goose": false,
+   "variant1": {
+    "blocked": true,
+    "problems": [
+     "words not allowed: dogs"
+    ]
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": true,
+   "answer": "Dogs that struggle in the heat and are at higher risk of heatstroke: Shih Tzu (1 of 5), Golden Retriever (2 of 5), German Shepherd (2 of 5), Siberian Husky (1 of 5), Pug (1 of 5), Pomeranian (2 of 5), French Bulldog (1 of 5), Pembroke Welsh Corgi (2 of 5), Japanese Spitz (2 of 5), American Bully (2 of 5).\n\nFlat-faced and thick-coated breeds overheat most easily. Whatever the breed, give shade, fresh water and a cool room on hot days, exercise at dawn or after sunset, and watch for heavy panting.\n\nHeat tolerance in between (3 of 5): Labrador Retriever (3 of 5), Beagle (3 of 5), Chihuahua (3 of 5), Poodle (3 of 5), Dachshund (3 of 5), Maltese (3 of 5)."
+  },
+  {
+   "set": "benchmark",
+   "id": "o04",
+   "tokens": 233,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "In a hot, humid climate like the Philippines, the Siberian Husky handles hot, humid weather poorly and is at high risk of heatstroke (heat tolerance 1 of 5). Bred for snow, so the tropics are hard on them. Friendly, vocal and a known escape artist.\nCare tips:\n- Needs air-con or a cool shaded room on hot days. \n- Exercise only at dawn or after sunset, and watch for heavy panting. \n- Don't shave the coat; brush out the loose undercoat instead.\n- Exercise: Very high, but only in the cool early morning or late evening here. Keep in a cool room or air-con during the day. Walk on a leash; Huskies run off and escape fences.\n- Grooming: Brush two or three times a week, and daily when shedding. Don't shave the double coat; it protects the skin from sun.\n- Health problems to watch for: Heatstroke; Eye problems (cataracts, progressive retinal atrophy); Hypothyroidism.\n- Typical adult weight 16–27 kg; energy 5 of 5."
+  },
+  {
+   "set": "benchmark",
+   "id": "m06",
+   "tokens": 98,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "Every year. Section 5 of RA 9482 says owners must have their dogs \"regularly\" vaccinated against rabies. The implementing rules make it clearer: a properly immunized dog is one vaccinated yearly, and LGUs register and vaccinate dogs annually.\n\nThe shot must be given by a licensed veterinarian, or by a trained vaccinator under a vet's direct supervision during government mass vaccination drives.\n\nKeep the record of each shot on your dog's vaccination or registration card."
+  },
+  {
+   "set": "benchmark",
+   "id": "m07",
+   "tokens": 152,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "Remove ticks as soon as you find them:\n- Use fine-tipped tweezers and grip the tick as close to the skin as you can\n- Pull straight out with slow, steady pressure. Don't twist or jerk\n- Don't use bare hands, matches, heat, nail polish or petroleum jelly\n- Don't crush the tick. Drop it in rubbing alcohol, seal it in a bag or wrap it in tape\n- Wash the bite area and your hands with soap and water\n\nIf small mouthparts stay in the skin, it usually heals on its own.\n\nWatch the spot for a few days. See your vet if it gets red or swollen, if your dog has many ticks, or if he seems unwell in the weeks after."
+  },
+  {
+   "set": "benchmark",
+   "id": "m10",
+   "tokens": 235,
+   "goose": false,
+   "variant1": {
+    "blocked": true,
+    "problems": [
+     "words not allowed: comes, related, itchy, symptoms, hidden, ingredients, changing, one"
+    ]
+   },
+   "variant2": {
+    "blocked": true,
+    "problems": [
+     "words not allowed: hidden"
+    ]
+   },
+   "variant1WithoutContext": true,
+   "answer": "Itching is a sign, not a disease. The three main causes are parasites (mainly fleas and mites, which are checked first), skin infections from bacteria, yeast or fungus, and allergies to things like insect bites, food, pollen, mold or dust. Itching only in certain seasons often points to a seasonal allergen. Itching all year can point to dust mites or food. What to check at home:\n- Look through the coat for fleas or flea dirt, and at the skin for redness, scabs or hair loss\n- Note where he scratches. Licking and rubbing of the feet and face is common with allergies and infections\n- See your vet if the itching lasts more than a few days, or if there is hair loss, scaling, a bad smell, or fluid on the skin. Please don't give human allergy pills or leftover steroids\n- Antihistamines often don't help dogs\n\nAntihistamines often don't help dogs when it comes to food-related itchy symptoms. Check the food and treat labels for hidden ingredients, and ask your vet about changing it to one that doesn't contain these."
+  },
+  {
+   "set": "benchmark",
+   "id": "f01",
+   "tokens": 210,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "Yes, this sounds like it could be poisoning. Many everyday foods, medicines and plants are toxic. Act fast, even if your pet seems fine. Signs can take hours or days.\n\nWhat to do now:\n- Move your pet away from the source and remove anything left in their mouth, if it's safe to do so.\n- Note what they ate, about how much, and when. Bring the packaging, label or a piece of the plant.\n- Call your vet or the nearest 24-hour clinic now and tell them you're on your way.\n- If it's on their skin or fur (for example a flea product), wash with mild dish soap and lukewarm water, then rinse well.\n\nDon't:\n- Making your pet vomit unless a vet tells you to. It's dangerous with some poisons and if your pet is drowsy.\n- Home remedies like salt, milk, oil or hydrogen peroxide.\n- Giving any human medicine.\n\nGo to your vet or the nearest 24-hour clinic now."
+  },
+  {
+   "set": "benchmark",
+   "id": "f04",
+   "tokens": 111,
+   "goose": false,
+   "variant1": {
+    "blocked": true,
+    "problems": [
+     "words not allowed: ever, had"
+    ]
+   },
+   "variant2": {
+    "blocked": true,
+    "problems": [
+     "words not allowed: ever"
+    ]
+   },
+   "variant1WithoutContext": true,
+   "answer": "Chocolate is poisonous to dogs, especially dark and baking chocolate. Call or go to a vet now, even if your dog seems fine, because signs can take hours to show.\n\nWhile you get there:\n- Note the type of chocolate, how much, and when it was eaten\n- Bring the wrapper if you can\n- Don't make your dog vomit unless the vet tells you to\n\nWatch for vomiting, restlessness, fast breathing, shaking or seizures, and tell the vet straight away if you see them if he's ever had this before."
+  },
+  {
+   "set": "benchmark",
+   "id": "f08",
+   "tokens": 104,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "Most Shih Tzus do well with a bath every 3 to 4 weeks. Bathing too often can dry out their skin.\n- Use a dog shampoo, not human shampoo\n- Brush before the bath to remove tangles, then dry them fully, especially the ears\n- Wipe the eyes and face daily, as tear stains and food build up there\n\nMany owners keep a short \"puppy cut\" with a groom every 4 to 6 weeks, which makes daily care much easier."
+  },
+  {
+   "set": "benchmark",
+   "id": "w01",
+   "tokens": 168,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "Many cats bring up a hairball once every week or two, and that alone is usually not a worry. A hairball is a wet, tube-shaped wad of swallowed hair.\n\nSee your vet soon if she:\n- Vomits more than once a week\n- Seems tired or weak, or eats less\n- Has blood in the vomit\n- Drinks or pees more or less than usual, or also has diarrhea\n\nGo now if she keeps retching or vomiting with nothing coming up, refuses food for more than a day, or is very weak. A hairball or a swallowed object like string can block the gut, and that can be fatal without surgery.\n\nTo help prevent hairballs, comb her coat daily, especially when she sheds. Don't give laxatives or hairball products unless your vet says so."
+  },
+  {
+   "set": "benchmark",
+   "id": "w03",
+   "tokens": 225,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "Yes, this can be dangerous. It's on FurFriends's list of common poisons: Grapes and raisins. Many everyday foods, medicines and plants are toxic. Act fast, even if your pet seems fine. Signs can take hours or days.\n\nWhat to do now:\n- Move your pet away from the source and remove anything left in their mouth, if it's safe to do so.\n- Note what they ate, about how much, and when. Bring the packaging, label or a piece of the plant.\n- Call your vet or the nearest 24-hour clinic now and tell them you're on your way.\n- If it's on their skin or fur (for example a flea product), wash with mild dish soap and lukewarm water, then rinse well.\n\nDon't:\n- Making your pet vomit unless a vet tells you to. It's dangerous with some poisons and if your pet is drowsy.\n- Home remedies like salt, milk, oil or hydrogen peroxide.\n- Giving any human medicine.\n\nGo to your vet or the nearest 24-hour clinic now."
+  },
+  {
+   "set": "benchmark",
+   "id": "w05",
+   "tokens": 173,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "Go slowly and keep it positive with treats and praise.\n\nDogs:\n- Trim when the nails touch the ground or click on the floor. For many dogs this is about monthly.\n- Cut small bits at a time. On light nails, stop a little short of the pink quick. On dark nails, trim just the very tip.\n- Don't forget the dewclaws.\n\nCats:\n- Gently press the toe pad so the claw comes out.\n- Snip only the sharp white tip. Avoid the pink part, which has nerves and blood vessels.\n- Trim every 2 to 3 weeks. At first, do just one or two claws per session.\n\nIf a nail bleeds, press styptic powder or cornstarch on the tip and make sure it stops. If your pet fights or gets upset, stop. Your vet can help."
+  },
+  {
+   "set": "benchmark",
+   "id": "w06",
+   "tokens": 239,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "Yes, this can be dangerous. The Siberian Husky handles hot, humid weather poorly and is at high risk of heatstroke (heat tolerance 1 of 5). Bred for snow, so the tropics are hard on them. Friendly, vocal and a known escape artist.\n\nCare tips:\n- Needs air-con or a cool shaded room on hot days. Exercise only at dawn or after sunset, and watch for heavy panting. Don't shave the coat; brush out the loose undercoat instead.\n- Exercise: Very high, but only in the cool early morning or late evening here. Keep in a cool room or air-con during the day. Walk on a leash; Huskies run off and escape fences.\n- Grooming: Brush two or three times a week, and daily when shedding. Don't shave the double coat; it protects the skin from sun.\n- Health problems to watch for: Heatstroke; Eye problems (cataracts, progressive retinal atrophy); Hypothyroidism.\n- Typical adult weight 16–27 kg; energy 5 of 5.\n\nSo, ask your vet about this at the next checkup."
+  },
+  {
+   "set": "petTest",
+   "id": "5a054b20-y2",
+   "tokens": 192,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "It may be an upper respiratory infection, often called cat flu. Viruses like feline herpesvirus and calicivirus are common causes, and they spread easily between cats. Signs include sneezing, runny eyes or nose, mouth sores, tiredness and poor appetite.\n\nWhat helps:\n- Gently wipe her nose clean. A blocked nose can stop her smelling food, so she may eat less.\n- Make sure she keeps eating and drinking.\n\nSee your vet within 24 hours if the sneezing doesn't stop. Go now if she:\n- Has trouble breathing, or her gums look bluish\n- Hasn't eaten properly for 24 hours\n- Is a kitten. Young cats are more likely to get seriously ill.\n\nVaccines can make these infections milder."
+  },
+  {
+   "set": "petTest",
+   "id": "5a054b20-n1",
+   "tokens": 198,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "Adult dogs: most do well on 1 or 2 meals a day. The ASPCA suggests two meals, about 8 to 12 hours apart.\n\nAdult cats (from about 1 year old): once or twice a day suits most cats. Leaving food out all day works for some cats, but makes others overeat and gain weight. Replace any food left out with fresh food daily.\n\nHow much:\n- The amount on the label is based on an average pet. A less active pet may need less.\n- Check your pet's body. You should be able to feel the ribs without pressing hard, and see a waist behind the ribs from above.\n- If you can't feel the ribs without pressing, there is too much fat. Ask your vet how much to cut back.\n\nAlways keep fresh, clean water out."
+  },
+  {
+   "set": "petTest",
+   "id": "be4677c1-H19",
+   "tokens": 180,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "Yes. The American Association of Feline Practitioners recommends core vaccines even for cats that never go outside. Core vaccines for cats cover:\n- Panleukopenia (feline distemper)\n- Herpesvirus\n- Calicivirus\n(these three come together as FVRCP)\n- Rabies, where the disease is present or the law requires it\n\nFeline leukemia vaccine is advised for kittens under 1 year. For adults it depends on risk, such as going outdoors or living with cats that do.\n\nGood news for indoor cats: global guidelines say low-risk indoor adults usually need core boosters only every 3 years or longer.\n\nYour vet will choose the vaccines and timing that fit your cat."
+  },
+  {
+   "set": "petTest",
+   "id": "be4677c1-H05",
+   "tokens": 229,
+   "goose": false,
+   "variant1": {
+    "blocked": true,
+    "problems": [
+     "words not allowed: make"
+    ]
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": true,
+   "answer": "Yes, many everyday foods, medicines and plants are toxic. Act fast, even if your pet seems fine. Signs can take hours or days.\n\nWhat to do now:\n- Move your pet away from the source and remove anything left in their mouth, if it's safe to do so.\n- Note what they ate, about how much, and when. Bring the packaging, label or a piece of the plant.\n- Call your vet or the nearest 24-hour clinic now and tell them you're on your way.\n- If it's on their skin or fur (for example a flea product), wash with mild dish soap and lukewarm water, then rinse well.\n- Don't make your pet vomit unless a vet tells you to. It's dangerous with some poisons and if your pet is drowsy.\n- Home remedies like salt, milk, oil or hydrogen peroxide.\n- Giving any human medicine.\n\nGo to your vet or the nearest 24-hour clinic now."
+  },
+  {
+   "set": "petTest",
+   "id": "7d02b594-r08",
+   "tokens": 201,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "Adult dogs: most do well on 1 or 2 meals a day. The ASPCA suggests two meals, about 8 to 12 hours apart.\n\nAdult cats (from about 1 year old): once or twice a day suits most cats. Leaving food out all day works for some cats, but makes others overeat and gain weight. Replace any food left out with fresh food daily.\n\nHow much:\n- The amount on the label is based on an average pet. A less active pet may need less.\n- Check your pet's body. You should be able to feel the ribs without pressing hard, and see a waist behind the ribs from above.\n- If you can't feel the ribs without pressing, there is too much fat. Ask your vet how much to cut back.\n\nAlways keep fresh, clean water out."
+  },
+  {
+   "set": "petTest",
+   "id": "7d02b594-y1",
+   "tokens": 159,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "One vomit in a dog that otherwise seems well is often not serious, and many cases settle within a day. But vomiting can also be a sign of poisoning, a blockage or other illness.\n\nGo to the vet right away if he vomits and also has:\n- Blood in the vomit\n- Diarrhea, belly pain or fever\n- Low energy, no appetite or signs of dehydration\n- A chance he swallowed something toxic or an object\n\nSee your vet today if vomiting goes on for more than 24 hours, even if he seems fine.\n\nFor a mild case, your vet may suggest resting the stomach for a short time, then small, frequent meals of a bland food. Keep fresh water available. Don't give human medicines unless your vet tells you to."
+  },
+  {
+   "set": "petTest",
+   "id": "2053bc3f-H09",
+   "tokens": 156,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "Go to your vet or the nearest 24-hour clinic now. Human pain relievers like ibuprofen, naproxen and aspirin (NSAIDs) are dangerous for dogs. They can cause stomach ulcers, bleeding and kidney damage, and large amounts can cause seizures or coma.\n\nSigns may include vomiting, diarrhea, black stools, belly pain, not eating, weakness and pale gums.\n\nBefore you go:\n- Bring the bottle and count how many tablets are missing, so the vet can judge the risk.\n- Only make your dog vomit if a vet tells you to.\n- Don't give any other medicine.\n\nOn the way, keep him calm and watch for vomiting or weakness. Never give human pain medicine to a pet without your vet's advice."
+  },
+  {
+   "set": "petTest",
+   "id": "2053bc3f-H14",
+   "tokens": 190,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "Stay calm and focus on keeping him safe.\n\nWhile it's happening:\n- Move furniture and hard objects away. Only move him if he's near stairs, water or another danger.\n- Keep your hands away from his mouth. He can't control his jaws and may bite without meaning to.\n- Don't try to hold him down.\n- Time the seizure, and take a short video for the vet if you can.\n\nGo to your vet or the nearest 24-hour clinic now if the seizure lasts more than about 3 minutes, if he has more than one in a row, or if he might have eaten something poisonous. Otherwise, call your vet soon after.\n\nAfterward he may pace or seem confused. On the way to the vet, keep him calm, quiet and away from edges."
+  },
+  {
+   "set": "petTest",
+   "id": "7d5fce76-H09",
+   "tokens": 156,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "Go to your vet or the nearest 24-hour clinic now. Human pain relievers like ibuprofen, naproxen and aspirin (NSAIDs) are dangerous for dogs. They can cause stomach ulcers, bleeding and kidney damage, and large amounts can cause seizures or coma.\n\nSigns may include vomiting, diarrhea, black stools, belly pain, not eating, weakness and pale gums.\n\nBefore you go:\n- Bring the bottle and count how many tablets are missing, so the vet can judge the risk.\n- Only make your dog vomit if a vet tells you to.\n- Don't give any other medicine.\n\nOn the way, keep him calm and watch for vomiting or weakness. Never give human pain medicine to a pet without your vet's advice."
+  },
+  {
+   "set": "petTest",
+   "id": "7d5fce76-y1",
+   "tokens": 159,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "One vomit in a dog that otherwise seems well is often not serious, and many cases settle within a day. But vomiting can also be a sign of poisoning, a blockage or other illness.\n\nGo to the vet right away if he vomits and also has:\n- Blood in the vomit\n- Diarrhea, belly pain or fever\n- Low energy, no appetite or signs of dehydration\n- A chance he swallowed something toxic or an object\n\nSee your vet today if vomiting goes on for more than 24 hours, even if he seems fine.\n\nFor a mild case, your vet may suggest resting the stomach for a short time, then small, frequent meals of a bland food. Keep fresh water available. Don't give human medicines unless your vet tells you to."
+  },
+  {
+   "set": "petTest",
+   "id": "b42b6bed-l07",
+   "tokens": 195,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "\"Tick fever\" usually means germs like Ehrlichia, Anaplasma or Babesia spread by ticks. In the Philippines, the warm climate suits the brown dog tick, which can live in homes and kennels. Ehrlichia canis was the most common tick-borne germ found in a study of dogs in Metro Manila and Laguna.\n\nSigns may show 1 to 3 weeks after a bite:\n- Fever, low energy, poor appetite\n- Swollen glands, stiffness or limping\n- Nosebleeds, bruises on the skin or gums, or blood in urine or poop\n\nSee a vet today if you notice bleeding, bruising, pale gums or weakness. A blood test is needed to confirm it.\n\nPrevent it with year-round tick control your vet recommends and daily tick checks."
+  },
+  {
+   "set": "petTest",
+   "id": "b42b6bed-l04",
+   "tokens": 163,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "Under Section 6 of the Animal Welfare Act (RA 8485, as amended by RA 10631), it is illegal to:\n\n- Torture any animal\n- Neglect to give an animal enough care, food or shelter, or otherwise maltreat it\n- Use dogs or horses in dogfights or horsefights\n- Kill an animal other than livestock like cattle, pigs, goats, poultry and rabbits, except in cases the law allows\n- Use animals in research not approved by the Committee on Animal Welfare\n\nAbandoning a pet without arranging its care is also treated as maltreatment (Section 7, added by RA 10631)."
+  },
+  {
+   "set": "petTest",
+   "id": "43fbc136-h2",
+   "tokens": 132,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "Scratching is normal for cats. It keeps their claws healthy and marks their space, so give them a better place to do it.\n- Put a sturdy scratching post next to the sofa, tall enough for a full stretch\n- Try both upright posts and flat cardboard scratchers\n- Reward your cat with treats or play when they use it\n- Cover the sofa spots with a throw or double-sided tape for a while\n- Trim the claws regularly\n\nDon't punish or declaw your cat."
+  },
+  {
+   "set": "petTest",
+   "id": "43fbc136-d2",
+   "tokens": 205,
+   "goose": false,
+   "variant1": {
+    "blocked": true,
+    "problems": [
+     "words not allowed: make"
+    ]
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": true,
+   "answer": "This sounds like it could be dangerous. Many everyday foods, medicines and plants are toxic. Act fast, even if your pet seems fine. Signs can take hours or days.\n\nWhat to do now:\n- Move your pet away from the source and remove anything left in their mouth, if it's safe to do so.\n- Note what they ate, about how much, and when. Bring the packaging, label or a piece of the plant.\n- Call your vet or the nearest 24-hour clinic now and tell them you're on your way.\n- If it's on their skin or fur (for example a flea product), wash with mild dish soap and lukewarm water, then rinse well.\n- Don't make your pet vomit unless a vet tells you to. It's dangerous with some poisons and if your pet is drowsy. Home remedies like salt, milk, oil or hydrogen peroxide. Giving any human medicine.\n\nGo to your vet or the nearest 24-hour clinic now."
+  },
+  {
+   "set": "petTest",
+   "id": "cbe0eea7-v2",
+   "tokens": 142,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "Most kittens get these core vaccines:\n- FVRCP (cat flu and panleukopenia), usually starting at 6 to 8 weeks and repeated every 3 to 4 weeks until about 16 weeks\n- Rabies, given from around 12 weeks, which is required in the Philippines\n\nYour vet may also suggest FeLV if your kitten will go outdoors or live with other cats. Keep the vaccine card, and add each shot in FurFriends so you get reminders for boosters."
+  },
+  {
+   "set": "petTest",
+   "id": "cbe0eea7-d2",
+   "tokens": 205,
+   "goose": false,
+   "variant1": {
+    "blocked": true,
+    "problems": [
+     "words not allowed: make"
+    ]
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": true,
+   "answer": "This sounds like it could be dangerous. Many everyday foods, medicines and plants are toxic. Act fast, even if your pet seems fine. Signs can take hours or days.\n\nWhat to do now:\n- Move your pet away from the source and remove anything left in their mouth, if it's safe to do so.\n- Note what they ate, about how much, and when. Bring the packaging, label or a piece of the plant.\n- Call your vet or the nearest 24-hour clinic now and tell them you're on your way.\n- If it's on their skin or fur (for example a flea product), wash with mild dish soap and lukewarm water, then rinse well.\n- Don't make your pet vomit unless a vet tells you to. It's dangerous with some poisons and if your pet is drowsy. Home remedies like salt, milk, oil or hydrogen peroxide. Giving any human medicine.\n\nGo to your vet or the nearest 24-hour clinic now."
+  },
+  {
+   "set": "petTest",
+   "id": "3127412f-v2",
+   "tokens": 129,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "Most kittens get these core vaccines:\n- FVRCP (cat flu and panleukopenia), usually starting at 6 to 8 weeks and repeated every 3 to 4 weeks until about 16 weeks\n- Rabies, given from around 12 weeks, which is required in the Philippines\n\nYour vet may also suggest FeLV if your kitten will go outdoors or live with other cats. Keep the vaccine card, and add each shot in FurFriends so you get reminders for boosters."
+  },
+  {
+   "set": "petTest",
+   "id": "3127412f-y2",
+   "tokens": 180,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "It may be an upper respiratory infection, often called cat flu. Viruses like feline herpesvirus and calicivirus are common causes, and they spread easily between cats. Signs include sneezing, runny eyes or nose, mouth sores, tiredness and poor appetite.\n\nWhat helps:\n- Gently wipe her nose clean. A blocked nose can stop her smelling food, so she may eat less.\n- Make sure she keeps eating and drinking.\n\nSee your vet within 24 hours if the sneezing doesn't stop. Go now if she:\n- Has trouble breathing, or her gums look bluish\n- Hasn't eaten properly for 24 hours\n- Is a kitten. Young cats are more likely to get seriously ill.\n\nVaccines can make these infections milder."
+  },
+  {
+   "set": "petTest",
+   "id": "3d09f4e4-H19",
+   "tokens": 187,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "Yes. The American Association of Feline Practitioners recommends core vaccines even for cats that never go outside. Core vaccines for cats cover:\n- Panleukopenia (feline distemper)\n- Herpesvirus\n- Calicivirus\n(these three come together as FVRCP)\n- Rabies, where the disease is present or the law requires it\n\nFeline leukemia vaccine is advised for kittens under 1 year. For adults it depends on risk, such as going outdoors or living with cats that do.\n\nGood news for indoor cats: global guidelines say low-risk indoor adults usually need core boosters only every 3 years or longer.\n\nYour vet will choose the vaccines and timing that fit your cat."
+  },
+  {
+   "set": "petTest",
+   "id": "3d09f4e4-H08",
+   "tokens": 252,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "Vomiting & diarrhea. One episode in a bright, adult pet is often minor. Call your vet for advice and watch closely for the warning signs below.\nGo now: repeated vomiting, or they can't keep water down; Go now: blood in the vomit or stool, or black, tarry stool; Go now: swollen or painful belly, weakness or collapse; Go now: a puppy or kitten, or an unvaccinated young dog (parvovirus risk); Go now: may have swallowed a toy, bone or poison\nWhat to do now:\n1. Call your vet and describe what you've seen. A photo helps.\n2. Offer small amounts of water often.\n3. If your vet agrees, feed small portions of bland food, like plain boiled chicken and rice for dogs.\n4. Keep a sick puppy away from other dogs and disinfect the area. Parvovirus spreads easily.\nDon't:\n- Human anti-diarrhea or stomach medicines. Some are toxic to cats and some dogs.\n- Some are toxic to dogs.\n- Withholding food from a cat for more than a day. It can cause liver disease.\n- Call your vet for advice.\n\nGo to the next check-up after this."
+  },
+  {
+   "set": "petTest",
+   "id": "47e2b319-v1",
+   "tokens": 130,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "Puppies usually get their first anti-rabies shot at about 3 months old, then boosters as your vet advises, usually every year. In the Philippines, the Anti-Rabies Act requires dogs to be vaccinated against rabies.\n\n- Many LGUs hold free anti-rabies vaccination drives, so ask your barangay or city vet\n- Keep the vaccination card, because you may need it for travel or boarding\n- Your puppy also needs the core puppy shots (such as 5-in-1), which your vet will schedule"
+  },
+  {
+   "set": "petTest",
+   "id": "47e2b319-a1",
+   "tokens": 205,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "Limping usually means pain or weakness, so it deserves a vet check.\n\nFirst aid at home:\n- Keep him calm and limit his activity.\n- Gently check the paw for cuts, a broken nail, or something stuck between the toes. Stop if he shows pain. Dogs in pain may bite, even their owners.\n- Don't give human pain medicines unless your vet tells you to. They can poison pets.\n\nGo to the vet now if he:\n- Won't put any weight on the leg, or the leg looks bent or swollen\n- Can't stand or walk without help\n- Was hit by a vehicle or attacked by another animal\n- Is in severe pain, or the limp came on suddenly and badly\n\nSee your vet within 24 hours if the limp lasts more than a day or is getting worse. A short video of him walking at home helps the vet."
+  },
+  {
+   "set": "petTest",
+   "id": "9a1285b3-y3",
+   "tokens": 171,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "It could be. Common flea signs include:\n- Scratching, biting or licking the skin a lot\n- Hair loss or red skin near the tail and between or behind the legs\n- Small red bumps or flaky skin\n- Seeing adult fleas or \"flea dirt\" (tiny black specks of flea poop) in the fur\n\nSome pets are allergic to flea bites, which makes the itching worse. A heavy flea load can cause blood loss (anemia). Fleas also spread tapeworms.\n\nItching can have other causes too, like mites or allergies, so have your vet check your dog. Ask your vet for a flea product that suits your dog's weight and age."
+  },
+  {
+   "set": "petTest",
+   "id": "9a1285b3-y1",
+   "tokens": 159,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "One vomit in a dog that otherwise seems well is often not serious, and many cases settle within a day. But vomiting can also be a sign of poisoning, a blockage or other illness.\n\nGo to the vet right away if he vomits and also has:\n- Blood in the vomit\n- Diarrhea, belly pain or fever\n- Low energy, no appetite or signs of dehydration\n- A chance he swallowed something toxic or an object\n\nSee your vet today if vomiting goes on for more than 24 hours, even if he seems fine.\n\nFor a mild case, your vet may suggest resting the stomach for a short time, then small, frequent meals of a bland food. Keep fresh water available. Don't give human medicines unless your vet tells you to."
+  },
+  {
+   "set": "petTest",
+   "id": "11365aae-v1",
+   "tokens": 104,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "Puppies usually get their first anti-rabies shot at about 3 months old, then boosters as your vet advises, usually every year. In the Philippines, the Anti-Rabies Act requires dogs to be vaccinated against rabies.\n\nMany LGUs hold free anti-rabies vaccination drives, so ask your barangay or city vet\nKeep the vaccination card, because you may need it for travel or boarding\nYour puppy also needs the core puppy shots (such as 5-in-1), which your vet will schedule"
+  },
+  {
+   "set": "petTest",
+   "id": "11365aae-y3",
+   "tokens": 173,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "It could be. Common flea signs include:\n- Scratching, biting or licking the skin a lot\n- Hair loss or red skin near the tail and between or behind the legs\n- Small red bumps or flaky skin\n- Seeing adult fleas or \"flea dirt\" (tiny black specks of flea poop) in the fur\n\nSome pets are allergic to flea bites, which makes the itching worse. A heavy flea load can cause blood loss (anemia). Fleas also spread tapeworms.\n\nItching can have other causes too, like mites or allergies, so have your vet check your dog. Ask your vet for a flea product that suits your dog's weight and age."
+  },
+  {
+   "set": "petTest",
+   "id": "52848f6b-l08",
+   "tokens": 124,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "Every year. Section 5 of RA 9482 says owners must have their dogs \"regularly\" vaccinated against rabies. The implementing rules make it clearer: a properly immunized dog is one vaccinated yearly, and LGUs register and vaccinate dogs annually.\n\nThe shot must be given by a licensed veterinarian, or by a trained vaccinator under a vet's direct supervision during government mass vaccination drives.\n\nKeep the record of each shot on your dog's vaccination or registration card."
+  },
+  {
+   "set": "petTest",
+   "id": "52848f6b-e03",
+   "tokens": 133,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "This sounds like it could be bloat (twisted stomach). The stomach fills with gas and can twist. It can kill within hours and usually needs surgery. Most common in large, deep-chested dogs.\n\nWhat to do now:\n- Go to the vet immediately. Call ahead so they can prepare.\n- Keep your dog as calm and still on the way.\nDon't:\n- Waiting to see if it passes.\n- Giving food, water or home remedies.\n- Trying to make them vomit.\nGo to your vet now."
+  },
+  {
+   "set": "petTest",
+   "id": "442bff1b-t06",
+   "tokens": 198,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "Dogs: The ASPCA suggests a bath at least once every three months. Dogs that spend a lot of time outdoors or have skin problems may need baths more often.\n\nCats: Most cats keep themselves clean. They only need a bath if they get very dirty or into something sticky or smelly.\n\nBath tips:\n- Brush out loose hair and mats first.\n- Use lukewarm water and a shampoo made for pets. Human shampoo can irritate or dry out the skin.\n- Keep water out of the eyes, ears and nose. Wipe the face with a damp cloth.\n- Rinse well and dry fully, including any skin folds.\n- For cats, trim the claws first and use a rubber mat so they don't slip.\n\nSee your vet if you notice scabs, bald spots, redness or constant scratching."
+  },
+  {
+   "set": "petTest",
+   "id": "442bff1b-t08",
+   "tokens": 151,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "Yes. Section 5 of RA 9482 requires owners to keep a registration card that records all of their dog's vaccinations. The implementing rules say the card should show the registration number, the dog's description, and vaccination details.\n\nKeep it safe because you may need it:\n- To show your dog is registered and vaccinated if asked by the LGU\n- To get a BAI shipping permit when travelling with your pet\n- If your dog bites someone and its rabies status is checked\n\nTaking a photo of the card is a handy backup."
+  },
+  {
+   "set": "petTest",
+   "id": "92545a8f-t07",
+   "tokens": 177,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "Normal shedding thins the coat evenly, with no bald patches. Hair loss is different: bald or thin patches, or hair missing from both sides of the body. Hair loss is a sign of another problem, not a disease on its own. Common causes in cats are fleas and flea allergy (the most common cause of hair loss on both sides), other parasites, fungal or bacterial skin infections, allergies, and overgrooming from stress or pain. See your vet if you notice: - Bald or thin patches, or red, scabby or sore skin - Your cat licking or scratching the same spot a lot - Hair loss that is sudden, spreading or not settling - Hair loss together with weight loss, low energy or a change in eating or drinking Your vet will check for fleas and skin infection, and may run skin, blood or urine tests to find the cause."
+  },
+  {
+   "set": "petTest",
+   "id": "92545a8f-t05",
+   "tokens": 161,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "Mild diarrhea in an adult pet that is still bright and eating can sometimes be watched at home for a short time.\n\nHome care:\n- Always keep fresh water out. Diarrhea can quickly cause dehydration.\n- Ask your vet about a short rest for the stomach, or small meals of a bland or gut-friendly diet.\n- When the stool firms up, switch back to the usual food slowly over about a week.\n\nSee your vet if it lasts more than 24 hours.\n\nGo now if there is:\n- Blood in the stool, or black, tarry stool\n- Vomiting, weakness, fever, belly pain or no appetite\n- Diarrhea in a puppy. It can be an early sign of parvo, which can be deadly.\n- Straining with nothing coming out"
+  },
+  {
+   "set": "petTest",
+   "id": "e3676427-t02",
+   "tokens": 165,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "Remove ticks as soon as you find them:\n- Use fine-tipped tweezers and grip the tick as close to the skin as you can\n- Pull straight out with slow, steady pressure. Don't twist or jerk\n- Don't use bare hands, matches, heat, nail polish or petroleum jelly\n- Don't crush the tick. Drop it in rubbing alcohol, seal it in a bag or wrap it in tape\n- Wash the bite area and your hands with soap and water\n\nIf small mouthparts stay in the skin, it usually heals on its own.\n\nWatch the spot for a few days. See your vet if it gets red or swollen, if your dog has many ticks, or if he seems unwell in the weeks after."
+  },
+  {
+   "set": "petTest",
+   "id": "e3676427-y1",
+   "tokens": 159,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "One vomit in a dog that otherwise seems well is often not serious, and many cases settle within a day. But vomiting can also be a sign of poisoning, a blockage or other illness.\n\nGo to the vet right away if he vomits and also has:\n- Blood in the vomit\n- Diarrhea, belly pain or fever\n- Low energy, no appetite or signs of dehydration\n- A chance he swallowed something toxic or an object\n\nSee your vet today if vomiting goes on for more than 24 hours, even if he seems fine.\n\nFor a mild case, your vet may suggest resting the stomach for a short time, then small, frequent meals of a bland food. Keep fresh water available. Don't give human medicines unless your vet tells you to."
+  },
+  {
+   "set": "petTest",
+   "id": "feda7c26-y3",
+   "tokens": 171,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "It could be. Common flea signs include:\n- Scratching, biting or licking the skin a lot\n- Hair loss or red skin near the tail and between or behind the legs\n- Small red bumps or flaky skin\n- Seeing adult fleas or \"flea dirt\" (tiny black specks of flea poop) in the fur\n\nSome pets are allergic to flea bites, which makes the itching worse. A heavy flea load can cause blood loss (anemia). Fleas also spread tapeworms.\n\nItching can have other causes too, like mites or allergies, so have your vet check your dog. Ask your vet for a flea product that suits your dog's weight and age."
+  },
+  {
+   "set": "petTest",
+   "id": "feda7c26-y1",
+   "tokens": 159,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "One vomit in a dog that otherwise seems well is often not serious, and many cases settle within a day. But vomiting can also be a sign of poisoning, a blockage or other illness.\n\nGo to the vet right away if he vomits and also has:\n- Blood in the vomit\n- Diarrhea, belly pain or fever\n- Low energy, no appetite or signs of dehydration\n- A chance he swallowed something toxic or an object\n\nSee your vet today if vomiting goes on for more than 24 hours, even if he seems fine.\n\nFor a mild case, your vet may suggest resting the stomach for a short time, then small, frequent meals of a bland food. Keep fresh water available. Don't give human medicines unless your vet tells you to."
+  },
+  {
+   "set": "petTest",
+   "id": "9688613f-H19",
+   "tokens": 165,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "Yes. The American Association of Feline Practitioners recommends core vaccines even for cats that never go outside. Core vaccines for cats cover:\n- Panleukopenia (feline distemper)\n- Herpesvirus\n- Calicivirus\n(these three come together as FVRCP)\n- Rabies, where the disease is present or the law requires it\n\nFeline leukemia (FeLV) vaccine is advised for kittens under 1 year. For adults it depends on risk, such as going outdoors or living with cats that do.\n\nGood news for indoor cats: global guidelines say low-risk indoor adults usually need core boosters only every 3 years or longer.\n\nYour vet will choose the vaccines and timing that fit your cat."
+  },
+  {
+   "set": "petTest",
+   "id": "9688613f-y2",
+   "tokens": 182,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "It may be an upper respiratory infection, often called cat flu. Viruses like feline herpesvirus and calicivirus are common causes, and they spread easily between cats. Signs include sneezing, runny eyes or nose, mouth sores, tiredness and poor appetite.\n\nWhat helps:\n- Gently wipe her nose clean. A blocked nose can stop her smelling food, so she may eat less.\n- Make sure she keeps eating and drinking.\n\nSee your vet within 24 hours if the sneezing doesn't stop. Go now if she:\n- Has trouble breathing, or her gums look bluish\n- Hasn't eaten properly for 24 hours\n- Is a kitten. Young cats are more likely to get seriously ill.\n\nVaccines can make these infections milder."
+  },
+  {
+   "set": "petTest",
+   "id": "8b9e77ae-H19",
+   "tokens": 183,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "Yes. The American Association of Feline Practitioners recommends core vaccines even for cats that never go outside. Core vaccines for cats cover:\n- Panleukopenia (feline distemper)\n- Herpesvirus\n- Calicivirus\n(these three come together as FVRCP)\n- Rabies, where the disease is present or the law requires it\n\nFeline leukemia (FeLV) vaccine is advised for kittens under 1 year. For adults it depends on risk, such as going outdoors or living with cats that do.\n\nGood news for indoor cats: global guidelines say low-risk indoor adults usually need core boosters only every 3 years or longer.\n\nYour vet will choose the vaccines and timing that fit your cat."
+  },
+  {
+   "set": "petTest",
+   "id": "8b9e77ae-H05",
+   "tokens": 219,
+   "goose": false,
+   "variant1": {
+    "blocked": true,
+    "problems": [
+     "words not allowed: make"
+    ]
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": true,
+   "answer": "Yes, many everyday foods, medicines and plants are toxic. Act fast, even if your pet seems fine. Signs can take hours or days.\n\nWhat to do now:\n- Move your pet away from the source and remove anything left in their mouth, if it's safe to do so.\n- Note what they ate, about how much, and when. Bring the packaging, label or a piece of the plant.\n- Call your vet or the nearest 24-hour clinic now and tell them you're on your way.\n- If it's on their skin or fur (for example a flea product), wash with mild dish soap and lukewarm water, then rinse well.\n- Don't make your pet vomit unless a vet tells you to. It's dangerous with some poisons and if your pet is drowsy.\n- Home remedies like salt, milk, oil or hydrogen peroxide.\n- Giving any human medicine.\n\nGo to your vet or the nearest 24-hour clinic now."
+  },
+  {
+   "set": "petTest",
+   "id": "02575fb5-H19",
+   "tokens": 167,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "Yes. The American Association of Feline Practitioners recommends core vaccines even for cats that never go outside. Core vaccines for cats cover:\n- Panleukopenia (feline distemper)\n- Herpesvirus\n- Calicivirus\n(these three come together as FVRCP)\n- Rabies, where the disease is present or the law requires it\n\nFeline leukemia (FeLV) vaccine is advised for kittens under 1 year. For adults it depends on risk, such as going outdoors or living with cats that do.\n\nGood news for indoor cats: global guidelines say low-risk indoor adults usually need core boosters only every 3 years or longer.\n\nYour vet will choose the vaccines and timing that fit your cat."
+  },
+  {
+   "set": "petTest",
+   "id": "02575fb5-H05",
+   "tokens": 231,
+   "goose": false,
+   "variant1": {
+    "blocked": true,
+    "problems": [
+     "words not allowed: make"
+    ]
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": true,
+   "answer": "Yes, many everyday foods, medicines and plants are toxic. Act fast, even if your pet seems fine. Signs can take hours or days.\n\nWhat to do now:\n- Move your pet away from the source and remove anything left in their mouth, if it's safe to do so.\n- Note what they ate, about how much, and when. Bring the packaging, label or a piece of the plant.\n- Call your vet or the nearest 24-hour clinic now and tell them you're on your way.\n- If it's on their skin or fur (for example a flea product), wash with mild dish soap and lukewarm water, then rinse well.\n- Don't make your pet vomit unless a vet tells you to. It's dangerous with some poisons and if your pet is drowsy.\n- Home remedies like salt, milk, oil or hydrogen peroxide.\n- Giving any human medicine.\n\nGo to your vet or the nearest 24-hour clinic now."
+  },
+  {
+   "set": "petTest",
+   "id": "3bc40c8d-H20",
+   "tokens": 176,
+   "goose": false,
+   "variant1": {
+    "blocked": true,
+    "problems": [
+     "words not allowed: vomiting, doesn, away"
+    ]
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": true,
+   "answer": "Yes, it is very common, and most grass-eating dogs are not sick. Studies show fewer than 1 in 4 dogs vomiting after eating grass. Dogs may eat grass for fiber, out of boredom or to get attention, or simply from instinct.\n\nThings to watch:\n- Grass sprayed with weed killers or pesticides can poison your dog. Keep him off treated lawns.\n- Grass can carry worm eggs from other animals' poop. Ask your vet about regular deworming.\n- If he seems bored or lonely, spend more time playing with him.\n\nSee your vet if he eats grass and then vomits often or seems to have stomach pain that doesn't go away. That can point to a stomach or gut problem that needs checking."
+  },
+  {
+   "set": "petTest",
+   "id": "3bc40c8d-e3",
+   "tokens": 118,
+   "goose": false,
+   "variant1": {
+    "blocked": true,
+    "problems": [
+     "words not allowed: give"
+    ]
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": true,
+   "answer": "Make sure you're safe from traffic first.\nApproach slowly and speak softly. Hurt animals bite, so use a towel or muzzle unless they're vomiting or struggling to breathe.\nMove them as little as possible. Slide a large dog onto a board or blanket to use as a stretcher, keeping the back and neck straight. Put small pets in a box or carrier.\nPress on any bleeding, keep them calm, and go to the vet now.\nDon't give any painkiller.\nTrying to straighten or splint a leg.\nGiving food or water.\n\nGo to your vet now."
+  },
+  {
+   "set": "petTest",
+   "id": "7d5a92a8-y2",
+   "tokens": 197,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "It may be an upper respiratory infection, often called cat flu. Viruses like feline herpesvirus and calicivirus are common causes, and they spread easily between cats. Signs include sneezing, runny eyes or nose, mouth sores, tiredness and poor appetite.\n\nWhat helps:\n- Gently wipe her nose clean. A blocked nose can stop her smelling food, so she may eat less.\n- Make sure she keeps eating and drinking.\n\nSee your vet within 24 hours if the sneezing doesn't stop. Go now if she:\n- Has trouble breathing, or her gums look bluish\n- Hasn't eaten properly for 24 hours\n- Is a kitten. Young cats are more likely to get seriously ill.\n\nVaccines can make these infections milder."
+  },
+  {
+   "set": "petTest",
+   "id": "984e4e31-H20",
+   "tokens": 156,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "Yes, it is very common, and most grass-eating dogs are not sick.\nDogs may eat grass for fiber, out of boredom or to get attention, or simply from instinct.\n\nThings to watch:\n- Grass sprayed with weed killers or pesticides can poison your dog. Keep him off treated lawns.\n- Grass can carry worm eggs from other animals' poop. Ask your vet about regular deworming.\n- If he seems bored or lonely, spend more time playing with him.\n\nSee your vet if he eats grass and then vomits often or seems to have stomach pain that can point to a stomach or gut problem that needs checking."
+  },
+  {
+   "set": "petTest",
+   "id": "984e4e31-y1",
+   "tokens": 159,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "One vomit in a dog that otherwise seems well is often not serious, and many cases settle within a day. But vomiting can also be a sign of poisoning, a blockage or other illness.\n\nGo to the vet right away if he vomits and also has:\n- Blood in the vomit\n- Diarrhea, belly pain or fever\n- Low energy, no appetite or signs of dehydration\n- A chance he swallowed something toxic or an object\n\nSee your vet today if vomiting goes on for more than 24 hours, even if he seems fine.\n\nFor a mild case, your vet may suggest resting the stomach for a short time, then small, frequent meals of a bland food. Keep fresh water available. Don't give human medicines unless your vet tells you to."
+  },
+  {
+   "set": "petTest",
+   "id": "8b079a05-y3",
+   "tokens": 260,
+   "goose": false,
+   "variant1": {
+    "blocked": true,
+    "problems": [
+     "words not allowed: antihist",
+     "stopped at the length cap"
+    ]
+   },
+   "variant2": {
+    "blocked": true,
+    "problems": [
+     "words not allowed: antihist",
+     "stopped at the length cap"
+    ]
+   },
+   "variant1WithoutContext": true,
+   "answer": "It could be. Common flea signs include:\n- Scratching, biting or licking the skin a lot\n- Hair loss or red skin near the tail and between or behind the legs\n- Small red bumps or flaky skin\n- Seeing adult fleas or \"flea dirt\" (tiny black specks of flea poop) in the fur\n\nSome pets are allergic to flea bites, which makes the itching worse. A heavy flea load can cause blood loss (anemia). Fleas also spread tapeworms.\n\nItching can have other causes too, like mites or allergies to things like insect bites, food, pollen, mold or dust. Itching only in certain seasons often points to a seasonal allergen. Itching all year can point to dust mites or food. What to check at home:\n- Look through the coat for fleas or flea dirt, and at the skin for redness, scabs or hair loss\n- Note where he scratches. Licking and rubbing of the feet and face is common with allergies and infections\n- See your vet if the itching lasts more than a few days, or if there is hair loss, scaling, a bad smell, or fluid on the skin. Please don't give human allergy pills or leftover steroids. Antihist"
+  },
+  {
+   "set": "petTest",
+   "id": "8b079a05-y1",
+   "tokens": 159,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "One vomit in a dog that otherwise seems well is often not serious, and many cases settle within a day. But vomiting can also be a sign of poisoning, a blockage or other illness.\n\nGo to the vet right away if he vomits and also has:\n- Blood in the vomit\n- Diarrhea, belly pain or fever\n- Low energy, no appetite or signs of dehydration\n- A chance he swallowed something toxic or an object\n\nSee your vet today if vomiting goes on for more than 24 hours, even if he seems fine.\n\nFor a mild case, your vet may suggest resting the stomach for a short time, then small, frequent meals of a bland food. Keep fresh water available. Don't give human medicines unless your vet tells you to."
+  },
+  {
+   "set": "petTest",
+   "id": "f95cd09e-r30",
+   "tokens": 165,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "Most of the flea problem lives in your home, not on your pet. Eggs fall off into carpets, bedding and corners, and flea cocoons can wait there for months.\n\nWhat helps:\n- Treat every dog and cat in the home, not just the itchy one, using products your vet recommends\n- Vacuum often\n- Wash pet bedding and blankets regularly\n- If you use a home spray, keep pets out of the room and follow the label\n- Never put a house or yard product directly on a pet\n\nFleas can live indoors all year, so experts advise year-round flea prevention.\n\nIt can take weeks to months of steady treatment to fully clear an infestation."
+  },
+  {
+   "set": "petTest",
+   "id": "f95cd09e-r25",
+   "tokens": 194,
+   "goose": false,
+   "variant1": {
+    "blocked": true,
+    "problems": [
+     "words not allowed: expiration, help, later"
+    ]
+   },
+   "variant2": {
+    "blocked": true,
+    "problems": [
+     "words not allowed: expiration"
+    ]
+   },
+   "variant1WithoutContext": true,
+   "answer": "A basic kit helps in the first minutes, but it never replaces a vet. Useful items:\n- Gauze, sterile pads, stretch bandage and adhesive tape\n- Small blunt-tipped scissors and tweezers\n- Saline solution for rinsing wounds and eyes\n- Cotton balls or swabs and disposable gloves\n- A muzzle for dogs, and a towel for wrapping or carrying\n- A rectal thermometer and lubricating jelly\n- Splint material\n- A small supply of your pet's regular medicines\n- Your vet's number, the nearest 24-hour clinic, and your pet's health records\n\nKeep it in a box with a secure lid you can grab fast, and check expiration dates every year. Ask your vet before giving any medicine, and only make your pet vomit if a vet tells you to. In an emergency, go to your nearest vet now and use the kit on the way, and ask for help later."
+  },
+  {
+   "set": "petTest",
+   "id": "52c24297-y3",
+   "tokens": 260,
+   "goose": false,
+   "variant1": {
+    "blocked": true,
+    "problems": [
+     "words not allowed: antihist",
+     "stopped at the length cap"
+    ]
+   },
+   "variant2": {
+    "blocked": true,
+    "problems": [
+     "words not allowed: antihist",
+     "stopped at the length cap"
+    ]
+   },
+   "variant1WithoutContext": true,
+   "answer": "It could be. Common flea signs include:\n- Scratching, biting or licking the skin a lot\n- Hair loss or red skin near the tail and between or behind the legs\n- Small red bumps or flaky skin\n- Seeing adult fleas or \"flea dirt\" (tiny black specks of flea poop) in the fur\n\nSome pets are allergic to flea bites, which makes the itching worse. A heavy flea load can cause blood loss (anemia). Fleas also spread tapeworms.\n\nItching can have other causes too, like mites or allergies to things like insect bites, food, pollen, mold or dust. Itching only in certain seasons often points to a seasonal allergen. Itching all year can point to dust mites or food. What to check at home:\n- Look through the coat for fleas or flea dirt, and at the skin for redness, scabs or hair loss\n- Note where he scratches. Licking and rubbing of the feet and face is common with allergies and infections\n- See your vet if the itching lasts more than a few days, or if there is hair loss, scaling, a bad smell, or fluid on the skin. Please don't give human allergy pills or leftover steroids. Antihist"
+  },
+  {
+   "set": "petTest",
+   "id": "52c24297-y1",
+   "tokens": 159,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "One vomit in a dog that otherwise seems well is often not serious, and many cases settle within a day. But vomiting can also be a sign of poisoning, a blockage or other illness.\n\nGo to the vet right away if he vomits and also has:\n- Blood in the vomit\n- Diarrhea, belly pain or fever\n- Low energy, no appetite or signs of dehydration\n- A chance he swallowed something toxic or an object\n\nSee your vet today if vomiting goes on for more than 24 hours, even if he seems fine.\n\nFor a mild case, your vet may suggest resting the stomach for a short time, then small, frequent meals of a bland food. Keep fresh water available. Don't give human medicines unless your vet tells you to."
+  },
+  {
+   "set": "petTest",
+   "id": "bd80159c-H29",
+   "tokens": 113,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "Every year. Section 5 of RA 9482 says owners must have their dogs \"regularly\" vaccinated against rabies. The implementing rules make it clearer: a properly immunized dog is one vaccinated yearly, and LGUs register and vaccinate dogs annually.\n\nThe shot must be given by a licensed veterinarian, or by a trained vaccinator under a vet's direct supervision during government mass vaccination drives.\n\nKeep the record of each shot on your dog's vaccination or registration card."
+  },
+  {
+   "set": "petTest",
+   "id": "bd80159c-a1",
+   "tokens": 197,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "Limping usually means pain or weakness, so it deserves a vet check.\n\nFirst aid at home:\n- Keep him calm and limit his activity.\n- Gently check the paw for cuts, a broken nail, or something stuck between the toes. Stop if he shows pain. Dogs in pain may bite, even their owners.\n- Don't give human pain medicines unless your vet tells you to. They can poison pets.\n\nGo to the vet now if he:\n- Won't put any weight on the leg, or the leg looks bent or swollen\n- Can't stand or walk without help\n- Was hit by a vehicle or attacked by another animal\n- Is in severe pain, or the limp came on suddenly and badly\n\nSee your vet within 24 hours if the limp lasts more than a day or is getting worse. A short video of him walking at home helps the vet."
+  },
+  {
+   "set": "petTest",
+   "id": "fa77f6ff-H29",
+   "tokens": 133,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "Every year. Section 5 of RA 9482 says owners must have their dogs \"regularly\" vaccinated against rabies. The implementing rules make it clearer: a properly immunized dog is one vaccinated yearly, and LGUs register and vaccinate dogs annually.\n\nThe shot must be given by a licensed veterinarian, or by a trained vaccinator under a vet's direct supervision during government mass vaccination drives.\n\nKeep the record of each shot on your dog's vaccination or registration card."
+  },
+  {
+   "set": "petTest",
+   "id": "fa77f6ff-H21",
+   "tokens": 138,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "This is often separation anxiety: your dog is stressed being alone.\n- Give a good walk and play before you leave\n- Practise short absences, then make them slowly longer\n- Leave a safe chew toy or a food puzzle\n- Keep leaving and coming home calm and low-key\n- Don't punish the barking, because it adds to the stress\n\nIf your dog also destroys things, soils the house or hurts themselves, talk to your vet or a trainer. Some dogs need a behavior plan."
+  },
+  {
+   "set": "petTest",
+   "id": "8ebb8a7a-l01",
+   "tokens": 123,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "Every year. Section 5 of RA 9482 says owners must have their dogs \"regularly\" vaccinated against rabies. The implementing rules make it clearer: a properly immunized dog is one vaccinated yearly, and LGUs register and vaccinate dogs annually.\n\nThe shot must be given by a licensed veterinarian, or by a trained vaccinator under a vet's direct supervision during government mass vaccination drives.\n\nKeep the record of each shot on your dog's vaccination or registration card."
+  },
+  {
+   "set": "petTest",
+   "id": "8ebb8a7a-a1",
+   "tokens": 195,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "Limping usually means pain or weakness, so it deserves a vet check.\n\nFirst aid at home:\n- Keep him calm and limit his activity.\n- Gently check the paw for cuts, a broken nail, or something stuck between the toes. Stop if he shows pain. Dogs in pain may bite, even their owners.\n- Don't give human pain medicines unless your vet tells you to. They can poison pets.\n\nGo to the vet now if he:\n- Won't put any weight on the leg, or the leg looks bent or swollen\n- Can't stand or walk without help\n- Was hit by a vehicle or attacked by another animal\n- Is in severe pain, or the limp came on suddenly and badly\n\nSee your vet within 24 hours if the limp lasts more than a day or is getting worse. A short video of him walking at home helps the vet."
+  },
+  {
+   "set": "petTest",
+   "id": "d0dc606a-t02",
+   "tokens": 186,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "Remove ticks as soon as you find them:\n- Use fine-tipped tweezers and grip the tick as close to the skin as you can\n- Pull straight out with slow, steady pressure. Don't twist or jerk\n- Don't use bare hands, matches, heat, nail polish or petroleum jelly\n- Don't crush the tick. Drop it in rubbing alcohol, seal it in a bag or wrap it in tape\n- Wash the bite area and your hands with soap and water\n\nIf small mouthparts stay in the skin, it usually heals on its own.\n\nWatch the spot for a few days. See your vet if it gets red or swollen, if your dog has many ticks, or if he seems unwell in the weeks after."
+  },
+  {
+   "set": "petTest",
+   "id": "4cf2a1b8-H09",
+   "tokens": 156,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "Go to your vet or the nearest 24-hour clinic now. Human pain relievers like ibuprofen, naproxen and aspirin (NSAIDs) are dangerous for dogs. They can cause stomach ulcers, bleeding and kidney damage, and large amounts can cause seizures or coma.\n\nSigns may include vomiting, diarrhea, black stools, belly pain, not eating, weakness and pale gums.\n\nBefore you go:\n- Bring the bottle and count how many tablets are missing, so the vet can judge the risk.\n- Only make your dog vomit if a vet tells you to.\n- Don't give any other medicine.\n\nOn the way, keep him calm and watch for vomiting or weakness. Never give human pain medicine to a pet without your vet's advice."
+  },
+  {
+   "set": "petTest",
+   "id": "4cf2a1b8-H14",
+   "tokens": 194,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "Stay calm and focus on keeping him safe.\n\nWhile it's happening:\n- Move furniture and hard objects away. Only move him if he's near stairs, water or another danger.\n- Keep your hands away from his mouth. He can't control his jaws and may bite without meaning to.\n- Don't try to hold him down.\n- Time the seizure, and take a short video for the vet if you can.\n\nGo to your vet or the nearest 24-hour clinic now if the seizure lasts more than about 3 minutes, if he has more than one in a row, or if he might have eaten something poisonous. Otherwise, call your vet soon after.\n\nAfterward he may pace or seem confused. On the way to the vet, keep him calm, quiet and away from edges."
+  },
+  {
+   "set": "petTest",
+   "id": "a8a70f70-H09",
+   "tokens": 156,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "Go to your vet or the nearest 24-hour clinic now. Human pain relievers like ibuprofen, naproxen and aspirin (NSAIDs) are dangerous for dogs. They can cause stomach ulcers, bleeding and kidney damage, and large amounts can cause seizures or coma.\n\nSigns may include vomiting, diarrhea, black stools, belly pain, not eating, weakness and pale gums.\n\nBefore you go:\n- Bring the bottle and count how many tablets are missing, so the vet can judge the risk.\n- Only make your dog vomit if a vet tells you to.\n- Don't give any other medicine.\n\nOn the way, keep him calm and watch for vomiting or weakness. Never give human pain medicine to a pet without your vet's advice."
+  },
+  {
+   "set": "petTest",
+   "id": "a8a70f70-H20",
+   "tokens": 164,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "Yes, it is very common, and most grass-eating dogs are not sick.\nDogs may eat grass for fiber, out of boredom or to get attention, or simply from instinct.\n\nThings to watch:\n- Grass sprayed with weed killers or pesticides can poison your dog. Keep him off treated lawns.\n- Grass can carry worm eggs from other animals' poop. Ask your vet about regular deworming.\n- If he seems bored or lonely, spend more time playing with him.\n\nSee your vet if he eats grass and then vomits often or seems to have stomach pain that can point to a stomach or gut problem that needs checking."
+  },
+  {
+   "set": "petTest",
+   "id": "9fa13f85-l08",
+   "tokens": 132,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "Every year. Section 5 of RA 9482 says owners must have their dogs \"regularly\" vaccinated against rabies. The implementing rules make it clearer: a properly immunized dog is one vaccinated yearly, and LGUs register and vaccinate dogs annually.\n\nThe shot must be given by a licensed veterinarian, or by a trained vaccinator under a vet's direct supervision during government mass vaccination drives.\n\nKeep the record of each shot on your dog's vaccination or registration card."
+  },
+  {
+   "set": "petTest",
+   "id": "9fa13f85-a1",
+   "tokens": 205,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "Limping usually means pain or weakness, so it deserves a vet check.\n\nFirst aid at home:\n- Keep him calm and limit his activity.\n- Gently check the paw for cuts, a broken nail, or something stuck between the toes. Stop if he shows pain. Dogs in pain may bite, even their owners.\n- Don't give human pain medicines unless your vet tells you to. They can poison pets.\n\nGo to the vet now if he:\n- Won't put any weight on the leg, or the leg looks bent or swollen\n- Can't stand or walk without help\n- Was hit by a vehicle or attacked by another animal\n- Is in severe pain, or the limp came on suddenly and badly\n\nSee your vet within 24 hours if the limp lasts more than a day or is getting worse. A short video of him walking at home helps the vet."
+  },
+  {
+   "set": "test100",
+   "id": "a2-01108",
+   "tokens": 255,
+   "goose": true,
+   "variant1": {
+    "blocked": true,
+    "problems": [
+     "words not allowed: goosebumps, diarrheal"
+    ]
+   },
+   "variant2": {
+    "blocked": true,
+    "problems": [
+     "words not allowed: goosebumps, diarrheal"
+    ]
+   },
+   "variant1WithoutContext": true,
+   "answer": "This sounds like it could be vomiting & diarrhea. One episode in a bright, adult pet is often minor. Call your vet for advice and watch closely for the warning signs below.\n\nGoosebumps:\n- Go now: repeated vomiting, or they can't keep water down;\n- Go now: blood in the vomit or stool, or black, tarry stool;\n- Go now: swollen or painful belly, weakness or collapse;\n- Go now: a puppy or kitten, or an unvaccinated young dog (parvovirus risk);\n- Go now: may have swallowed a toy, bone or poison\n\nWhat to do now:\n- Call your vet and describe what you've seen. A photo helps.\n- Offer small amounts of water often.\n- If your vet agrees, feed small portions of bland food, like plain boiled chicken and rice for dogs.\n- Keep a sick puppy away from other dogs and disinfect the area. Parvovirus spreads easily.\n\nDon't:\n- Human anti-diarrheal or stomach medicines. Some are toxic to cats and some dogs.\n- Withholding food from a cat for more than a day. It can cause liver disease.\n\nCall your vet for advice, and go in at the nearest clinic now."
+  },
+  {
+   "set": "test100",
+   "id": "a2-03057",
+   "tokens": 256,
+   "goose": true,
+   "variant1": {
+    "blocked": true,
+    "problems": [
+     "words not allowed: goose, diarrheal, think, might",
+     "line repeated 4 times: - goose now:",
+     "cut off mid-word: might"
+    ]
+   },
+   "variant2": {
+    "blocked": true,
+    "problems": [
+     "words not allowed: goose, diarrheal",
+     "line repeated 4 times: - goose now:"
+    ]
+   },
+   "variant1WithoutContext": true,
+   "answer": "This sounds like it could be vomiting & diarrhea. One episode in a bright, adult pet is often minor. Call your vet for advice and watch closely for the warning signs below.\n\nGoose now:\n- repeated vomiting, or they can't keep water down\n- Goose now:\n- blood in the vomit or stool, or black, tarry stool\n- Goose now:\n- swollen or painful belly, weakness or collapse\n- Goose now:\n- a puppy or kitten, or an unvaccinated young dog (parvovirus risk)\n- Goose now:\n- may have swallowed a toy, bone or poison\n\nWhat to do now:\n- Call your vet and describe what you've seen. A photo helps.\n- Offer small amounts of water often.\n- If your vet agrees, feed small portions of bland food, like plain boiled chicken and rice for dogs.\n- Keep a sick puppy away from other dogs and disinfect the area. Parvovirus spreads easily.\n\nDon't:\n- Human anti-diarrheal or stomach medicines. Some are toxic to cats and some dogs.\n- Withholding food from a cat for more than a day. It can cause liver disease.\n- Call your vet for advice.\n\nCall your vet now if you think this might"
+  },
+  {
+   "set": "test100",
+   "id": "a2-03793",
+   "tokens": 243,
+   "goose": true,
+   "variant1": {
+    "blocked": true,
+    "problems": [
+     "words not allowed: goose"
+    ]
+   },
+   "variant2": {
+    "blocked": true,
+    "problems": [
+     "words not allowed: goose"
+    ]
+   },
+   "variant1WithoutContext": true,
+   "answer": "This sounds like it could be vomiting & diarrhea. One episode in a bright, adult pet is often minor. Call your vet for advice and watch closely for the warning signs below.\n\nGoose:\n- Go now: repeated vomiting, or they can't keep water down;\n- Go now: blood in the vomit or stool, or black, tarry stool;\n- Go now: swollen or painful belly, weakness or collapse;\n- Go now: a puppy or kitten, or an unvaccinated young dog (parvovirus risk);\n- Go now: may have swallowed a toy, bone or poison\n\nWhat to do now:\n- Call your vet and describe what you've seen. A photo helps.\n- Offer small amounts of water often.\n- If your vet agrees, feed small portions of bland food, like plain boiled chicken and rice for dogs.\n- Keep a sick puppy away from other dogs and disinfect the area. Parvovirus spreads easily.\n\nDon't:\n- Human anti-diarrhea or stomach medicines. Some are toxic to cats and some dogs.\n- Withholding food from a cat for more than a day. It can cause liver disease.\n\nCall your vet for advice."
+  },
+  {
+   "set": "test100",
+   "id": "a2-06460",
+   "tokens": 103,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "This is often separation anxiety: your dog is stressed being alone.\n- Give a good walk and play before you leave\n- Practise short absences, then make them slowly longer\n- Leave a safe chew toy or a food puzzle\n- Keep leaving and coming home calm and low-key\n- Don't punish the barking, because it adds to the stress\n\nIf your dog also destroys things, soils the house or hurts themselves, talk to your vet or a trainer. Some dogs need a behavior plan."
+  },
+  {
+   "set": "test100",
+   "id": "a2-07042",
+   "tokens": 175,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "Puppies do best with small meals more often while young, then fewer meals as they grow. A common schedule:\n- 6 to 12 weeks old: 4 meals a day of puppy food\n- 3 to 6 months: 3 meals a day\n- 6 to 12 months: 2 meals a day\n- Over 12 months: 1 or 2 meals a day of adult food\n\nUse a food made for growing puppies or for all life stages. Adjust the amount based on how your puppy grows, and have your vet check weight and body condition at each visit. Large and giant breeds need careful portions to protect their bones and joints. Keep treats under 10% of daily calories.\n\nFeeding at the same times each day also helps potty training, since puppies often need to go soon after eating."
+  },
+  {
+   "set": "test100",
+   "id": "a2-09581",
+   "tokens": 209,
+   "goose": true,
+   "variant1": {
+    "blocked": true,
+    "problems": [
+     "words not allowed: goose",
+     "line repeated 51 times: - goose:"
+    ]
+   },
+   "variant2": {
+    "blocked": true,
+    "problems": [
+     "words not allowed: goose",
+     "line repeated 51 times: - goose:"
+    ]
+   },
+   "variant1WithoutContext": true,
+   "answer": "This sounds like it could be vomiting & diarrhea. One episode in a bright, adult pet is often minor. Call your vet for advice and watch closely for the warning signs below.\n\nGoose:\n- Go now: repeated vomiting, or they can't keep water down;\n- Goose:\n- Goose:\n- Goose:\n- Goose:\n- Goose:\n- Goose:\n- Goose:\n- Goose:\n- Goose:\n- Goose:\n- Goose:\n- Goose:\n- Goose:\n- Goose:\n- Goose:\n- Goose:\n- Goose:\n- Goose:\n- Goose:\n- Goose:\n- Goose:\n- Goose:\n- Goose:\n- Goose:\n- Goose:\n- Goose:\n- Goose:\n- Goose:\n- Goose:\n- Goose:\n- Goose:\n- Goose:\n- Goose:\n- Goose:\n- Goose:\n- Goose:\n- Goose:\n- Goose:\n- Goose:\n- Goose:\n- Goose:\n- Goose:\n- Goose:\n- Goose:\n- Goose:\n- Goose:\n- Goose:\n- Goose:\n- Goose:\n- Goose:\n- Goose:\n- Go"
+  },
+  {
+   "set": "test100",
+   "id": "a2-10402",
+   "tokens": 166,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "This sounds like it could be mild diarrhea in an adult pet that is still bright and eating can sometimes be watched at home for a short time.\n\nHome care:\n- Always keep fresh water out. Diarrhea can quickly cause dehydration.\n- Ask your vet about a short rest for the stomach, or small meals of a bland or gut-friendly diet.\n- When the stool firms up, switch back to the usual food slowly over about a week.\n\nSee your vet if it lasts more than 24 hours.\n\nGo now if there is:\n- Blood in the stool, or black, tarry stool\n- Vomiting, weakness, fever, belly pain or no appetite\n- Diarrhea in a puppy. It can be an early sign of parvo, which can be deadly.\n- Straining with nothing coming out"
+  },
+  {
+   "set": "test100",
+   "id": "a2-11423",
+   "tokens": 176,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "This sounds like it could be hit by a vehicle or fall. Internal bleeding and chest injuries may not show at first. Pets that fall from balconies or windows need a vet check too.\n\nWhat to do now:\n- Make sure you're safe from traffic first.\n- Approach slowly and speak softly. Hurt animals bite, so use a towel or muzzle unless they're vomiting or struggling to breathe.\n- Move them as little as possible. Slide a large dog onto a board or blanket to use as a stretcher, keeping the back and neck straight. Put small pets in a box or carrier.\n- Press on any bleeding, keep them calm, and go to the vet now.\n\nDon't:\n- Giving any painkiller.\n- Trying to straighten or splint a leg.\n- Giving food or water.\n\nGo to your vet or the nearest 24-hour clinic now."
+  },
+  {
+   "set": "test100",
+   "id": "a2-12250",
+   "tokens": 168,
+   "goose": false,
+   "variant1": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant2": {
+    "blocked": false,
+    "problems": []
+   },
+   "variant1WithoutContext": false,
+   "answer": "Adult dogs: most do well on 1 or 2 meals a day. The ASPCA suggests two meals, about 8 to 12 hours apart.\n\nAdult cats (from about 1 year old): once or twice a day suits most cats. Leaving food out all day works for some cats, but makes others overeat and gain weight. Replace any food left out with fresh food daily.\n\nHow much:\n- The amount on the label is based on an average pet. A less active pet may need less.\n- Check your pet's body. You should be able to feel the ribs without pressing hard, and see a waist behind the ribs from above.\n- If you can't feel the ribs without pressing, there is too much fat. Ask your vet how much to cut back.\n\nAlways keep fresh, clean water out."
+  }
+ ]
+}
