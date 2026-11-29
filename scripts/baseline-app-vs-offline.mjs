@@ -16,7 +16,7 @@ import { readCsv } from "./csv.mjs";
 const jsonl = (f) => readFileSync(f, "utf8").split("\n").filter((l) => l.trim()).map((l) => JSON.parse(l));
 const app = new Map(JSON.parse(readFileSync(process.argv[2], "utf8")).map((r) => [r.id, r]));
 const groups = new Map(jsonl("ai-server/data/v8draft2/test_groups.jsonl").map((m) => [m.id, m]));
-const offline = jsonl("ai-server/results/v8draft2/answers-baseline.jsonl");
+const offline = jsonl(process.argv[4] || "ai-server/results/v8draft2/answers-baseline.jsonl");
 const edited = new Set(readCsv(process.argv[3] || "ai-server/data/passages/text_edits.csv").flatMap((r) => r.passage_ids.split(";").map((x) => x.trim().split("-")[0])));
 const base = (id) => id.split("-")[0];
 
@@ -44,7 +44,7 @@ const summary = {
   shown: { offline: rows.filter((r) => r.offShown).length, app: rows.filter((r) => r.appShown).length },
   appSteps: rows.reduce((c, r) => ({ ...c, [r.step]: (c[r.step] || 0) + 1 }), {}),
 };
-writeFileSync("ai-server/results/v8draft2/baseline-app-vs-offline.json", JSON.stringify({ made: new Date().toISOString(), summary, differ }, null, 1));
+writeFileSync(process.argv[5] || "ai-server/results/v8draft2/baseline-app-vs-offline.json", JSON.stringify({ made: new Date().toISOString(), summary, differ }, null, 1));
 console.log(JSON.stringify(summary, null, 1));
 for (const r of differ) console.log(r.touchesEdit ? "EDITED" : "OTHER ", r.id, r.kind, r.step, `passages ${r.samePassages ? "same" : r.offPassages.join(",") + " -> " + r.appPassages.join(",")}`,
   `numbers ${r.offNumbers?.join(",")} -> ${r.appNumbers.join(",")}`, `reply ${r.sameReply ? "same" : "differs"}`, `shown ${r.offShown} -> ${r.appShown}`);

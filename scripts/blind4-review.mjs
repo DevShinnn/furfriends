@@ -1,6 +1,7 @@
 /* Blind review sheet "blind-4" (redefense plan, day 2, task 6; go-live rule, Decisions 30, condition 3): 30 questions,
-   four answers each (live v6 with its check, the baseline as in the app, v8-draft-2, v8-draft-3), shuffled per question
-   and labeled A to D, one copy per grader.
+   four answers each, shuffled per question and labeled A to D, one copy per grader. Rebuilt before grading (Decisions 34,
+   new seed): live v6 with its check, the old baseline (group scoring), the new baseline (mean scoring) and v8-draft-3,
+   all as the owner sees them in the app (both baselines from the same app code, VITE_BASELINE_SCORING).
 
      npx vite-node scripts/blind4-review.mjs [--v8draft3 <answers file>] [--out <dir>]
        → ai-server/results/v8draft2/review-sheet-blind-4-grader-1.csv and -grader-2.csv (the same sheet)
@@ -30,7 +31,7 @@ const opt = (name, dflt) => (args.includes(name) ? args[args.indexOf(name) + 1] 
 const R = "ai-server/results/v8draft2";
 const OUT = opt("--out", R);
 const PRIVATE = join(OUT, "private");
-const SEED = "blind-4";
+const SEED = "blind-4 rebuilt 2026-11-30";   // rebuilt before grading with the new baseline (Decisions 34); first draw: "blind-4"
 const jsonl = (f) => readFileSync(f, "utf8").split("\n").filter((l) => l.trim()).map((l) => JSON.parse(l));
 const byId = (f) => new Map(jsonl(f).map((a) => [a.id, a]));
 const hash = (s) => [...s].reduce((h, ch) => ((h * 33) ^ ch.charCodeAt(0)) >>> 0, 5381);
@@ -47,8 +48,8 @@ const v6 = (id) => {
   const ai = p ? (p.accepted && !p.declined ? p.reply : null) : t?.checkOk ? t.aiAnswer : null;
   return ai && !blocked.has(id) ? ai : checked.get(id).reply;
 };
-const app = { baseline: byId(`${R}/answers-baseline-app.jsonl`), "v8-draft-2": byId(`${R}/answers-v8draft2-app.jsonl`), "v8-draft-3": byId(v8draft3File) };
-const VERSIONS = ["v6", "baseline", "v8-draft-2", "v8-draft-3"];
+const app = { "baseline-old": byId(`${R}/answers-baseline-app.jsonl`), "baseline-new": byId(`${R}/answers-baseline-mean-app.jsonl`), "v8-draft-3": byId(v8draft3File) };
+const VERSIONS = ["v6", "baseline-old", "baseline-new", "v8-draft-3"];
 const textOf = (v, id) => (v === "v6" ? v6(id) : app[v].get(id)?.reply);
 
 const petPrompts = new Map(jsonl("ai-server/results/pets/pets-full-final.jsonl").map((p) => [p.id, p]));
