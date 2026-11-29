@@ -1,0 +1,681 @@
+{
+ "https://bicol.doh.gov.ph/news-releases/doh-bicol-chd-urges-immediate-treatment-after-animal-bites-scratches-responsible-pet-ownership-key-to-rabies-prevention/": {
+  "ok": false,
+  "status": 403,
+  "final": "https://bicol.doh.gov.ph/news-releases/doh-bicol-chd-urges-immediate-treatment-after-animal-bites-scratches-responsible-pet-ownership-key-to-rabies-prevention/",
+  "type": "text/html",
+  "bytes": 179
+ },
+ "https://capcvet.org/guidelines/general-guidelines/": {
+  "ok": false,
+  "status": 403,
+  "final": "https://capcvet.org/guidelines/general-guidelines/",
+  "type": "text/html; charset=UTF-8",
+  "bytes": 5608
+ },
+ "https://catvets.com/resource/permethrin-poisoning-and-cats-endorsement/": {
+  "ok": false,
+  "status": 500,
+  "final": "https://catvets.com/resource/permethrin-poisoning-and-cats-endorsement/",
+  "type": "text/html; charset=UTF-8",
+  "bytes": 0
+ },
+ "https://dev.lawyerly.ph/laws/56761": {
+  "ok": true,
+  "status": 200,
+  "final": "https://dev.lawyerly.ph/laws/56761",
+  "type": "text/html; charset=utf-8",
+  "bytes": 57581
+ },
+ "https://lawphil.net/executive/execord/eo1999/eo_84_1999.html": {
+  "ok": true,
+  "status": 200,
+  "final": "https://lawphil.net/executive/execord/eo1999/eo_84_1999.html",
+  "type": "text/html",
+  "bytes": 7512
+ },
+ "https://lawphil.net/statutes/repacts/ra1998/ra_8485_1998.html": {
+  "ok": true,
+  "status": 200,
+  "final": "https://lawphil.net/statutes/repacts/ra1998/ra_8485_1998.html",
+  "type": "text/html",
+  "bytes": 12816
+ },
+ "https://lawphil.net/statutes/repacts/ra2007/ra_9482_2007.html": {
+  "ok": true,
+  "status": 200,
+  "final": "https://lawphil.net/statutes/repacts/ra2007/ra_9482_2007.html",
+  "type": "text/html",
+  "bytes": 22500
+ },
+ "https://lawphil.net/statutes/repacts/ra2013/ra_10631_2013.html": {
+  "ok": true,
+  "status": 200,
+  "final": "https://lawphil.net/statutes/repacts/ra2013/ra_10631_2013.html",
+  "type": "text/html",
+  "bytes": 11530
+ },
+ "https://newsinfo.inquirer.net/2044154/rabies-cases-in-ph-almost-doubled-between-2020-and-2024": {
+  "ok": false,
+  "status": 403,
+  "final": "https://newsinfo.inquirer.net/2044154/rabies-cases-in-ph-almost-doubled-between-2020-and-2024",
+  "type": "text/html; charset=UTF-8",
+  "bytes": 5782
+ },
+ "https://vcahospitals.com/know-your-pet/anorexia-in-dogs": {
+  "ok": true,
+  "status": 200,
+  "final": "https://vcahospitals.com/know-your-pet/anorexia-in-dogs",
+  "type": "text/html; charset=utf-8",
+  "bytes": 375471
+ },
+ "https://vcahospitals.com/know-your-pet/brushing-teeth-in-dogs": {
+  "ok": true,
+  "status": 200,
+  "final": "https://vcahospitals.com/know-your-pet/brushing-teeth-in-dogs",
+  "type": "text/html; charset=utf-8",
+  "bytes": 374450
+ },
+ "https://vcahospitals.com/know-your-pet/diarrhea-in-dogs": {
+  "ok": true,
+  "status": 200,
+  "final": "https://vcahospitals.com/know-your-pet/diarrhea-in-dogs",
+  "type": "text/html; charset=utf-8",
+  "bytes": 371825
+ },
+ "https://vcahospitals.com/know-your-pet/ear-infections-in-dogs": {
+  "ok": true,
+  "status": 200,
+  "final": "https://vcahospitals.com/know-your-pet/ear-infections-in-dogs",
+  "type": "text/html; charset=utf-8",
+  "bytes": 372178
+ },
+ "https://vcahospitals.com/know-your-pet/how-to-trim-a-dogs-nails": {
+  "ok": true,
+  "status": 200,
+  "final": "https://vcahospitals.com/know-your-pet/how-to-trim-a-dogs-nails",
+  "type": "text/html; charset=utf-8",
+  "bytes": 375076
+ },
+ "https://vcahospitals.com/know-your-pet/recognizing-signs-of-illness-in-cats": {
+  "ok": true,
+  "status": 200,
+  "final": "https://vcahospitals.com/know-your-pet/recognizing-signs-of-illness-in-cats",
+  "type": "text/html; charset=utf-8",
+  "bytes": 376979
+ },
+ "https://vcahospitals.com/know-your-pet/vomiting-in-dogs": {
+  "ok": true,
+  "status": 200,
+  "final": "https://vcahospitals.com/know-your-pet/vomiting-in-dogs",
+  "type": "text/html; charset=utf-8",
+  "bytes": 372865
+ },
+ "https://vcahospitals.com/know-your-pet/why-do-dogs-eat-grass": {
+  "ok": true,
+  "status": 200,
+  "final": "https://vcahospitals.com/know-your-pet/why-do-dogs-eat-grass",
+  "type": "text/html; charset=utf-8",
+  "bytes": 372523
+ },
+ "https://vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/feline-lower-urinary-tract-disease": {
+  "ok": true,
+  "status": 200,
+  "final": "https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/feline-lower-urinary-tract-disease",
+  "type": "text/html; charset=utf-8",
+  "bytes": 123283
+ },
+ "https://vetmed.tamu.edu/news/pet-talk/pet-seizure/": {
+  "ok": true,
+  "status": 200,
+  "final": "https://vetmed.tamu.edu/news/pet-talk/pet-seizure/",
+  "type": "text/html; charset=UTF-8",
+  "bytes": 80140
+ },
+ "https://wsava.org/wp-content/uploads/2020/01/Body-Condition-Score-Dog.pdf": {
+  "ok": true,
+  "status": 200,
+  "final": "https://wsava.org/wp-content/uploads/2020/01/Body-Condition-Score-Dog.pdf",
+  "type": "application/pdf",
+  "bytes": 1367925
+ },
+ "https://wsava.org/wp-content/uploads/2024/04/WSAVA-Vaccination-guidelines-2024.pdf": {
+  "ok": true,
+  "status": 200,
+  "final": "https://wsava.org/wp-content/uploads/2024/04/WSAVA-Vaccination-guidelines-2024.pdf",
+  "type": "application/pdf",
+  "bytes": 831198
+ },
+ "https://www.aaha.org/resources/2023-aaha-senior-care-guidelines-for-dogs-and-cats/defining-the-senior-patient/": {
+  "ok": true,
+  "status": 200,
+  "final": "https://www.aaha.org/resources/2023-aaha-senior-care-guidelines-for-dogs-and-cats/defining-the-senior-patient/",
+  "type": "text/html; charset=UTF-8",
+  "bytes": 123604
+ },
+ "https://www.aaha.org/resources/2023-aaha-senior-care-guidelines-for-dogs-and-cats/dentistry/": {
+  "ok": true,
+  "status": 200,
+  "final": "https://www.aaha.org/resources/2023-aaha-senior-care-guidelines-for-dogs-and-cats/dentistry/",
+  "type": "text/html; charset=UTF-8",
+  "bytes": 123740
+ },
+ "https://www.aaha.org/resources/2023-aaha-senior-care-guidelines-for-dogs-and-cats/evaluating-the-healthy-senior-pet/": {
+  "ok": true,
+  "status": 200,
+  "final": "https://www.aaha.org/resources/2023-aaha-senior-care-guidelines-for-dogs-and-cats/evaluating-the-healthy-senior-pet/",
+  "type": "text/html; charset=UTF-8",
+  "bytes": 127790
+ },
+ "https://www.aaha.org/resources/2023-aaha-senior-care-guidelines-for-dogs-and-cats/managing-cognitive-dysfunction-and-behavioral-anxiety/": {
+  "ok": true,
+  "status": 200,
+  "final": "https://www.aaha.org/resources/2023-aaha-senior-care-guidelines-for-dogs-and-cats/managing-cognitive-dysfunction-and-behavioral-anxiety/",
+  "type": "text/html; charset=UTF-8",
+  "bytes": 127976
+ },
+ "https://www.aaha.org/resources/2023-aaha-senior-care-guidelines-for-dogs-and-cats/nutrition/": {
+  "ok": true,
+  "status": 200,
+  "final": "https://www.aaha.org/resources/2023-aaha-senior-care-guidelines-for-dogs-and-cats/nutrition/",
+  "type": "text/html; charset=UTF-8",
+  "bytes": 123617
+ },
+ "https://www.aspca.org/node/60122": {
+  "ok": true,
+  "status": 200,
+  "final": "https://www.aspca.org/news/latest-home-trend-harmful-your-pets-what-you-need-know",
+  "type": "text/html; charset=utf-8",
+  "bytes": 77996
+ },
+ "https://www.aspca.org/node/62251": {
+  "ok": true,
+  "status": 200,
+  "final": "https://www.aspca.org/news/trouble-toads-getting-bottom-toxic-threat",
+  "type": "text/html; charset=utf-8",
+  "bytes": 80791
+ },
+ "https://www.aspca.org/pet-care/animal-poison-control/people-foods-avoid-feeding-your-pets": {
+  "ok": true,
+  "status": 200,
+  "final": "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets",
+  "type": "text/html; charset=utf-8",
+  "bytes": 91619
+ },
+ "https://www.aspca.org/pet-care/cat-care/common-cat-behavior-issues/litter-box-problems": {
+  "ok": true,
+  "status": 200,
+  "final": "https://www.aspca.org/pet-care/cat-care/common-cat-behavior-issues/litter-box-problems",
+  "type": "text/html; charset=utf-8",
+  "bytes": 106088
+ },
+ "https://www.aspca.org/pet-care/dog-care/common-dog-behavior-issues/mouthing-nipping-and-biting-puppies": {
+  "ok": true,
+  "status": 200,
+  "final": "https://www.aspca.org/pet-care/dog-care/common-dog-behavior-issues/mouthing-nipping-and-biting-puppies",
+  "type": "text/html; charset=utf-8",
+  "bytes": 85427
+ },
+ "https://www.aspca.org/pet-care/dog-care/dog-grooming-tips": {
+  "ok": true,
+  "status": 200,
+  "final": "https://www.aspca.org/pet-care/dog-care/dog-grooming-tips",
+  "type": "text/html; charset=utf-8",
+  "bytes": 113025
+ },
+ "https://www.aspcapro.org/resource/moldy-food-dangers-pets": {
+  "ok": true,
+  "status": 200,
+  "final": "https://www.aspcapro.org/resource/moldy-food-dangers-pets",
+  "type": "text/html; charset=UTF-8",
+  "bytes": 64916
+ },
+ "https://www.bai.gov.ph/cc/citizens%20charter%20(nvqsd": {
+  "ok": false,
+  "status": 404,
+  "final": "https://www.bai.gov.ph/cc/citizens%20charter%20(nvqsd",
+  "type": "",
+  "bytes": 0
+ },
+ "https://www.cdc.gov/healthy-pets/about/cats.html": {
+  "ok": true,
+  "status": 200,
+  "final": "https://www.cdc.gov/healthy-pets/about/cats.html",
+  "type": "text/html",
+  "bytes": 63947
+ },
+ "https://www.cdc.gov/healthy-pets/about/cleaning-and-disinfecting-pet-supplies.html": {
+  "ok": true,
+  "status": 200,
+  "final": "https://www.cdc.gov/healthy-pets/about/cleaning-and-disinfecting-pet-supplies.html",
+  "type": "text/html",
+  "bytes": 63785
+ },
+ "https://www.cdc.gov/healthy-pets/about/dogs.html": {
+  "ok": true,
+  "status": 200,
+  "final": "https://www.cdc.gov/healthy-pets/about/dogs.html",
+  "type": "text/html",
+  "bytes": 70481
+ },
+ "https://www.cdc.gov/healthy-pets/about/index.html": {
+  "ok": true,
+  "status": 200,
+  "final": "https://www.cdc.gov/healthy-pets/about/index.html",
+  "type": "text/html",
+  "bytes": 63257
+ },
+ "https://www.cdc.gov/healthy-pets/about/pet-food-safety.html": {
+  "ok": true,
+  "status": 200,
+  "final": "https://www.cdc.gov/healthy-pets/about/pet-food-safety.html",
+  "type": "text/html",
+  "bytes": 66503
+ },
+ "https://www.cdc.gov/healthy-pets/about/small-mammals.html": {
+  "ok": true,
+  "status": 200,
+  "final": "https://www.cdc.gov/healthy-pets/about/small-mammals.html",
+  "type": "text/html",
+  "bytes": 66232
+ },
+ "https://www.cdc.gov/healthy-pets/about/wildlife.html": {
+  "ok": true,
+  "status": 200,
+  "final": "https://www.cdc.gov/healthy-pets/about/wildlife.html",
+  "type": "text/html",
+  "bytes": 76913
+ },
+ "https://www.cdc.gov/healthy-pets/diseases/index.html": {
+  "ok": true,
+  "status": 200,
+  "final": "https://www.cdc.gov/healthy-pets/diseases/index.html",
+  "type": "text/html",
+  "bytes": 64645
+ },
+ "https://www.cdc.gov/healthy-pets/emergency-preparedness/index.html": {
+  "ok": true,
+  "status": 200,
+  "final": "https://www.cdc.gov/healthy-pets/emergency-preparedness/index.html",
+  "type": "text/html",
+  "bytes": 70819
+ },
+ "https://www.cdc.gov/healthy-pets/emergency-preparedness/pets-in-evacuation-centers.html": {
+  "ok": true,
+  "status": 200,
+  "final": "https://www.cdc.gov/healthy-pets/emergency-preparedness/pets-in-evacuation-centers.html",
+  "type": "text/html",
+  "bytes": 55559
+ },
+ "https://www.cdc.gov/healthy-pets/emergency-preparedness/preparedness-kit.html": {
+  "ok": true,
+  "status": 200,
+  "final": "https://www.cdc.gov/healthy-pets/emergency-preparedness/preparedness-kit.html",
+  "type": "text/html",
+  "bytes": 50651
+ },
+ "https://www.cdc.gov/healthy-pets/index.html": {
+  "ok": true,
+  "status": 200,
+  "final": "https://www.cdc.gov/healthy-pets/index.html",
+  "type": "text/html",
+  "bytes": 58951
+ },
+ "https://www.cdc.gov/healthy-pets/pets-animals/index.html": {
+  "ok": true,
+  "status": 200,
+  "final": "https://www.cdc.gov/healthy-pets/pets-animals/index.html",
+  "type": "text/html",
+  "bytes": 52451
+ },
+ "https://www.cdc.gov/healthy-pets/risk-factors/index.html": {
+  "ok": true,
+  "status": 200,
+  "final": "https://www.cdc.gov/healthy-pets/risk-factors/index.html",
+  "type": "text/html",
+  "bytes": 55180
+ },
+ "https://www.cdc.gov/healthy-pets/site.html": {
+  "ok": true,
+  "status": 200,
+  "final": "https://www.cdc.gov/healthy-pets/site.html",
+  "type": "text/html",
+  "bytes": 48229
+ },
+ "https://www.cdc.gov/healthy-pets/travel/index.html": {
+  "ok": true,
+  "status": 200,
+  "final": "https://www.cdc.gov/healthy-pets/travel/index.html",
+  "type": "text/html",
+  "bytes": 69695
+ },
+ "https://www.cdc.gov/rabies/about/index.html": {
+  "ok": true,
+  "status": 200,
+  "final": "https://www.cdc.gov/rabies/about/index.html",
+  "type": "text/html",
+  "bytes": 57187
+ },
+ "https://www.cdc.gov/ticks/after-a-tick-bite/index.html": {
+  "ok": true,
+  "status": 200,
+  "final": "https://www.cdc.gov/ticks/after-a-tick-bite/index.html",
+  "type": "text/html",
+  "bytes": 73104
+ },
+ "https://www.fda.gov/animal-veterinary/animal-health-literacy/leave-chocolate-out-rovers-celebrations": {
+  "ok": true,
+  "status": 200,
+  "final": "https://www.fda.gov/animal-veterinary/animal-health-literacy/leave-chocolate-out-rovers-celebrations",
+  "type": "text/html; charset=UTF-8",
+  "bytes": 36668
+ },
+ "https://www.fda.gov/animal-veterinary/animal-health-literacy/lovely-lilies-and-curious-cats-dangerous-combination": {
+  "ok": true,
+  "status": 200,
+  "final": "https://www.fda.gov/animal-veterinary/animal-health-literacy/lovely-lilies-and-curious-cats-dangerous-combination",
+  "type": "text/html; charset=UTF-8",
+  "bytes": 36299
+ },
+ "https://www.fda.gov/consumers/consumer-updates/paws-xylitol-its-dangerous-dogs": {
+  "ok": true,
+  "status": 200,
+  "final": "https://www.fda.gov/consumers/consumer-updates/paws-xylitol-its-dangerous-dogs",
+  "type": "text/html; charset=UTF-8",
+  "bytes": 41990
+ },
+ "https://www.fda.gov/consumers/consumer-updates/safe-use-flea-and-tick-products-pets": {
+  "ok": true,
+  "status": 200,
+  "final": "https://www.fda.gov/consumers/consumer-updates/safe-use-flea-and-tick-products-pets",
+  "type": "text/html; charset=UTF-8",
+  "bytes": 40970
+ },
+ "https://www.heartwormsociety.org/pet-owner-resources/heartworm-basics": {
+  "ok": true,
+  "status": 200,
+  "final": "https://www.heartwormsociety.org/pet-owner-resources/heartworm-basics",
+  "type": "text/html; charset=utf-8",
+  "bytes": 127674
+ },
+ "https://www.humaneworld.org/en/resources/why-and-when-you-should-spay-or": {
+  "ok": true,
+  "status": 200,
+  "final": "https://www.humaneworld.org/en/resources/why-and-when-you-should-spay-or",
+  "type": "text/html; charset=utf-8",
+  "bytes": 225619
+ },
+ "https://www.humaneworld.org/resources/how-potty-train-your-dog-or-puppy": {
+  "ok": true,
+  "status": 200,
+  "final": "https://www.humaneworld.org/en/resources/how-potty-train-your-dog-or-puppy",
+  "type": "text/html; charset=utf-8",
+  "bytes": 232149
+ },
+ "https://www.merckvetmanual.com/cat-owners/caring-for-cats/kitten-care": {
+  "ok": true,
+  "status": 200,
+  "final": "https://www.merckvetmanual.com/cat-owners/caring-for-cats/kitten-care",
+  "type": "text/html; charset=utf-8",
+  "bytes": 211869
+ },
+ "https://www.merckvetmanual.com/cat-owners/skin-disorders-of-cats/itching-pruritus-in-cats": {
+  "ok": true,
+  "status": 200,
+  "final": "https://www.merckvetmanual.com/cat-owners/skin-disorders-of-cats/itching-pruritus-in-cats",
+  "type": "text/html; charset=utf-8",
+  "bytes": 210486
+ },
+ "https://www.merckvetmanual.com/cat-owners/skin-disorders-of-cats/mite-infestation-mange-acariasis-scabies-of-cats": {
+  "ok": true,
+  "status": 200,
+  "final": "https://www.merckvetmanual.com/cat-owners/skin-disorders-of-cats/mite-infestation-mange-acariasis-scabies-of-cats",
+  "type": "text/html; charset=utf-8",
+  "bytes": 305636
+ },
+ "https://www.merckvetmanual.com/dog-owners/digestive-disorders-of-dogs/disorders-of-the-stomach-and-intestines-in-dogs": {
+  "ok": true,
+  "status": 200,
+  "final": "https://www.merckvetmanual.com/dog-owners/digestive-disorders-of-dogs/disorders-of-the-stomach-and-intestines-in-dogs",
+  "type": "text/html; charset=utf-8",
+  "bytes": 422805
+ },
+ "https://www.merckvetmanual.com/dog-owners/disorders-affecting-multiple-body-systems-of-dogs/ehrlichiosis-and-related-infections-in-dogs": {
+  "ok": true,
+  "status": 200,
+  "final": "https://www.merckvetmanual.com/dog-owners/disorders-affecting-multiple-body-systems-of-dogs/ehrlichiosis-and-related-infections-in-dogs",
+  "type": "text/html; charset=utf-8",
+  "bytes": 265506
+ },
+ "https://www.merckvetmanual.com/dog-owners/routine-care-of-dogs/puppy-care": {
+  "ok": true,
+  "status": 200,
+  "final": "https://www.merckvetmanual.com/dog-owners/routine-care-of-dogs/puppy-care",
+  "type": "text/html; charset=utf-8",
+  "bytes": 254532
+ },
+ "https://www.merckvetmanual.com/dog-owners/skin-disorders-of-dogs/hair-loss-alopecia-in-dogs": {
+  "ok": true,
+  "status": 200,
+  "final": "https://www.merckvetmanual.com/dog-owners/skin-disorders-of-dogs/hair-loss-alopecia-in-dogs",
+  "type": "text/html; charset=utf-8",
+  "bytes": 227126
+ },
+ "https://www.merckvetmanual.com/dog-owners/skin-disorders-of-dogs/itching-pruritus-in-dogs": {
+  "ok": true,
+  "status": 200,
+  "final": "https://www.merckvetmanual.com/dog-owners/skin-disorders-of-dogs/itching-pruritus-in-dogs",
+  "type": "text/html; charset=utf-8",
+  "bytes": 219542
+ },
+ "https://www.merckvetmanual.com/dog-owners/skin-disorders-of-dogs/mite-infestation-mange-acariasis-scabies-in-dogs": {
+  "ok": true,
+  "status": 200,
+  "final": "https://www.merckvetmanual.com/dog-owners/skin-disorders-of-dogs/mite-infestation-mange-acariasis-scabies-in-dogs",
+  "type": "text/html; charset=utf-8",
+  "bytes": 289995
+ },
+ "https://www.merckvetmanual.com/emergency-medicine-and-critical-care/ophthalmic-emergencies/proptosis-in-animals": {
+  "ok": true,
+  "status": 200,
+  "final": "https://www.merckvetmanual.com/emergency-medicine-and-critical-care/ophthalmic-emergencies-in-small-animals/proptosis-in-small-animals?autoredirectid=24714&autoredirectid=20409",
+  "type": "text/html; charset=utf-8",
+  "bytes": 250665
+ },
+ "https://www.merckvetmanual.com/multimedia/table/vaccine-abbreviations-full-names-and-notes": {
+  "ok": true,
+  "status": 200,
+  "final": "https://www.merckvetmanual.com/multimedia/table/vaccine-abbreviations-full-names-and-notes",
+  "type": "text/html; charset=utf-8",
+  "bytes": 216861
+ },
+ "https://www.merckvetmanual.com/special-pet-topics/emergencies/evaluation-and-initial-treatment-of-dog-and-cat-emergencies": {
+  "ok": true,
+  "status": 200,
+  "final": "https://www.merckvetmanual.com/special-pet-topics/emergencies/evaluation-and-initial-treatment-of-dog-and-cat-emergencies",
+  "type": "text/html; charset=utf-8",
+  "bytes": 240545
+ },
+ "https://www.merckvetmanual.com/special-pet-topics/emergencies/first-aid-kit-for-a-pet": {
+  "ok": true,
+  "status": 200,
+  "final": "https://www.merckvetmanual.com/special-pet-topics/emergencies/first-aid-kit-for-a-pet",
+  "type": "text/html; charset=utf-8",
+  "bytes": 209380
+ },
+ "https://www.merckvetmanual.com/special-pet-topics/emergencies/introduction-to-emergencies": {
+  "ok": true,
+  "status": 200,
+  "final": "https://www.merckvetmanual.com/special-pet-topics/emergencies/introduction-to-emergencies",
+  "type": "text/html; charset=utf-8",
+  "bytes": 206299
+ },
+ "https://www.merckvetmanual.com/special-pet-topics/emergencies/minor-injuries-and-accidents": {
+  "ok": true,
+  "status": 200,
+  "final": "https://www.merckvetmanual.com/special-pet-topics/emergencies/minor-injuries-and-accidents",
+  "type": "text/html; charset=utf-8",
+  "bytes": 238266
+ },
+ "https://www.merckvetmanual.com/special-pet-topics/emergencies/what-to-do-in-a-dog-or-cat-emergency": {
+  "ok": true,
+  "status": 200,
+  "final": "https://www.merckvetmanual.com/special-pet-topics/emergencies/what-to-do-in-a-dog-or-cat-emergency",
+  "type": "text/html; charset=utf-8",
+  "bytes": 249626
+ },
+ "https://www.merckvetmanual.com/special-pet-topics/poisoning/ethylene-glycol-antifreeze-poisoning": {
+  "ok": true,
+  "status": 200,
+  "final": "https://www.merckvetmanual.com/special-pet-topics/poisoning/ethylene-glycol-antifreeze-poisoning",
+  "type": "text/html; charset=utf-8",
+  "bytes": 244478
+ },
+ "https://www.merckvetmanual.com/special-pet-topics/poisoning/food-hazards": {
+  "ok": true,
+  "status": 200,
+  "final": "https://www.merckvetmanual.com/special-pet-topics/poisoning/food-hazards",
+  "type": "text/html; charset=utf-8",
+  "bytes": 325646
+ },
+ "https://www.merckvetmanual.com/special-pet-topics/poisoning/general-treatment-of-poisoning": {
+  "ok": true,
+  "status": 200,
+  "final": "https://www.merckvetmanual.com/special-pet-topics/poisoning/general-treatment-of-poisoning",
+  "type": "text/html; charset=utf-8",
+  "bytes": 225856
+ },
+ "https://www.merckvetmanual.com/special-pet-topics/poisoning/household-hazards": {
+  "ok": true,
+  "status": 200,
+  "final": "https://www.merckvetmanual.com/special-pet-topics/poisoning/household-hazards",
+  "type": "text/html; charset=utf-8",
+  "bytes": 327010
+ },
+ "https://www.merckvetmanual.com/special-pet-topics/poisoning/insecticide-poisoning": {
+  "ok": true,
+  "status": 200,
+  "final": "https://www.merckvetmanual.com/special-pet-topics/poisoning/insecticide-poisoning",
+  "type": "text/html; charset=utf-8",
+  "bytes": 340320
+ },
+ "https://www.merckvetmanual.com/special-pet-topics/poisoning/poisoning-from-human-over-the-counter-drugs": {
+  "ok": true,
+  "status": 200,
+  "final": "https://www.merckvetmanual.com/special-pet-topics/poisoning/poisoning-from-human-over-the-counter-drugs",
+  "type": "text/html; charset=utf-8",
+  "bytes": 312542
+ },
+ "https://www.merckvetmanual.com/special-pet-topics/poisoning/rodenticide-poisoning": {
+  "ok": true,
+  "status": 200,
+  "final": "https://www.merckvetmanual.com/special-pet-topics/poisoning/rodenticide-poisoning",
+  "type": "text/html; charset=utf-8",
+  "bytes": 292863
+ },
+ "https://www.merckvetmanual.com/special-pet-topics/poisoning/snakebite": {
+  "ok": true,
+  "status": 200,
+  "final": "https://www.merckvetmanual.com/special-pet-topics/poisoning/snakebite",
+  "type": "text/html; charset=utf-8",
+  "bytes": 250295
+ },
+ "https://www.msdvetmanual.com/en-gb/cat-owners/skin-disorders-of-cats/hair-loss-alopecia-in-cats": {
+  "ok": true,
+  "status": 200,
+  "final": "https://www.msdvetmanual.com/cat-owners/skin-disorders-of-cats/hair-loss-alopecia-in-cats?ruleredirectid=21",
+  "type": "text/html; charset=utf-8",
+  "bytes": 204265
+ },
+ "https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/bad-breath-sign-illness": {
+  "ok": true,
+  "status": 200,
+  "final": "https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/bad-breath-sign-illness",
+  "type": "text/html; charset=utf-8",
+  "bytes": 117729
+ },
+ "https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/chronic-kidney-disease": {
+  "ok": true,
+  "status": 200,
+  "final": "https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/chronic-kidney-disease",
+  "type": "text/html; charset=utf-8",
+  "bytes": 128294
+ },
+ "https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/feline-vaccines-benefits-and-risks": {
+  "ok": true,
+  "status": 200,
+  "final": "https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/feline-vaccines-benefits-and-risks",
+  "type": "text/html; charset=utf-8",
+  "bytes": 121958
+ },
+ "https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/gastrointestinal-parasites-cats": {
+  "ok": true,
+  "status": 200,
+  "final": "https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/gastrointestinal-parasites-cats",
+  "type": "text/html; charset=utf-8",
+  "bytes": 126070
+ },
+ "https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/hydration": {
+  "ok": true,
+  "status": 200,
+  "final": "https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/hydration",
+  "type": "text/html; charset=utf-8",
+  "bytes": 122286
+ },
+ "https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/respiratory-infections": {
+  "ok": true,
+  "status": 200,
+  "final": "https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/respiratory-infections",
+  "type": "text/html; charset=utf-8",
+  "bytes": 135784
+ },
+ "https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/ringworm-serious-readily-treatable-affliction": {
+  "ok": true,
+  "status": 200,
+  "final": "https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/ringworm-serious-readily-treatable-affliction",
+  "type": "text/html; charset=utf-8",
+  "bytes": 115313
+ },
+ "https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/vomiting": {
+  "ok": true,
+  "status": 200,
+  "final": "https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/vomiting",
+  "type": "text/html; charset=utf-8",
+  "bytes": 117312
+ },
+ "https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/your-cat-slowing-down": {
+  "ok": true,
+  "status": 200,
+  "final": "https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/your-cat-slowing-down",
+  "type": "text/html; charset=utf-8",
+  "bytes": 118457
+ },
+ "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-information/osteoarthritis": {
+  "ok": true,
+  "status": 200,
+  "final": "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-information/osteoarthritis",
+  "type": "text/html; charset=utf-8",
+  "bytes": 130067
+ },
+ "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-information/what-to-expect-when-taking-your-limping-dog-to-the-veterinarian": {
+  "ok": true,
+  "status": 200,
+  "final": "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-information/what-to-expect-when-taking-your-limping-dog-to-the-veterinarian",
+  "type": "text/html; charset=utf-8",
+  "bytes": 123012
+ },
+ "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-topics/fleas": {
+  "ok": true,
+  "status": 200,
+  "final": "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-topics/fleas",
+  "type": "text/html; charset=utf-8",
+  "bytes": 124271
+ },
+ "https://www.who.int/news-room/fact-sheets/detail/rabies": {
+  "ok": true,
+  "status": 200,
+  "final": "https://www.who.int/news-room/fact-sheets/detail/rabies",
+  "type": "text/html; charset=utf-8",
+  "bytes": 134655
+ }
+}

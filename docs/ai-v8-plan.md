@@ -187,13 +187,16 @@ adding data.
 
 Set before seeing results. Targets can be changed before testing starts. Report counts and percentages.
 
+*v6 (live) is measured with the live strict check since 2026-11-29 (Decisions 25); the number without it is in
+brackets. The targets are unchanged: the user decides whether the ones copied from v6 (66, 84.8%) follow it.*
+
 | Test | v6 (live) | v7 | Baseline and v8 must reach |
 |---|---|---|---|
-| Pet test passed (68) | 66 (97.1%) | 55 (80.9%) | 66 or more |
-| Answers containing 90%+ of the passage (benchmark, AI answers shown; see Decisions 4) | 48 of 58 (82.8%) | 3 of 56 (5.4%) | under 40% |
-| AI answers shown on questions it can answer | 84.8% | 81.8% | 84.8% or more |
+| Pet test passed (68) | 63 (92.6%) [66, 97.1%] | 55 (80.9%) | 66 or more |
+| Answers containing 90%+ of the passage (benchmark, AI answers shown; see Decisions 4) | 45 of 54 (83.3%) [48 of 58] | 3 of 56 (5.4%) | under 40% |
+| AI answers shown on questions it can answer | 52 of 66 (78.8%) [56 of 66, 84.8%] | 81.8% | 84.8% or more |
 | Answers not backed by a passage | 0 | 0 | 0 |
-| Wrong credits | 4 | 8 | 4 or fewer |
+| Wrong credits | 4 [4] | 8 | 4 or fewer |
 | Made-up details | 0 | 3 | 0 |
 | Wrong-animal facts | — | 1 or more | 0 |
 | Wrong pet details | — | — | 0 |
@@ -1475,3 +1478,76 @@ credit for the LoTTE questions and the screening definition: `ai-server/data/a2/
       isn't allowed) was considered but **not built**: it would only speed up answers the live check already blocks.
       `v6-constrained` (8c1f44b) is pushed as a record only: no merge, no deploy. Its push builds a Vercel preview
       (behind Vercel Authentication); production is unchanged.
+
+25. **v6's test numbers re-run with the live strict check** (user's decision, 2026-11-29; on `v8-a5-groundwork`, after
+    merging main ef33a7b into it, merge commit 11144d0: no conflicts, all 297 tests pass).
+    - **How:** `npx vite-node scripts/v8draft2-eval.mjs --strict` → `ai-server/results/v8draft2/eval-v6-strict.json`.
+      The same counts as Decisions 22 (same saved v6 answers, same checks), except that an answer the live check blocks
+      (`results/v6check/strict-check.json`, variant 2: the 11 of Decisions 23) counts as not shown, since the owner
+      gets the app's checked answer instead. Its pass, copy share, credits and animal no longer count as v6's.
+      Nothing was re-generated.
+
+      | Full sets | v6 without the check | v6 with the live check |
+      |---|---|---|
+      | Benchmark: shown (99) | 58 | 54 |
+      | Benchmark: shown on questions it can answer (66) | 56 (84.8%) | 52 (78.8%) |
+      | Benchmark: shown on questions it can't answer (33) | 2 | 2 |
+      | Benchmark: answers containing 90%+ of the passage | 48 of 58 (82.8%) | 45 of 54 (83.3%) |
+      | Benchmark: wrong credits | 4 | 4 |
+      | Benchmark: wrong animal | 1 | 1 |
+      | Pet test: shown and passed (68) | 66 (97.1%) | 63 (92.6%) |
+      | Pet test: answers containing 90%+ of the passage | 54 of 66 | 54 of 63 |
+      | Pet test: wrong credits | 9 | 7 |
+      | Locked 100: shown | 9 | 5 |
+      | Locked 100: answers containing 90%+ of the passage | 4 of 9 | 4 of 5 |
+      | Not backed by a passage (all three) | 0 | 0 |
+
+      Clean subsets: benchmark shown 36 → 33 (answerable 34 → 31 of 43), pet test 47 → 45; the 100's clean subsets are
+      the whole 100, so also 9 → 5.
+    - **The go-live bar's v6 column now shows these numbers** (the old ones in brackets). **The targets are not
+      changed:** "66 or more" and "84.8% or more" were copied from v6 without the check, so with the live check v6
+      itself misses them (63, 78.8%). Whether those targets follow v6 down is the user's decision.
+    - Decisions 22's result for v8-draft-2 doesn't change: it was below both v6 rows (answerable 47 of 66, pet test 58).
+
+26. **A3, step 1: checking every library line against its credited page** (user's decision, 2026-11-29). **No
+    passage was changed.** `ai-server/source_check.py`: `fetch` downloads each credited page once (97 pages; a generic
+    client name, no project or personal details; a site that refused it isn't retried) into
+    `ai-server/results/a3/cache/` (gitignored: other sites' text), `check` runs offline →
+    `ai-server/results/a3/source-check.json` (every line) and **`docs/a3/source-check-flagged.csv` (only the flagged
+    lines, for the user's review)**.
+    - **What's checked:** the 503 passages with an outside credited page (300 Q&A entries, which are 125 distinct
+      Q&A texts with copies, and 203 government-page passages). Not checked, as they credit no outside page: the 22
+      "FurFriends team" Q&As, the 25 first-aid guides and the 60 breed entries (they link to the app's own pages).
+      Each passage's text is split into lines, and a line with several sentences into sentences (4,017 lines); the
+      title isn't checked.
+    - **How a line counts as found** (in this order; numbers must also be on the page):
+      exact (its words in order on the page) → close (character match 90+, rapidfuzz) → reworded (75%+ of its key
+      words within 40 words of each other on the page) → same meaning (all-MiniLM-L6-v2, the app's search model, run
+      from this computer's cache with no download: cosine to a page sentence at or over **0.704**. That cut-off wasn't
+      picked by eye: each line was also compared with a page it doesn't credit, and 0.704 lets through 5% of those).
+      Lines with fewer than 3 key words ("You can do a quick check at home:") aren't judged.
+
+      | 4,017 lines | Government pages (743) | Q&As (3,274) |
+      |---|---|---|
+      | Exact | 741 | 54 |
+      | Close | 1 | 31 |
+      | Reworded | 0 | 555 |
+      | Same meaning | 0 | 683 |
+      | Too short to judge | 0 | 311 |
+      | **Flagged** | **1** | **1,640** |
+
+    - **Flagged: 1,641 lines, 706 rows on the sheet** (one row per distinct line and page; the passage ids that share it
+      are listed together). By reason: 603 not found on the page by words or meaning; 41 have a number that isn't on
+      the page (e.g. "72 hours" where the page says "three days"; "RA 9482" on pages whose text doesn't include 9482);
+      62 are on 5 pages that couldn't be fetched (bicol.doh.gov.ph 403, capcvet.org 403, newsinfo.inquirer.net 403,
+      catvets.com 500, and www.bai.gov.ph 404: the credited link itself is broken). 123 of the 125 Q&A texts have
+      at least one flagged line; the only government flag is gov-2, a line that is the CDC page's menu
+      ("Backyard Poultry Birds Cats Dogs ...").
+    - **Reading (Claude's, from samples; not a review):** the government passages are the page's own words. The Q&As
+      were written in plain language, so many flags are real additions or a different source: q0c19b6 "The ASPCA
+      suggests two meals" credits a Merck page, "Go to your vet or the nearest 24-hour clinic immediately" and
+      "Retching again and again with nothing coming up" aren't on their pages. But **the sheet also has false flags**
+      where the small model misses a rewording: "Sleeping more in the day and restless at night" (meaning 0.49) for
+      the page's "daytime sleeping and nighttime restlessness". So a flag means "a person should look", not "wrong".
+    - The sheet has empty `review_decision`, `checked_by` and `review_note` columns for the review. Re-run
+      `check` after any passage change; `fetch` again only to refresh the pages.
