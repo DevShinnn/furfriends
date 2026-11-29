@@ -1651,3 +1651,48 @@ credit for the LoTTE questions and the screening definition: `ai-server/data/a2/
       and the source-check counts; the AI checker right on 10 of 20; credits per passage; a single grader per review (blind-3's second sheet was
       AI-simulated); the simulated grader; Taglish not tested, its question file still empty; v6's made-up text and the live check; and others),
       and 13 recommendations, each with its numbers and where it's recorded here.
+
+28. **A3 text edits approved and applied on a branch, not merged** (user's decisions, 2026-11-29). Branch
+    `a3-text-edits` from main ef33a7b, commit ae7b576, pushed; Vercel preview https://furfriends-fxmsx88ph-shin-8802.vercel.app (behind Vercel's login); **not merged: it changes the
+    live app's answers, so the merge waits for the user's OK.**
+    - **T1's decisions** on `docs/a3/text-edits-for-check.csv` (checked_by "T1 (AI-assisted)"; merged by
+      `ai-server/a3_approved_edits.py`): t01, t02, t03, t06, t08 and t09 approved; t04, t05, t07 and t10 **approved with
+      a change**:
+      - t04 (qb9e0e6): just "Vaccines: kitten shots start at 2 to 3 months old." (the rest repeated the "Vet visits"
+        bullet);
+      - t05 (qab5df5): "Common signs include:" (the bleeding signs aren't early-stage);
+      - t07 (q8f7ea5): "Sudden trouble breathing, pale gums, collapse, or dark, bloody or coffee-colored urine is an
+        emergency.";
+      - t10 (qa6acf7): also "From that age:" → "From that stage:".
+      t07 and t08 both edit q8f7ea5, so both are applied. Result: **9 passages** (22 library entries with their copies),
+      whole passages before and after in `docs/a3/approved-text-edits.csv`.
+    - **How it was applied** (on `a3-text-edits`):
+      - **The log:** `ai-server/data/passages/text_edits.csv` (9 rows: passage ids, edits, why, source, before, after,
+        checked_by, checked_on, review).
+      - **The script:** `ai-server/apply_text_edits.py` replaces each checked passage in its source row
+        (`data/open/researched_qa.csv` 7, `researched_basics.csv` 2) and its row in `data/train.jsonl`. It stops unless
+        each "before" is found exactly once. 18 replacements; nothing else changed.
+      - **Not regenerated from the CSVs:** `prepare_data.py` on this Windows checkout writes CRLF into multi-line
+        cells (and with LF copies it reports duplicate Stack Exchange questions), so `train.jsonl` was edited
+        directly instead.
+      - **The library:** rebuilt with `scripts/build-knowledge.mjs`, with the embedding model taken from the local
+        cache only (remote models off, no Hugging Face connection). Same 610 entries. Only the answer text changed,
+        on exactly the 22 edited entries.
+      - **The vectors:** 136 entries' vectors changed: the 22 edited ones, and 114 unedited ones by at most 3 of 127
+        (int8). All 114 are in the six 32-entry batches that hold an edited entry, so the cause is padding inside a
+        batch. The other batches are byte-for-byte the same as main's, so the build reproduces main.
+      - **The fixtures:** re-run with the model offline (`eval:retrieval`; `eval:sets --set regression --fixture`),
+        because their tests check the index's build date. The regression set still passes 18 of 18. In the retrieval
+        report only the "baseline" rows moved (recall on all questions 96.1 → 97.4, precision 44.6 → 45.1); the
+        rows for the rule the app uses are unchanged.
+      - **Tests:** a new test, `tests/text-edits.test.js`, checks that every edited passage and copy reads the
+        checked text, that no passage still has the old text, and that every edit has checked_by. **All 270 tests
+        pass, and the app builds.**
+    - **What changes for owners:** the search answers and the passages sent to v6 now use the corrected text. v6
+      itself isn't retrained. Its training data keeps the old wording, as a record of what it was trained on.
+    - **Limitation added (user's decision):** the credited sources disagree on when kitten vaccines start. Merck
+      says 2 to 3 months (qb9e0e6, after t04); Cornell says 6 to 8 weeks (q17559d), and so does a team Q&A
+      (qb27a0e). It is limitation 9 and recommendation 14 in `docs/thesis-limitations-and-recommendations.md`.
+    - **Blind-3's simulated sheet relabelled** (user's decision, same day): moved to
+      `docs/simulated/SIMULATED-blind-3-grader.csv` with checked_by "SIM (AI-simulated grader, not a person)", and
+      `tally-blind-3.json` re-run on T1's sheet alone (no agreement field); see Decisions 22.

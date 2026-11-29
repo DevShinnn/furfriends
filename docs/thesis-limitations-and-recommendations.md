@@ -123,7 +123,19 @@ a health-tracking chat companion that explains checked information about the own
 - Recorded in: plan, Decisions 22 (what the graders found), Decisions 23 (the strict check, merge, revert),
   Decisions 24 (the decoding guard) and Decisions 25 (the re-run, and why the targets weren't lowered).
 
-### 9. Other limits found
+### 9. The credited sources disagree on when kitten vaccines start
+
+- The library now says kitten shots start at 2 to 3 months old (qb9e0e6, credited to Merck), following Merck's
+  kitten page: "kittens should be vaccinated according to a regular schedule, beginning at 2 to 3 months old".
+- Two other kitten passages say 6 to 8 weeks:
+  - q17559d, credited to Cornell: "For kittens, the series begins at 6 to 8 weeks …". Cornell's page says "beginning
+    at between 6 and 8 weeks of age".
+  - qb27a0e, a team-written Q&A: "FVRCP … usually starting at 6 to 8 weeks …".
+- So the app can give an owner two different start ages depending on which passage the search finds. Each matches
+  its own credited source (qb27a0e has no outside source). The project has no vet to say which applies.
+- Recorded in: plan, Decisions 28; `docs/a3/text-edits-for-check.csv` (t04, T1's note).
+
+### 10. Other limits found
 
 - **No replacement model meets the go-live bar yet.** v8-draft-2 shows answers on 47 of 66 answerable questions,
   passes 58 of 68 on the pet test and has 10 wrong credits. Recorded in: plan, Decisions 22.
@@ -149,3 +161,4 @@ a health-tracking chat companion that explains checked information about the own
 | 11 | **Fix the search for the 4 diarrhea and vomiting questions** that fall back to "no checked answer" although the library has the topic | 4 questions (a2-09581, a2-01108, a2-03057, a2-03793) | plan, Decisions 23 (A3 note); `docs/v8-draft-sprint-summary.md` |
 | 12 | **Don't pursue steering v6's words (the decoding guard)**; a later model should be trained to answer from the passages instead | 6 fluent made-up claims would pass both checks; blocked answers no faster (median 10.8 → 10.9 s) | plan, Decisions 24 |
 | 13 | **A birthday field** on pet records, so ages stay current | Ages shown as typed | plan, "Known limits and later improvements" |
+| 14 | **Settle conflicting sources with a vet** (first: when kitten vaccines start), and until then show both ages and say they differ | Merck 2 to 3 months (qb9e0e6) against Cornell 6 to 8 weeks (q17559d) and a team Q&A (qb27a0e) | plan, Decisions 28 |
