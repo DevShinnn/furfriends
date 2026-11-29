@@ -9,5 +9,8 @@ export default defineConfig({
     environment: "jsdom",
     include: ["tests/**/*.test.{js,jsx}"],
     setupFiles: ["tests/setup.js"],
+    // The end-to-end tests of the trained model (v6) need it as the answerer; tests/baseline.test.js imports the baseline
+    // directly and switches the answerer for its own end-to-end test.
+    env: { VITE_ANSWERER: "v6" },
   },
 });

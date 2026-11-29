@@ -92,12 +92,12 @@ export default function Assistant() {
     setRooms((s) => new Set(s).add(r));
     abort.current = new AbortController();
     try {
-      const { reply, model, match, related, generated, sources, uncertain } = await askAssistant({
+      const { reply, model, match, related, generated, picked, sources, uncertain, ms } = await askAssistant({
         user, messages: next.filter((m) => !m.error), pet: about, signal: abort.current.signal, onStatus: setPreparing, onText: setDraft,
       });
       // Keep what the assistant saw alongside the answer, in case it's rated later.
       const answer = {
-        id: newId(), fid: newId(), role: "assistant", content: reply, model, match, related, generated, sources, uncertain,
+        id: newId(), fid: newId(), role: "assistant", content: reply, model, match, related, generated, picked, sources, uncertain, ms,
         q, petId: about?.id || null, ctx: petContext(about), convo: conversation(chat), rating: 0,
       };
       setChatIn(r, (c) => [...c, answer]);
@@ -263,8 +263,11 @@ export function Message({ m, onRate, onExplain, onAsk }) {
         <div className={`ai-bubble ${m.error ? "is-error" : ""}`}><Reply text={m.content} /></div>
         {m.generated && m.sources?.length
           ? <small className="ai-source">Written by the FurFriends AI from: {m.sources.map((s, i) => <span key={i}>{i > 0 && " · "}<SourceLink match={s} /></span>)}</small>
-          : m.match && <Source match={m.match} />}
-        {(m.generated || m.match) && !m.error && (
+          : m.picked && m.sources?.length
+            // The baseline (companion/baseline.js): whole sentences picked from these passages, nothing written.
+            ? <small className="ai-source">Sentences picked by FurFriends from: {m.sources.map((s, i) => <span key={i}>{i > 0 && " · "}<SourceLink match={s} /></span>)}</small>
+            : m.match && <Source match={m.match} />}
+        {(m.generated || m.picked || m.match) && !m.error && (
           // Answers come from general pet-care sources: they can't take this pet's exam, history or tests into account.
           <small className="ai-note">
             {m.uncertain && "This is the closest checked information FurFriends has, and it may not fit your pet exactly. "}

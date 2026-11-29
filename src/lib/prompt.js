@@ -69,7 +69,7 @@ export function petContext(pet) {
 }
 
 const clipWords = (text, n) => { const w = text.split(/\s+/).filter(Boolean); return w.length <= n ? text : w.slice(0, n).join(" ") + " …"; };
-function sourceOf(e) {
+export function sourceOf(e) {
   if (e.kind === "guide") {
     const g = GUIDES.find((x) => `guide-${x.slug}` === (e.of || e.id));
     // The same as guide_text() in ai-server/build_rag_data.py: the signs let the model tell which guide fits.

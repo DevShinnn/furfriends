@@ -1,6 +1,7 @@
 import { supabase } from "./supabase";
 import { breedFor } from "./breeds";
-import { chatReply, decodeIndex, queryText, safetyReply, search, withAppetiteAdvice, withEnglish, withVetAdvice } from "./knowledge";
+import { chatReply, decodeIndex, queryText, safetyReply, search, speciesOf, withAppetiteAdvice, withEnglish, withVetAdvice } from "./knowledge";
+import { animalFilter, baselineAnswer } from "./companion/baseline";
 import { MODEL_HISTORY, basicPet, chatMessages, conversation, describePet, knowsProfiles, petContext, sourcesFor } from "./prompt";
 import { EVIDENCE, forcedAnswerOk, planAnswer, reviewAnswer, strongEvidence, withEmergency } from "./evidence";
 import { noteQuery, petNotes, stripPetNotes, withPetNotes } from "./petNotes";
@@ -32,6 +33,10 @@ import PROMPT from "./aiPrompt.json";
 export const ASSISTANT_URL = import.meta.env.VITE_ASSISTANT_URL ?? "/api/ask";
 export const CAPPED = "";   // api/ask.py CAPPED: the answer stopped at the length cap (strictCheck.js)
 const SLEEPS = /\.hf\.space\//.test(ASSISTANT_URL);   // a free Hugging Face Space sleeps when unused
+/* Who answers (redefense plan, Decisions 30): "baseline" picks whole library sentences on the device
+   (companion/baseline.js), with no model writing anything; "v6" is the trained model on the server, as live since
+   2026-10-30. VITE_ANSWERER switches it back. */
+export const ANSWERER = (import.meta.env.VITE_ANSWERER || "baseline").toLowerCase();
 
 // The prompt (conversation, pet details, checked passages) is built in prompt.js.
 export { conversation, petContext } from "./prompt";
@@ -166,7 +171,40 @@ async function askKnowledge({ messages, pet, signal, onStatus, onText }) {
   const tidy = (text, partial = false) => tidyAnswer(text, { species: kind, partial });
   const checked = { reply: sexed(withEmergency(last, withAppetiteAdvice(q, personal(tidy(fallback.reply)), species, owner))), model: index.version, match: fallback.match, related: fallback.related };
   // Nothing checked is about the question: the model isn't asked, so it can't fill the gap with a guess.
-  if (!evidence.length) return checked;
+  if (!evidence.length && ANSWERER !== "baseline") return checked;
+  if (ANSWERER === "baseline") {
+    // The same steps as the measured offline baseline: the search's 12 best, the animal filter (the pet's animal, or
+    // with no pet the animal the question names), the 3 best of those, the evidence check, then the picker.
+    const started = performance.now();
+    const filter = species || speciesOf(withEnglish(searched.filter((m) => m.role === "user").map((m) => m.content).join(" "))) || "";
+    const top = animalFilter(search(index, await embed(q, onStatus), q, { species, limit: 12 }), filter).slice(0, 3);
+    const entries = animalFilter(planAnswer(index, top, q, last).evidence, filter);
+    if (signal?.aborted) throw new Error("Cancelled");
+    if (!entries.length) {
+      console.info(`FurFriends baseline: nothing found for this pet's animal, checked answer shown (${Math.round(performance.now() - started)} ms)`);
+      return checked;
+    }
+    try {
+      const b = await baselineAnswer({ question: withEnglish(asked), entries, embed: (t) => embed(t, onStatus) });
+      if (signal?.aborted) throw new Error("Cancelled");
+      const ms = Math.round(performance.now() - started);
+      if (!b.ok) {
+        console.info(`FurFriends baseline: ${b.shown ? "the guard stopped the reply" : "no group scored high enough"}, checked answer shown (${ms} ms)`,
+          b.shown ? [...b.guard.unknown, ...b.guard.missingContext.map((m) => m.text), ...b.guard.danglingHeaders] : b.scores.slice(0, 3));
+        return checked;
+      }
+      console.info(`FurFriends baseline: groups ${b.numbers.join(",")} of ${b.scores.length}, ${b.credited.length} passage(s), answered in ${ms} ms`);
+      const sources = b.credited.map(pickSource);
+      const uncertain = b.credited.every((e) => e.kind !== "guide" && (e.score ?? 0) < EVIDENCE.strong);
+      return { reply: sexed(withEmergency(last, withAppetiteAdvice(q, personal(withVetAdvice(q, tidy(b.reply))), species, owner))),
+        model: `baseline (${index.version})`, match: sources[0], sources, related: fallback.related, picked: true, uncertain, ms,
+        petNotes: petNotes(about, ctx).map((x) => x.topic) };
+    } catch (e) {
+      if (e.message === "Cancelled") throw e;
+      console.warn("FurFriends baseline failed, using the checked answer instead:", e);
+      return checked;
+    }
+  }
   // FurFriends' trained model writes the answer from the evidence: on the server, or on this device if the
   // owner turned that on.
   // Nothing the model writes is shown while it's written (2026-11-28): the owner could read text the checks then
