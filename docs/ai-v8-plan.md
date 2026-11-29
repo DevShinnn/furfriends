@@ -1740,3 +1740,60 @@ credit for the LoTTE questions and the screening definition: `ai-server/data/a2/
     - The other two parts of the 3-day plan: connect the baseline to the app on a new branch with a preview (not
       merged), and a v8-draft-3 Colab notebook (group numbering shuffled with a fixed seed, labels remapped, same
       training settings as v8-draft-2).
+
+31. **Day 1 of the redefense plan: the baseline connected to the app (not merged), and v8-draft-3's notebook**
+    (user's decisions, 2026-11-30; the go-live rule in Decisions 30 was recorded first).
+    - **The baseline in the app:** branch `baseline-live` from main 2bc263b (which has the A3 text edits), commit
+      bb13478, pushed. Vercel preview https://furfriends-nk2ujode8-shin-8802.vercel.app (behind Vercel's login).
+      **Not merged.**
+      - **Where it plugs in:** `src/lib/companion/baseline.js`, called from `askKnowledge` (`src/lib/assistant.js`) in
+        place of the v6 server call. `VITE_ANSWERER=v6` switches back; the default on this branch is "baseline".
+      - **What it does,** the same steps as the measured offline baseline (Decisions 22):
+        - the app's search, keeping its 12 best;
+        - **the animal filter** (team tags over draft tags: `src/lib/companion/animalTags.json`, made by
+          `scripts/baseline-tags.mjs` on this branch: 407 tags, 398 by a teammate; the approved splits qca693b and
+          qf65362), then the 3 best, the evidence check (`planAnswer`) and the filter again;
+        - **groups that keep rule 10's context together**, within 160 words, with urgent sentences never in a group;
+        - **the picker:** MiniLM, the app's own sentence model, run on the device in the same worker as the search,
+          with the **locked limits** (min 0.45, near 0.12, max 3);
+        - **the reply:** the picked groups plus **every urgent sentence** of their passages, with what each needs;
+        - **the live guard** (`guard.js`).
+        If nothing is found for the pet's animal, no group scores 0.45, or the guard fails, **the fallback** is the
+        app's checked answer, as today when v6's answer is blocked.
+      - **What the owner sees:** the reply with the app's usual additions (see-a-vet advice, emergency guide, pet
+        notes, he/she), credited "Sentences picked by FurFriends from: …" with every passage used (rule 9). The
+        server isn't called.
+      - Modules taken from this branch: `sentences.js`, `reply.js`, `send.js`, `guard.js`, `urgentMarks.json`.
+        `prompt.js` now exports `sourceOf`.
+    - **Same replies as the offline baseline** (`scripts/baseline-app-check.mjs`, the real model from this computer's
+      cache):
+      - the app's module run on the 157 offline test prompts that had a passage, with the same passages;
+      - **all 147 whose passages weren't edited by A3 give the same groups, the same picks and the same reply**;
+      - the other 10 differ only on the 9 passages edited by the A3 text edits (renumbered groups after a removed
+        sentence, or the new wording);
+      - "answer shown or not" is the same on all 157.
+      Not checked here: the search and filter step against the offline run's passage lists (the code is the same
+      steps; the pet test uses simulated pets).
+    - **Tests:** `tests/baseline.test.js` (7: the animal filter, the splits, urgent sentences never grouped and always
+      brought, the locked limits, the guard, end to end through `askAssistant` with the server never called, and the
+      fallback). The v6 end-to-end tests run with `VITE_ANSWERER=v6` (vitest.config.js). **All 277 tests pass, and the
+      app builds.**
+    - **Time per answer** (the picker: question and groups embedded, reply, guard; this computer's CPU, 157 prompts):
+      **median 27 ms, 90% under 45 ms, longest 226 ms**, against v6's median 8.6 s (Decisions 24). On top of that come
+      the search, also on the device, and, on an owner's first question, the sentence model's download (about 23 MB,
+      as today). In the browser each answer logs its time in the console: "FurFriends baseline: … answered in N ms".
+    - **v8-draft-3's notebook:** `ai-server/colab/v8draft3.ipynb`, built by `make_v8draft3_notebook.py`; copies on
+      the user's Desktop with `v8-draft-3-input/` (the two files and HOW-TO-RUN.txt).
+      - **The shuffle:** in each of the 1,500 v4 training prompts, the group numbers are shuffled with a fixed seed
+        (`random.Random("v8-draft-3:" + id)`). The groups stay in passage order; only the numbers move.
+      - **The labels:** the existing `labels_v4.jsonl` numbers, mapped through the same shuffle (no teacher re-run).
+        "0" stays "0" (`labels_v4` stores it as [0]); the 106 rule-breaking labels are left out, as for v8-draft-2.
+      - **Result:** 1,394 examples. Labels that are "1", "1,2", "1,2,3"…: 193 before the shuffle, 130 after, by
+        chance, and those numbers no longer mean the first groups.
+      - **Training:** v8-draft-2's cell unchanged (Qwen2.5-0.5B-Instruct, LoRA r 16, alpha 32, dropout 0.05,
+        attention layers, lr 2e-4 cosine, 1 epoch, batch 1 × 16, fp32, max length 1,024, the same library versions).
+      - **Check:** the notebook refuses to train unless the shuffled data's SHA-256 is the one made here (44deb13c…),
+        written to `ai-server/data/v8draft2/v8draft3_shuffle_stats.json`.
+      - **Limit:** the shuffle removes the number cue, not the position cue. If the habit came from the order of the
+        text, v8-draft-3 may still favour the first groups. Its test prompts would also need shuffled numbering
+        (mapped back) to measure that; not built yet.

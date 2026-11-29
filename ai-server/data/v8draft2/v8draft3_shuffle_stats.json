@@ -1,0 +1,10 @@
+{
+ "examples": 1394,
+ "left_out": {
+  "teacher's reply broke the 1-4 rule": 106
+ },
+ "fingerprint": "44deb13ccf9ea9a6686f706696cf8253f944711e98302dbb56590a1c4db25aab",
+ "habit_before": 193,
+ "habit_after": 130,
+ "zero": 333
+}
