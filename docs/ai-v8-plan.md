@@ -1797,3 +1797,70 @@ credit for the LoTTE questions and the screening definition: `ai-server/data/a2/
       - **Limit:** the shuffle removes the number cue, not the position cue. If the habit came from the order of the
         text, v8-draft-3 may still favour the first groups. Its test prompts would also need shuffled numbering
         (mapped back) to measure that; not built yet.
+
+32. **The baseline preview hand test, and day 2 of the redefense plan** (user's hand test and decisions, 2026-11-30).
+    - **The hand test** (the user, on the preview): chocolate, spay (dog), DNA test (fallback) and goldendoodle vomiting
+      worked well. Three problems, fixed on `baseline-live` (aa834b2, not merged; preview
+      https://furfriends-60gmn3rtq-shin-8802.vercel.app):
+      1. **A cat question in a dog's chat** ("How do I stop my cat from scratching the sofa?" with Bori selected):
+         the baseline fell back, but the fallback showed the cat passage, and Bori's chicken-allergy note came with it.
+         - **Fixed:** a question naming the other animal than the selected pet's gets an `otherAnimal` chat line
+           asking the owner to ask in that animal's chat: no passage, no note from the pet's records. An emergency
+           still gets the app's go-now advice. **No approved chat lines exist yet** (the team sheet,
+           `docs/chat-lines/chat-lines.csv`, is empty), so the line shown is a **placeholder** marked
+           "[placeholder]"; the type is added to `chatLines.js` and needs 3 team-approved lines before going live.
+         - **Fixed:** the baseline's fallback (checked answer) now comes from the animal-filtered passages.
+         - **Fixed:** pet notes: scratching furniture or a scratching post is no longer a skin topic
+           (`petNotes.js`); itchy skin still brings the allergy note. The same rule serves v6 and the training-data
+           scripts.
+         - **The live app does the same today** (main 2bc263b, run with its own code): with Bori selected, the sofa
+           question is sent to v6 with the cat passage, and the checked answer behind it is that passage with Bori's
+           allergy note. Main answers about the animal the question names on purpose (`speciesAsked`).
+      2. **"How often should I deworm my puppy?" got the "new puppy" passage (q33e3e7), not q93dbf2.** Not a search
+         bug: the search ranks q93dbf2 first (0.982 against 0.793), and the filter and evidence check keep both. The
+         picker then scores q33e3e7's intro with its whole list (one group, rule 10) at 0.729, and q93dbf2's best group
+         at 0.597 (its schedule group 0.430); 0.597 is more than 0.12 below the best, so only q33e3e7's group is
+         picked. That is the locked limits working as set; **not changed** (limits not re-tuned). Recorded as a limit
+         of the baseline's picker: a broad group that names the topic can beat the passage that answers it.
+      3. **Lists showed as plain text.** Fixed in the display only (`displayBlocks`, after the guard): each passage's
+         lines in blocks, a list with its header, other sentences as a paragraph; a guide's "Signs: a; b; c" line
+         (the model-input format, `prompt.js` `sourceOf`) shown as the guide's own list; numbered steps that aren't
+         1, 2, 3… (only step 3 picked) shown as bullets. No word changed; the guarded reply is the same as before
+         (still 147 of 147 unedited prompts identical to the offline baseline).
+      - **Also seen, not changed:** the poisoning answer can show "It's dangerous with some poisons and if your pet is
+        drowsy." without the "Don't: Making your pet vomit…" sentence it refers to. Rule 10 links only
+        "This/These/That …" sentences to the one before; the offline baseline does the same, so it's in the measured
+        numbers.
+    - **v8-draft-3's test prompts (task 4):** `ai-server/v8draft3_test_prompts.py` shuffles the 280 test prompts' group
+      numbers by the same method and seed as training (fingerprint 58d30691…); 157 have groups (in 21 group 1 is still
+      numbered 1 by chance, 5 keep their order), 123 have none. `scripts/v8draft-replies.mjs v8draft3` maps the
+      model's numbers back to passage order before building answers. **Checked:** v8-draft-2's replies, shuffled and
+      mapped back, give the same 280 answers. `scripts/v8draft3-habit.mjs` counts the habit two ways: by the numbers
+      the model writes, and by position (the first groups in the text). v8-draft-2: 78 of 133 replies that pick
+      groups are "first in a row", 63 exactly 1,2,3,4 (the same as Decisions 22).
+    - **The baseline through the app's own search, animal filter and evidence check (task 5):**
+      `scripts/harness/app-ask.run.js` (on baseline-live) runs the app's `askAssistant` in Node with the cached
+      sentence model, Supabase faked and no server calls; `scripts/baseline-app-inputs.mjs` gives it the 280 test
+      prompts with the offline run's pets. **271 of 280 identical** to the offline run (passages, groups, reply,
+      shown); **9 differ, all on A3-edited passages, 0 otherwise**; passages the same on 279 (t03: the edited qb9e0e6
+      drops out for qe0efd4); an answer shown on 146 in both. No test prompt hit the new other-animal line. Results:
+      `ai-server/results/v8draft2/baseline-app-vs-offline.json`, the app's answers in `answers-baseline-app.jsonl`.
+    - **Time through the app's whole chain** (search, filter, picker, reply; this computer's CPU, 280 prompts): median
+      29 ms, 90% under 55 ms, longest 80 ms; with an answer picked median 44 ms, falling back median 9 ms.
+    - **Ready for task 6 (waits for v8-draft-3's adapter):**
+      - `HARNESS_PICKS` runs the app chain with a v8 draft's chosen groups instead of the picker (`scripts/v8-picks.mjs`;
+        matched by passage and sentences). Checked with v8-draft-2: the same guarded reply and shown on 272 of 280,
+        the other 8 on A3-edited passages (`answers-v8draft2-app.jsonl`).
+      - Live v6 with its check: its AI answer where the review passed it, it didn't decline and the strict check
+        doesn't block it; otherwise the checked answer from main's own code (`checked-answers-main.jsonl`), so all 68
+        pet-test prompts have a known answer.
+      - `scripts/blind4-review.mjs`: seed "blind-4", 15 pet test + 15 from the locked 100 (blind-3's design), all four
+        as the owner sees them in the app, two grader copies, key in `private/`. The locked 100 has only 19 prompts
+        with a passage, so 13 of the 30 questions were also on blind-3 (in the dry run, with v8-draft-2's answers
+        standing in for v8-draft-3's, written to the scratchpad only).
+    - **An accident, fixed:** a commit on `baseline-live` (9966fe7) picked up untracked files left from this branch
+      (downloaded datasets, the A3 page cache, `private/review-key-blind-3.csv`) because that branch's .gitignore
+      lacked these rules, and was pushed to the public repo. Replaced within minutes by aa834b2 without them
+      (force-push of the branch); the ignore rules now match this branch's. The blind-3 key was already in git here
+      (`results/v8draft2/review-key-blind-3.csv`, since grading finished); the datasets were already public downloads.
+      GitHub may keep the old commit reachable by its id for a while.

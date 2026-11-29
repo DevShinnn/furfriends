@@ -1,4 +1,4 @@
-/* v8 groundwork (A5, not in the app yet): chat lines.
+/* v8 groundwork (A5): chat lines. In the app so far only otherAnimal is used (the baseline, src/lib/assistant.js).
 
    PLACEHOLDERS. Claude wrote these only so the chat handling can be built and tested before step A4, where the team
    writes and approves the real lines (at least 3 per type). Every placeholder starts with "[placeholder]", so one can
@@ -7,7 +7,10 @@
    don't have a checked answer") and grief (for a pet that has died), both approved by the user on 2026-11-27, and
    griefOther (a death that isn't one of the owner's pets: a neighbour's dog, an earlier pet; user's decision later the
    same day), and otherPets (after a pet's death, when its urgent lines are left out: an invitation to ask about the
-   owner's other pets; user's decision later the same day). whichPet, griefOther and otherPets lines never have {name}.
+   owner's other pets; user's decision later the same day), and otherAnimal (the question names the other animal than
+   the selected pet's, "my cat" in a dog's chat: an invitation to ask in that animal's chat; user's request 2026-11-30,
+   redefense plan day 1 hand test). whichPet, griefOther, otherPets and otherAnimal lines never have {name}.
+   otherAnimal lines may have {animal}: "cat" or "dog", filled in by code.
    otherPets lines may have {others}: the other pets' names ("Mochi", "Mochi and Choco"), filled in by code.
    Each line says whether it still fits after the owner has said the pet died (afterLoss). Once grief is confirmed,
    lines that ask how the pet is or wish it well aren't used for the rest of the conversation (route.js). In A4 the
@@ -37,22 +40,26 @@ export const CHAT_LINES = {
     L("[placeholder] I'm sorry. That must be hard to hear.")],
   otherPets: [L("[placeholder] If you'd like to ask anything about {others}, I'm here."),
     L("[placeholder] I can also help with {others} whenever you're ready."), L("[placeholder] If you have questions about {others}, just ask.")],
+  otherAnimal: [L("[placeholder] This sounds like a question about a {animal}. Please open your {animal}'s chat and ask there."),
+    L("[placeholder] This chat is for a different pet. For a {animal}, please switch to your {animal}'s chat."),
+    L("[placeholder] To get answers for a {animal}, please ask in your {animal}'s chat.")],
 };
-export const NO_NAME_TYPES = ["whichPet", "griefOther", "otherPets"];
+export const NO_NAME_TYPES = ["whichPet", "griefOther", "otherPets", "otherAnimal"];
 
 /* A line of a type with the pet's name filled in, or null when no line of that type fits (after a loss, a type whose
    lines all ask how the pet is). `turn` picks one of the versions (e.g. the number of messages so far), so replies
    don't repeat the same line. Without a name, "{name}" becomes "your pet". `others`: the names for {others}. */
-export function chatLine(type, { name, others = [], turn = 0, grieving = false } = {}) {
+export function chatLine(type, { name, others = [], animal = "", turn = 0, grieving = false } = {}) {
   const lines = CHAT_LINES[type];
   if (!lines) throw new Error(`No chat lines of type ${type}`);
   const fit = grieving ? lines.filter((l) => l.afterLoss) : lines;
-  return fit.length ? fill(fit[Math.abs(turn) % fit.length].text, name, others) : null;
+  return fit.length ? fill(fit[Math.abs(turn) % fit.length].text, name, others, animal) : null;
 }
 
 // "Mochi", "Mochi and Choco", "Mochi, Choco and Lola".
 const listed = (names) => (names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names.at(-1)}` : names[0] || "your other pets");
-export const fill = (line, name, others = []) => line.replaceAll("{name}", name || "your pet").replaceAll("{others}", listed(others));
+export const fill = (line, name, others = [], animal = "") => line.replaceAll("{name}", name || "your pet").replaceAll("{others}", listed(others))
+  .replaceAll("{animal}", animal || "pet");
 
 /* Every line of every type, filled in, for the live guard. */
 export const allChatLines = (name, others = []) => Object.values(CHAT_LINES).flat().map((l) => fill(l.text, name, others));

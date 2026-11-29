@@ -154,6 +154,16 @@ a health-tracking chat companion that explains checked information about the own
   code.** Recorded in: plan, "For the thesis".
 - **Pet ages can be out of date.** The age is shown as typed and isn't updated as time passes. Recorded in: plan,
   "Known limits and later improvements".
+- **The baseline's picker can prefer a broad group that names the topic over the passage that answers it.** For "How
+  often should I deworm my puppy?" the search ranks the deworming passage first (0.982), but the picker scores the
+  "new puppy" passage's intro with its whole list at 0.729 and the deworming passage's best group at 0.597, so only the
+  broad one is shown. The limits are locked and were not re-tuned. Recorded in: plan, Decisions 32.
+- **Rule 10 keeps only "This/These/That …" sentences with the one before.** A sentence such as "It's dangerous with
+  some poisons and if your pet is drowsy." can be shown without the sentence it refers to. Recorded in: plan,
+  Decisions 32.
+- **No chat lines are approved yet.** The baseline's line for a question about the other animal ("my cat" in a dog's
+  chat) is a placeholder, shown as "[placeholder] …" on the preview. Today's live app answers such a question about the
+  animal named, with notes from the selected pet's records. Recorded in: plan, Decisions 32.
 
 ## Recommendations
 
@@ -173,4 +183,6 @@ a health-tracking chat companion that explains checked information about the own
 | 12 | **Don't pursue steering v6's words (the decoding guard)**; a later model should be trained to answer from the passages instead | 6 fluent made-up claims would pass both checks; blocked answers no faster (median 10.8 → 10.9 s) | plan, Decisions 24 |
 | 13 | **A birthday field** on pet records, so ages stay current | Ages shown as typed | plan, "Known limits and later improvements" |
 | 14 | **Settle conflicting sources with a vet** (first: when kitten vaccines start), and until then show both ages and say they differ | Merck 2 to 3 months (qb9e0e6) against Cornell 6 to 8 weeks (q17559d) and a team Q&A (qb27a0e) | plan, Decisions 28 |
-| 15 | **Use the baseline or a v8 model for faster answers**: the baseline picks the passage's own sentences without generating text, and v8 writes only group numbers (labels capped at 12 tokens, against v6's 260), so both should answer much faster than v6. **Not yet timed in the app; measure before claiming a figure** | v6: up to about 20 s on the preview; median 8.6 s on a CPU (162 prompts) | plan, Decisions 24 and 29 |
+| 15 | **Use the baseline or a v8 model for faster answers**: the baseline picks the passage's own sentences without generating text, and v8 writes only group numbers (labels capped at 12 tokens, against v6's 260), so both should answer much faster than v6. The baseline is now timed through the app's own code on one computer's CPU; **not yet timed in a browser or on a phone** | v6: up to about 20 s on the preview; median 8.6 s on a CPU (162 prompts). Baseline, the app's whole chain (search, filter, picker, reply) in Node on 280 test prompts: median 29 ms, 90% under 55 ms, longest 80 ms (not counting the sentence model's first download) | plan, Decisions 24, 29 and 32 |
+| 16 | **The team writes and approves the chat lines** (at least 3 per type), including the new "ask in that animal's chat" type, before the baseline goes live | 0 approved lines; the sheet `docs/chat-lines/chat-lines.csv` is empty | plan, Decisions 32 |
+| 17 | **Improve the baseline's picker and rule 10 on training prompts only**, then lock and test again: let the search score count when choosing groups, and keep "It …" sentences with the sentence before | The deworming question; the "It's dangerous …" line | plan, Decisions 32 |
