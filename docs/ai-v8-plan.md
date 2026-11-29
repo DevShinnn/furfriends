@@ -1864,3 +1864,50 @@ credit for the LoTTE questions and the screening definition: `ai-server/data/a2/
       (force-push of the branch); the ignore rules now match this branch's. The blind-3 key was already in git here
       (`results/v8draft2/review-key-blind-3.csv`, since grading finished); the datasets were already public downloads.
       GitHub may keep the old commit reachable by its id for a while.
+
+33. **v8-draft-3 trained and tested; blind-4 ready; the second hand test** (2026-11-30).
+    - **Training** (the user, Colab free T4, `v8draft3.ipynb`): 1,394 examples (106 left out for breaking the 1–4 rule),
+      data fingerprint 44deb13ccf9e… matched the one made here, 88 of 88 steps in 8 min 11 s, loss 1.065 → 0.463.
+      Adapter: `ai-server/adapters/v8-draft-3` (not in git); its info file records the same examples, seed and
+      fingerprint.
+    - **Test run** (this computer's CPU, 502 s; greedy, at most 12 tokens, the 280 shuffled test prompts), replies mapped
+      back to passage order (`eval-v8draft3.json`; v6 with the live check):
+
+      | | pet test passed | shown on answerable | shown on unanswerable | copy test | wrong credits |
+      |---|---|---|---|---|---|
+      | live v6 (with check) | 63 of 68 | 52 of 66 | 2 of 33 | 45 of 54 | 4 |
+      | baseline | 66 of 68 | 51 of 66 | 1 of 33 | 5 of 54 | 16 |
+      | v8-draft-2 | 58 of 68 | 47 of 66 | 1 of 33 | 10 of 50 | 10 |
+      | v8-draft-3 | 58 of 68 | 52 of 66 | 1 of 33 | 11 of 55 | 13 |
+
+      - **The "1,2,3,4" habit is mostly gone:** of the replies that pick groups, exactly "1,2,3,4" as written 63 of 133
+        (v8-draft-2) → 5 of 137 (v8-draft-3); the first groups in a row by position 78 → 29; including the first group
+        92 → 78 (`habit-v8draft3.json`).
+      - **New mistake:** on 7 of the 123 prompts with no groups at all, v8-draft-3 replied "1,4" (v8-draft-2 said "0" on
+        all 7). Nothing is shown either way, but they count as unusable replies.
+      - **Go-live rule (Decisions 30):** v8-draft-3 misses condition 1 (pet test 58, needs 63), so it can't replace v6
+        or beat the baseline, whatever the blind grading says. The baseline still meets conditions 1 and 2 (66, 51);
+        condition 3 waits for blind-4, condition 4 (the preview) for the merge decision.
+    - **blind-4** (`scripts/blind4-review.mjs`): 30 questions (15 pet test, 15 from the locked 100; 13 also on blind-3,
+      since the locked 100 has only 19 prompts with a passage), four answers as the owner sees them in the app,
+      shuffled per row; two grader copies (`review-sheet-blind-4-grader-1.csv`, `-grader-2.csv`, also on the user's
+      Desktop); key in `ai-server/results/v8draft2/private/review-key-blind-4.csv` (not in git). Each version is A, B, C
+      and D at least 3 times; live v6 shows its checked answer on 16 of the 30; in 9 rows two or more answers read the
+      same. Tally afterwards: `scripts/v8draft-tally.mjs` with the two graded sheets and the key.
+    - **Second hand test** (the user, on the preview):
+      - **Cat question in Bori's chat:** fixed, showing the placeholder. **No placeholder can show once lines are
+        approved:** `chatLines.js` uses only a type's approved lines once it has one; `scripts/chat-lines.mjs` builds
+        `chatLinesApproved.json` from the sheet (only rows with a person code in checked_by; it refuses AI checkers,
+        "[placeholder]" text and fill-ins the type can't fill), and `--check` fails while the "other animal" type is
+        still a placeholder. 3 Claude drafts for that type added to the team sheet on ai-evidence-check (47 drafts,
+        0 checked). Tests: 283 pass.
+      - **Deworming:** still q33e3e7's whole list plus q93dbf2's first sentence on the preview. **No bug in how list
+        groups are scored:** the schedule group scores 0.430 as scored, 0.424 without the "- " markers, 0.430 with line
+        breaks; header alone 0.204, items alone 0.403. It scores low because each group is scored on its own text,
+        and the schedule never says what it is for ("deworm" and "puppy" are only in the passage's question and first
+        sentence). With the passage's question in front it scores 0.905, against 0.708 for q33e3e7's group. Scoring
+        groups with their passage's question would change the measured method; **not changed**. (In this computer's
+        run, q93dbf2's first sentence, 0.597, is 0.012 outside the 0.12 window; the preview picked it, so the browser's
+        scores differ slightly from Node's.)
+      - **Chrome "Dangerous" on the preview address:** Google's Safe Browsing status page lists neither the live site
+        (furfriends-black.vercel.app) nor the preview addresses as unsafe (status "no data", every threat flag false).
