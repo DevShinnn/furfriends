@@ -143,7 +143,7 @@ const versions = { v6: v6Rows() };
 // --v8draft3 (redefense day 2, Decisions 33): also v8-draft-3 (answers-v8draft3.jsonl, mapped back from shuffled numbers);
 // with --strict, v6 is counted with the live check. Written to eval-v8draft3.json; eval.json stays as recorded.
 const V3 = process.argv.includes("--v8draft3");
-for (const [v, f] of STRICT && !V3 ? [] : [["baseline", "baseline"], ["v8-draft", "v8draft"], ["v8-draft-2", "v8draft2"], ...(V3 ? [["v8-draft-3", "v8draft3"]] : [])]) {
+for (const [v, f] of STRICT && !V3 ? [] : [["baseline", "baseline"], ["v8-draft", "v8draft"], ["v8-draft-2", "v8draft2"], ...(V3 ? [["v8-draft-3", "v8draft3"], ...(existsSync(join(ROOT, "ai-server/results/v8draft2/answers-baseline-mean.jsonl")) ? [["baseline-new", "baseline-mean"]] : [])] : [])]) {
   const file = `ai-server/results/v8draft2/answers-${f}.jsonl`;
   if (!existsSync(join(ROOT, file))) throw new Error(`Missing ${file}`);
   versions[v] = builtRows(file);

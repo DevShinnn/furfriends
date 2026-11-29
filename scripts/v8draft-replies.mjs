@@ -79,14 +79,29 @@ let embed;
 const vec = async (t) => Array.from((await embed(t, EMBED_OPTIONS)).data);
 const dot = (a, b) => a.reduce((s, x, i) => s + x * b[i], 0);
 const SCORES = join(RESULTS, "group-scores-train.json");   // the training prompts' group scores: they don't depend on the labels
+/* BASELINE_SCORING=question (user's decision 2026-11-30, from the second preview hand test, before blind-4 was graded
+   and with the old baseline's offline numbers known; Decisions 34): each group is scored with its passage's question
+   in front ("<passage question> <group text>", the passage's heading as the v8 prompts show it), so a group that
+   doesn't repeat its topic ("A common schedule is: - Every 2 weeks …") is still scored as being about it. The limits
+   stay locked. Default "group": each group's own text, as measured until now. */
+export const SCORING = process.env.BASELINE_SCORING || "group";
+export const groupText = (g, scoring = SCORING) => {
+  const e = passage.get(g.passage);
+  const text = passageLines(passageUnits(passageBody(fullSource(e).text)), g.units).join(" ");
+  return scoring === "question" ? `${e.q} ${text}` : scoring === "question-colon" ? `${e.q}: ${text}` : text;
+};
+// Variants fixed before their training results were seen (Decisions 34): "mean" and "max" combine the group's own score
+// with the question-in-front score.
+const COMBINED = { mean: (a, b) => (a + b) / 2, max: Math.max };
 const cached = SET === "v8draft" && existsSync(SCORES) ? JSON.parse(readFileSync(SCORES, "utf8")) : {};
-async function groupScores(map) {
-  if (cached[map.id]) return cached[map.id];
+async function groupScores(map, scoring = SCORING) {
+  if (scoring === "group" && cached[map.id]) return cached[map.id];
   const q = await vec(withEnglish(map.question));
   const out = [];
   for (const g of map.groups) {
-    const units = passageUnits(passageBody(fullSource(passage.get(g.passage)).text));
-    out.push({ n: g.n, score: dot(q, await vec(passageLines(units, g.units).join(" "))) });
+    const score = COMBINED[scoring] ? COMBINED[scoring](dot(q, await vec(groupText(g, "group"))), dot(q, await vec(groupText(g, "question"))))
+      : dot(q, await vec(groupText(g, scoring)));
+    out.push({ n: g.n, score });
   }
   return out.sort((a, b) => b.score - a.score);
 }
@@ -109,10 +124,10 @@ const f1 = (got, want) => (!got.length && !want.length ? 1 : !got.length || !wan
 
 /* ---------------------------------------------------------------- run */
 const [mode, file] = process.argv.slice(2);
-if (["baseline", "v8draft", "v8draft2", "v8draft3", "tune", "scores"].includes(mode)) {
+if (["baseline", "v8draft", "v8draft2", "v8draft3", "tune", "scores", "compare-scoring"].includes(mode)) {
   mkdirSync(RESULTS, { recursive: true });
   const tests = jsonl(join(D, "test_prompts.jsonl"));
-  if (mode === "baseline" || mode === "tune" || mode === "scores") embed = await pipeline("feature-extraction", EMBED_MODEL, { dtype: "q8" });
+  if (mode === "baseline" || mode === "tune" || mode === "scores" || mode === "compare-scoring") embed = await pipeline("feature-extraction", EMBED_MODEL, { dtype: "q8" });
   if (mode === "scores") {
     // Scores every training prompt's groups once, before the labels arrive (same model, same text as `tune` would).
     const out = {};
@@ -121,13 +136,39 @@ if (["baseline", "v8draft", "v8draft2", "v8draft3", "tune", "scores"].includes(m
     console.log(`scored ${Object.keys(out).length} training prompts`);
     process.exit(0);
   }
+  // The training examples the limits were tuned on (the rule below, fixed before any label existed).
+  const trainingExamples = (labels) => {
+    const drop = new Set(existsSync(join(D, "drop_ids.txt")) ? readFileSync(join(D, "drop_ids.txt"), "utf8").split(/\s+/).filter(Boolean) : []);
+    return jsonl(labels).map((l) => ({ ...l, map: maps.get(l.id) })).filter((l) => l.map && (l.map.kind === "answer" || l.map.kind === "nearMiss") && !drop.has(l.id))
+      .map((l) => ({ ...l, want: parseNumbers(l.reply, l.map.groups.length) }))
+      .filter((l) => l.want !== null && (l.map.kind === "answer" ? l.want.length > 0 : !l.want.length));
+  };
+  if (mode === "compare-scoring") {
+    // Decisions 34: the two ways of scoring groups on the SAME training examples, with the SAME locked limits, against
+    // the teacher's picks (mean F1, as the tuning). Rule fixed before running: the question scoring is used only if its
+    // mean F1 on the training prompts is higher. No test prompt is used here.
+    if (SET !== "v8draft") throw new Error("Compared on v8-draft's training prompts only.");
+    const lock = JSON.parse(readFileSync(LOCK, "utf8"));
+    const kept = trainingExamples(join(ROOT, lock.labels));
+    const res = {};
+    for (const scoring of ["group", "question", "question-colon", "mean", "max"]) {
+      let sum = 0, picked = 0;
+      for (const l of kept) { const got = pick(await groupScores(l.map, scoring), lock.limits); sum += f1(got, l.want); picked += got.length > 0; }
+      res[scoring] = { meanF1: Math.round((sum / kept.length) * 1000) / 1000, promptsWithAGroupPicked: picked };
+    }
+    const out = { made: new Date().toISOString(), examples: kept.length, labels: lock.labels, limits: lock.limits, result: res,
+      rule: "the variant with the best mean F1 on these training prompts is used only if it beats the group scoring; limits not changed" };
+    const best = Object.keys(res).filter((k) => k !== "group").sort((a, b) => res[b].meanF1 - res[a].meanF1)[0];
+    out.bestVariant = best;
+    out.use = res[best].meanF1 > res.group.meanF1 ? best : "group";
+    writeFileSync(join(RESULTS, "scoring-compare.json"), JSON.stringify(out, null, 1));
+    console.log(out);
+    process.exit(0);
+  }
   if (mode === "tune") {
     if (SET !== "v8draft") throw new Error("The baseline is tuned only once, on v8-draft's training prompts.");
     if (existsSync(LOCK)) throw new Error(`Locked: the limits were tuned once already (${LOCK}). They are not tuned again.`);
-    const drop = new Set(existsSync(join(D, "drop_ids.txt")) ? readFileSync(join(D, "drop_ids.txt"), "utf8").split(/\s+/).filter(Boolean) : []);
-    const kept = jsonl(file).map((l) => ({ ...l, map: maps.get(l.id) })).filter((l) => l.map && (l.map.kind === "answer" || l.map.kind === "nearMiss") && !drop.has(l.id))
-      .map((l) => ({ ...l, want: parseNumbers(l.reply, l.map.groups.length) }))
-      .filter((l) => l.want !== null && (l.map.kind === "answer" ? l.want.length > 0 : !l.want.length));
+    const kept = trainingExamples(file);
     const scored = [];
     for (const l of kept) scored.push({ want: l.want, scores: await groupScores(l.map) });
     let best;
@@ -159,7 +200,8 @@ if (["baseline", "v8draft", "v8draft2", "v8draft3", "tune", "scores"].includes(m
       const r = replyFor(map, numbers || []);
       out.push({ id: t.id, kind: t.kind, raw, numbers, usable: numbers !== null, sent: map.passages, ...r });
     }
-    writeFileSync(join(RESULTS, `answers-${mode}.jsonl`), out.map((r) => JSON.stringify(r)).join("\n") + "\n");
+    // The baseline with the question scoring is written apart (answers-baseline-<scoring>.jsonl): the old one stays as measured.
+    writeFileSync(join(RESULTS, `answers-${mode}${mode === "baseline" && SCORING !== "group" ? `-${SCORING}` : ""}.jsonl`), out.map((r) => JSON.stringify(r)).join("\n") + "\n");
     const by = (k) => out.filter((r) => r.kind === k);
     console.log(Object.fromEntries(["benchmark", "petTest", "new100"].map((k) => [k, { prompts: by(k).length, shown: by(k).filter((r) => r.shown).length,
       unusable: by(k).filter((r) => !r.usable).length, guardFails: by(k).filter((r) => !r.guardOk).length }])));

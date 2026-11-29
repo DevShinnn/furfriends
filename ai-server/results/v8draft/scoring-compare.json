@@ -1,0 +1,35 @@
+{
+ "made": "2026-11-29T21:19:14.293Z",
+ "examples": 985,
+ "labels": "ai-server/data/v8draft/labels.jsonl",
+ "limits": {
+  "min": 0.45,
+  "near": 0.12,
+  "max": 3
+ },
+ "result": {
+  "group": {
+   "meanF1": 0.489,
+   "promptsWithAGroupPicked": 859
+  },
+  "question": {
+   "meanF1": 0.482,
+   "promptsWithAGroupPicked": 885
+  },
+  "question-colon": {
+   "meanF1": 0.482,
+   "promptsWithAGroupPicked": 879
+  },
+  "mean": {
+   "meanF1": 0.523,
+   "promptsWithAGroupPicked": 867
+  },
+  "max": {
+   "meanF1": 0.487,
+   "promptsWithAGroupPicked": 904
+  }
+ },
+ "rule": "the variant with the best mean F1 on these training prompts is used only if it beats the group scoring; limits not changed",
+ "bestVariant": "mean",
+ "use": "mean"
+}
