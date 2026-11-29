@@ -30,6 +30,12 @@ import { guardReply } from "./guard";
 import { GUIDES } from "../emergency";
 
 export const LIMITS = Object.freeze({ min: 0.45, near: 0.12, max: 3 });   // locked 2026-11-27 (baseline-limits.json)
+/* How a group is scored (Decisions 34, 2026-11-30): "mean" = the mean of the group's own text and the group with its
+   passage's question in front ("<question> <group text>"), so a group that doesn't repeat its topic ("A common schedule
+   is: …") still counts as being about it. Chosen on the training prompts with the limits locked (mean F1 against the
+   teacher: 0.523 against 0.489 for "group"; scripts/v8draft-replies.mjs compare-scoring). "group" = the group's own text,
+   the old baseline. VITE_BASELINE_SCORING switches it (for comparing the two in the app). */
+export const SCORING = (import.meta.env?.VITE_BASELINE_SCORING || "mean").toLowerCase();
 
 const MIXED = new Set(TAGS.mixed);
 export const tagOf = (id) => TAGS.tags[id] || "all";
@@ -72,7 +78,7 @@ export function groupsFor(entries) {
     for (const members of comps.values()) {
       // A group left with only a header (its items were all urgent) has nothing to pick.
       if (members.every((i) => units.some((u) => u.needs.includes(i)) && /:$/.test(units[i].text)) && members.length === 1) continue;
-      groups.push({ n: groups.length + 1, passage: id, units: members, text: passageLines(units, members).join(" ") });
+      groups.push({ n: groups.length + 1, passage: id, units: members, text: passageLines(units, members).join(" "), q: e.q });
     }
   }
   return { groups, urgent };
@@ -136,11 +142,14 @@ const dot = (a, b) => a.reduce((s, x, i) => s + x * b[i], 0);
 /* The whole baseline for one question. `embed(text)` gives the sentence model's normalized vector.
    → { reply, display, credited, shown, ok, numbers, scores, guard }. `ok` is false when the app should show its checked answer:
    no group picked, or the guard failed. */
-export async function baselineAnswer({ question, entries, embed, limits = LIMITS }) {
+export async function baselineAnswer({ question, entries, embed, limits = LIMITS, scoring = SCORING }) {
   const g = groupsFor(entries);
   const q = await embed(question);
   const scores = [];
-  for (const grp of g.groups) scores.push({ n: grp.n, score: dot(q, await embed(grp.text)) });
+  for (const grp of g.groups) {
+    const own = dot(q, await embed(grp.text));
+    scores.push({ n: grp.n, score: scoring === "group" ? own : (own + dot(q, await embed(`${grp.q} ${grp.text}`))) / 2 });
+  }
   scores.sort((a, b) => b.score - a.score);
   const numbers = pickGroups(scores, limits);
   const r = replyFor(entries, g, numbers);
