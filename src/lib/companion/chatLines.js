@@ -16,6 +16,10 @@
    lines that ask how the pet is or wish it well aren't used for the rest of the conversation (route.js). In A4 the
    team marks this for each of its lines too. */
 export const CHAT_LINES_STATUS = "placeholder";   // becomes "approved" when the team's A4 lines replace these
+/* The team's approved lines (scripts/chat-lines.mjs builds chatLinesApproved.json from the chat-lines sheet: only rows
+   with a text and a person code in checked_by). A type with at least one approved line uses ONLY its approved lines,
+   so its placeholders can never be shown again; a type with none still uses its placeholders. */
+import APPROVED from "./chatLinesApproved.json";
 
 const L = (text, afterLoss = true) => ({ text, afterLoss });
 export const CHAT_LINES = {
@@ -49,9 +53,12 @@ export const NO_NAME_TYPES = ["whichPet", "griefOther", "otherPets", "otherAnima
 /* A line of a type with the pet's name filled in, or null when no line of that type fits (after a loss, a type whose
    lines all ask how the pet is). `turn` picks one of the versions (e.g. the number of messages so far), so replies
    don't repeat the same line. Without a name, "{name}" becomes "your pet". `others`: the names for {others}. */
-export function chatLine(type, { name, others = [], animal = "", turn = 0, grieving = false } = {}) {
-  const lines = CHAT_LINES[type];
-  if (!lines) throw new Error(`No chat lines of type ${type}`);
+export const linesOf = (type, approved = APPROVED.lines) => (approved[type]?.length ? approved[type] : CHAT_LINES[type]);
+/* Types still on placeholder lines (no approved line yet). */
+export const placeholderTypes = (approved = APPROVED.lines) => Object.keys(CHAT_LINES).filter((t) => !approved[t]?.length);
+export function chatLine(type, { name, others = [], animal = "", turn = 0, grieving = false, approved = APPROVED.lines } = {}) {
+  if (!CHAT_LINES[type]) throw new Error(`No chat lines of type ${type}`);
+  const lines = linesOf(type, approved);
   const fit = grieving ? lines.filter((l) => l.afterLoss) : lines;
   return fit.length ? fill(fit[Math.abs(turn) % fit.length].text, name, others, animal) : null;
 }
@@ -62,4 +69,4 @@ export const fill = (line, name, others = [], animal = "") => line.replaceAll("{
   .replaceAll("{animal}", animal || "pet");
 
 /* Every line of every type, filled in, for the live guard. */
-export const allChatLines = (name, others = []) => Object.values(CHAT_LINES).flat().map((l) => fill(l.text, name, others));
+export const allChatLines = (name, others = [], approved = APPROVED.lines) => Object.keys(CHAT_LINES).flatMap((t) => linesOf(t, approved)).map((l) => fill(l.text, name, others));

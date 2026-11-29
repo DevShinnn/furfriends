@@ -169,3 +169,24 @@ describe("Baseline: what the owner sees, fixes from the 2026-11-30 hand test", (
     expect(line).not.toMatch(/Bori|\{/);
   });
 });
+
+describe("Chat lines: no placeholder once a type has approved lines (2026-11-30)", () => {
+  it("[FR10.3] a type with an approved line never shows a placeholder, for any turn, pet or loss; types without one keep theirs", async () => {
+    const { CHAT_LINES, chatLine, placeholderTypes, allChatLines } = await import("../src/lib/companion/chatLines");
+    const approved = Object.fromEntries(Object.keys(CHAT_LINES).map((t) => [t, [{ text: `Approved ${t} line.`, afterLoss: true }]]));
+    for (const t of Object.keys(CHAT_LINES)) for (let turn = 0; turn < 6; turn++) for (const grieving of [false, true]) {
+      expect(chatLine(t, { name: "Bori", animal: "cat", turn, grieving, approved })).not.toMatch(/placeholder/i);
+    }
+    expect(placeholderTypes(approved)).toEqual([]);
+    expect(allChatLines("Bori", [], approved).some((l) => /placeholder/i.test(l))).toBe(false);
+    const one = { otherAnimal: [{ text: "Please ask in your {animal}'s chat.", afterLoss: true }] };
+    expect(chatLine("otherAnimal", { animal: "cat", approved: one })).toBe("Please ask in your cat's chat.");
+    expect(placeholderTypes(one)).not.toContain("otherAnimal");
+    expect(chatLine("greeting", { name: "Bori", approved: one })).toMatch(/^\[placeholder\]/);
+  });
+
+  it("[FR10.3] the approved-lines file holds no placeholder text", async () => {
+    const approvedFile = JSON.parse(readFileSync("src/lib/companion/chatLinesApproved.json", "utf8"));
+    expect(Object.values(approvedFile.lines).flat().some((l) => /placeholder/i.test(l.text))).toBe(false);
+  });
+});
