@@ -3,7 +3,7 @@
    computer's cache (env.allowRemoteModels = false: nothing is downloaded). Supabase is a fake; the AI server is never
    reached (any call is recorded and refused, so the v6 answerer falls back to the checked answer here).
 
-     HARNESS_IN=<questions.json> HARNESS_OUT=<answers.json> [HARNESS_ANSWERER=baseline|v6] \
+     HARNESS_IN=<questions.json> HARNESS_OUT=<answers.json> [HARNESS_ANSWERER=baseline|v6] [HARNESS_PICKS=<picks.json>] \
        npx vitest run --config vitest.harness.config.js
 
    questions.json: [{ id, turns: ["first message", ...], pet: "Bori" | {pet record} | null }] (a name: a demo pet,
@@ -18,6 +18,28 @@ import { env, pipeline } from "@huggingface/transformers";
 vi.mock("../../src/lib/supabase", () => ({
   supabase: { auth: { getSession: async () => ({ data: { session: { access_token: "harness" } } }) } },
 }));
+
+/* HARNESS_PICKS=<picks.json> (scripts/v8-picks.mjs on v8-a5-groundwork): the app's chain as it is, but the groups come
+   from a v8 draft's choice instead of the baseline's picker, matched by passage and sentences. A chosen group the app
+   doesn't have (its passage changed since) is left out and counted in trace.unmatched. */
+const PICKS = process.env.HARNESS_PICKS ? JSON.parse(readFileSync(process.env.HARNESS_PICKS, "utf8")) : null;
+const current = { id: null };
+vi.mock("../../src/lib/companion/baseline", async (importOriginal) => {
+  const m = await importOriginal();
+  if (!PICKS) return m;
+  const { guardReply } = await import("../../src/lib/companion/guard");
+  const { fullSource } = await import("../../src/lib/companion/send");
+  return { ...m, baselineAnswer: async ({ entries }) => {
+    const g = m.groupsFor(entries);
+    const chosen = PICKS[current.id] || [];
+    const key = (x) => `${x.passage}|${x.units.join(",")}`;
+    const numbers = chosen.map((c) => g.groups.find((x) => key(x) === key(c))?.n).filter(Boolean);
+    current.unmatched = chosen.length - numbers.length;
+    const r = m.replyFor(entries, g, numbers);
+    const guard = r.reply ? guardReply(r.reply, { sources: entries.map(fullSource) }) : { ok: false, unknown: [], missingContext: [], danglingHeaders: [] };
+    return { ...r, ok: r.shown && guard.ok, numbers, scores: [], guard };
+  } };
+});
 
 const ROOT = resolve(".");
 const IN = process.env.HARNESS_IN, OUT = process.env.HARNESS_OUT;
@@ -58,12 +80,12 @@ it("answers every question with the app's own code", async () => {
   vi.spyOn(console, "warn").mockImplementation(keep);
   await askAssistant({ messages: [{ role: "user", content: "warm up: dog food" }], pet: null });   // model load, not timed
   for (const q of JSON.parse(readFileSync(IN, "utf8"))) {
-    logs.length = 0; serverCalls = 0;
+    logs.length = 0; serverCalls = 0; current.id = q.id; current.unmatched = 0;
     const t0 = performance.now();
     const r = await askAssistant({ messages: q.turns.map((content) => ({ role: "user", content })), pet: typeof q.pet === "string" ? pets[q.pet] : q.pet || null });
     out.push({ id: q.id, reply: r.reply, picked: !!r.picked, model: r.model, sources: (r.sources || []).map((s) => s.id),
       match: r.match ? { id: r.match.id, q: r.match.q, source: r.match.source } : null, petNotes: r.petNotes || [],
-      ms: Math.round(performance.now() - t0), logs: [...logs], serverCalls, trace: r.trace || null });
+      ms: Math.round(performance.now() - t0), logs: [...logs], serverCalls, trace: r.trace ? { ...r.trace, ...(PICKS ? { unmatched: current.unmatched } : {}) } : null });
   }
   writeFileSync(OUT, JSON.stringify(out, null, 1));
 });
