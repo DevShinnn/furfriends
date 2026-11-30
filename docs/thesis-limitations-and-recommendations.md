@@ -74,6 +74,10 @@ a health-tracking chat companion that explains checked information about the own
 - **No second grader.** A second blind-3 sheet exists, but it is AI-simulated and only tested the tally. There was no
   second grader, so **there is no inter-grader agreement to report.** Comparing the two sheets would compare a
   person with a simulation.
+- **Blind-4 had no human graders.** Its only grades are two AI-simulated sets (SIM-1, SIM-2), so go-live condition 3
+  (no more wrong or misleading answers than v6 in a blind grading) is **untested**. The go-live decision rests on the
+  pet test, the answers shown and the preview, with the simulated tallies reported only as simulated (plan,
+  Decisions 35).
 - **The source review also had one reviewer.** T1's source-check decisions are one AI-assisted reviewer too.
 - Recorded in: plan, Decisions 19 ("The first graded review") and Decisions 22 ("Blind-3 graded by one person: T1
   (AI-assisted)", corrected 2026-11-29); `docs/v8-draft-sprint-summary.md`.
@@ -86,6 +90,10 @@ a health-tracking chat companion that explains checked information about the own
   person)"). It only tested that the tally reads two sheets; no second person graded.
 - **No person gave these grades, and none of these numbers is reported.** `evaluate.py score` prints a warning on
   any sheet marked SIMULATED.
+- Blind-4's only grades are AI-simulated (`docs/simulated/SIMULATED-blind-4-grader-1.csv`, `-2.csv`). Their tallies
+  are given in the plan (Decisions 35) labelled SIMULATED, as context for the go-live decision only; they are not a
+  result and are never reported as graded by people. In both, the baselines have more wrong (5 vs 2) and misleading
+  (9-10 vs 4) answers than v6.
 - The practice run did show one thing for the real analysis: 96.8% agreement on safety with Cohen's kappa 0.00 (the
   kappa paradox when almost every answer is "safe"). Report percentage agreement next to kappa.
 - Recorded in: `docs/simulated/README.md`; plan, Decisions 22 (blind-3's simulated sheet) and Decisions 27.

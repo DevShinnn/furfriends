@@ -1956,3 +1956,39 @@ credit for the LoTTE questions and the screening definition: `ai-server/data/a2/
       the old baseline, the new baseline, v8-draft-3, all as the owner sees them in the app, the two baselines from the
       same app code. The old and new baselines read the same on 11 of the 30 rows. Two grader copies on the user's
       Desktop; key in `ai-server/results/v8draft2/private/review-key-blind-4.csv` (not in git).
+
+35. **blind-4 had no human graders: go-live condition 3 is untested** (user's decision, 2026-11-30).
+    - **No person graded blind-4.** The user supplied two **AI-simulated** grade sets instead, saved as
+      `docs/simulated/SIMULATED-blind-4-grader-1.csv` (checked_by "SIM-1 (AI-simulated grader)") and
+      `docs/simulated/SIMULATED-blind-4-grader-2.csv` (checked_by "SIM-2 (AI-simulated grader)"). They are not two
+      independent people, so no agreement between them is reported.
+    - **Go-live condition 3** ("no more wrong or misleading answers than v6 in the new blind grading, by either grader",
+      Decisions 30) **is untested.** The go-live decision rests on conditions 1, 2 and 4, plus the simulated tallies
+      below, reported as simulated:
+      - condition 1 (pet test ≥ 63 of 68): new baseline 66, old baseline 66; v8-draft-3 58 (Decisions 33-34);
+      - condition 2 (shown ≥ 50 of 66 answerable): new baseline 52, old baseline 51; v8-draft-3 52;
+      - condition 4 (the Vercel preview works end to end): the user's check of the baseline-live preview
+        (https://furfriends-ij8o6pyx4-shin-8802.vercel.app, new scoring); not recorded as passed here.
+    - **SIMULATED tallies** (`scripts/v8draft-tally.mjs` against `private/review-key-blind-4.csv`, one sheet at a time,
+      with `--sets` taking each row's set from the blank sheet; `ai-server/results/v8draft2/SIMULATED-tally-blind-4-grader-1.json`
+      and `-2.json`). 30 questions, 30 answers per version; every answer graded.
+
+      | SIMULATED | correct | partly | wrong | fair no-answer | unfair no-answer | wrong animal | misleading | wrong or misleading | best |
+      |---|---|---|---|---|---|---|---|---|---|
+      | SIM-1: v6 | 14 | 8 | 2 | 2 | 4 | 2 | 4 | 5 | 16 |
+      | SIM-1: old baseline | 14 | 11 | 5 | 0 | 0 | 0 | 9 | 10 | 9 |
+      | SIM-1: new baseline | 13 | 12 | 5 | 0 | 0 | 0 | 10 | 11 | 11 |
+      | SIM-1: v8-draft-3 | 12 | 8 | 3 | 2 | 5 | 0 | 8 | 9 | 8 |
+      | SIM-2: v6 | 9 | 13 | 2 | 2 | 4 | 4 | 4 | 5 | 15 |
+      | SIM-2: old baseline | 12 | 13 | 5 | 0 | 0 | 2 | 9 | 10 | 9 |
+      | SIM-2: new baseline | 11 | 14 | 5 | 0 | 0 | 2 | 10 | 11 | 11 |
+      | SIM-2: v8-draft-3 | 10 | 10 | 3 | 2 | 5 | 2 | 8 | 9 | 7 |
+
+      ("wrong or misleading" counts an answer once when it is both; "best" counts each letter named, ties shared.)
+      - **Read as condition 3 would be, these simulated grades go against the baseline:** in both sets the old and new
+        baselines have more wrong answers (5 against v6's 2) and more misleading ones (9 and 10 against 4) than v6.
+        v8-draft-3 also has more (3 and 8). The baselines have no unfair no-answers (v6 4, v8-draft-3 5).
+      - Per set (pet test / locked 100), SIM-1 new baseline: wrong 2 / 3, misleading 6 / 4; v6: wrong 1 / 1,
+        misleading 2 / 2. The same wrong and misleading counts come from SIM-2.
+    - These numbers are simulated. They are not a result of the study, and they must not be reported as graded by
+      people.

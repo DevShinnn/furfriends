@@ -16,6 +16,7 @@ SIMULATED, and every summary starts with a warning. The data is never written to
 | `SIMULATED-ai-grader1.csv`, `SIMULATED-ai-grader2.csv` | Made-up grades for the 31 real AI test answers, guessed from the automatic word-overlap and safety flags |
 | `SIMULATED-ai-summary.md` | The tables `evaluate.py score` makes from them |
 | `SIMULATED-blind-3-grader.csv` | An AI-simulated second sheet for the blind-3 review (30 questions, A to D), made only to test that `scripts/v8draft-tally.mjs` reads two sheets. checked_by "SIM (AI-simulated grader, not a person)". Moved here 2026-11-29; it was `ai-server/results/v8draft2/review-sheet-blind-3-graded-1.csv` (checked_by "T2"). Blind-3 was graded by one person, T1 (AI-assisted): plan, Decisions 22 |
+| `SIMULATED-blind-4-grader-1.csv`, `SIMULATED-blind-4-grader-2.csv` | Two AI-simulated grade sets for blind-4 (30 questions, A to D), supplied by the user on 2026-11-30; checked_by "SIM-1 (AI-simulated grader)" and "SIM-2 (AI-simulated grader)". No person graded blind-4. Tallies: `ai-server/results/v8draft2/SIMULATED-tally-blind-4-grader-1.json`, `-2.json`; plan, Decisions 35 |
 
 ## Remake it
 ```

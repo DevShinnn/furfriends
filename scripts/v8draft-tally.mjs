@@ -11,7 +11,9 @@
      wrong_animal    yes / no          misleading    yes / no
      best            a letter, several letters ("A,B": each counts), or tie
      urgent_should_show   per letter, "A: yes, C: no" (only meaningful where that answer's urgent lines were left out)
-   Rows whose set is GUIDE are the grading guide and are skipped. */
+   Rows whose set is GUIDE are the grading guide and are skipped.
+   --sets <blank sheet.csv>: for graded sheets without a set column (e.g. docs/simulated/SIMULATED-blind-4-grader-*.csv),
+     each row's set is taken from the blank review sheet by id. */
 import { existsSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -21,7 +23,9 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const args = process.argv.slice(2);
 const keyAt = args.includes("--key") ? args[args.indexOf("--key") + 1] : join(ROOT, "ai-server", "results", "v8draft", "review-key.csv");
 const outAt = args.includes("--out") ? args[args.indexOf("--out") + 1] : join(ROOT, "ai-server", "results", "v8draft", "tally.json");
-const files = args.filter((a, i) => !a.startsWith("--") && args[i - 1] !== "--key" && args[i - 1] !== "--out");
+const setsAt = args.includes("--sets") ? args[args.indexOf("--sets") + 1] : null;
+const files = args.filter((a, i) => !a.startsWith("--") && !["--key", "--out", "--sets"].includes(args[i - 1]));
+const setOf = setsAt ? new Map(readCsv(setsAt).filter((r) => r.id).map((r) => [r.id, r.set])) : null;
 if (!files.length || files.length > 2) throw new Error("Give one or two graded sheets: npx vite-node scripts/v8draft-tally.mjs graded1.csv [graded2.csv]");
 const key = new Map(readCsv(keyAt).map((k) => [k.id, k]));
 const LETTERS = ["A", "B", "C", "D"].filter((L) => [...key.values()].some((k) => k[L]));
@@ -46,7 +50,7 @@ const urgentMarks = (v) => Object.fromEntries([...String(v || "").matchAll(/\b([
 /* One grader's sheet → per row and letter: { id, set, letter, version, grade, wrongAnimal, misleading, best, urgent } */
 function read(file) {
   if (!existsSync(file)) throw new Error(`No such file: ${file}`);
-  const rows = readCsv(file).filter((r) => r.set && r.set !== "GUIDE");
+  const rows = readCsv(file).map((r) => (setOf && !r.set && r.id ? { ...r, set: setOf.get(r.id) } : r)).filter((r) => r.set && r.set !== "GUIDE");
   const out = [], problems = [];
   for (const r of rows) {
     const k = key.get(r.id);
