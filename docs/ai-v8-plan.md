@@ -1992,3 +1992,24 @@ credit for the LoTTE questions and the screening definition: `ai-server/data/a2/
         misleading 2 / 2. The same wrong and misleading counts come from SIM-2.
     - These numbers are simulated. They are not a result of the study, and they must not be reported as graded by
       people.
+
+36. **Live v6 with its check stays deployed; baseline-live is not merged; main is frozen until the redefense**
+    (user's decision, 2026-11-30).
+    - **Why:** go-live condition 3 (Decisions 30) was not tested by any person (Decisions 35), and both simulated
+      tallies point against the baselines (wrong 5 against v6's 2; misleading 9-10 against 4). v8-draft-3 already
+      missed condition 1 (pet test 58 of 68). baseline-live stays a branch with its preview; nothing is merged.
+    - **Main cause of the baselines' misleading answers** (the user's reading of the simulated graders' notes):
+      sentence fragments that lose their heading, like "Don't" items shown without the "Don't" (e.g. "Withholding food
+      from a cat for more than a day.", "Trying to straighten or splint a leg."), and urgent "go to a vet now" lines on
+      information questions (e.g. "Is chocolate dangerous for dogs?"). **Counted from SIM-1's notes** (SIM-2's marks
+      are the same on these rows): of the new baseline's 10 misleading answers, 4 have a stray fragment and 3 an urgent
+      line on an information question, 5 with either; the other 5 are off-topic passages (dog-bite rules with no bite,
+      kitten feeding for a 4-year-old cat, pressure for internal bleeding, seizure first aid for a medication question)
+      and 1 understates repeated vomiting ("watch for warning signs"). Old baseline: 4 of 9 with either, 4 off-topic, 1
+      understated. These are simulated notes, not a person's grading.
+    - **Recommendations added** to `docs/thesis-limitations-and-recommendations.md` (18-20): keep list items with
+      their headings; drop urgent lines on information questions; run a two-person human-graded evaluation.
+    - **The live site has no placeholder chat lines:** production is deployed from main 2bc263b (GitHub deployment
+      record, 2026-11-29); main has no chat-line module (`chatLines.js` exists only on baseline-live and
+      v8-a5-groundwork) and the text "[placeholder]" appears nowhere in main's files.
+    - Final tables: `docs/redefense-results.md`.

@@ -1,6 +1,6 @@
 # FurFriends: limitations and recommendations (for the thesis)
 
-As of 2026-11-29. Every number below was measured in this project; where each is recorded is given as
+As of 2026-11-30. Every number below was measured in this project; where each is recorded is given as
 "plan, Decisions N" (`docs/ai-v8-plan.md`) or a file path. FurFriends is a thesis project with no veterinarian. It is
 a health-tracking chat companion that explains checked information about the owner's pet. It is not a vet.
 
@@ -179,6 +179,16 @@ a health-tracking chat companion that explains checked information about the own
   chat) is a placeholder, shown as "[placeholder] …" on the preview. Today's live app answers such a question about the
   animal named, with notes from the selected pet's records. Recorded in: plan, Decisions 32.
 
+- **The baselines' misleading answers come mostly from two habits** (simulated grades only, so not a result):
+  sentence fragments that lose their heading, such as "Don't" items shown without the "Don't" ("Trying to straighten or
+  splint a leg."), and urgent "go to a vet now" lines on information questions ("Is chocolate dangerous for dogs?").
+  In SIM-1's notes these explain 5 of the new baseline's 10 misleading answers; the other 5 are off-topic passages (4)
+  or an understated warning (1). Because no person graded blind-4 and the simulated tallies point against the
+  baselines, **live v6 with its check stays deployed** and the baseline is not merged. Recorded in: plan, Decisions
+  35–36.
+- **The live site shows no chat lines.** Main (deployed) has no chat-line code, so no "[placeholder]" line can appear
+  there. Recorded in: plan, Decisions 36.
+
 ## Recommendations
 
 | # | Recommendation | Numbers behind it | Recorded in |
@@ -200,3 +210,6 @@ a health-tracking chat companion that explains checked information about the own
 | 15 | **Use the baseline or a v8 model for faster answers**: the baseline picks the passage's own sentences without generating text, and v8 writes only group numbers (labels capped at 12 tokens, against v6's 260), so both should answer much faster than v6. The baseline is now timed through the app's own code on one computer's CPU; **not yet timed in a browser or on a phone** | v6: up to about 20 s on the preview; median 8.6 s on a CPU (162 prompts). Baseline, the app's whole chain (search, filter, picker, reply) in Node on 280 test prompts: median 44 ms, 90% under 108 ms, longest 150 ms with the new scoring (old scoring: median 24–29 ms) (not counting the sentence model's first download) | plan, Decisions 24, 29 and 32 |
 | 16 | **The team writes and approves the chat lines** (at least 3 per type), including the new "ask in that animal's chat" type, before the baseline goes live | 0 approved lines; the sheet `docs/chat-lines/chat-lines.csv` is empty | plan, Decisions 32 |
 | 17 | **Improve the baseline's picker and rule 10 on training prompts only**, then lock and test again: let the search score count when choosing groups, and keep "It …" sentences with the sentence before. (Scoring groups with their passage's question was done: Decisions 34) | The deworming schedule still left out (4th of at most 3 groups); the "It's dangerous …" line | plan, Decisions 32 and 34 |
+| 18 | **Keep list items with their headings**: never show an item of a "Don't" or "Signs" list without its heading line, so an instruction not to do something can't read as advice | 4 of the new baseline's 10 misleading answers in blind-4 (SIM-1, AI-simulated) have a stray fragment, e.g. "Withholding food from a cat for more than a day." | plan, Decisions 36 |
+| 19 | **Drop urgent lines on information questions** ("Is chocolate dangerous?", "Can my cat take this?"): show the urgent "go to a vet now" lines only when the owner describes something that has happened | 3 of the new baseline's 10 misleading answers (SIM-1, AI-simulated) open with "go to a vet now" on a question about whether something is dangerous | plan, Decisions 36 |
+| 20 | **A two-person, human-graded evaluation** of the deployed version against any replacement, graded blind and independently, with agreement reported, before any go-live decision | Blind-3 had one person (T1, AI-assisted); blind-4 had no person, only two AI-simulated sets; go-live condition 3 is untested | plan, Decisions 30, 35–36 |
